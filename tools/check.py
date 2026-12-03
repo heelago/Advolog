@@ -101,7 +101,16 @@ FIXED_STRINGS = [
 
 # Patient-facing surfaces. Contributor history and published demo transcripts
 # are excluded on purpose; see tests/README.md.
+GROK_FILES = [
+    ROOT / "package/setup/setup-grok.md",
+    ROOT / "grok-template/description.md",
+    ROOT / "grok-template/instructions.md",
+    ROOT / "grok-template/getting-started/SKILL.md",
+    ROOT / "tests/grok-template-import.md",
+]
+
 SCAN_DIRS = [
+    ROOT / "grok-template",
     ROOT / "package" / "skills",
     ROOT / "package" / "references",
     ROOT / "package" / "prompts",
@@ -112,6 +121,7 @@ SCAN_DIRS = [
     ROOT / "marketing",
 ]
 SCAN_FILES = [
+    *GROK_FILES,
     ROOT / "package" / "core.md",
     ROOT / "package" / "README.md",
     ROOT / "package" / "CLAUDE.md",
@@ -177,6 +187,19 @@ def check_emdashes(errors: list[str]) -> None:
             if EM in line:
                 rel = path.relative_to(ROOT)
                 errors.append(f"em dash in {rel}:{n}")
+
+
+def check_grok_files(errors: list[str]) -> None:
+    for path in GROK_FILES:
+        if not path.is_file():
+            errors.append(f"missing Grok file: {path.relative_to(ROOT)}")
+    for path in ROOT.rglob("*"):
+        if path.suffix.lower() not in {".md", ".html", ".txt", ".js", ".json", ".yaml", ".yml"}:
+            continue
+        if ".git" in path.parts or not path.is_file():
+            continue
+        if "grokbot://app/v1/bot-template" in path.read_text(encoding="utf-8").lower():
+            errors.append(f"undocumented Grok template link in {path.relative_to(ROOT)}")
 
 
 def check_spans(errors: list[str]) -> None:
@@ -482,6 +505,7 @@ def check_single_file_headers(errors: list[str]) -> None:
 
 def main() -> int:
     errors: list[str] = []
+    check_grok_files(errors)
     check_emdashes(errors)
     check_spans(errors)
     check_fixed_strings(errors)
