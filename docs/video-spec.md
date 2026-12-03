@@ -33,17 +33,17 @@
 
 נבדק 26.11.2026 בחשבון אחד. שלושה רגעים, לא סרטון שלם. בלי פנים, בלי מידע רפואי אמיתי.
 
-1. טופס היצירה. מכבים את `Project coordinator`. הוא דלוק כברירת מחדל ופותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. באותו טופס, `Use account memory` דלוק. שורה: לרשומה רפואית שוקלים לכבות. בדקו את המסך.
-2. הנחיות. על דף הפרויקט: `Add`, ואז `Edit`, והשדה `Project instructions`. אם המסך מראה גלגל שיניים ולשונית `Memory`, זה הנתיב מ־23.11.2026.
-3. הוספת קבצים. `Add context`. האפשרויות שנראו ב־23.11.2026: `Upload files`, `Upload folder`, `Drive`, `New folder`. בדקו את המסך.
+1. טופס היצירה, נבדק 3.12.2026. `Project coordinator` כבוי כברירת מחדל. משאירים כבוי. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. באותו טופס, `Use account memory` נצפה דלוק בחשבון אחד. שורה: לרשומה רפואית שוקלים לכבות. בדקו את המסך.
+2. הנחיות, נבדק 3.12.2026. על דף הפרויקט, בחלונית הימנית: `Instructions`, `Add`, `Set project instructions`, שמירה. אם המסך מראה `Add` ואז `Edit` והשדה `Project instructions`, זה הנתיב מ־26.11.2026. אם הוא מראה גלגל שיניים ולשונית `Memory`, זה הנתיב מ־23.11.2026.
+3. הוספת קבצים, נבדק 3.12.2026. תפריט `Add` תחת `Context`: `Upload from device` (Files או Folder), `Add text content`, `GitHub`, `Drive`. בדקו את המסך.
 
 ## English shot list, Claude Project
 
 Checked 26.11.2026 on one account. Three moments, not a full video. No faces, no real medical information.
 
-1. The creation form. Turn `Project coordinator` off. It is on by default and opens a Claude Code style project. Off gives a normal project. On the same form, `Use account memory` is on. A line: for a medical project, consider turning it off. Check the screen.
-2. Instructions. On the project page: `Add`, then `Edit`, then the `Project instructions` field. If the screen shows a gear and a `Memory` tab, that is the 23.11.2026 path.
-3. Adding files. `Add context`. The choices seen on 23.11.2026: `Upload files`, `Upload folder`, `Drive`, `New folder`. Check the screen.
+1. The creation form, checked 3.12.2026. `Project coordinator` is off by default. Leave it off. On opens a Claude Code style project. Off gives a normal project. On the same form, `Use account memory` was observed on, on one account. A line: for a medical project, consider turning it off. Check the screen.
+2. Instructions, checked 3.12.2026. On the project page, in the right panel: `Instructions`, `Add`, `Set project instructions`, Save. If the screen shows `Add`, then `Edit`, then `Project instructions`, that is the 26.11.2026 path. If it shows a gear and a `Memory` tab, that is the 23.11.2026 path.
+3. Adding files, checked 3.12.2026. The `Add` menu under `Context`: `Upload from device` (Files or Folder), `Add text content`, `GitHub`, `Drive`. Check the screen.
 
 ## תרגום לאנגלית
 

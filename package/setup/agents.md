@@ -8,9 +8,9 @@
 
 שיחה ראשית אחת. קבצי הפרויקט מחזיקים את `web/instructions.md`, את `web/advolog-modules.md`, ואת `my-record.md` אם הוא כבר קיים.
 
-ביצירת הפרויקט, נבדק 26.11.2026: מכבים את `Project coordinator`. הוא דלוק כברירת מחדל. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. חוט צד נפתח לבד רק אם המתג נשאר דלוק.
+ביצירת הפרויקט, נבדק 3.12.2026: `Project coordinator` כבוי כברירת מחדל. משאירים כבוי. על המסך יכולים להופיע כרטיס Let Claude coordinate this project ופריט Upgrade to Project coordinator. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. חוט צד נפתח לבד רק אם המתג נשאר דלוק.
 
-ההנחיות, נבדק 26.11.2026: על דף הפרויקט, הוספה ואז עריכה, והשדה הנחיות הפרויקט. אם המסך עדיין מראה את הנתיב מ־23.11.2026, זה הגיבוי: גלגל השיניים, הגדרות הפרויקט, לשונית הזיכרון, אותו שדה. הוספת קבצים ב־Add context. האפשרויות שנראו ב־23.11.2026: Upload files, Upload folder, Drive, New folder.
+ההנחיות, נבדק 3.12.2026: על דף הפרויקט, בחלונית הימנית Instructions, ואז Add, ואז Set project instructions, ושמירה. אם המסך עדיין מראה הוספה ואז עריכה והשדה הנחיות הפרויקט, זה הנתיב מ־26.11.2026. אם המסך עדיין מראה את הנתיב מ־23.11.2026, זה גיבוי ישן יותר: גלגל השיניים, הגדרות הפרויקט, לשונית הזיכרון, אותו שדה. קבצים: תפריט Add תחת Context. נבדק 3.12.2026: Upload from device (Files או Folder), Add text content, GitHub, Drive. מחיקת פרויקט: החץ ליד שם הפרויקט בכותרת, ואז Delete.
 
 זיכרון: לכל פרויקט זיכרון משלו. `Use account memory` נצפה דלוק ב־26.11.2026 בחשבון אחד. זו תצפית, לא ניסוח רשמי של ברירת המחדל. לרשומה רפואית כדאי לשקול לכבות, כדי שפרטים לא יבואו משיחות אחרות. נושאי בריאות לא נשמרים בזיכרון כברירת מחדל, אלא אם הדליקו Include sensitive topics in memory. משאירים כבוי. קובץ זיכרון שהעוזרת כותבת, למשל `MEMORY.md`, אומר רק שההקמה נעשתה ושהרשומה ב־`my-record.md`.
 
@@ -22,7 +22,7 @@
 
 ## פרויקט ChatGPT
 
-פרויקט פרטי. בשדה ההנחיות מדביקים את `web/instructions.md`. מעלים את קובץ המודולים. מצרפים את `my-record.md`. רק אז שיחה חדשה בתוך הפרויקט.
+פרויקט פרטי, נבדק 3.12.2026: בסרגל הצד Projects, Add new project, Create project. השדות Project name ו־Default memory. ההנחיות: תפריט שלוש הנקודות, ליד Share, Project settings, Instructions. מדביקים את `web/instructions.md`. הקבצים: לשונית Sources, Add sources. מצרפים את `my-record.md`. רק אז שיחה חדשה בתוך הפרויקט. טיוטה על עצמכם לא צריכה את הקובץ. פרט חסר נשאר ריק. טיוטה על מישהו אחר מחכה לקובץ ולהסכמה שנקראת.
 
 זיכרון של הפרויקט בלבד, נבדק 26.11.2026: שלוש הנקודות, Project settings, תחת Memory, Project-only memory. זה יכול לקחת כמה שעות. בתוך פרויקט כזה ChatGPT Work אינו זמין (נבדק 14.8.2026).
 
@@ -64,9 +64,9 @@ The order: if a folder can be read, that is the path. If a Claude Project is on 
 
 One main chat. Project files hold `web/instructions.md`, `web/advolog-modules.md`, and `my-record.md` if it already exists.
 
-When creating the project, checked 26.11.2026: turn `Project coordinator` off. It is on by default. On opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if the switch is left on.
+When creating the project, checked 3.12.2026: `Project coordinator` is off by default. Leave it off. The screen can show a card, Let Claude coordinate this project, and an item, Upgrade to Project coordinator. On opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if the switch is left on.
 
-Instructions, checked 26.11.2026: on the project page, Add then Edit, then the Project instructions field. If the screen still shows the 23.11.2026 path, that is the fallback: the gear, Project settings, the Memory tab, the same field. Add files with Add context. The choices seen on 23.11.2026 were Upload files, Upload folder, Drive, and New folder.
+Instructions, checked 3.12.2026: on the project page, the right panel Instructions, then Add, then Set project instructions, then Save. If the screen still shows Add, then Edit, then the Project instructions field, that is the 26.11.2026 path. If the screen still shows the 23.11.2026 path, that is the older fallback: the gear, Project settings, the Memory tab, the same field. Files: the Context Add menu. Checked 3.12.2026: Upload from device (Files or Folder), Add text content, GitHub, and Drive. To delete a project: the chevron next to the project name in the header, then Delete.
 
 Memory: each project has its own. `Use account memory` was observed on, on one account, on 26.11.2026. That is an observation, not an official statement of the default. For a medical record, consider turning it off, so details do not come in from other chats. Health topics are not saved to memory by default, unless Include sensitive topics in memory is on. Leave that off. A memory file the assistant writes, such as `MEMORY.md`, may say only that setup is done and the record lives in `my-record.md`.
 
@@ -78,7 +78,7 @@ Privacy: Settings, Privacy, turn off Help Improve our AI models. The name on the
 
 ## A ChatGPT project
 
-A private project. Paste `web/instructions.md` into Instructions. Upload the modules file. Attach `my-record.md`. Only then open a new chat inside the project.
+A private project, checked 3.12.2026: sidebar Projects, Add new project, Create project. The fields are Project name and Default memory. Instructions: the three-dot menu, next to Share, Project settings, Instructions. Paste `web/instructions.md`. Files: the Sources tab, Add sources. Attach `my-record.md`. Only then open a new chat inside the project. A draft about you does not need the file. Leave blanks for missing details. A draft about someone else waits for the file and readable consent.
 
 Project-only memory, checked 26.11.2026: the three dots, Project settings, under Memory, Project-only memory. It may take a few hours. ChatGPT Work is not available inside that project (checked 14.8.2026).
 
