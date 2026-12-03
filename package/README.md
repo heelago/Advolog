@@ -1,6 +1,6 @@
 # Advolog
 
-חבילה פתוחה וחינמית, לא אתר ולא מעטפת. עמוד אחד לרופא: מה קרה, מה נוסה, מה חשוב לשאול. שום דבר לא עובר דרך Advolog, ובכל דרך שפותחים אותה, העוזרת מכוונת אל ההקמה הכי מתאימה שיש. רצה בתוך החשבון שכבר יש לכם. לא אפליקציה ולא שירות. גרסה 1.2.0 · 11.11.2026.
+חבילה פתוחה וחינמית, לא אתר ולא מעטפת. עמוד אחד לרופא: מה קרה, מה נוסה, מה חשוב לשאול. שום דבר לא עובר דרך Advolog, ובכל דרך שפותחים אותה, העוזרת מכוונת אל ההקמה הכי מתאימה שיש. רצה בתוך החשבון שכבר יש לכם. לא אפליקציה ולא שירות. גרסה 1.2.0 · 26.11.2026.
 
 **הצעד הראשון:** מדביקים את `prompts/setup-from-repo.md`. העוזרת קוראת את README, מסבירה, אומרת מה יש בחשבון, ושואלת כן אחד. רק כן הזה מוריד. אחר כך ההנחיות נשמרות במקום שההקמה שנבחרה שומרת אותן. בלי אינטרנט או בלי יצירת קבצים: מדביקים את `core.md` ומעלים את `web/advolog-modules.md`.
 
@@ -16,7 +16,7 @@
 
 # Advolog
 
-An open, free package, not a site and not a wrapper. One page for a doctor: what happened, what was tried, what to ask. Nothing passes through Advolog, and whichever way you open it, your assistant guides you to the best available setup. It runs inside the account you already have. Not an app and not a service. Version 1.2.0, 11.11.2026.
+An open, free package, not a site and not a wrapper. One page for a doctor: what happened, what was tried, what to ask. Nothing passes through Advolog, and whichever way you open it, your assistant guides you to the best available setup. It runs inside the account you already have. Not an app and not a service. Version 1.2.0, 26.11.2026.
 
 **First step:** paste `prompts/setup-from-repo.md`. The assistant reads the README, explains, says what the account has, and asks for one yes. Only that yes downloads. Then the instructions are saved where the chosen setup keeps them. With no web access or no file creation: paste `core.md` and upload `web/advolog-modules.md`.
 
