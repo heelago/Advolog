@@ -1,6 +1,6 @@
 # התקנה ב־ChatGPT
 
-המשטח הראשי של Anthropic הוא Claude. כאן המסלול כשיש ChatGPT. שמות מודלים רק בקובץ העובדות. אם המסך שונה, המסך קובע.
+המשטח הראשי של Advolog הוא Claude. כאן המסלול למי שמשתמשים ב־ChatGPT. שמות מודלים רק בקובץ העובדות. אם המסך שונה, המסך קובע.
 
 לא שומרים את הרשומה בפרויקט משותף. לא הופכים את הלוח לאתר שאפשר לפרסם. לא שולחים דבר.
 
@@ -61,7 +61,7 @@ OpenAI כותבת, בדף Health in ChatGPT שנקרא ב־26.11.2026: למיד�
 
 # Setup in ChatGPT
 
-Claude is the primary Anthropic surface. This is the path when the chat is ChatGPT. Model names stay in the facts file. Your screen wins.
+Claude is Advolog's primary surface. This is the path when the chat is ChatGPT. Model names stay in the facts file. Your screen wins.
 
 Do not keep the record in a shared project. Do not publish the dashboard as a site. Nothing is sent.
 

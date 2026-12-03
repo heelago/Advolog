@@ -33,13 +33,13 @@ Claude הוא המשטח הראשי. בודקים אם יש פרויקט Claude:
 
 ## על המפתחת
 
-Advolog נבנה בידי ד״ר הילה גורן. במסגרת [h2eapps](https://h2eapps.com/about) היא מפתחת כלים פתוחים שעובדים בלי מומחיות טכנית ובלי להחליף שיקול דעת אנושי.
+את Advolog בנתה ד״ר הילה גורן. במסגרת [h2eapps](https://h2eapps.com/about) היא מפתחת כלים פתוחים שעובדים בלי מומחיות טכנית ובלי להחליף שיקול דעת אנושי.
 
 ## תודות ומקורות השראה
 
-Advolog לא נבנה בחלל ריק. אלה העבודות שהוא נשען עליהן, ועוד כמה שכדאי להכיר.
+Advolog לא נבנתה בחלל ריק. אלה העבודות שהיא נשענת עליהן, ועוד כמה שכדאי להכיר.
 
-**ש־Advolog נשען עליהן**
+**ש־Advolog נשענת עליהן**
 
 - [כל־זכות](https://www.kolzchut.org.il/he/): מאגר המידע החינמי על זכויות תושבי ישראל והדרך למימושן. העמודים שלו הם המקור לשכבה הישראלית של Advolog, למשל תרופות שאינן בסל וביטוח בריאות פרטי.
 - [Ask Me 3](https://www.ihi.org/resources/tools/ask-me-3-good-questions-your-good-health) של Institute for Healthcare Improvement: שלוש שאלות לכל ביקור. הן הרצפה של דף ההכנה כשאין עדיין כמעט רשומה.
@@ -55,7 +55,7 @@ Advolog לא נבנה בחלל ריק. אלה העבודות שהוא נשען �
 - [AI Rights for Patients](https://lightcollective.org/2024/04/08/advocacy-leaders-publish-first-of-its-kind-governance-framework-for-artificial-intelligence-ai-rights-for-patients/) של Light Collective: מסגרת עקרונות ל־AI בבריאות, שנכתבה בידי מטופלים.
 - [Society for Participatory Medicine](https://participatorymedicine.org/): קהילה שמקדמת שותפות של מטופלים, מטפלים ואנשי מקצוע ברפואה.
 - [Fight Health Insurance](https://fighthealthinsurance.com/) ([קוד](https://github.com/fighthealthinsurance/fighthealthinsurance)): כלי חינמי שמנסח ערעור על דחייה של ביטוח בריאות בארצות הברית. אותו עיקרון: ה־AI מנסח, ואתם מחליטים ושולחים.
-- [Fasten](https://github.com/fastenhealth/fasten-onprem): מנהל רשומה רפואית אישית ומשפחתית בקוד פתוח, לאחסון עצמי. המאגר בארכיון. Advolog בחר בקבצי טקסט פשוטים במקום חיבור למערכות.
+- [Fasten](https://github.com/fastenhealth/fasten-onprem): מנהל רשומה רפואית אישית ומשפחתית בקוד פתוח, לאחסון עצמי. המאגר בארכיון. Advolog בחרה בקבצי טקסט פשוטים במקום חיבור למערכות.
 - [medical-appointment-advocate](https://github.com/mohitagw15856/pm-claude-skills/blob/main/skills/medical-appointment-advocate/SKILL.md): מיומנות פתוחה, באותו פורמט, להכנה לתור אצל רופא, בשבילכם או בשביל מישהו קרוב.
 - [F-Cancer](https://github.com/petergyang/fuck-cancer) של Peter Yang: מיומנות פתוחה, ברישיון MIT, לדף קצר על המטופל ולשאלות לתור, למי שמטפלת במישהו קרוב.
 

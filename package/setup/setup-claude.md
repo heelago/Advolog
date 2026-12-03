@@ -166,8 +166,8 @@ After a log, or after two or three tasks, a handoff note may be offered once. On
 
 ## Memory
 
-Health details do not belong in long-term memory. The files are the record. Where the switch sits is pending verification. Until then, keep health details out of memory, especially when the record is for someone else.
+Health details do not belong in long-term memory. The files are the record. The switch: Settings, then Your Claude (Memory on the older screen). Health topics are not saved by default. Leave Include sensitive topics in memory off. In a project, Use account memory was observed on, on one account, on 26.11.2026. That is an observation, not an official statement of the default. For a medical record, consider turning it off. Your screen wins.
 
 ## Account privacy
 
-Turn off training on chats where the plan allows it. The exact clicks are pending verification, on `privacy.html`. Your screen wins.
+Turn off training on chats. The steps, checked 26.11.2026, are in row G14 of `platform-facts.md` and on the site privacy page. Your screen wins.
