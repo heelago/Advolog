@@ -25,7 +25,7 @@ Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: ש�
 
 `Use account memory`
 
-הצעד האחרון, לפני הריאיון, גם אחרי ההורדה וגם במסלול הגיבוי: שומרים את `web/instructions.md` (עד 7,000 תווים. הכפתור באתר נותן את הטקסט) במקום שההקמה שנבחרה שומרת אותו.
+הצעד האחרון, לפני הריאיון, גם אחרי ההורדה וגם במסלול הגיבוי: פותחים את הכתובת הגולמית של `web/instructions.md` בדפדפן, בוחרים הכל, מעתיקים, ומדביקים. הצ'אט לא מקליד ולא מסכם את הקובץ. הטקסט מתחיל ב־# Advolog constitution.
 
 - פרויקט Claude, אם הוא על המסך. הנתיב נבדק 3.12.2026, על דף הפרויקט, בחלונית הימנית: `Instructions`, ואז `Add`, שנפתח ישר אל `Set project instructions`, ואז `Save instructions`. אחר כך השורה מראה Edit. אם המסך עדיין מראה הוספה ואז עריכה והשדה `Project instructions`, זה הנתיב מ־26.11.2026. אם המסך עדיין מראה את הנתיב מ־23.11.2026, זה גיבוי ישן יותר: גלגל השיניים, `Project settings`, הלשונית `Memory`, ואותו שדה. אז השדה הראה 16,000 תווים, ו־7,000 נשמרו. בדקו את המסך.
 
@@ -108,7 +108,7 @@ On the new-project form, checked 3.12.2026: Project coordinator is off by defaul
 
 `Use account memory` was also on. That was observed on one account on 26.11.2026, not an official statement of the default. In plain words, it lets this project use the account's saved memory, which can bring details in from other chats. For a medical project, consider turning it off. What it stores beyond that switch being on was not tested. Check the screen.
 
-The last step, before onboarding, on the web route and on the fallback: save `web/instructions.md` (at most 7,000 characters; the site button gives that text) where the chosen setup keeps it.
+The last step, before onboarding, on the web route and on the fallback: open the raw address of `web/instructions.md` in the browser, select all, copy, and paste. The chat does not retype or summarize the file. The text starts with # Advolog constitution.
 
 - A Claude Project, if it is on the screen. The path checked 3.12.2026 is on the project page, in the right panel: Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. If the screen still shows Add, then Edit, then Project instructions, that is the 26.11.2026 path. If the screen still shows the 23.11.2026 path, that is the older fallback: the gear, Project settings, the Memory tab, and the same field. That field then showed 16,000 characters, and 7,000 were saved. Check the screen. Add `web/advolog-modules.md` and `my-record.md`, if it already exists, from the Context Add menu. Checked 3.12.2026: Upload from device (Files or Folder), Add text content, GitHub, and Drive. To delete a project: the chevron next to the project name in the header, then Delete. Stay in the main conversation. On a project with one chat, continue there. The handoff note is for a move to another place, not a new chat inside this project. A side thread that fetches the files appears only if the coordinator switch is on. Claude may write its own memory files, such as `MEMORY.md`, only as a setup note: setup is done and the record lives in `my-record.md`. Do not copy consent, medical details, or identifiers into them. It does not change Project instructions, or `core.md`, without a yes.
 
