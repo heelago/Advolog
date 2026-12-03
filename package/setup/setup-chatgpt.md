@@ -13,9 +13,9 @@
 1. נכנסים ל־chatgpt.com ומתחברים.
 2. פרויקט פרטי חדש, נבדק 3.12.2026: בסרגל הצד Projects, Add new project, Create project. השדות: Project name, Default memory. לא פרויקט משותף.
 3. ההנחיות: Project actions ליד Share, ואז Project settings. הדיאלוג: Project name, Instructions, Memory, Space access. עורכים Instructions, ואז Save. מדביקים את `web/instructions.md`. באתר יש כפתור «העתקת ההנחיות». זה החלק שחל בכל שיחה חדשה בפרויקט. תקרת 7,000 תווים. T1 עוד תאשר שהשדה מחזיק אותם.
-4. הקבצים: לשונית Sources ליד Chats, Add sources, אריח Upload. אזור הגרירה עלול לא לעבוד. בתוכנית החינמית מעלים קובץ אחד: `web/advolog-modules.md` (3 העלאות ביום, 5 קבצים לפרויקט, נבדק 11.11.2026). אם יש יותר העלאות, אפשר את `modules-1` עד `modules-4`. אם הקובץ לא נקרא, `advolog-chatgpt-bundle.md`.
+4. הקבצים: לשונית Sources ליד Chats, Add sources, אריח Upload. אזור הגרירה עלול לא לעבוד. אם GitHub לא נגיש, או שה־zip לא נקרא, מעלים שלושה קבצים: `core.md`, `web/instructions.md`, `web/advolog-modules.md`. זו גם תקרת 3 ההעלאות בתוכנית החינמית (נבדק 11.11.2026). אם יש יותר העלאות, אפשר את `modules-1` עד `modules-4`. אם הקובץ לא נקרא, `advolog-chatgpt-bundle.md`.
 5. מצרפים את `my-record.md` אם כבר יש. זיכרון ברמת הפרויקט, אם האפשרות מופיעה. זה מונע מ־ChatGPT Work לעבוד בתוך הפרויקט (נבדק 11.11.2026). הרשומה היא הקבצים, לא הזיכרון.
-6. שיחה חדשה בשורת הכתיבה: New chat in, ואז שם הפרויקט. מחיקה: Project actions בסרגל, או בתחתית Project settings, Delete permanently. קבצים ב־Space לא נמחקים.
+6. שיחה חדשה בשורת הכתיבה: New chat in, ואז שם הפרויקט. Project actions הוא בשורת הפרויקט בסרגל. בדף הפרויקט יש Share וכפתור .... מחיקה: הפריט בסרגל הוא Delete project. גם בתחתית Project settings: Delete permanently. קבצים ב־Space לא נמחקים.
 
 ## מסלול גיבוי, בלי אינטרנט או בלי יצירת קבצים
 
@@ -74,9 +74,9 @@ The last step, before onboarding, on this route and on the fallback:
 1. Sign in at chatgpt.com.
 2. A new private project, checked 3.12.2026: sidebar Projects, Add new project, Create project. The fields are Project name and Default memory. Not a shared project.
 3. Instructions: Project actions, next to Share, then Project settings. The dialog has Project name, Instructions, Memory, and Space access. Edit Instructions, then Save. Paste `web/instructions.md`. The site button says "copy the instructions". This part applies on every later chat in the project. The cap is 7,000 characters. T1 still confirms the field holds it.
-4. Files: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. On Free, upload one file: `web/advolog-modules.md` (3 uploads a day, 5 files per project, checked 11.11.2026). Where more uploads are allowed, `modules-1` through `modules-4` are fine. If the file is not read, use `advolog-chatgpt-bundle.md`.
+4. Files: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. If GitHub cannot be reached, or the zip cannot be read, upload three files: `core.md`, `web/instructions.md`, and `web/advolog-modules.md`. That is also the Free plan's 3 uploads (checked 11.11.2026). Where more uploads are allowed, `modules-1` through `modules-4` are fine. If the file is not read, use `advolog-chatgpt-bundle.md`.
 5. Attach `my-record.md` if it already exists. Project-only memory, if you see it. That turns ChatGPT Work off inside the project (checked 11.11.2026). The files are the record, not the memory.
-6. A new chat is the composer line New chat in, then the project name. Delete: the sidebar Project actions menu, or the bottom of Project settings, Delete permanently. Files saved in Space are not deleted.
+6. A new chat is the composer line New chat in, then the project name. Project actions is on the project's row in the sidebar. The project page has Share and a ... button. Delete: the sidebar item is Delete project. Also at the bottom of Project settings: Delete permanently. Files saved in Space are not deleted.
 
 ## Fallback, when there is no web access or no file creation
 
