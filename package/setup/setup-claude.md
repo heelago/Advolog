@@ -1,6 +1,6 @@
 # התקנה ב־Claude
 
-Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: שום דבר לא עובר דרכנו, ובכל דרך שפותחים אותה, העוזרת מכוונת אל ההקמה הכי מתאימה שיש. העוזרת עונה בשפה שכותבים בה. שמות המודלים רק ב־`platform-facts.md` ובפסקאות שהוא מרנדר. אם המסך שונה, המסך קובע.
+Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: שום דבר לא עובר דרכה, ובכל דרך שפותחים אותה, העוזרת מכוונת אל ההקמה הכי מתאימה שיש. העוזרת עונה בשפה שכותבים בה. שמות המודלים רק ב־`platform-facts.md` ובפסקאות שהוא מרנדר. אם המסך שונה, המסך קובע.
 
 הדרך הראשית ב־Claude, אם היא על המסך: פרויקט Claude. זו שיחה ראשית אחת. שיחה ארוכה אחת נעשית כבדה, ופרטים מוקדמים נשמטים. מומלץ לכבות את מתג המתאם ביצירת הפרויקט. הוא דלוק כברירת מחדל ופותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. חוט צד נפתח לבד רק אם המתג דלוק. בודקים אם הפרויקט מופיע. אם לא, בודקים אם נשאר פרויקט עם שדה הנחיות. גם Duet, אם הוא על המסך, וגם Dot או Grok Bot, אם כבר נמצאים שם, הם אפשרויות שהעוזרת מציינת באותה הודעה. יש רק כן אחד, והוא מוריד את החבילה הציבורית. לא מניחים שמוצר קיים.
 
@@ -105,7 +105,7 @@ Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: ש�
 
 # Setup in Claude
 
-Claude is the primary surface. Advolog is a package, not a site: nothing passes through us, and whichever way you open it, your assistant guides you to the best available setup. The assistant answers in the language you write. Model names appear only in `platform-facts.md` and in the paragraphs it renders. If your screen differs, your screen wins.
+Claude is the primary surface. Advolog is a package, not a site: nothing passes through it, and whichever way you open it, your assistant guides you to the best available setup. The assistant answers in the language you write. Model names appear only in `platform-facts.md` and in the paragraphs it renders. If your screen differs, your screen wins.
 
 The primary Claude route, when it is on the screen: a Claude Project. That is one main conversation. One long session gets heavy, and early details slip. Turn the coordinator switch off when you create the project. It is on by default and opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if that switch is on. Check whether the Project is there. If it is not, check whether an older project with an Instructions field is still there. Duet, if it is on the screen, and Dot or Grok Bot, if you are already there, are options the assistant names in the same message. There is only one yes, and it downloads the public package. Do not assume a product is present.
 
