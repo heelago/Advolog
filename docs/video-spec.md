@@ -34,7 +34,7 @@
 נבדק 26.11.2026 בחשבון אחד. שלושה רגעים, לא סרטון שלם. בלי פנים, בלי מידע רפואי אמיתי.
 
 1. טופס היצירה, נבדק 3.12.2026. `Project coordinator` כבוי כברירת מחדל. משאירים כבוי. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. באותו טופס, `Use account memory` נצפה דלוק בחשבון אחד. שורה: לרשומה רפואית שוקלים לכבות. בדקו את המסך.
-2. הנחיות, נבדק 3.12.2026. על דף הפרויקט, בחלונית הימנית: `Instructions`, `Add`, `Set project instructions`, שמירה. אם המסך מראה `Add` ואז `Edit` והשדה `Project instructions`, זה הנתיב מ־26.11.2026. אם הוא מראה גלגל שיניים ולשונית `Memory`, זה הנתיב מ־23.11.2026.
+2. הנחיות, נבדק 3.12.2026. על דף הפרויקט, בחלונית הימנית: `Instructions`, `Add`, `Set project instructions`, שנפתח ישר מ־Add, ואז `Save instructions`. אחר כך השורה מראה Edit. אם המסך מראה `Add` ואז `Edit` והשדה `Project instructions`, זה הנתיב מ־26.11.2026. אם הוא מראה גלגל שיניים ולשונית `Memory`, זה הנתיב מ־23.11.2026.
 3. הוספת קבצים, נבדק 3.12.2026. תפריט `Add` תחת `Context`: `Upload from device` (Files או Folder), `Add text content`, `GitHub`, `Drive`. בדקו את המסך.
 
 ## English shot list, Claude Project
