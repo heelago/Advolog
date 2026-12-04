@@ -29,6 +29,134 @@
 <p><span class="he">אומרים את זה במילים שלכם. אין שמות לזכור. היא לא מאבחנת, לא ממליצה על טיפול או על מינון, ולא שירות חירום.</span>
 <span class="en">Say it in your own words. There are no names to remember. It does not diagnose, does not recommend treatment or a dose, and it is not for an emergency.</span></p>
 
+<section id="asks">
+<h2><span class="he">הנחיות להעתקה</span><span class="en">Prompts to copy</span></h2>
+<p><span class="he">בוחרים מצב, ומעתיקים את הטקסט לשיחה. לפני שקובץ נשמר, ההנחיה מבקשת שורה אחת: איפה הוא יושב, ומה זה אומר לפרטיות, ומחכה לכם.</span>
+<span class="en">Pick a situation, and copy the text into the chat. Before a file is saved, the prompt asks for one sentence on where it lives and what that means for privacy, and it waits for a yes.</span></p>
+<div class="filters" role="group" aria-label="סינון לפי מצב" data-aria-he="סינון לפי מצב" data-aria-en="Filter by situation">
+  <button type="button" class="tbtn" data-filter="all" aria-pressed="true"><span class="he">הכל</span><span class="en">All</span></button>
+  <button type="button" class="tbtn" data-filter="visit" aria-pressed="false"><span class="he">תור קרוב</span><span class="en">Upcoming visit</span></button>
+  <button type="button" class="tbtn" data-filter="track" aria-pressed="false"><span class="he">מעקב ודשבורד</span><span class="en">Ongoing tracking and dashboard</span></button>
+  <button type="button" class="tbtn" data-filter="low" aria-pressed="false"><span class="he">אין לי כוח היום</span><span class="en">Low energy today</span></button>
+  <button type="button" class="tbtn" data-filter="paper" aria-pressed="false"><span class="he">מכתבים, תרופות וזכויות</span><span class="en">Paperwork, meds and rights (Israel)</span></button>
+  <button type="button" class="tbtn" data-filter="care" aria-pressed="false"><span class="he">טיפול בבן משפחה</span><span class="en">Family caregiver</span></button>
+</div>
+<p id="askCount" class="small" aria-live="polite"><span class="he">8 הנחיות</span><span class="en">8 prompts</span></p>
+<div class="pcards">
+
+<article class="pcard" data-tags="track visit">
+  <h3><span class="he">מעקב שאפשר לעדכן</span><span class="en">A tracker you can keep updating</span></h3>
+  <p class="tags"><span class="he">מעקב ודשבורד · תור קרוב</span><span class="en">Ongoing tracking and dashboard · Upcoming visit</span></p>
+  <p><span class="he">מקום חי לתסמינים, לשינויים ולשאלות, במסמך או בלוח מקומי.</span><span class="en">A living place for symptoms, changes, and questions, as a document or a local dashboard.</span></p>
+  <pre class="prompt he">בואי נבנה לי כלי מעקב פשוט שאפשר לעדכן בקלות לאורך זמן, לתסמינים, שינויים ושאלות לרופא (מסמך מסודר או דשבורד מקומי למחשב).
+לפני שנתחיל:
+1. תסבירי לי בשפה פשוטה את ההבדל בין שמירה בתוך הצ'אט או הפרויקט לבין קובץ מקומי במחשב שלי, כולל המשמעות לפרטיות של כל אפשרות.
+2. תשאלי אותי לכל היותר 2 שאלות קצרות כדי להתאים את זה אליי (מה חשוב לי לעקוב אחריו, וכמה אנרגיה יש לי לעדכן).
+3. אחרי שנבנה את זה, תני לי 3 משפטים קצרים שאוכל פשוט להדביק כאן בכל פעם שארצה לעדכן.</pre>
+  <pre class="prompt en">Help me build a simple tracker I can update easily over time, for symptoms, changes, and questions for the doctor (an organized document, or a local dashboard on my computer).
+Before starting:
+1. Explain in plain language the difference between keeping it in this chat or project and a local file on my computer, including what each choice means for privacy.
+2. Ask me at most 2 short questions so this fits me (what I want to track, and how much energy I have for updates).
+3. After it is built, give me 3 short sentences I can paste here whenever I want to update it.</pre>
+  <div class="copybar"><button type="button" class="btn ink" data-copy-card="1"><span class="he">העתקת ההנחיה</span><span class="en">Copy the prompt</span></button></div>
+</article>
+
+<article class="pcard" data-tags="low visit track">
+  <h3><span class="he">מה אפשר לעשות היום</span><span class="en">What to do today</span></h3>
+  <p class="tags"><span class="he">אין לי כוח היום · תור קרוב · מעקב ודשבורד</span><span class="en">Low energy today · Upcoming visit · Ongoing tracking and dashboard</span></p>
+  <p><span class="he">כשלא ברור מאיפה להתחיל. שאלה אחת, ואז שתיים או שלוש אפשרויות.</span><span class="en">When it is not clear where to start. One question, then two or three options.</span></p>
+  <pre class="prompt he">אני רוצה להפיק יותר מ־Advolog אבל לא לגמרי יודעת מאיפה להתחיל היום.
+תשאלי אותי שאלה אחת קצרה על מה שהכי מעסיק או מכביד עליי כרגע (תור קרוב, מכתב שלא הבנתי, מעקב תסמינים, או עומס של טיפול בבן משפחה).
+לפי התשובה שלי, תציעי לי 2 עד 3 דברים מעשיים שאפשר לעשות כאן יחד עכשיו, מהקל ביותר למעמיק יותר, ותצייני אם צריך לשתף מידע רפואי בשבילם או שאפשר גם בלי.</pre>
+  <pre class="prompt en">I want to get more out of Advolog, and I am not sure where to start today.
+Ask me one short question about what is weighing on me most right now (a coming visit, a letter I did not understand, symptom tracking, or the load of caring for a family member).
+From my answer, offer 2 or 3 practical things to do here together now, from the lightest to a deeper one, and say whether they need medical information or can be done without it.</pre>
+  <div class="copybar"><button type="button" class="btn ink" data-copy-card="1"><span class="he">העתקת ההנחיה</span><span class="en">Copy the prompt</span></button></div>
+</article>
+
+<article class="pcard" data-tags="low">
+  <h3><span class="he">לזרוק עכשיו, לסדר אחר כך</span><span class="en">Drop it now, sort later</span></h3>
+  <p class="tags"><span class="he">אין לי כוח היום</span><span class="en">Low energy today</span></p>
+  <p><span class="he">יום בלי כוח. זורקים משפטים, בלי שאלות.</span><span class="en">A day with no energy. Drop a few sentences, with no questions.</span></p>
+  <pre class="prompt he">אין לי כוח היום לסדר דברים או לענות על שאלות. אני רק רוצה לזרוק כאן כמה משפטים מבולגנים על מה שעבר עליי כדי שלא אשכח.
+פשוט תשמרי את זה מסודר עם תאריך היום, בלי לתחקר אותי. כשארגיש יותר טוב אבקש ממך להפוך את זה למעקב או לעמוד לרופא.</pre>
+  <pre class="prompt en">I have no energy today to organize or to answer questions. I only want to drop a few messy sentences here about what I went through, so I do not forget.
+Just keep it tidy with today's date, and do not question me. When I feel better I will ask you to turn it into a tracker or a page for the doctor.</pre>
+  <div class="copybar"><button type="button" class="btn ink" data-copy-card="1"><span class="he">העתקת ההנחיה</span><span class="en">Copy the prompt</span></button></div>
+</article>
+
+<article class="pcard" data-tags="visit">
+  <h3><span class="he">עמוד אחד לתור</span><span class="en">One page for the visit</span></h3>
+  <p class="tags"><span class="he">תור קרוב</span><span class="en">Upcoming visit</span></p>
+  <p><span class="he">עמוד אחד שהרופא יכול לקרוא בשתי דקות, גם בלי להעלות בדיקות.</span><span class="en">One page the doctor can read in two minutes, even without uploading tests.</span></p>
+  <pre class="prompt he">יש לי תור רפואי בקרוב ואני רוצה להגיע עם עמוד אחד ברור שהרופא יכול לקרוא בשתי דקות: מה קרה, מה כבר נוסה, ומה חשוב לי לשאול.
+תזכירי לי שאפשר לעשות את זה גם בלי להעלות בדיקות דם או מסמכים אם אני מעדיפה שלא, ואם אבחר להעלות מסמך, תזכירי לי למחוק קודם תעודת זהות.
+תשאלי אותי 3 שאלות ממוקדות אחת אחרי השנייה, ובסוף תבני לי את העמוד ועוד 2 שאלות המשך שהרופא עשוי לשאול אותי.</pre>
+  <pre class="prompt en">I have a medical appointment soon and I want to arrive with one clear page the doctor can read in two minutes: what happened, what was already tried, and what I need to ask.
+Remind me this can be done without uploading blood tests or documents if I prefer not to, and if I choose to upload a document, remind me to remove the ID number first.
+Ask me 3 focused questions, one after another, and at the end build the page plus 2 follow-up questions the doctor may ask me.</pre>
+  <div class="copybar"><button type="button" class="btn ink" data-copy-card="1"><span class="he">העתקת ההנחיה</span><span class="en">Copy the prompt</span></button></div>
+</article>
+
+<article class="pcard" data-tags="visit track">
+  <h3><span class="he">אחרי הביקור</span><span class="en">Right after the visit</span></h3>
+  <p class="tags"><span class="he">תור קרוב · מעקב ודשבורד</span><span class="en">Upcoming visit · Ongoing tracking and dashboard</span></p>
+  <p><span class="he">מה נאמר, כל עוד זה טרי, ומה הצעד הבא בתיעוד.</span><span class="en">What was said, while it is fresh, and the next step in the record.</span></p>
+  <pre class="prompt he">בדיוק יצאתי מביקור אצל הרופא ואני רוצה לרשום מה נאמר לפני שזה יתפוגג לי מהראש.
+אני אספר לך במילים שלי מה היה. תהפכי את זה לסיכום קצר וברור שיישאר אצלי, תפרידי בין עובדות לבין דברים שנשארו לא ברורים, ותציעי לי בסוף אם כדאי לעדכן את רשימת התרופות, להכין טיוטת פנייה לקופה, או לפתוח מעקב עד הביקור הבא.</pre>
+  <pre class="prompt en">I just left a doctor's visit and I want to write down what was said before it fades.
+I will tell you in my own words what happened. Turn that into a short clear summary that stays with me, separate facts from things that stayed unclear, and at the end offer, as options, updating the medication list, drafting a note to the health fund, or opening a tracker until the next visit.</pre>
+  <div class="copybar"><button type="button" class="btn ink" data-copy-card="1"><span class="he">העתקת ההנחיה</span><span class="en">Copy the prompt</span></button></div>
+</article>
+
+<article class="pcard" data-tags="paper">
+  <h3><span class="he">מכתב מהקופה או דף בדיקה</span><span class="en">A fund letter or a lab page</span></h3>
+  <p class="tags"><span class="he">מכתבים, תרופות וזכויות</span><span class="en">Paperwork, meds and rights (Israel)</span></p>
+  <p><span class="he">מה כתוב שם, בלי אבחנה, ועם שאלות לקופה או לרופא.</span><span class="en">What it says, with no diagnosis, and with questions for the fund or the doctor.</span></p>
+  <pre class="prompt he">קיבלתי מכתב מהקופה (או תוצאות בדיקה) שקשה לי להבין. לפני שאדביק את הטקסט, תזכירי לי אילו פרטים מזהים כדאי למחוק ממנו.
+אחרי שאדביק:
+1. תסבירי לי בשפה יומיומית ופשוטה מה כתוב שם, בלי לאבחן ובלי לקבוע מה זה אומר רפואית לגביי.
+2. תכתבי לי 3 שאלות מדויקות שכדאי לשאול את הרופא או את הקופה.
+3. אם זה קשור לזכויות בישראל, תכווני אותי למקורות רשמיים או לכל־זכות, ותציעי לי טיוטת פנייה שאוכל לקרוא ולהחליט בעצמי אם לשלוח.</pre>
+  <pre class="prompt en">I received a letter from the health fund (or test results) that is hard to understand. Before I paste the text, remind me which identifying details to remove.
+After I paste:
+1. Explain in everyday language what it says, without diagnosing and without deciding what it means medically for me.
+2. Write 3 precise questions to ask the doctor or the fund.
+3. If it touches rights in Israel, point me to official sources or Kol Zchut, and offer a draft I can read and decide for myself whether to send.</pre>
+  <div class="copybar"><button type="button" class="btn ink" data-copy-card="1"><span class="he">העתקת ההנחיה</span><span class="en">Copy the prompt</span></button></div>
+</article>
+
+<article class="pcard" data-tags="paper track">
+  <h3><span class="he">התרופות לאורך היום</span><span class="en">Medicines across the day</span></h3>
+  <p class="tags"><span class="he">מכתבים, תרופות וזכויות · מעקב ודשבורד</span><span class="en">Paperwork, meds and rights (Israel) · Ongoing tracking and dashboard</span></p>
+  <p><span class="he">טבלה יומית רק ממה שכתבתם, בלי שעות או מינונים שהומצאו.</span><span class="en">A daily table only from what you wrote, with no invented times or doses.</span></p>
+  <pre class="prompt he">אני רוצה לסדר את רשימת התרופות והתוספים שלי לטבלה יומית ברורה שקל לקרוא ולהביא לרופא.
+תשתמשי אך ורק במה שאכתוב לך במדויק, בלי להמציא שעות נטילה, מינונים או המלצות. אם חסר פרט (כמו בוקר או ערב), תסמני אותו כ"לבדיקה מול הרופא או הרוקח".
+בסוף תשאלי אותי אם ארצה לשמור את זה כחלק ממסמך המעקב הקבוע שלי.</pre>
+  <pre class="prompt en">I want to arrange my list of medicines and supplements into a clear daily table that is easy to read and to bring to the doctor.
+Use only what I write, exactly, with no invented times, doses, or recommendations. If a detail is missing (such as morning or evening), mark it "check with the doctor or the pharmacist".
+At the end, ask whether I want to keep this as part of my ongoing tracking document.</pre>
+  <div class="copybar"><button type="button" class="btn ink" data-copy-card="1"><span class="he">העתקת ההנחיה</span><span class="en">Copy the prompt</span></button></div>
+</article>
+
+<article class="pcard" data-tags="care track">
+  <h3><span class="he">מעקב לבן משפחה</span><span class="en">A record for a family member</span></h3>
+  <p class="tags"><span class="he">טיפול בבן משפחה · מעקב ודשבורד</span><span class="en">Family caregiver · Ongoing tracking and dashboard</span></p>
+  <p><span class="he">קודם ההסכמה, אחר כך ציר זמן ורשימת תרופות, בלי להמציא פרטים.</span><span class="en">Consent first, then a timeline and a medication list, with no invented details.</span></p>
+  <pre class="prompt he">אני מטפלת בבן משפחה ורוצה להקים עבורו מעקב מסודר ב־Advolog כדי שלא הכל יישב לי בראש.
+1. תתחילי בלוודא שיש לי את ההסכמה שלו לנהל את התיעוד הזה, ותסבירי בקצרה את אפשרויות הפרטיות (כולל שימוש בראשי תיבות בלבד).
+2. תעזרי לי להפוך הערות מפוזרות לציר זמן פשוט, רשימת תרופות ושאלות לתור הבא, בלי להמציא שום פרט שלא כתבתי.
+3. תציעי לי דרך קלה לעדכן את זה אחרי כל תור או שיחת טלפון, כדי שהבירוקרטיה תתפוס פחות מקום בקשר בינינו.</pre>
+  <pre class="prompt en">I care for a family member and I want to set up an organized tracker for them in Advolog, so it does not all sit in my head.
+1. Start by checking that I have their consent to keep this record, and briefly explain the privacy options (including using initials only).
+2. Help me turn scattered notes into a simple timeline, a medication list, and questions for the next visit, without inventing any detail I did not write.
+3. Offer an easy way to update this after each visit or phone call, so the paperwork takes up less of the relationship.</pre>
+  <div class="copybar"><button type="button" class="btn ink" data-copy-card="1"><span class="he">העתקת ההנחיה</span><span class="en">Copy the prompt</span></button></div>
+</article>
+
+</div>
+</section>
+
 <h2><span class="he">ביטוח</span><span class="en">Insurance</span></h2>
 <p><span class="he">שאלות על מה שהסל, השב"ן, או ביטוח פרטי מכסים לבדיקה, לטיפול, או לתרופה, ומה לשאול את הקופה או את חברת הביטוח. המקור הוא כל־זכות או דף של הקופה. היא לא קובעת שהדבר מכוסה.</span>
 <span class="en">Questions about what the health basket, the supplementary plan, or a private policy covers for a test, a treatment, or a medicine, and what to ask the fund or the insurer. The source is Kol Zchut or the fund's own page. It does not decide that something is covered.</span></p>
@@ -177,5 +305,40 @@
     <p><span class="he">הכלי אינו ייעוץ רפואי ואינו שירות חירום.</span><span class="en">This tool is not medical advice and not an emergency service.</span></p>
   </div>
 </footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var buttons = document.querySelectorAll(".filters [data-filter]");
+  var cards = document.querySelectorAll(".pcard");
+  var countHe = document.querySelector("#askCount .he");
+  var countEn = document.querySelector("#askCount .en");
+  function apply(name){
+    var n = 0;
+    buttons.forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-filter") === name ? "true" : "false");
+    });
+    cards.forEach(function(c){
+      var tags = c.getAttribute("data-tags").split(" ");
+      var show = name === "all" || tags.indexOf(name) !== -1;
+      c.hidden = !show;
+      if (show) n += 1;
+    });
+    if (countHe) countHe.textContent = n === 1 ? "הנחיה אחת" : n + " הנחיות";
+    if (countEn) countEn.textContent = n === 1 ? "1 prompt" : n + " prompts";
+  }
+  buttons.forEach(function(b){
+    b.addEventListener("click", function(){ apply(b.getAttribute("data-filter")); });
+  });
+  document.querySelectorAll("[data-copy-card]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var card = btn.closest("article");
+      var lang = document.documentElement.getAttribute("data-lang") === "en" ? "en" : "he";
+      var src = card.querySelector(".prompt." + lang);
+      if (!src || !window.advCopy) return;
+      window.advCopy(src.textContent.trim(), btn);
+    });
+  });
+})();
+</script>
 </body>
 </html>
