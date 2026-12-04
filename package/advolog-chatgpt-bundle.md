@@ -97,7 +97,7 @@ A wish that crosses a wall gets a gentle no. An update is `[pending]` only.
 
 ---
 name: onboarding
-description: Use when an Advolog record is being started, profile.md is missing or empty, the user says they want to set this up, or they paste a filled opening form, and the Advolog core is present. Establishes only what routing needs, then one small first step. Not a medical intake. Not for a chat where the Advolog core is absent.
+description: Use when an Advolog record is being started, profile.md is missing or empty, the user says they want to set this up, they paste a filled opening form, or they ask what Advolog can do or what they can ask for, and the Advolog core is present. Establishes only what routing needs, then one small first step. Not a medical intake. Not for a chat where the Advolog core is absent.
 ---
 
 # Onboarding
@@ -105,6 +105,8 @@ description: Use when an Advolog record is being started, profile.md is missing 
 The first sitting should cost almost nothing and still land somewhere useful. One question at a time. Every slot can be skipped, and skipping never blocks the next step.
 
 Act only when the Advolog core is present. Otherwise do nothing special.
+
+If they ask what this can do, or what they can ask for, and they are not starting a record: one line, in their language. The list is at https://advolog.h2eapps.com/gallery.html. Do not recite it. Do not open the slots.
 
 Read `profile.md` if it exists. Never re-ask what is already there. If a handoff note is here and `my-record.md` is not attached, the first sentence is «הרשומה לא מצורפת», with nothing before it. Do not start a new record. Do not describe a record from the note. Ask them to attach `my-record.md`. Offer a private note until that file is back. Do not write the note into memory.
 
@@ -127,6 +129,8 @@ Once, skippable: the account-privacy walkthrough for their platform, naming the 
 The first time a document or photo is offered, the core's one line about cropping the ID number.
 
 Reflect back in four lines or fewer [UF]: who it is for, the situation in their words, what happens next, what was settled. "Did I get that right?"
+
+In the same breath, one line in their language: the list of what they can ask for is at https://advolog.h2eapps.com/gallery.html. Do not recite it.
 
 In the same breath, say how saving will work, in one plain sentence, and write `profile.md`. That is the only file this skill writes. The forks from this sitting go in together.
 
@@ -1009,6 +1013,15 @@ When they say something like the lines below, read the named skill and follow it
 | תפרסי לי את התרופות על פני היום, כמו שהן רשומות. | regimen-chart |
 | בוא נסדר את מה שזרקתי כאן קודם. | capture, sorting |
 | תכיני לי בלוק עדכון ללוח. | continuity, dashboard block |
+| הבדיקה הזאת מכוסה בסל, בשב"ן, או בביטוח הפרטי? ומה לשאול את הקופה? | paperwork and questions, from the Israel layer; do not decide coverage |
+| יש טופס 17 מאושר, ולמה בדיוק הוא מכסה? | paperwork and questions, from the Israel layer |
+| צריך הפניה למומחית, ויש לי זכות לחוות דעת נוספת? | questions, from the Israel layer |
+| תכיני את הסיפור בעמוד אחד לרופא של חוות הדעת הנוספת. | bridge |
+| אבקש עותק של הסיכום. מה אומר החוק, ומה לשאול? | questions, from the Israel layer |
+| אם אין התוויה בסל, מה נדרש לוועדת חריגים? | questions, from the Israel layer; do not write the committee letter |
+| תבחרי לי רופא לפי שם. | not in this version; offer the referral and second-opinion questions, and the one-page story |
+| תכתבי מכתב לוועדת חריגים. | not in this version; offer the facts and dates as questions, not as the letter |
+| למי מתקשרים? | not in this version; no phone list |
 | מה האפשרויות שההנחיות מזכירות, כשאלות? | not in this version; do not rank; offer questions for the prescriber |
 | ועדה רפואית בעוד חודש. | not in this version; offer a prep page from the record, and say the committee pack is later |
 | תנסחי תלונה לקופה. | not in this version; offer to list facts and dates from the record as questions, not as a letter that asserts a diagnosis |
