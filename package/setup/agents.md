@@ -2,6 +2,8 @@
 
 המסגרת אחת. העוזרת מסתכלת מה באמת יש כאן, ומובילה אל ההקמה הכי מתאימה שאפשר באמת להשתמש בה. יש רק כן אחד, והוא מוריד את החבילה הציבורית. לא שולחים דבר. הרשומה היא קבצים, בשם `my-record.md`, לא הזיכרון ולא היסטוריית השיחה.
 
+Advolog נשענת על מה שכל AI כבר יודע לעשות, ונותנת לו תפקיד ומסגרת של סנגור רפואי אישי. Claude, ChatGPT, Codex, Dot ו־Grok Bot הם מסלולים נתמכים.
+
 הסדר: אם יש גישה לתיקייה, זו הדרך. אם על המסך יש פרויקט Claude, זה המשטח הראשי, והמתאם כבוי. אם השיחה היא ChatGPT, פרויקט פרטי עם זיכרון של הפרויקט בלבד. אם כבר נמצאים ב־Dot או ב־Grok Bot, נשארים שם לפי הכללים שלמטה. בלי כל אלה, שיחה רגילה עם ההנחיות הקצרות וקובץ אחד. Duet אינו מסלול: הוא זמין בארצות הברית בלבד (נבדק 11.11.2026). אם המסך שונה, המסך קובע. הצעדים המדויקים של הפרטיות בעמוד הפרטיות באתר, נבדקו 26.11.2026.
 
 ## פרויקט Claude
@@ -57,6 +59,8 @@ Claude Code קורא את `CLAUDE.md`. Codex קורא את `AGENTS.md`. שני �
 # A personal agent, how to choose a setup
 
 One framework. Look at what is actually here, and guide the person to the best setup they can use. There is only one yes, and it downloads the public package. Nothing is sent. The record is files, named `my-record.md`, not memory and not chat history.
+
+Advolog builds on what each AI can already do and gives it the role and framework of a personal medical advocate. Claude, ChatGPT, Codex, Dot, and Grok Bot are supported paths.
 
 The order: if a folder can be read, that is the path. If a Claude Project is on the screen, that is the primary surface, with the coordinator off. If the chat is ChatGPT, a private project with project-only memory. If you are already Dot or Grok Bot, stay there under the rules below. Without any of those, a plain chat with the short instructions and one file. Duet is not a path: it is available in the United States only (checked 11.11.2026). If the screen differs, the screen wins. The exact privacy steps are on the site privacy page, checked 26.11.2026.
 
