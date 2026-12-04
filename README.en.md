@@ -1,8 +1,8 @@
 # Advolog
 
-Advolog helps patients and caregivers walk into an appointment with one orderly page: what happened, what was tried, and which questions are worth asking. It is a package, not a site and not a wrapper: nothing passes through us, and the same package opens wherever permissions are already given. Whichever way you open it, your assistant guides you to the best available setup. It runs inside the Claude, ChatGPT, or personal agent you already have, with no account and no server of its own. It does not diagnose, recommend treatment, or handle emergencies.
+Advolog helps patients and caregivers walk into an appointment with one orderly page: what happened, what was tried, and which questions are worth asking. It is a package, not a site and not a wrapper: nothing passes through it, and the same package opens wherever permissions are already given. Whichever way you open it, your assistant guides you to the best available setup. It runs inside the Claude, ChatGPT, or personal agent you already have, with no account and no server of its own. It does not diagnose, recommend treatment, or handle emergencies.
 
-You should not have to study engineering to arrive prepared.
+You shouldn't have to study medicine to walk into an appointment prepared.
 
 ## How to start
 
@@ -29,11 +29,11 @@ In ordinary words: a page for tomorrow's visit, questions with a reason, a line 
 
 ## Privacy
 
-Three lines: nothing reaches us. Conversations stay with the company you already use. The toolkit adds habits, not a promise of secrecy. [The full page](docs/privacy.html).
+Three lines: nothing reaches Advolog. Conversations stay with the company you already use. The toolkit adds habits, not a promise of secrecy. [The full page](docs/privacy.html).
 
 ## About the developer
 
-Advolog was built by Dr. Heela Goren. Through [h2eapps](https://h2eapps.com/about) she builds open tools that work without technical expertise and without replacing human judgment.
+Advolog was built by Heela Goren, PhD. Through [h2eapps](https://h2eapps.com/about) she builds open tools that work without technical expertise and without replacing human judgment.
 
 ## Credits
 
@@ -59,10 +59,10 @@ Advolog was not built in a vacuum. These are the works it draws on, and a few mo
 - [medical-appointment-advocate](https://github.com/mohitagw15856/pm-claude-skills/blob/main/skills/medical-appointment-advocate/SKILL.md): an open skill, in the same format, for preparing for a doctor's appointment, for yourself or someone you care for.
 - [F-Cancer](https://github.com/petergyang/fuck-cancer), Peter Yang: an open-source caregiver skill, MIT, for a one-page patient brief and appointment questions.
 
-Know of work that belongs here? Tell us on GitHub.
+Know of work that belongs here? Open an issue on GitHub.
 
 ## License
 
 MIT (`LICENSE`). This tool is not medical advice.
 
-Version 1.2.0 (11.11.2026). What changed: [`CHANGELOG.md`](CHANGELOG.md). Hebrew: [`README.md`](README.md).
+Version 1.2.0 (26.11.2026). What changed: [`CHANGELOG.md`](CHANGELOG.md). Hebrew: [`README.md`](README.md).

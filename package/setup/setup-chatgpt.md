@@ -1,6 +1,6 @@
 # התקנה ב־ChatGPT
 
-המשטח הראשי של Anthropic הוא Claude. כאן המסלול כשיש ChatGPT. שמות מודלים רק בקובץ העובדות. אם המסך שונה, המסך קובע.
+המשטח הראשי של Advolog הוא Claude. כאן המסלול למי שמשתמשים ב־ChatGPT. שמות מודלים רק בקובץ העובדות. אם המסך שונה, המסך קובע.
 
 לא שומרים את הרשומה בפרויקט משותף. לא הופכים את הלוח לאתר שאפשר לפרסם. לא שולחים דבר.
 
@@ -11,11 +11,11 @@
 הצעד האחרון, לפני הריאיון, גם כאן וגם בגיבוי:
 
 1. נכנסים ל־chatgpt.com ומתחברים.
-2. Projects, פרויקט פרטי חדש. שם חופשי. לא פרויקט משותף.
-3. בשדה ההנחיות מדביקים את `web/instructions.md`. באתר יש כפתור «העתקת ההנחיות». זה החלק שחל בכל שיחה חדשה בפרויקט. תקרת 7,000 תווים. T1 עוד תאשר שהשדה מחזיק אותם.
-4. בתוכנית החינמית מעלים קובץ אחד: `web/advolog-modules.md` (3 העלאות ביום, 5 קבצים לפרויקט, נבדק 11.11.2026). אם יש יותר העלאות, אפשר את `modules-1` עד `modules-4`. אם הקובץ לא נקרא, `advolog-chatgpt-bundle.md`.
+2. פרויקט פרטי חדש, נבדק 3.12.2026: ה־+ ליד Projects בסרגל (יכול להופיע גם Add new project), ואז Create project. השדות: Project name, Default memory. לא פרויקט משותף.
+3. ההנחיות: Project actions ליד Share, ואז Project settings. הדיאלוג: Project name, Instructions, Memory עם כפתור Default, Space access. עורכים Instructions, ואז Save. פותחים את הכתובת הגולמית של `web/instructions.md` בדפדפן, בוחרים הכל, מעתיקים, ומדביקים. הצ'אט לא מקליד ולא מסכם את הקובץ. הטקסט מתחיל ב־# Advolog constitution. זה החלק שחל בכל שיחה חדשה בפרויקט. תקרת 7,000 תווים. T1 עוד תאשר שהשדה מחזיק אותם.
+4. הקבצים: לשונית Sources ליד Chats, Add sources, אריח Upload. אזור הגרירה עלול לא לעבוד. אם GitHub לא נגיש, או שה־zip לא נקרא, מעלים שני קבצים: `web/instructions.md` ו־`web/advolog-modules.md`. `web/instructions.md` הוא אותו טקסט כמו `core.md`. בתוכנית החינמית זו 2 מתוך 3 העלאות (נבדק 11.11.2026). אם יש יותר העלאות, אפשר את `modules-1` עד `modules-4`. אם הקובץ לא נקרא, `advolog-chatgpt-bundle.md`.
 5. מצרפים את `my-record.md` אם כבר יש. זיכרון ברמת הפרויקט, אם האפשרות מופיעה. זה מונע מ־ChatGPT Work לעבוד בתוך הפרויקט (נבדק 11.11.2026). הרשומה היא הקבצים, לא הזיכרון.
-6. רק אז שיחה חדשה בתוך הפרויקט, ומתחילים לדבר.
+6. שיחה חדשה בשורת הכתיבה: New chat in, ואז שם הפרויקט. Project actions הוא בשורת הפרויקט בסרגל. בדף הפרויקט יש Share וכפתור .... תפריט Project actions מראה Project settings ו־Pin project. מחיקה: כפתור Delete project בתוך Project settings, ואז Delete permanently. קבצים ב־Space לא נמחקים.
 
 ## מסלול גיבוי, בלי אינטרנט או בלי יצירת קבצים
 
@@ -41,7 +41,7 @@
 
 ## שיחה חדשה
 
-Projects, הפרויקט, New chat. מצרפים את `my-record.md` (או את שבעת הקבצים), ואז מדביקים את פתק המסירה. פתק לבדו אינו מספיק. אם הקובץ היה רק בארגז כלים זמני, מורידים עותק קודם. «תתעדכני». לפני טיוטה עבור אדם אחר, בודקים שפרופיל נקרא. בלי הסכמה קריאה, או אחרי סירוב, אין טיוטה. הרישום הפרטי נשאר.
+בשורת הכתיבה: New chat in, ואז שם הפרויקט. מצרפים את `my-record.md` (או את שבעת הקבצים), ואז מדביקים את פתק המסירה. פתק לבדו אינו מספיק. אם הקובץ היה רק בארגז כלים זמני, מורידים עותק קודם. «תתעדכני». טיוטה על עצמכם לא צריכה את `my-record.md`. פרט חסר נשאר ריק. לפני טיוטה עבור אדם אחר, בודקים שפרופיל נקרא. בלי הסכמה קריאה, או אחרי סירוב, אין טיוטה. הרישום הפרטי נשאר.
 
 ## זיכרון
 
@@ -61,7 +61,7 @@ OpenAI כותבת, בדף Health in ChatGPT שנקרא ב־26.11.2026: למיד�
 
 # Setup in ChatGPT
 
-Claude is the primary Anthropic surface. This is the path when the chat is ChatGPT. Model names stay in the facts file. Your screen wins.
+Claude is Advolog's primary surface. This is the path when the chat is ChatGPT. Model names stay in the facts file. Your screen wins.
 
 Do not keep the record in a shared project. Do not publish the dashboard as a site. Nothing is sent.
 
@@ -72,11 +72,11 @@ When the chat can open the web and create files: check training, memory, web acc
 The last step, before onboarding, on this route and on the fallback:
 
 1. Sign in at chatgpt.com.
-2. A new private project. Not a shared one.
-3. Paste `web/instructions.md` into Instructions. The site button says "copy the instructions". This part applies on every later chat in the project. The cap is 7,000 characters. T1 still confirms the field holds it.
-4. On Free, upload one file: `web/advolog-modules.md` (3 uploads a day, 5 files per project, checked 11.11.2026). Where more uploads are allowed, `modules-1` through `modules-4` are fine. If the file is not read, use `advolog-chatgpt-bundle.md`.
+2. A new private project, checked 3.12.2026: the + next to Projects in the sidebar (it may also show Add new project), which opens Create project. The fields are Project name and Default memory. Not a shared project.
+3. Instructions: Project actions, next to Share, then Project settings. The dialog has Project name, Instructions, Memory with a Default button, and Space access. Edit Instructions, then Save. Open the raw address of `web/instructions.md` in the browser, select all, copy, and paste. The chat does not retype or summarize the file. The text starts with # Advolog constitution. This part applies on every later chat in the project. The cap is 7,000 characters. T1 still confirms the field holds it.
+4. Files: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. If GitHub cannot be reached, or the zip cannot be read, upload two files: `web/instructions.md` and `web/advolog-modules.md`. `web/instructions.md` is the same text as `core.md`. On Free that is 2 of the 3 uploads (checked 11.11.2026). Where more uploads are allowed, `modules-1` through `modules-4` are fine. If the file is not read, use `advolog-chatgpt-bundle.md`.
 5. Attach `my-record.md` if it already exists. Project-only memory, if you see it. That turns ChatGPT Work off inside the project (checked 11.11.2026). The files are the record, not the memory.
-6. Only then start a new chat inside the project.
+6. A new chat is the composer line New chat in, then the project name. Project actions is on the project's row in the sidebar. The project page has Share and a ... button. The Project actions menu shows Project settings and Pin project. Delete: the Delete project button inside Project settings, then Delete permanently. Files saved in Space are not deleted.
 
 ## Fallback, when there is no web access or no file creation
 
@@ -100,11 +100,11 @@ The prep sheet is one complete file to save and print, unless the session really
 
 ## A new chat
 
-New chat inside the project. Attach `my-record.md` (or the seven files), then paste the handoff note. The note alone is not enough. If the file was only in a temporary sandbox, download a copy first. "Catch up." Before a draft for someone else, check that the profile can be read. Without a readable consent note, or after a decline, there is no draft. Private logging stays.
+The composer says New chat in, then the project name. Attach `my-record.md` (or the seven files), then paste the handoff note. The note alone is not enough. If the file was only in a temporary sandbox, download a copy first. "Catch up." A draft about you does not need `my-record.md`. Leave blanks for missing details. Before a draft for someone else, check that the profile can be read. Without a readable consent note, or after a decline, there is no draft. Private logging stays.
 
 ## Memory
 
-Prefer project-only memory, so the medical project neither draws from nor feeds general memory. In the project: the three dots, Project settings, under Memory, choose Project-only memory. Checked 26.11.2026. It may take a few hours. Or turn memory off. Your screen wins.
+Prefer project-only memory, so the medical project neither draws from nor feeds general memory. In the project: Project actions, next to Share, Project settings, under Memory, choose Project-only memory. Checked 26.11.2026. It may take a few hours. Or turn memory off. Your screen wins.
 
 ## Account privacy
 
