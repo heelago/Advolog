@@ -249,6 +249,19 @@ footer .links{display:flex; gap:4px 18px; flex-wrap:wrap; margin-top:10px;}
 #cwrap{border:1px solid var(--hair); background:var(--paper); padding:10px; touch-action:none; margin:12px 0;}
 #cv{max-width:100%; display:block; margin:0 auto; cursor:crosshair;}
 
+/* prompt library on gallery.html */
+.filters{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 8px}
+.filters .tbtn[aria-pressed="true"]{background:var(--ink); color:var(--bone)}
+.pcards{display:grid; gap:14px; margin:8px 0 36px}
+.pcard{border:1px solid var(--hair); background:var(--paper); padding:18px 20px}
+.pcard h3{font-size:20px; margin:0 0 4px}
+.pcard .tags{color:var(--muted); font-size:14px; margin:0 0 6px}
+.pcard pre.prompt{white-space:pre-wrap; font-family:inherit; font-size:15px; line-height:1.65; background:var(--bone); border:1px solid var(--hair); padding:12px 14px; margin:10px 0 0}
+@media(max-width:560px){
+  .pcard{padding:16px}
+  .pcard .btn{display:block; width:100%; text-align:center}
+}
+
 @media print{.topbar,.ctas,#toast,.copybar{display:none}}
 /* crisis-resource links keep the crisis color (never brass) — tap-to-call / open */
 .crisisline a, #wont .crisis a, .crisis-a a{ color:inherit; text-decoration-color:currentColor; text-underline-offset:2px; }
