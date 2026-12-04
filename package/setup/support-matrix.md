@@ -1,9 +1,9 @@
 # טבלת התמיכה, מה אומת ומה בתחום
 
-<!-- Dated support matrix. Version 1.2.0. Fact rows live in platform-facts.md.
+<!-- Dated support matrix. Version 1.3.0. Fact rows live in platform-facts.md.
      This file does not name a model. -->
 
-**נכון ל־11.11.2026 · גרסה 1.2.0.** Advolog היא מסגרת הנחיות וקבצים שפועלת בתוך Claude ו־ChatGPT, לצד אתר מידע סטטי ולוח מקומי אופציונלי. האימות מתמקד במסע המשתמש, בשלמות הרשומות ובעמודי הבטיחות.
+**נכון ל־4.12.2026 · גרסה 1.3.0.** Advolog היא מסגרת הנחיות וקבצים שפועלת בתוך Claude ו־ChatGPT, לצד אתר מידע סטטי ולוח מקומי אופציונלי. האימות מתמקד במסע המשתמש, בשלמות הרשומות ובעמודי הבטיחות.
 
 ## מה אומת
 
@@ -15,6 +15,7 @@
 | **הלוח המקומי** | חיבור תיקייה, הצגת הרשומות, אישור עדכונים, ייצוא גיבוי וכלי הפרטיות בדפדפן מחשב | 31.7.2026 |
 | **גרסה 1.1.0** | נבדקה מול דפי העזרה ב־1.10.2026. לא הורצה חיה מקצה לקצה | 1.10.2026 |
 | **גרסה 1.2.0** | נבנתה ונבדקה מקומית (`tools/build.py`, `tools/check.py`). T8 עבר ב־23.11.2026 (805ea0ca). ב־26.11.2026, קומיט 463a99d: 10א עבר 7 מתוך 7, ו־10ג עבר 4 מתוך 4. הנחיות הפרויקט באותו יום: הוספה ואז עריכה על דף הפרויקט. המסך שנבדק ב־3.12.2026: Set project instructions, והמתאם כבוי כברירת מחדל. שאר התרחישים ממתינים. הרשימה ב־`tests/README.md` | 26.11.2026 |
+| **גרסה 1.3.0** | נבנתה ונבדקה מקומית (`tools/build.py`, `tools/check.py`). ההנחיה, ההורדה, והתבנית של Grok מצביעות על התג v1.3.0. | 4.12.2026 |
 
 ## עובדות פלטפורמה
 
@@ -36,7 +37,7 @@
 
 ## English
 
-**As of 26.11.2026, version 1.2.0.** The 1.0 live runs stand. Version 1.2 was built and checked locally. T8 passed on 23.11.2026 (commit 805ea0ca). On 26.11.2026, commit 463a99d, step 10a passed 7 of 7 and step 10c passed 4 of 4. Project instructions that day were Add, then Edit, on the project page. The screen checked on 3.12.2026 uses Set project instructions, and Project coordinator is off by default. The other scripts are still pending, in `tests/README.md`.
+**As of 4.12.2026, version 1.3.0.** The setup prompt, the download, and the Grok template point at tag v1.3.0. The 1.0 live runs stand. Version 1.2 was built and checked locally. T8 passed on 23.11.2026 (commit 805ea0ca). On 26.11.2026, commit 463a99d, step 10a passed 7 of 7 and step 10c passed 4 of 4. Project instructions that day were Add, then Edit, on the project page. The screen checked on 3.12.2026 uses Set project instructions, and Project coordinator is off by default. The other scripts are still pending, in `tests/README.md`.
 
 Claude is the primary surface. ChatGPT is supported when that is the account you have.
 

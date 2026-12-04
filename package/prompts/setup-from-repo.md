@@ -3,7 +3,7 @@
 <!-- Hebrew is the default paste. English is the other copy button.
      Each block stays under 10,000 characters. No model names.
      {{ADVOLOG_RELEASE_REF}} is replaced at build time with the release tag.
-     The tag is created only at release. There is only one yes.
+     There is only one yes.
      That yes fetches the public package only.
      A side thread may start on its own. That is normal.
      English UI labels in the Hebrew block sit on their own lines. -->

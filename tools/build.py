@@ -238,7 +238,7 @@ def apply_fact_blocks(text: str) -> str:
     return text
 
 
-RELEASE_REF = "v1.2.0"
+RELEASE_REF = "v1.3.0"
 RELEASE_PLACEHOLDER = "{{ADVOLOG_RELEASE_REF}}"
 
 
@@ -260,7 +260,7 @@ def setup_prompt_document() -> str:
         GENERATED_BANNER
         + "Resolved release ref: "
         + RELEASE_REF
-        + ". Create that git tag at release. Do not create it before.\n\n"
+        + ".\n\n"
         + "# עברית\n\n```\n"
         + he
         + "\n```\n\n# English\n\n```\n"

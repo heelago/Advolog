@@ -4,15 +4,15 @@
 
 ---
 
-## אחרי 1.2.0
+## 1.3.0, 4.12.2026
 
 ### עברית
 
-עמוד «למה» מצטט את מספר הגולשות והגולשים של כל־זכות: «בשנת 2025 שירתנו כ־13 מיליון גולשות וגולשים». נכון לסוף 2025. האישור נרשם ב־26.11.2026.
+ההנחיה, כפתור ההורדה באתר, והתבנית של Grok מצביעים על התג v1.3.0. שורת המשנה: לא צריך ללמוד רפואה כדי להגיע לרופא מוכנים. שורת הפתיחה: ערכה חינמית ופתוחה שהופכת חודשים של התמודדות לעמוד אחד שהרופא קורא, בתוך ה־AI שכבר יש לכם. הביוגרפיה הציבורית: הילה גורן, PhD. בהדבקה מעתיקים את כל קובץ ההנחיות מהכתובת הגולמית. הטקסט מתחיל ב־# Advolog constitution. עמוד «למה» מצטט את מספר הגולשות והגולשים של כל־זכות, נכון לסוף 2025.
 
 ### English
 
-The why page cites Kol Zchut's visitor figure: in 2025 they served about 13 million users. As of the end of 2025. Permission was recorded on 26.11.2026.
+The setup instruction, the site download, and the Grok template point at tag v1.3.0. The sub-line: You shouldn't have to study medicine to walk into an appointment prepared. The pitch: A free, open toolkit that turns months of coping into one page your doctor reads, inside the AI you already use. Public bio: Heela Goren, PhD. At the paste step, copy the whole instructions file from its raw address. The text starts with # Advolog constitution. The why page cites Kol Zchut's visitor figure, as of the end of 2025.
 
 ---
 

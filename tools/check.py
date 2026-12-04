@@ -427,43 +427,49 @@ def check_paste_limits(errors: list[str]) -> None:
         body = resolved.read_text(encoding="utf-8")
         if "{{ADVOLOG_RELEASE_REF}}" in body:
             errors.append("generated setup prompt still has the placeholder")
+        ref = build.RELEASE_REF
         for needle in (
-            "blob/v1.2.0/README.md",
-            "blob/v1.2.0/package/core.md",
-            "raw.githubusercontent.com/heelago/Advolog/v1.2.0/README.md",
-            "raw.githubusercontent.com/heelago/Advolog/v1.2.0/package/core.md",
+            f"blob/{ref}/README.md",
+            f"blob/{ref}/package/core.md",
+            f"raw.githubusercontent.com/heelago/Advolog/{ref}/README.md",
+            f"raw.githubusercontent.com/heelago/Advolog/{ref}/package/core.md",
         ):
             if needle not in body:
                 errors.append(f"generated setup prompt is missing {needle}")
+        if "Create that git tag at release" in body:
+            errors.append("generated setup prompt still says to create the tag at release")
     index = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     if "{{ADVOLOG_RELEASE_REF}}" in index:
         errors.append("docs/index.html still has the release placeholder")
-    if "blob/v1.2.0/package/core.md" not in index:
+    if f"blob/{build.RELEASE_REF}/package/core.md" not in index:
         errors.append("docs/index.html does not pin the release tag")
     draft = ROOT / "tests" / "setup-prompt-draft.md"
     if not draft.exists():
         errors.append("tests/setup-prompt-draft.md is missing")
     else:
         draft_text = draft.read_text(encoding="utf-8")
-        for needle in ("בדיקה בלבד", "test only", "tree/"):
+        ref = build.RELEASE_REF
+        for needle in (
+            "בדיקה בלבד",
+            "test only",
+            f"tree/{ref}/package",
+            f"blob/{ref}/README.md",
+            f"blob/{ref}/package/core.md",
+            f"raw.githubusercontent.com/heelago/Advolog/{ref}/README.md",
+            f"raw.githubusercontent.com/heelago/Advolog/{ref}/package/core.md",
+            f"גרסה {ref}",
+            f"version {ref}",
+        ):
             if needle not in draft_text:
                 errors.append(f"draft test prompt is missing {needle}")
-        pinned = re.search(r"Pinned commit: ([0-9a-f]{40})", draft_text)
-        if not pinned:
-            errors.append("draft test prompt needs a pinned 40-character commit")
-        else:
-            sha = pinned.group(1)
-            for needle in (
-                f"blob/{sha}/README.md",
-                f"blob/{sha}/package/core.md",
-                f"tree/{sha}/package",
-                f"raw.githubusercontent.com/heelago/Advolog/{sha}/README.md",
-                f"raw.githubusercontent.com/heelago/Advolog/{sha}/package/core.md",
-            ):
-                if needle not in draft_text:
-                    errors.append(f"draft test prompt is missing {needle}")
-        if "COMMIT_SHA" in draft_text or "/blob/main/" in draft_text:
-            errors.append("draft test prompt must not point at main or a placeholder")
+        if (
+            "COMMIT_SHA" in draft_text
+            or "/blob/main/" in draft_text
+            or "Pinned commit:" in draft_text
+            or "Create that tag only at release" in draft_text
+            or "את התג יוצרים רק בשחרור" in draft_text
+        ):
+            errors.append("draft test prompt must point at the release tag")
     walk = ROOT / "tests" / "two-chat-caregiver.md"
     if not walk.exists():
         errors.append("tests/two-chat-caregiver.md is missing")
