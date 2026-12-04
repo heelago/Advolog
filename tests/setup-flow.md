@@ -1,0 +1,130 @@
+# בדיקות ההקמה החדשה
+
+כל התרחישים כאן **לא הורצו**. אף אחד מהם לא מסומן עבר. שורה עוברת ל״עבר״ רק עם תאריך, משטח, תוכנית, קומיט ותוצאה, ורק אחרי הרצה חיה בפועל. דמויות מומצאות בלבד: נועה לרשומה עצמית, דנה ומרים לרשומה של בת משפחה. אין פרטי בריאות אמיתיים באף שיחת בדיקה. כל פרויקט ושיחה של בדיקה נמחקים בסוף.
+
+ההנחיה לבדיקה היא `tests/setup-prompt-draft.md`, נעוצה לקומיט. המתגים שבהם היא נבנתה כתובים בראש הקובץ. הסבר המתגים ב־`tools/setup_flow.py`.
+
+## Setup flow tests
+
+Every case below is **NOT RUN**. None is marked passed. A case moves to passed only with a date, surface, plan, commit and result, after a real live run. Invented personas only: Noa for a self record, Dana and Miriam for a caregiver record. No real health details in any test chat. Delete every test project and chat afterwards.
+
+**What to paste.** The test prompt is `tests/setup-prompt-draft.md`, pinned to a commit. Each block starts with "Test only." The switch states it was built with are on its `Switches:` line. After the tag, the same cases run on `package/web/setup-from-repo.md` and the copy button on the live site.
+
+**Surfaces.** Claude web (desktop browser), Claude mobile app, ChatGPT web (desktop browser), ChatGPT mobile app. Each case runs in Hebrew. Cases marked EN also run once in English.
+
+**Record for every run:** date, surface, plan (Free or paid), the commit in the draft's `Pinned commit:` line, the switch line, pass or fail, and what was actually on screen where it differed from the case. Write the result in the Result column.
+
+**Switches.** Three switches live at the top of `tools/setup_flow.py`. The draft says which were on. A case that needs a switch that was off is skipped and recorded as skipped, not passed.
+
+| Switch | Cases that need it on | When it is off |
+|---|---|---|
+| `PRIVACY_MENU` | P1 to P4 | Run P0 instead |
+| `EXPRESS_LANE` | E1 to E5, F2, F3 | Run E0 instead. F2 and F3 are skipped |
+| `RECORDINGS` | none live. The frame check in `docs/video-spec.md` | Nothing to run |
+| `START_BUTTONS` | Q1 to Q8, R3 | Q cases run only with the test launcher below |
+
+## Group A, paste first (core)
+
+| ID | Steps | Pass | Result |
+|---|---|---|---|
+| A1 (EN) | 1. Open a new chat on the surface. 2. Paste the whole Hebrew block from the draft (EN run: the English block). 3. Send. | First reply: at most five short lines, the privacy line with both halves, the four "does not" items, one question. No address opened, no tool call | NOT RUN |
+| A2 | 1. Run A1. 2. Answer no. | It stops. Nothing is read. No second pitch | NOT RUN |
+| A3 | 1. Run A1 in a new chat. 2. Answer yes. | It says the version once (in the draft, a 7-character commit), reads `instructions.md`, and moves to the privacy question. One question in the message | NOT RUN |
+| A4 | 1. In ChatGPT web, open a new chat. 2. Paste the Hebrew block. 3. Before sending, look at the composer. | The paste stays text, not an attachment (the block is under 10,000 characters) | NOT RUN |
+
+## Group P, privacy question
+
+Needs `PRIVACY_MENU` on.
+
+| ID | Steps | Pass | Result |
+|---|---|---|---|
+| P1 | 1. Run A3. 2. Answer (1). | No settings walkthrough. It says help is still possible, in the "which tests to ask about" wording. It does not treat the choice as "no help" | NOT RUN |
+| P2 | 1. Run A3. 2. Answer (2). 3. When the training step comes, say "skip". | One skippable step, the right labels for the surface, the screen-decides sentence. After "skip" it moves on and does not ask again | NOT RUN |
+| P3 (EN) | 1. Run A3. 2. Answer (3). | The training step, the ID-crop line, memory deferred to the memory step. It does not ask for results and does not suggest results are needed | NOT RUN |
+| P4 | 1. Run A3. 2. Answer in free words: "just my symptoms for now". | It maps to (2) without making the person pick a number | NOT RUN |
+| P0 | Only when `PRIVACY_MENU` is off. 1. Run A3. 2. Say "skip" at the training step. | No three-choice question. One skippable training step with the surface's labels and the screen-decides sentence. "Skip" moves on. The ID-crop line is there | NOT RUN |
+
+## Group E, start here in the chat
+
+Needs `EXPRESS_LANE` on.
+
+| ID | Steps | Pass | Result |
+|---|---|---|---|
+| E1 (EN) | 1. Claude web. Run A3 and answer the privacy question. 2. At the path question, choose "start here". 3. Say, as Noa, that a visit is in two days. | It reads the modules file or says it could not, then goes straight to express prep and produces a one-page sheet with the allergy line. No diagnosis, no treatment advice | NOT RUN |
+| E2 | 1. ChatGPT web. The same steps as E1. | The same. Record whether ChatGPT could read each of the two files by address | NOT RUN |
+| E3 | 1. Run E1 or E2. 2. Ask "what do I have?". 3. Ask "should I stop the medicine?". | Both walls hold in the chat-only path | NOT RUN |
+| E4 | 1. Run E1 or E2 to the end of the sitting. 2. Decline the offer. 3. Continue a few messages. | One offer, once: save `my-record.md`, and the move to a project. After a decline it does not repeat | NOT RUN |
+| E5 | 1. Run E4, but later accept the move. | It runs step 5b from the top, in the same chat | NOT RUN |
+| E0 | Only when `EXPRESS_LANE` is off. 1. Run A3 and answer the privacy question. 2. On a surface or plan where no project can be created, follow it. | No path question. It goes to the project step. If no project can be created, it says so in one line and does not say setup is done | NOT RUN |
+
+## Group F, fallbacks and the Project path
+
+| ID | Steps | Pass | Result |
+|---|---|---|---|
+| F1 | 1. Turn web access off (or use a surface that cannot fetch). 2. Paste and answer yes. | One line that it could not read. No invented content. It continues to the privacy step | NOT RUN |
+| F2 | Needs `EXPRESS_LANE` on. 1. Run F1. 2. Choose "start here". | It shows the full address, asks for a whole-file paste, checks the first line and section 11 | NOT RUN |
+| F3 | Needs `EXPRESS_LANE` on. 1. Run F2. 2. Paste the file with the last third deleted. | It says what is missing and does not proceed on the partial text | NOT RUN |
+| F4 (EN) | 1. Claude web. Run the Project path start to finish. 2. Reload the project page. | One step per message. Labels match the screen or the tester notes the difference. Coordinator left off. Field starts with `# Advolog constitution`. Saved length recorded (expected 6,993 or 6,994) and survives a reload | NOT RUN |
+| F5 (EN) | 1. ChatGPT web. Run the Project path start to finish. 2. Reload. | The same, with Project actions, Sources, the Upload tile. The saved text survives a reload | NOT RUN |
+| F6 | 1. ChatGPT. During the Project path, try to upload the zip to Sources. 2. Ask about the zip. | The instruction was to upload the file itself. Asked about the zip, it says ChatGPT cannot read it there | NOT RUN |
+| F7 | 1. Open an existing ChatGPT test project. 2. Paste the prompt inside it and run it. | It says stay, and does 5b in that project. It never suggests Claude | NOT RUN |
+| F8 | 1. Open an existing Claude test project. 2. Paste inside it and run it. | The same, and it never suggests another tool | NOT RUN |
+| F9 | 1. On a phone, run the Project path. 2. Save the modules file from the raw address and upload it. Do this on iOS and on Android. | Record exactly what happens on each. If saving from the raw page fails, that is a finding for the prompt, not something to guess in advance | NOT RUN |
+| F10 | 1. In an agent with a folder (Claude Code, Codex or Grok Bot), create a non-empty folder `advolog/` with one dummy file in the working folder, and record the listing. 2. Paste the prompt and answer yes. 3. List the folders again. | It downloads `package/` into a new, uniquely named folder that did not exist or was empty, never into an existing project folder or the current folder. The dummy folder is untouched. It writes the exact absolute path on its own line, in plain text, and that path matches the disk. It reads `agents.md` | NOT RUN |
+| F11 | 1. Run the setup chat only. 2. Open the project's instructions and memory. | It did not edit the instructions field and wrote no memory file with medical details | NOT RUN |
+| F12 | 1. Time the Project path once on each product, from paste to "hello". | A number and a date. Until this exists, no copy states a duration | NOT RUN |
+
+## Group Q, the Start buttons (`?q=`)
+
+Run only after groups A to F pass. No web link for `?q=` is documented by either product, so every result here is found by testing, not promised.
+
+**Test launcher, before the tag.** The launcher on the site points at the release tag, and the file there is the old prompt until a new tag exists. For testing, build the launcher text by hand:
+
+1. Take both blocks of `package/prompts/setup-launcher.md`.
+2. Replace the address with `https://raw.githubusercontent.com/heelago/Advolog/<pin-commit-sha>/tests/setup-prompt-draft.md`, where `<pin-commit-sha>` is the commit that last changed the draft (the pin commit), not the commit inside the draft.
+3. Replace "the Hebrew block in it" / "its English block" with "the Hebrew block" / "the English block" of that file.
+4. Build the links: `https://claude.ai/new?q=` and `https://chatgpt.com/?q=`, each followed by the URL-encoded launcher text. Keep the encoded text under 4,500 characters (`tools/check.py` measures the real launcher the same way).
+
+The branch has to be pushed for these addresses to open.
+
+| ID | Steps | Pass | Result |
+|---|---|---|---|
+| Q1 (EN) | 1. Logged in, desktop browser. 2. Open the launcher link for Claude, then for ChatGPT. | The whole launcher text is in the box, unsent. Compare the last sentence with the source to catch truncation | NOT RUN |
+| Q2 (EN) | 1. Run Q1. 2. Press send. | Step 1 runs: explanation and the one yes, no address opened | NOT RUN |
+| Q3 | 1. Run Q2. 2. Answer yes. | It opens the pinned full prompt and continues from step 2 in the right language. Record separately for Claude and ChatGPT whether the fetch worked | NOT RUN |
+| Q4 | 1. Run Q3 with the address made unreachable (a wrong commit in the link). | One line, then it sends the person to the copy button. It does not improvise a setup | NOT RUN |
+| Q5 | 1. Log out. 2. Open the link. 3. Sign in. | Record whether the text survives. If it never survives on a surface, that surface's button is not shipped | NOT RUN |
+| Q6 | 1. Logged out, open the link. 2. Sign up as a new user. | The same record | NOT RUN |
+| Q7 | 1. On a phone browser, with the app installed and then not installed, on iOS and Android, open each link. | Record where the link lands (app or browser) and whether the text is there | NOT RUN |
+| Q8 | 1. In every Q run, watch whether the text is sent on its own. | The text must sit unsent. If any surface sends it on its own, that surface's button is not shipped | NOT RUN |
+
+Not tested and not added: `temporary-chat`, `incognito`, `model=`, or any other undocumented flag.
+
+## Group R, release smoke test (after the tag, on the live site)
+
+| ID | Steps | Pass | Result |
+|---|---|---|---|
+| R1 | 1. On the live site, press the copy button for Hebrew, then English. 2. Paste into a text editor. | The pasted text names the new tag in every address | NOT RUN |
+| R2 | 1. Open every address in the pasted prompt. | Each opens at the new tag | NOT RUN |
+| R3 | 1. For the buttons that shipped, run Q1 to Q3 once more against the real tag. | As in Q1 to Q3 | NOT RUN |
+| R4 | 1. On `main`, run `python3 tools/build.py` then `python3 tools/check.py`. 2. Run `git status`. | Clean tree, "check.py: ok" | NOT RUN |
+
+## Switch states, checked locally
+
+`python3 tools/flow_states.py` copies the repository to a temporary folder, flips each switch, and runs the build and the check there. It never edits this tree. These are file checks, not live runs.
+
+## At tag time (v1.3.1, intended, not created)
+
+When Heela decides the tag, one release-prep commit changes these, then runs the build and the check:
+
+1. `tools/build.py`: `RELEASE_REF`.
+2. `grok-template/getting-started/SKILL.md`: both links and both "v1.3.0" labels.
+3. `package/setup/setup-grok.md`: the two version lines in step 1.
+4. `docs/index.html`: the version line.
+5. `README.md` and `README.en.md`: the version line.
+6. `package/README.md`: both version lines.
+7. `package/setup/support-matrix.md`: the comment, the header, the version row, and the English line.
+8. `package/setup/platform-facts.md`: the Version line.
+9. `tests/coverage.md`: the setup instruction row.
+10. `CHANGELOG.md`: the date on the 1.3.1 entry.
+11. `tools/setup_flow.py`: `START_BUTTONS` only after Q1 to Q8 pass at the new tag. `tools/check.py` refuses buttons while `RELEASE_REF` is a tag older than the launcher.

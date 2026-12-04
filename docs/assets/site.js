@@ -84,6 +84,17 @@
       });
     });
 
+    // Start buttons: the launcher text rides in ?q=, read at click time so it follows the page language.
+    // With scripts off the link opens an empty new chat and the visible prompt is still there to copy.
+    document.querySelectorAll("[data-launch]").forEach(function(a){
+      var base = a.getAttribute("href");
+      function prime(){
+        var src = document.getElementById(doc.getAttribute("data-lang") === "en" ? "launchEn" : "launchHe");
+        if (src) a.href = base + "?q=" + encodeURIComponent(src.textContent.trim());
+      }
+      ["click", "auxclick", "contextmenu"].forEach(function(ev){ a.addEventListener(ev, prime); });
+    });
+
     // Email routes: real mailto once ADV.CONTACT_EMAIL is set; honest pending tag until then.
     function pendingize(a, heNote, enNote){
       var wrap = document.createElement("span");
