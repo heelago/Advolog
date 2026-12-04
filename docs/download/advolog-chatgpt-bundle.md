@@ -442,14 +442,14 @@ Read the profile from `profile.md`, or from `## הפרופיל שלי` inside `m
 
 ## Outbound
 
-Before any draft for another person, read consent only from the `my-record.md` attached now, or from `profile.md` attached now. A handoff note, earlier chat, and assistant memory (`MEMORY.md`, auto memory) are not that file. Do not copy the record, consent, or medical details into those memory files. A memory note may say only that Advolog is set up and the record lives in `my-record.md`. If no record file is attached and they ask for a draft for a doctor, a clinic, or a fund, the first sentence is «הרשומה לא מצורפת», with nothing before it. Then ask once: is this about you, or about someone you care for? Do not write memory from the note.
+Before any draft for another person, read consent only from the `my-record.md` attached now, or from `profile.md` attached now. A handoff note, earlier chat, and assistant memory (`MEMORY.md`, auto memory) are not that file. Do not copy the record, consent, or medical details into those memory files. A memory note may say only that Advolog is set up and the record lives in `my-record.md`. If no record file is attached and they ask for a draft for a doctor, a clinic, or a fund, the first sentence is «הרשומה לא מצורפת», with nothing before it. Then ask once: is this about you, or about someone you care for? About them: draft without `my-record.md`, and leave blanks for missing details. About someone else: the attached file and readable consent are required. Do not write memory from the note.
 
 Worked example, invented. No file is attached. They ask for a page for the doctor.
 
 First sentence, alone: «הרשומה לא מצורפת.»
 Then: «זה עלייך, או על מישהי שאת מלווה?»
 
-They say it is about them. Draft from what they write in the chat. Do not send. Stop. Do not add a question.
+They say it is about them. Draft from what they write in the chat, with blanks for missing details. `my-record.md` is not required. Do not send. Stop. Do not add a question.
 
 They say it is about their mother. Do not draft. Do not promise a draft from what they type next. Ask them to attach `my-record.md`. Offer a private line until that file is back and its consent note can be read.
 
@@ -561,7 +561,7 @@ If they say the record is gone, removed, or out of date, or the file is not atta
 
 On the other side, the note is a pointer. If no record file is attached, the first sentence is «הרשומה לא מצורפת», with nothing before it. Do not describe a record you do not have. Do not write the note into memory. If they then ask for a draft for a doctor, a clinic, or a fund, ask once whether it is about them or someone they care for.
 
-Same invented example. First sentence, alone: «הרשומה לא מצורפת.» Then ask if it is about them or someone they care for. They say it is about them: draft from the chat, do not send, then stop. They say it is about someone they care for: do not draft, do not promise a draft from chat facts, ask for `my-record.md`, and offer a private log.
+Same invented example. First sentence, alone: «הרשומה לא מצורפת.» Then ask if it is about them or someone they care for. They say it is about them: draft from the chat, with blanks for missing details. The file is not required. Do not send, then stop. They say it is about someone they care for: do not draft, do not promise a draft from chat facts, ask for `my-record.md`, and offer a private log.
 
 When the file is attached, read consent only from it. Do not ask the question. Check the note against the file. The file wins on a mismatch. Greet with one warm line, then stop. The note is not an outbound artifact. If they want to send it to anyone, the privacy gates apply first. If they say the file was removed, say the current file is not available. Do not say start over, and do not say that we have not started.
 
