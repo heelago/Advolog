@@ -2,7 +2,7 @@
 
 Advolog helps patients and caregivers walk into an appointment with one orderly page: what happened, what was tried, and which questions are worth asking. It is a package, not a site and not a wrapper: nothing passes through it, and the same package opens wherever permissions are already given. Whichever way you open it, your assistant guides you to the best available setup. It runs inside the Claude, ChatGPT, or personal agent you already have, with no account and no server of its own. It does not diagnose, recommend treatment, or handle emergencies.
 
-You should not have to study engineering to arrive prepared.
+You shouldn't have to study medicine to walk into an appointment prepared.
 
 ## How to start
 
@@ -33,7 +33,7 @@ Three lines: nothing reaches Advolog. Conversations stay with the company you al
 
 ## About the developer
 
-Advolog was built by Dr. Heela Goren. Through [h2eapps](https://h2eapps.com/about) she builds open tools that work without technical expertise and without replacing human judgment.
+Advolog was built by Heela Goren, PhD. Through [h2eapps](https://h2eapps.com/about) she builds open tools that work without technical expertise and without replacing human judgment.
 
 ## Credits
 
