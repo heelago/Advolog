@@ -21,7 +21,7 @@ Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: ש�
 
 `Project coordinator`
 
-גם מתג זיכרון החשבון נצפה דלוק ב־26.11.2026 בחשבון אחד. זו תצפית, לא ניסוח רשמי של ברירת המחדל. במילים פשוטות, הוא נותן לפרויקט להשתמש בזיכרון של החשבון, שיכול להביא פרטים משיחות אחרות. לרשומה רפואית כדאי לשקול לכבות. מה בדיוק הוא שומר לא נבדק מעבר לזה שהוא דלוק בטופס. בדקו את המסך. השם שנראה:
+גם מתג זיכרון החשבון נצפה דלוק ב־26.11.2026 בחשבון אחד. זו תצפית, לא ניסוח רשמי של ברירת המחדל. במילים פשוטות, הוא נותן לפרויקט להשתמש בזיכרון של החשבון, שיכול להביא פרטים משיחות אחרות. לרשומה רפואית כדאי לשקול לכבות. בדקו את המסך. השם שנראה:
 
 `Use account memory`
 
@@ -106,7 +106,7 @@ Then paste the Hebrew block from `prompts/setup-from-repo.md` into a new chat. T
 
 On the new-project form, checked 3.12.2026: Project coordinator is off by default. Leave it off. On opens a Claude Code style project. Off gives a normal project. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. If your screen looks different, your screen wins. The label seen was `Project coordinator`.
 
-`Use account memory` was also on. That was observed on one account on 26.11.2026, not an official statement of the default. In plain words, it lets this project use the account's saved memory, which can bring details in from other chats. For a medical project, consider turning it off. What it stores beyond that switch being on was not tested. Check the screen.
+`Use account memory` was also on. That was observed on one account on 26.11.2026, not an official statement of the default. In plain words, it lets this project use the account's saved memory, which can bring details in from other chats. For a medical project, consider turning it off. Check the screen.
 
 The last step, before onboarding, on the web route and on the fallback: open the raw address of `web/instructions.md` in the browser, select all, copy, and paste. The chat does not retype or summarize the file. The text starts with # Advolog constitution.
 

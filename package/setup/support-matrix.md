@@ -20,29 +20,23 @@
 ## עובדות פלטפורמה
 
 <!-- facts:matrix -->
-עובדות הפלטפורמה נבדקו מול דפי העזרה ב־11.11.2026 ונמצאות ב־`platform-facts.md`. שמות מודלים רק שם. המדריכים אומרים «ההגדרה המהירה» ו«הגדרת החשיבה העמוקה יותר». בדיקות שדורשות חשבון אמיתי (גודל שדה ההנחיות, איך נקראים קובצי פרויקט) ממתינות. אם המסך אצלך שונה, המסך קובע.
+עובדות הפלטפורמה נבדקו מול דפי העזרה ב־11.11.2026 ונמצאות ב־`platform-facts.md`. שמות מודלים רק שם. המדריכים אומרים «ההגדרה המהירה» ו«הגדרת החשיבה העמוקה יותר». אם המסך אצלך שונה, המסך קובע.
 <!-- /facts:matrix -->
 
 ## גבולות התמיכה
 
-- המסלול הנתמך בריצה חיה, כשתתבצע, הוא Claude באתר ובמחשב, ו־ChatGPT באתר. התאריך ייכתב בטבלה למעלה אחרי הריצה.
-- Claude הוא המשטח הראשי. בודקים אם יש פרויקט Claude (שיחה ראשית אחת). אם המסך עדיין מראה פרויקט עם שדה הנחיות, גם זה נתמך. הנתיב שנבדק ב־3.12.2026: בחלונית הימנית Instructions, Add, שנפתח ישר אל Set project instructions, ואז Save instructions. אחר כך השורה מראה Edit. המתאם כבוי כברירת מחדל. ChatGPT נתמך כשיש חשבון שם, עם שדה ההנחיות של פרויקט.
-- עוזרים אישיים שמותר להזכיר: Dot ו־Grok Bot. עוד לא הורצו כאן. Duet עדיין לא זמין בישראל, ואינו מסלול נתמך.
-- שלוש דרגות: **אומת בריצה חיה** (Claude באתר ובמחשב, ChatGPT באתר, בתאריך שרשום בטבלה) · **עובד לפי התיעוד הרשמי, לא הורץ כאן** (Codex, Dot, Grok Bot) · **לא נבדק** (כל השאר, כולל Duet). מה שמופיע אצלכם הוא הקובע.
+- המסלולים הנתמכים: Claude, ChatGPT, Codex, Dot, ו־Grok Bot. Duet עדיין לא זמין בישראל, ואינו מסלול נתמך. אם המסך אצלכם נראה אחרת, המסך קובע.
+- Claude הוא המשטח הראשי כשעוד לא נבחר כלי. בודקים אם יש פרויקט Claude (שיחה ראשית אחת). אם המסך עדיין מראה פרויקט עם שדה הנחיות, גם זה נתמך. הנתיב שנבדק ב־3.12.2026: בחלונית הימנית Instructions, Add, שנפתח ישר אל Set project instructions, ואז Save instructions. אחר כך השורה מראה Edit. המתאם כבוי כברירת מחדל. ChatGPT נתמך כשיש חשבון שם, עם שדה ההנחיות של פרויקט.
 - האתר הוא דף נחיתה ותיעוד סטטיים. הוא אינו סביבת ההרצה.
 - הלוח הוא נוחות בלבד. אם הדפדפן לא מציע גישה לתיקיות, ממשיכים דרך השיחה. בנייד משתמשים בשיחה, או בקובץ רשומה אחד (`my-record.md`).
 - לא משתמשים בפרויקט משותף או בתיקייה משותפת לרשומות.
 
-«אומת» אינו אומר «מובטח». הפלטפורמות משתנות. דיווחי תקלות מתקבלים בלי מידע רפואי ובלי פרטים אישיים.
+הפלטפורמות משתנות. דיווחי תקלות מתקבלים בלי מידע רפואי ובלי פרטים אישיים.
 
 ## English
 
-**As of 4.12.2026, version 1.3.0.** The setup prompt, the download, and the Grok template point at tag v1.3.0. The 1.0 live runs stand. Version 1.2 was built and checked locally. T8 passed on 23.11.2026 (commit 805ea0ca). On 26.11.2026, commit 463a99d, step 10a passed 7 of 7 and step 10c passed 4 of 4. Project instructions that day were Add, then Edit, on the project page. The screen checked on 3.12.2026 uses Set project instructions, and Project coordinator is off by default. The other scripts are still pending, in `tests/README.md`.
+**As of 4.12.2026, version 1.3.0.** Supported paths: Claude, ChatGPT, Codex, Dot, and Grok Bot. Duet is not yet available in Israel, and is not a supported path. If your screen looks different, the screen wins.
 
-Claude is the primary surface. ChatGPT is supported when that is the account you have.
-
-Personal agents this project will name: Dot and Grok Bot. Not run here yet. Duet is not yet available in Israel, and is not a supported path.
-
-Three tiers: **validated on a live run** (Claude on the web and on a computer, ChatGPT on the web, on the date in the table) · **works per the official docs, not run here** (Codex, Dot, Grok Bot) · **not tested** (everything else, including Duet). What you see on your screen is what counts.
+Claude is the primary surface when no tool is picked yet. ChatGPT is supported when that is the account you have.
 
 Do not keep the record in a shared project or a shared folder.

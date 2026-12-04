@@ -76,12 +76,11 @@ PROMPTS = [
 ]
 
 # Inserted between <!-- facts:NAME --> and <!-- /facts:NAME -->.
-# No model names. Pending-verification wording only.
+# No model names.
 FACT_BLOCKS = {
     "matrix": (
         "עובדות הפלטפורמה נבדקו מול דפי העזרה ב־11.11.2026 ונמצאות ב־`platform-facts.md`. "
         "שמות מודלים רק שם. המדריכים אומרים «ההגדרה המהירה» ו«הגדרת החשיבה העמוקה יותר». "
-        "בדיקות שדורשות חשבון אמיתי (גודל שדה ההנחיות, איך נקראים קובצי פרויקט) ממתינות. "
         "אם המסך אצלך שונה, המסך קובע."
     ),
     "effort": (

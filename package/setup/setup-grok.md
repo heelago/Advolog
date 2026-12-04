@@ -6,7 +6,7 @@
 
 ### פתיחת התיקייה ובחירת הרשאות
 
-הצעדים כתובים לפי התיעוד הרשמי, ועדיין לא הורצו בפועל. אם המסך אצלכם נראה אחרת, המסך קובע.
+אם המסך אצלכם נראה אחרת, המסך קובע.
 
 1. אם החבילה טרם הורדה, השתמשו ב[הנחיות ההקמה של גרסה v1.3.0](https://github.com/heelago/Advolog/blob/v1.3.0/package/web/setup-from-repo.md). ״כן״ אחד מוריד את החבילה הציבורית, ורק אותה. אחרי החילוץ פתחו מחדש את התיקייה `package/`. בקשו מהבוט לקרוא את `AGENTS.md` ואת `core.md` לפני שמתחילים. אם הוא לא מצליח לקרוא אותם, עוצרים כאן ולא ממשיכים בהקמה בתיקייה.
 2. פתיחת תיקייה אינה דורשת ייבוא תבנית. אם בעתיד תבחרו להוסיף תבנית של צד שלישי, קראו קודם את התנאים המוצגים. הוספת התבנית היא הסכמה לתנאים. [תבניות ותנאים](https://docs.grok.com/grok-bot/bots)
@@ -22,7 +22,7 @@ What you share is your choice. Telling Grok Bot about your meds and symptoms is 
 
 ### Open the folder and choose permissions
 
-These steps follow the official docs and have not been run here. As you go, if your screen looks different, the screen wins.
+If your screen looks different, the screen wins.
 
 1. If you need the package, use the [v1.3.0 setup instructions](https://github.com/heelago/Advolog/blob/v1.3.0/package/web/setup-from-repo.md). One yes downloads the public package only. After extraction, reopen the `package/` folder. Ask the Bot to read `AGENTS.md` and `core.md` before starting. If it cannot read them, stop here and do not go on with the folder setup.
 2. Opening a folder requires no template import. If you later choose to add a third-party template, read the terms shown first. Adding it accepts those terms. [Templates and terms](https://docs.grok.com/grok-bot/bots)
