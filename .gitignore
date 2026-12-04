@@ -7,3 +7,6 @@ Thumbs.db
 
 # GPT-run findings stay local and out of history (public-history rule); the working record is the project's decisions log
 review-gpt/
+
+# Raw screen takes stay local; only reviewed, cropped files go in docs/media/
+docs/media/raw/
