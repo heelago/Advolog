@@ -40,9 +40,9 @@ Health עצמו זמין בארצות הברית, לא בישראל. כשהזי�
 
 ## Grok Bot
 
-אפשר להתחיל משאלות לרופא ומיומן תסמינים ותרופות, בלי מסמך רגיש או הרשאה מיוחדת. אם בוחרים לשתף תוצאות או תאריכים, אפשר להכין טיוטת דוא״ל ולזהות דפוס שכדאי להזכיר בביקור. אתם שולחים בעצמכם. Advolog מסדרת את המידע ומשאירה את רמת הפרטיות כמו בשימוש רגיל במודל. חומר שמעלים מגיע לשירות. בדומה לפלטפורמות אחרות, הגדרות החשבון קובעות כיצד ניתן להשתמש בנתונים. Grok Bot דורש אחסון, והאפשרות לסרב לאימון תלויה בהגדרות Cursor. בחשבון אישי בדקו מה חל אצלכם. [פרטיות והרשאות](https://docs.grok.com/grok-bot/approvals-security-and-privacy)
+מה לשתף זו החלטה שלכם. לספר ל־Grok Bot על תרופות ותסמינים לא פחות בטוח מלספר ל־ChatGPT או ל־Claude, ו־Dot תעבור איתכם על אפשרויות הפרטיות כדי שתחליטו מתוך ידיעה. [פרטיות והרשאות](https://docs.grok.com/grok-bot/approvals-security-and-privacy)
 
-כדאי לשמור את `package/my-record.md` במחשב שלכם. כל הבוטים שלכם חולקים מחשב ענן אחד. אפשר לשאול בוט אישי מה הוא זוכר ולבקש שישכח. איפוס שיחה משאיר את הזיכרון. פתחו מחדש את תיקיית `package/` וקראו את `core.md` לפי `AGENTS.md`. [מדריך התיקייה, ההרשאות והאפשרויות לשיתוף מצומצם](setup-grok.md)
+כדאי לשמור את `package/my-record.md` במחשב שלכם. כל הבוטים שלכם חולקים מחשב ענן אחד. אפשר לשאול בוט אישי מה הוא זוכר ולבקש שישכח. איפוס שיחה משאיר את הזיכרון. פתחו מחדש את תיקיית `package/` וקראו את `core.md` לפי `AGENTS.md`. [מדריך התיקייה וההרשאות](setup-grok.md)
 
 ## Claude Code, או סוכן עם תיקייה כמו Codex
 
@@ -96,9 +96,9 @@ The same ChatGPT setting, Improve the model for everyone, also covers a dot's co
 
 ## Grok Bot
 
-Start with questions for your doctor or a symptom and medication log, without sensitive documents or special permissions. If you choose to share results or dates, you can draft an email or identify a pattern to mention at your visit. You send it yourself. Advolog organizes the information. You have the same privacy as when using the model normally. Uploads go to the service. As on other platforms, account controls govern data use. Grok Bot requires storage and training opt-out depends on your Cursor settings. Check what applies to your personal account. [Privacy and approvals](https://docs.grok.com/grok-bot/approvals-security-and-privacy)
+What you share is your choice. Telling Grok Bot about your meds and symptoms is no less safe than telling ChatGPT or Claude, and Dot walks you through the privacy options so you can decide knowingly. [Privacy and approvals](https://docs.grok.com/grok-bot/approvals-security-and-privacy)
 
-Keep `package/my-record.md` on your own computer. Every Bot you own shares one cloud computer. You can ask a personal Bot what it remembers and ask it to forget. Resetting a chat leaves its memory in place. Reopen `package/` and follow `AGENTS.md` to read `core.md` first. [Folder setup, permissions and ways to share less](setup-grok.md)
+Keep `package/my-record.md` on your own computer. Every Bot you own shares one cloud computer. You can ask a personal Bot what it remembers and ask it to forget. Resetting a chat leaves its memory in place. Reopen `package/` and follow `AGENTS.md` to read `core.md` first. [Folder setup and permissions](setup-grok.md)
 
 ## Claude Code, or a folder agent such as Codex
 
