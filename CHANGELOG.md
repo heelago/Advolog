@@ -4,6 +4,18 @@
 
 ---
 
+## Unreleased
+
+### עברית
+
+האתר הציבורי סופר כניסות לדפים במונה בלי עוגיות של Cloudflare Web Analytics. שום דבר שנכתב ל־AI לא מגיע אל Advolog. עמוד הפרטיות ועמוד הבית אומרים את זה ביושר.
+
+### English
+
+The public site now counts page visits with a cookieless Cloudflare Web Analytics counter. Nothing written to the AI reaches Advolog. The privacy page and the home page say so honestly.
+
+---
+
 ## 1.3.0, 4.12.2026
 
 ### עברית
