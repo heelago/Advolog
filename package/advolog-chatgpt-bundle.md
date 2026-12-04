@@ -1013,6 +1013,15 @@ When they say something like the lines below, read the named skill and follow it
 | תפרסי לי את התרופות על פני היום, כמו שהן רשומות. | regimen-chart |
 | בוא נסדר את מה שזרקתי כאן קודם. | capture, sorting |
 | תכיני לי בלוק עדכון ללוח. | continuity, dashboard block |
+| הבדיקה הזאת מכוסה בסל, בשב"ן, או בביטוח הפרטי? ומה לשאול את הקופה? | paperwork and questions, from the Israel layer; do not decide coverage |
+| יש טופס 17 מאושר, ולמה בדיוק הוא מכסה? | paperwork and questions, from the Israel layer |
+| צריך הפניה למומחית, ויש לי זכות לחוות דעת נוספת? | questions, from the Israel layer |
+| תכיני את הסיפור בעמוד אחד לרופא של חוות הדעת הנוספת. | bridge |
+| אבקש עותק של הסיכום. מה אומר החוק, ומה לשאול? | questions, from the Israel layer |
+| אם אין התוויה בסל, מה נדרש לוועדת חריגים? | questions, from the Israel layer; do not write the committee letter |
+| תבחרי לי רופא לפי שם. | not in this version; offer the referral and second-opinion questions, and the one-page story |
+| תכתבי מכתב לוועדת חריגים. | not in this version; offer the facts and dates as questions, not as the letter |
+| למי מתקשרים? | not in this version; no phone list |
 | מה האפשרויות שההנחיות מזכירות, כשאלות? | not in this version; do not rank; offer questions for the prescriber |
 | ועדה רפואית בעוד חודש. | not in this version; offer a prep page from the record, and say the committee pack is later |
 | תנסחי תלונה לקופה. | not in this version; offer to list facts and dates from the record as questions, not as a letter that asserts a diagnosis |
