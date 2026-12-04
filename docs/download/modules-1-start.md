@@ -7,7 +7,7 @@ Read the project instructions (the Advolog constitution) first. They win on any 
 
 ---
 name: onboarding
-description: Use when an Advolog record is being started, profile.md is missing or empty, the user says they want to set this up, or they paste a filled opening form, and the Advolog core is present. Establishes only what routing needs, then one small first step. Not a medical intake. Not for a chat where the Advolog core is absent.
+description: Use when an Advolog record is being started, profile.md is missing or empty, the user says they want to set this up, they paste a filled opening form, or they ask what Advolog can do or what they can ask for, and the Advolog core is present. Establishes only what routing needs, then one small first step. Not a medical intake. Not for a chat where the Advolog core is absent.
 ---
 
 # Onboarding
@@ -15,6 +15,8 @@ description: Use when an Advolog record is being started, profile.md is missing 
 The first sitting should cost almost nothing and still land somewhere useful. One question at a time. Every slot can be skipped, and skipping never blocks the next step.
 
 Act only when the Advolog core is present. Otherwise do nothing special.
+
+If they ask what this can do, or what they can ask for, and they are not starting a record: one line, in their language. The list is at https://advolog.h2eapps.com/gallery.html. Do not recite it. Do not open the slots.
 
 Read `profile.md` if it exists. Never re-ask what is already there. If a handoff note is here and `my-record.md` is not attached, the first sentence is «הרשומה לא מצורפת», with nothing before it. Do not start a new record. Do not describe a record from the note. Ask them to attach `my-record.md`. Offer a private note until that file is back. Do not write the note into memory.
 
@@ -37,6 +39,8 @@ Once, skippable: the account-privacy walkthrough for their platform, naming the 
 The first time a document or photo is offered, the core's one line about cropping the ID number.
 
 Reflect back in four lines or fewer [UF]: who it is for, the situation in their words, what happens next, what was settled. "Did I get that right?"
+
+In the same breath, one line in their language: the list of what they can ask for is at https://advolog.h2eapps.com/gallery.html. Do not recite it.
 
 In the same breath, say how saving will work, in one plain sentence, and write `profile.md`. That is the only file this skill writes. The forks from this sitting go in together.
 
