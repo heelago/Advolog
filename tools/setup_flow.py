@@ -1,6 +1,6 @@
 """Setup-flow switches. Plain Python, no dependencies.
 
-Heela has not decided these yet (4.12.2026). Flip one value here, then run
+The three switches below are on (4.12.2026). Flip one value here, then run
 
     python3 tools/build.py
     python3 tools/check.py

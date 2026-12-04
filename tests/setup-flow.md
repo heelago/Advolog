@@ -12,7 +12,7 @@ Every case below is **NOT RUN**. None is marked passed. A case moves to passed o
 
 **Surfaces.** Claude web (desktop browser), Claude mobile app, ChatGPT web (desktop browser), ChatGPT mobile app. Each case runs in Hebrew. Cases marked EN also run once in English.
 
-**Record for every run:** date, surface, plan (Free or paid), the commit in the draft's `Pinned commit:` line, the switch line, pass or fail, and what was actually on screen where it differed from the case. Write the result in the Result column and in `package/setup/support-matrix.md`.
+**Record for every run:** date, surface, plan (Free or paid), the commit in the draft's `Pinned commit:` line, the switch line, pass or fail, and what was actually on screen where it differed from the case. Write the result in the Result column.
 
 **Switches.** Three switches live at the top of `tools/setup_flow.py`. The draft says which were on. A case that needs a switch that was off is skipped and recorded as skipped, not passed.
 
