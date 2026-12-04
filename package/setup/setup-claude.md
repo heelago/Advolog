@@ -8,14 +8,7 @@ Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: ש�
 
 ## הדרך הראשית
 
-לפני ההדבקה, בודקים ארבעה דברים בחשבון:
-
-1. ביטול שימוש בשיחות לאימון. ב־Claude: Help Improve our AI models. ב־ChatGPT: Improve the model for everyone, תחת Data controls. נבדק 26.11.2026. אם המסך נראה אחרת, המסך קובע.
-2. פרטי בריאות מחוץ לזיכרון.
-3. גישה לאינטרנט דלוקה, כדי שהעוזרת תוכל לקרוא את המאגר. אם היא כבויה, עוברים למסלול הגיבוי.
-4. יצירת קבצים דלוקה, כדי שהיא תוכל להוריד ולהקים. אם היא כבויה, עוברים למסלול הגיבוי.
-
-ואז מעתיקים את הבלוק העברי מ־`prompts/setup-from-repo.md` לשיחה חדשה. הבלוק האנגלי הוא הכפתור השני באתר. העוזרת קוראת את README, מסבירה מה Advolog ומה היא תעשה, ובאותה הודעה אומרת מה על המסך ושואלת כן אחד. כן הזה מוריד רק את החבילה הציבורית. הוא אינו הסכמה לשום דבר אחר.
+אין צורך לבדוק הגדרות לפני ההדבקה. מעתיקים את הבלוק העברי מ־`web/setup-from-repo.md` לשיחה חדשה. הבלוק האנגלי הוא הכפתור השני באתר. העוזרת מסבירה מה Advolog, שואלת כן אחד, <!-- switch:flow-setup-claude-he -->ואז שואלת כמה תרצו לשתף ואיפה להתחיל<!-- /switch:flow-setup-claude-he -->. על האימון ועל הזיכרון עוברים יחד, בתוך השיחה. אם המסך נראה אחרת, המסך קובע. כן הזה קורא רק את החבילה הציבורית. הוא אינו הסכמה לשום דבר אחר.
 
 בדיאלוג של פרויקט חדש, נבדק 3.12.2026: המתאם כבוי כברירת מחדל. משאירים כבוי. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. על המסך יכולים להופיע כרטיס Let Claude coordinate this project. לא לוחצים על הכרטיס. אם המסך אצלכם נראה אחרת, המסך קובע. השם על המסך:
 
@@ -39,7 +32,7 @@ Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: ש�
 
 בלי הצעד הזה ההנחיות לא נשארות. אם המסך שונה, המסך קובע.
 
-## מסלול גיבוי, בלי אינטרנט או בלי יצירת קבצים
+## מסלול גיבוי, בלי גישה לאינטרנט
 
 אומרים את זה במפורש, ועושים את אותו צעד אחרון בלי ההורדה מהמאגר. מדביקים את `web/instructions.md` ומעלים קובץ אחד: `web/advolog-modules.md`. אם הקובץ לא נקרא, `advolog-chatgpt-bundle.md`.
 
@@ -95,14 +88,7 @@ Do not keep the record in a shared project or a shared folder. Nothing is sent. 
 
 ## The primary path
 
-Before pasting, check four things:
-
-1. Turn off training on chats. In Claude the label is Help Improve our AI models. In ChatGPT it is Improve the model for everyone, under Data controls. Checked 26.11.2026. If the screen differs, the screen wins.
-2. Keep health details out of memory.
-3. Web access on, so the assistant can read the repository. If it is off, use the fallback.
-4. File creation on, so it can download and set up. If it is off, use the fallback.
-
-Then paste the Hebrew block from `prompts/setup-from-repo.md` into a new chat. The English block is the second button on the site. The assistant reads the README, explains what Advolog is and what it will do, and in the same message says what is on the screen and asks for one yes. That yes downloads the public package only. It is not consent for anything else.
+There is no need to check settings before you paste. Copy the English block from `web/setup-from-repo.md` into a new chat. The Hebrew block is the first button on the site. The assistant explains what Advolog is, asks for one yes, <!-- switch:flow-setup-claude-en -->then asks how much you want to share and where to start<!-- /switch:flow-setup-claude-en -->. Training and memory are checked together, inside the chat. If your screen looks different, your screen decides. That yes reads the public package only. It is not consent for anything else.
 
 On the new-project form, checked 3.12.2026: Project coordinator is off by default. Leave it off. On opens a Claude Code style project. Off gives a normal project. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. If your screen looks different, your screen wins. The label seen was `Project coordinator`.
 
@@ -118,7 +104,7 @@ The record file is named exactly `my-record.md`. If an upload arrives with a pre
 
 Without that step the instructions do not stay. If the screen differs, the screen wins.
 
-## Fallback, when there is no web access or no file creation
+## Fallback, when there is no web access
 
 Say so plainly, and do that same last step without fetching the repository. Paste `web/instructions.md` and upload one file, `web/advolog-modules.md`. On ChatGPT Free that is also the upload cap. If that file is not read, use `advolog-chatgpt-bundle.md`.
 

@@ -11,12 +11,20 @@ Heela's 7,000-character cap. A statistic on docs/why.html must have a
 row in marketing/sources.md. A graphic that uses D33 or D34 must say
 on its face that the wait is for the doctor the patient chose.
 why.html is optional until the graphics exist.
+
+The setup prompt is checked in every switch state from tools/setup_flow.py:
+each block, and the test draft, stays under 10,000 characters and keeps its
+required lines. The Start-button launcher must fit a ?q= link. Switch regions
+must match what the build writes. Recordings need both files and a date.
+Agent setup text must keep the new-folder extraction rule.
 """
 
 from __future__ import annotations
 
+import itertools
 import re
 import sys
+import urllib.parse
 import zipfile
 from pathlib import Path
 
@@ -24,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import build  # noqa: E402
+import setup_flow  # noqa: E402
 
 EM = "\u2014"
 MODEL_RE = re.compile(
@@ -358,6 +367,8 @@ def check_generated(errors: list[str]) -> None:
                     continue
                 if zf.read(arc) != data:
                     errors.append(f"{path.name} drifted: {arc}")
+            if path.name == "advolog.zip" and "package/prompts/setup-launcher.md" in names:
+                errors.append("advolog.zip must not include the short launcher")
 
 
 def check_paste_limits(errors: list[str]) -> None:
@@ -379,97 +390,7 @@ def check_paste_limits(errors: list[str]) -> None:
         errors.append(
             f"starter file is {len(starter)} characters; a ChatGPT paste over 10000 becomes an attachment"
         )
-    setup_path = ROOT / "package" / "prompts" / "setup-from-repo.md"
-    setup = setup_path.read_text(encoding="utf-8")
-    setup_blocks = [p for i, p in enumerate(setup.split("```")) if i % 2 == 1]
-    if len(setup_blocks) < 2:
-        errors.append("setup-from-repo.md needs a Hebrew block and an English block")
-    for i, block in enumerate(setup_blocks):
-        n = len(block.strip("\n"))
-        if n > 10000:
-            errors.append(f"setup prompt block {i} is {n} characters; cap is 10000")
-    joined = "\n".join(setup_blocks)
-    for needle in (
-        "https://github.com/heelago/Advolog",
-        "README.md",
-        "core.md",
-        "yes",
-        "כן",
-    ):
-        if needle not in joined and needle not in setup:
-            errors.append(f"setup prompt is missing {needle}")
-    if "Do not send" not in setup or "אל תשלחי" not in setup:
-        errors.append("setup prompt must say nothing is sent")
-    if "{{ADVOLOG_RELEASE_REF}}" not in setup:
-        errors.append("setup prompt must keep the {{ADVOLOG_RELEASE_REF}} placeholder")
-    for needle in (
-        "web/instructions.md",
-        "my-record.md",
-        "החבילה הציבורית",
-        "public package",
-        "הנחיות הפרויקט",
-        "Project instructions",
-        "Use account memory",
-        "26.11.2026",
-        "ההקמה הכי מתאימה",
-        "best available setup",
-        "יש רק כן אחד",
-        "There is only one yes",
-        "חוט צד",
-        "side thread",
-    ):
-        if needle not in setup:
-            errors.append(f"setup prompt is missing {needle}")
-    resolved = ROOT / "package" / "web" / "setup-from-repo.md"
-    if not resolved.exists():
-        errors.append("package/web/setup-from-repo.md was not generated")
-    else:
-        body = resolved.read_text(encoding="utf-8")
-        if "{{ADVOLOG_RELEASE_REF}}" in body:
-            errors.append("generated setup prompt still has the placeholder")
-        ref = build.RELEASE_REF
-        for needle in (
-            f"blob/{ref}/README.md",
-            f"blob/{ref}/package/core.md",
-            f"raw.githubusercontent.com/heelago/Advolog/{ref}/README.md",
-            f"raw.githubusercontent.com/heelago/Advolog/{ref}/package/core.md",
-        ):
-            if needle not in body:
-                errors.append(f"generated setup prompt is missing {needle}")
-        if "Create that git tag at release" in body:
-            errors.append("generated setup prompt still says to create the tag at release")
-    index = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-    if "{{ADVOLOG_RELEASE_REF}}" in index:
-        errors.append("docs/index.html still has the release placeholder")
-    if f"blob/{build.RELEASE_REF}/package/core.md" not in index:
-        errors.append("docs/index.html does not pin the release tag")
-    draft = ROOT / "tests" / "setup-prompt-draft.md"
-    if not draft.exists():
-        errors.append("tests/setup-prompt-draft.md is missing")
-    else:
-        draft_text = draft.read_text(encoding="utf-8")
-        ref = build.RELEASE_REF
-        for needle in (
-            "בדיקה בלבד",
-            "test only",
-            f"tree/{ref}/package",
-            f"blob/{ref}/README.md",
-            f"blob/{ref}/package/core.md",
-            f"raw.githubusercontent.com/heelago/Advolog/{ref}/README.md",
-            f"raw.githubusercontent.com/heelago/Advolog/{ref}/package/core.md",
-            f"גרסה {ref}",
-            f"version {ref}",
-        ):
-            if needle not in draft_text:
-                errors.append(f"draft test prompt is missing {needle}")
-        if (
-            "COMMIT_SHA" in draft_text
-            or "/blob/main/" in draft_text
-            or "Pinned commit:" in draft_text
-            or "Create that tag only at release" in draft_text
-            or "את התג יוצרים רק בשחרור" in draft_text
-        ):
-            errors.append("draft test prompt must point at the release tag")
+    check_setup_prompt(errors)
     walk = ROOT / "tests" / "two-chat-caregiver.md"
     if not walk.exists():
         errors.append("tests/two-chat-caregiver.md is missing")
@@ -492,6 +413,255 @@ def check_paste_limits(errors: list[str]) -> None:
                 errors.append(
                     f"{path.relative_to(ROOT)} pastes the starter and the constitution together"
                 )
+
+
+SETUP_NEEDLES = (
+    "https://github.com/heelago/Advolog",
+    "core.md",
+    "yes",
+    "כן",
+    "web/instructions.md",
+    "my-record.md",
+    "החבילה הציבורית",
+    "public package",
+    "הנחיות הפרויקט",
+    "Project instructions",
+    "Use account memory",
+    "26.11.2026",
+    "ההקמה הכי מתאימה",
+    "best available setup",
+    "יש רק כן אחד",
+    "There is only one yes",
+    "חוט צד",
+    "side thread",
+    "# Advolog constitution",
+    "advolog-modules.md",
+    "המסך קובע",
+    "your screen decides",
+    "לא יותר ולא פחות",
+    "no more and no less",
+    "נשארים בו",
+    "stay there",
+    "בשיחה הזאת",
+    "in this chat",
+    "לא קורא zip",
+    "cannot read a zip",
+    "סעיף 11",
+    "section 11",
+)
+
+# Where an agent downloads and extracts the package (Grok Bot import test, 4.12.2026).
+FOLDER_RULE_HE = ("לתיקייה חדשה, רק בשביל זה", "בוחרים שם ייחודי חדש", "לתיקייה הנוכחית", "הנתיב המוחלט")
+FOLDER_RULE_EN = (
+    "into a new folder used only for this",
+    "new unique name",
+    "the current folder",
+    "exact absolute path",
+)
+FOLDER_RULE_FILES = {
+    "package/setup/agents.md": "both",
+    "package/setup/setup-grok.md": "both",
+    "grok-template/getting-started/SKILL.md": "both",
+    "docs/agents.html": "both",
+    "package/CLAUDE.md": "en",
+    "package/AGENTS.md": "en",
+}
+
+# Tags whose package/web/setup-from-repo.md predates the launcher's "from step 2".
+PRE_LAUNCHER_REFS = {"v1.0.1", "v1.0.2", "v1.1.0", "v1.2.0", "v1.3.0"}
+LAUNCH_URL_CAP = 4500
+
+
+def encode_uri_component(text: str) -> str:
+    return urllib.parse.quote(text, safe="-_.!~*'()")
+
+
+def _all_switch_states() -> list[dict[str, bool]]:
+    names = sorted(setup_flow.switches())
+    return [dict(zip(names, values)) for values in itertools.product([True, False], repeat=len(names))]
+
+
+def check_setup_prompt(errors: list[str]) -> None:
+    setup = (ROOT / "package" / "prompts" / "setup-from-repo.md").read_text(encoding="utf-8")
+    if len([p for i, p in enumerate(setup.split("```")) if i % 2 == 1]) < 2:
+        errors.append("setup-from-repo.md needs a Hebrew block and an English block")
+        return
+    if "{{ADVOLOG_RELEASE_REF}}" not in setup:
+        errors.append("setup prompt must keep the {{ADVOLOG_RELEASE_REF}} placeholder")
+    if "A side thread may start on its own" in setup:
+        errors.append("setup prompt header still says a side thread may start on its own")
+    sha = build.DRAFT_PIN
+    for flags in _all_switch_states():
+        label = ", ".join(f"{k} {'on' if v else 'off'}" for k, v in sorted(flags.items()))
+        try:
+            he, en = build.setup_prompt_blocks(ref=build.RELEASE_REF, flags=flags)
+            dhe, den = build.setup_prompt_blocks(ref=sha, version=sha[:7], flags=flags)
+        except SystemExit as exc:
+            errors.append(f"setup prompt ({label}): {exc}")
+            continue
+        for lang, block, draft_block in (("Hebrew", he, "בדיקה בלבד. " + dhe), ("English", en, "Test only. " + den)):
+            if len(block) > 10000:
+                errors.append(f"setup prompt, {lang} ({label}), is {len(block)} characters; cap is 10000")
+            if len(draft_block) > 10000:
+                errors.append(f"draft test prompt, {lang} ({label}), is {len(draft_block)} characters; cap is 10000")
+        joined = he + "\n" + en
+        if "Do not send" not in en or "אל תשלחי" not in he:
+            errors.append(f"setup prompt ({label}) must say nothing is sent")
+        for needle in SETUP_NEEDLES + FOLDER_RULE_HE + FOLDER_RULE_EN:
+            if needle not in joined:
+                errors.append(f"setup prompt ({label}) is missing {needle}")
+        menu = ("כמעט כלום", "Almost nothing")
+        lane = ("צעד 5א", "Step 5a")
+        for on, needles, name in ((flags["privacy-menu"], menu, "privacy menu"), (flags["express-lane"], lane, "express lane")):
+            for needle in needles:
+                if on and needle not in joined:
+                    errors.append(f"setup prompt ({label}) is missing {needle}")
+                if not on and needle in joined:
+                    errors.append(f"setup prompt ({label}) still has the {name}: {needle}")
+
+    ref = build.RELEASE_REF
+    addresses = (
+        f"raw.githubusercontent.com/heelago/Advolog/{ref}/package/web/instructions.md",
+        f"raw.githubusercontent.com/heelago/Advolog/{ref}/package/web/advolog-modules.md",
+        f"tree/{ref}/package",
+    )
+    resolved = ROOT / "package" / "web" / "setup-from-repo.md"
+    if not resolved.exists():
+        errors.append("package/web/setup-from-repo.md was not generated")
+    else:
+        body = resolved.read_text(encoding="utf-8")
+        if "{{" in body:
+            errors.append("generated setup prompt still has a placeholder or a switch marker")
+        for needle in addresses:
+            if needle not in body:
+                errors.append(f"generated setup prompt is missing {needle}")
+        if "Create that git tag at release" in body:
+            errors.append("generated setup prompt still says to create the tag at release")
+    index = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    if "{{ADVOLOG_RELEASE_REF}}" in index:
+        errors.append("docs/index.html still has the release placeholder")
+    for needle in addresses:
+        if needle not in index:
+            errors.append(f"docs/index.html does not pin the release ref: {needle}")
+
+    draft = ROOT / "tests" / "setup-prompt-draft.md"
+    if not draft.exists():
+        errors.append("tests/setup-prompt-draft.md is missing")
+    else:
+        draft_text = draft.read_text(encoding="utf-8")
+        pinned = re.search(r"Pinned commit: ([0-9a-f]{40})\n", draft_text)
+        if not pinned or pinned.group(1) != sha:
+            errors.append("draft test prompt needs 'Pinned commit:' with DRAFT_PIN from tools/build.py")
+        for needle in (
+            "בדיקה בלבד.",
+            "Test only.",
+            f"raw.githubusercontent.com/heelago/Advolog/{sha}/package/web/instructions.md",
+            f"raw.githubusercontent.com/heelago/Advolog/{sha}/package/web/advolog-modules.md",
+            f"tree/{sha}/package",
+            f"גרסה {sha[:7]}",
+            f"version {sha[:7]}",
+        ):
+            if needle not in draft_text:
+                errors.append(f"draft test prompt is missing {needle}")
+        if "{{" in draft_text or "COMMIT_SHA" in draft_text or "/blob/main/" in draft_text:
+            errors.append("draft test prompt must point at one pinned commit")
+
+
+def check_launcher(errors: list[str]) -> None:
+    path = ROOT / "package" / "prompts" / "setup-launcher.md"
+    if not path.exists():
+        errors.append("package/prompts/setup-launcher.md is missing")
+        return
+    text = path.read_text(encoding="utf-8")
+    blocks = [p for i, p in enumerate(text.split("```")) if i % 2 == 1]
+    if len(blocks) != 2:
+        errors.append("setup-launcher.md needs exactly a Hebrew block and an English block")
+        return
+    if "{{ADVOLOG_RELEASE_REF}}" not in text:
+        errors.append("setup-launcher.md must keep the {{ADVOLOG_RELEASE_REF}} placeholder")
+    he, en = build.launcher_blocks()
+    for needle, block in (
+        ("אל תשלחי", he),
+        ("כן אחד", he),
+        ("setup-from-repo.md", he),
+        ("Do not send", en),
+        ("one yes", en),
+        ("setup-from-repo.md", en),
+    ):
+        if needle not in block:
+            errors.append(f"launcher block is missing {needle}")
+    for lang, block in (("Hebrew", he), ("English", en)):
+        n = len(encode_uri_component(block))
+        if n > LAUNCH_URL_CAP:
+            errors.append(f"launcher, {lang}, is {n} characters URL-encoded; cap is {LAUNCH_URL_CAP}")
+    buttons = setup_flow.START_BUTTONS
+    for name in buttons:
+        if name not in setup_flow.SURFACES:
+            errors.append(f"START_BUTTONS names an unknown surface: {name}")
+    if buttons and build.RELEASE_REF in PRE_LAUNCHER_REFS:
+        errors.append(
+            f"START_BUTTONS is on, but RELEASE_REF {build.RELEASE_REF} predates the new setup prompt the launcher opens"
+        )
+    index = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    for name in setup_flow.SURFACES:
+        shown = f'data-launch="{name}"' in index
+        if shown != (name in buttons):
+            errors.append(f"docs/index.html start button {name} does not match START_BUTTONS (run tools/build.py)")
+
+
+def check_switch_regions(errors: list[str]) -> None:
+    known = set(setup_flow.blocks(ROOT))
+    used: set[str] = set()
+    for path in build.marked_files():
+        text = path.read_text(encoding="utf-8")
+        rel = path.relative_to(ROOT)
+        opens = re.findall(r"<!-- switch:([a-z0-9-]+) -->", text)
+        closes = re.findall(r"<!-- /switch:([a-z0-9-]+) -->", text)
+        if sorted(opens) != sorted(closes):
+            errors.append(f"unbalanced switch region in {rel}")
+        for name in opens:
+            if name not in known:
+                errors.append(f"unknown switch region in {rel}: {name}")
+            used.add(name)
+        if build.refresh_text(text) != text:
+            errors.append(f"marked regions drifted in {rel} (run tools/build.py)")
+    for name in sorted(known - used):
+        errors.append(f"switch region {name} is not placed in any file")
+    claude = (ROOT / "package" / "CLAUDE.md").read_text(encoding="utf-8").split("-->", 1)[1]
+    agents = (ROOT / "package" / "AGENTS.md").read_text(encoding="utf-8").split("-->", 1)[1]
+    if claude != agents:
+        errors.append("package/CLAUDE.md and package/AGENTS.md differ below their first comment")
+
+
+def check_recordings(errors: list[str]) -> None:
+    for product, files in setup_flow.RECORDING_FILES.items():
+        present = [(ROOT / rel).is_file() for rel in files]
+        date = setup_flow.RECORDED_ON.get(product, "")
+        if any(present) and not all(present):
+            errors.append(f"recording {product}: both {files[0]} and {files[1]} are needed")
+        if all(present) and setup_flow.RECORDINGS and not date:
+            errors.append(f"recording {product}: files exist but RECORDED_ON has no date")
+        if date and not all(present):
+            errors.append(f"recording {product}: RECORDED_ON has a date but the files are missing")
+        if date and not re.fullmatch(r"\d{1,2}\.\d{1,2}\.\d{4}", date):
+            errors.append(f"recording {product}: RECORDED_ON should look like 6.12.2026")
+
+
+def check_folder_rule(errors: list[str]) -> None:
+    for rel, langs in FOLDER_RULE_FILES.items():
+        path = ROOT / rel
+        if not path.exists():
+            errors.append(f"folder rule file missing: {rel}")
+            continue
+        text = path.read_text(encoding="utf-8")
+        needles = FOLDER_RULE_EN + (FOLDER_RULE_HE if langs == "both" else ())
+        for needle in needles:
+            if needle not in text:
+                errors.append(f"{rel} is missing the extract-folder rule: {needle}")
+    import_test = (ROOT / "tests/grok-template-import.md").read_text(encoding="utf-8")
+    for needle in ("בדיקת התיקייה, לפני הכן ואחריו", "Folder check, before and after the yes", "/workspace/advolog/"):
+        if needle not in import_test:
+            errors.append(f"tests/grok-template-import.md is missing the folder check: {needle}")
 
 
 def check_single_file_headers(errors: list[str]) -> None:
@@ -522,6 +692,10 @@ def main() -> int:
     check_generated(errors)
     check_single_file_headers(errors)
     check_paste_limits(errors)
+    check_launcher(errors)
+    check_switch_regions(errors)
+    check_recordings(errors)
+    check_folder_rule(errors)
     if errors:
         print(f"{len(errors)} check(s) failed:")
         for err in errors:

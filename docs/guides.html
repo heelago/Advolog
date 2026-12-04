@@ -84,8 +84,8 @@
   <!-- ════════════════ CLAUDE ════════════════ -->
   <section class="guide" id="claude">
     <h2><span class="he">התקנה ב־Claude</span><span class="en">Setup in Claude</span></h2>
-    <p><span class="he">Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: שום דבר לא עובר דרכה, ובכל דרך שפותחים אותה, העוזרת מכוונת אל ההקמה הכי מתאימה שיש. לא מורידים zip ביד. קודם בודקים אימון, זיכרון, גישה לאינטרנט ויצירת קבצים. אחר כך מדביקים את הנחיית ההקמה מדף הבית. העוזרת קוראת את המאגר, מסבירה, אומרת מה על המסך, ושואלת כן אחד. רק כן הזה ממשיך. אם אין אינטרנט או אין יצירת קבצים, אומרים את זה ועוברים לגיבוי.</span>
-    <span class="en">Claude is the primary surface. Advolog is a package, not a site: nothing passes through it, and whichever way you open it, your assistant guides you to the best available setup. You do not download a zip by hand. First check training, memory, web access, and file creation. Then paste the setup instruction from the home page. The assistant reads the repository, explains, says what is on the screen, and asks for one yes. Only that yes continues. If there is no web access or no file creation, say so and use the fallback.</span></p>
+    <p><span class="he">Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: שום דבר לא עובר דרכה, ובכל דרך שפותחים אותה, העוזרת מכוונת אל ההקמה הכי מתאימה שיש. לא מורידים zip ביד. מדביקים את הנחיית ההקמה מדף הבית. <!-- switch:express-guides-he -->העוזרת מסבירה, שואלת כן אחד, ואחריו עוברים יחד על הפרטיות ועל המסלול, בתוך השיחה.<!-- /switch:express-guides-he --> רק כן הזה ממשיך. אם אין לה גישה לאינטרנט, אומרים את זה ועוברים לגיבוי.</span>
+    <span class="en">Claude is the primary surface. Advolog is a package, not a site: nothing passes through it, and whichever way you open it, your assistant guides you to the best available setup. You do not download a zip by hand. Paste the setup instruction from the home page. <!-- switch:express-guides-en -->The assistant explains and asks for one yes. Privacy and the path are then checked together, inside the chat.<!-- /switch:express-guides-en --> Only that yes continues. If it cannot open the web, say so and use the fallback.</span></p>
     <h3><span class="he">הדרך הראשית, אם יש פרויקט Claude</span><span class="en">The primary path, if you have a Claude Project</span></h3>
     <p><span class="he">בודקים אם בתפריט יש פרויקט Claude. אם יש, זו הדרך. ביצירה, נבדק 3.12.2026, <bdi dir="ltr"><code>Project coordinator</code></bdi> כבוי כברירת מחדל. משאירים כבוי. על המסך יכולים להופיע כרטיס <bdi dir="ltr">Let Claude coordinate this project</bdi>. לא לוחצים על הכרטיס. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. חוט צד נפתח לבד רק אם המתג נשאר דלוק. יש רק כן אחד, והוא מוריד את החבילה הציבורית. אם הפרויקט לא על המסך, לא מניחים שהוא קיים.</span>
     <span class="en">Check whether the menu has a Claude Project. If it does, that is the path. When you create it, checked 3.12.2026, Project coordinator is off by default. Leave it off. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. On opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if that switch stays on. There is only one yes, and it downloads the public package. If the Project is not on the screen, do not assume it exists.</span></p>
@@ -114,9 +114,9 @@
     <p class="notice"><span class="he"><b>מעדיפים ידנית?</b> מורידים, מחלצים (לחיצה ימנית ← «חלץ הכול» בווינדוס, לחיצה כפולה במק), ופותחים ב־Claude את התיקייה שחולצה. העוזרת קוראת את המפה משם בעצמה.</span>
     <span class="en"><b>Prefer to do it by hand?</b> Download, extract (right-click ← "Extract All" on Windows, double-click on Mac), and open the extracted folder in Claude. The assistant reads the map itself from there.</span></p>
 
-    <h3><span class="he">אם עדיין יש שדה הנחיות, או שאין יצירת קבצים</span><span class="en">If an Instructions field is still there, or there is no file creation</span></h3>
-    <p><span class="he">בודקים אם המסך עדיין מראה פרויקט עם שדה הנחיות. אם כן, זו הדרך בחשבון הזה. אם אין אינטרנט או אין יצירת קבצים, עושים את אותם צעדים בלי ההורדה מהמאגר.</span>
-    <span class="en">Check whether the screen still shows a project with an Instructions field. If it does, that is the path on this account. With no web access or no file creation, do these same steps without fetching the repository.</span></p>
+    <h3><span class="he">אם עדיין יש שדה הנחיות, או שאין גישה לאינטרנט</span><span class="en">If an Instructions field is still there, or there is no web access</span></h3>
+    <p><span class="he">בודקים אם המסך עדיין מראה פרויקט עם שדה הנחיות. אם כן, זו הדרך בחשבון הזה. אם אין לה גישה לאינטרנט, עושים את אותם צעדים ביד.</span>
+    <span class="en">Check whether the screen still shows a project with an Instructions field. If it does, that is the path on this account. If it cannot open the web, do these same steps by hand.</span></p>
     <ol>
       <li><span class="he">נכנסים ל־claude.ai ומתחברים לחשבון (חינמי מספיק להתחלה).</span><span class="en">Go to claude.ai and sign in (the free tier is fine to start).</span></li>
       <li><span class="he">בתפריט הצד: <b>Projects</b> ← <b>New project</b>. שם חופשי, למשל «התיק הרפואי שלי».</span><span class="en">In the side menu: <b>Projects</b> ← <b>New project</b>. Any name, "My medical file," for example.</span></li>
@@ -183,8 +183,8 @@ The recommended default, where the plan offers it: Opus 5.5 at medium effort. Do
   <!-- ════════════════ CHATGPT ════════════════ -->
   <section class="guide" id="chatgpt">
     <h2><span class="he">התקנה ב־ChatGPT</span><span class="en">Setup in ChatGPT</span></h2>
-    <p><span class="he">Claude הוא המשטח הראשי. כאן המסלול כשהשיחה היא ChatGPT. אם יש גישה לאינטרנט ויצירת קבצים, מדביקים את אותה הנחיית הקמה מדף הבית. ההורדה רק אחרי כן. ה־zip ביד הוא גיבוי, לא הדרך הראשית.</span>
-    <span class="en">Claude is the primary surface. This is the path when the chat is ChatGPT. If it can open the web and create files, paste the same setup instruction from the home page. The download waits for a yes. A zip by hand is the fallback, not the primary path.</span></p>
+    <p><span class="he">Claude הוא המשטח הראשי. כאן המסלול כשהשיחה היא ChatGPT. מדביקים את אותה הנחיית הקמה מדף הבית. אם אין לה גישה לאינטרנט, היא אומרת את זה ועוברת לגיבוי. ההורדה רק אחרי כן. ה־zip ביד הוא גיבוי, לא הדרך הראשית.</span>
+    <span class="en">Claude is the primary surface. This is the path when the chat is ChatGPT. Paste the same setup instruction from the home page. If it cannot open the web, it says so and moves to the fallback. The download waits for a yes. A zip by hand is the fallback, not the primary path.</span></p>
 
     <h3><span class="he">גיבוי, תיקייה או Codex</span><span class="en">Fallback, a folder or Codex</span></h3>
     <p><span class="he">רק אם אי אפשר לקרוא את המאגר. Codex הוא מסלול נתמך, והוא קורא את <code dir="ltr">AGENTS.md</code>.</span>
