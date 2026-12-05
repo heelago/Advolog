@@ -277,3 +277,15 @@ footer .links{display:flex; gap:4px 18px; flex-wrap:wrap; margin-top:10px;}
 .shot.screen img{width:100%; border:0; margin:0;}
 .shot.screen figcaption{border-top:1px solid var(--hair); padding:11px 14px; margin:0;}
 .shot.screen.detail{max-width:62%; margin-inline-start:0;}
+
+/* ── Soft 3D pictures: film stills on their own cream ground, framed by a hairline.
+   Text-free, so one image serves both languages; alt text switches in site.js. ── */
+.s3d{margin:0; padding:0; background:#F3EEE7; border:1px solid var(--hair); overflow:hidden;}
+.s3d img{display:block; width:100%; height:auto;}
+.s3d.band{margin:0 0 44px; max-width:880px;}
+.s3d.narrow{max-width:640px;}
+.s3d.after{margin:30px 0 4px;}
+/* hero: the picture floats beside the lines under the headline, so the headline keeps its full width */
+.hero .content{display:flow-root;}
+.hero .s3d{float:inline-end; width:290px; margin-top:30px; margin-inline-start:48px; border-color:var(--hair-dark);}
+@media(max-width:900px){ .hero .s3d{float:none; width:200px; margin:28px 0 0;} }

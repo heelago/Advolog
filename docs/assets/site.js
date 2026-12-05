@@ -40,6 +40,11 @@
     document.querySelectorAll("[data-aria-he]").forEach(function(el){
       el.setAttribute("aria-label", l === "he" ? el.getAttribute("data-aria-he") : el.getAttribute("data-aria-en"));
     });
+    // picture alt text follows the language (Hebrew in alt, English in data-alt-en)
+    document.querySelectorAll("img[data-alt-en]").forEach(function(el){
+      if (!el.hasAttribute("data-alt-he")) el.setAttribute("data-alt-he", el.getAttribute("alt"));
+      el.setAttribute("alt", l === "he" ? el.getAttribute("data-alt-he") : el.getAttribute("data-alt-en"));
+    });
     if (document.body) syncTitle(l);
   }
   function syncTitle(l){
