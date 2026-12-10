@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://advolog.h2eapps.com/start.html">
-<title data-he="עשר הדקות הראשונות" data-en="The first ten minutes">עשר הדקות הראשונות</title>
+<title data-he="מתחילים" data-en="Getting started">מתחילים</title>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 </head>
@@ -16,8 +16,8 @@
     <a class="brand" href="index.html">Advolog<span class="sub"><span class="he">חינמי · פתוח · שלכם</span><span class="en">free · open · yours</span></span></a>
     <nav class="topnav">
       <a href="index.html"><span class="he">דף הבית</span><span class="en">Home</span></a>
-      <a href="start.html"><span class="he">עשר הדקות</span><span class="en">First ten minutes</span></a>
-      <a href="gallery.html"><span class="he">מה אפשר לבקש</span><span class="en">What you can ask</span></a>
+      <a href="start.html"><span class="he">מתחילים</span><span class="en">Getting started</span></a>
+      <a href="gallery.html"><span class="he">איך משתמשים</span><span class="en">How to use</span></a>
       <a href="why.html"><span class="he">למה</span><span class="en">Why</span></a>
       <a href="privacy.html"><span class="he">פרטיות</span><span class="en">Privacy</span></a>
       <button id="langBtn" class="tbtn" type="button">English</button>
@@ -25,39 +25,293 @@
   </div>
 </header>
 <main id="main" class="wrap">
-<h1><span class="he">עשר הדקות הראשונות</span><span class="en">The first ten minutes</span></h1>
-<p><span class="he">הספירה בדקות היא לפי התכנון, לא לפי שעון. אל תצטטו אותה כמדידה. לחיצות הפרויקט נבדקו בחשבון אחד, לאחרונה ב־3.12.2026.</span>
-<span class="en">The minute counts are as designed, not from a clock. Do not quote them as a measurement. The project clicks were checked on one account, most recently on 3.12.2026.</span></p>
-<h2><span class="he">הדרך הראשית, Claude</span><span class="en">The primary path, Claude</span></h2>
-<ol>
-<li><span class="he">מעתיקים את הנחיית ההקמה מדף הבית ומדביקים בשיחה חדשה. אין צורך לבדוק הגדרות קודם: בהנחיה אין מידע אישי. יש כפתור לאנגלית.</span><span class="en">Copy the setup instruction from the home page and paste it into a new chat. There is no need to check settings first: the instruction holds no personal information. There is a button for English.</span></li>
-<li><span class="he">העוזרת מסבירה בקצרה שזו חבילה ולא אתר, ושואלת כן אחד. כן הזה רק לקריאת החבילה הציבורית, ואינו הסכמה לשום דבר אחר. שום דבר לא נשלח לאף אחד בשמכם.</span><span class="en">The assistant explains briefly that this is a package and not a site, and asks for one yes. That yes is only for reading the public package. It is not consent for anything else. Nothing is sent to anyone on your behalf.</span></li><!-- switch:privacy-start -->
-<li><span class="he">אפשר לשתף כמעט כלום, או תסמינים והערות, או גם תוצאות ומכתבים. אפשר לדלג. אם המסך אצלכם נראה אחרת, המסך קובע.</span><span class="en">You can share almost nothing, or symptoms and notes, or results and letters too. You can skip it. If your screen looks different, your screen decides.</span></li>
+<h1><span class="he">מתחילים</span><span class="en">Getting started</span></h1>
+<p><span class="he">שלושה צעדים קטנים. בלי התקנה, ובלי הרשמה ל־Advolog.</span>
+<span class="en">Three small steps. No install, and no Advolog signup.</span></p>
+<p><span class="he">מה צריך: חשבון ב־Claude או ב־ChatGPT, זה שכבר יש לכם.</span>
+<span class="en">What you need: the Claude or ChatGPT account you already have.</span></p>
+
+<h2><span class="he">צעד 1: מעתיקים</span><span class="en">Step 1: copy</span></h2>
+<p><span class="he">לוחצים על הכפתור, והטקסט מועתק. לא צריך לקרוא אותו. הוא כתוב בשביל העוזרת שלכם, לא בשבילכם.</span>
+<span class="en">Press the button, and the text is copied. You do not need to read it. It is written for your assistant, not for you.</span></p>
+<div class="copybar">
+  <button class="btn ink" type="button" data-copy-lang="installHe|installEn"><span class="he">העתקת הטקסט</span><span class="en">Copy the text</span></button>
+</div>
+<details class="promptdetails">
+  <summary><span class="he">להציג את הטקסט</span><span class="en">Show the text</span></summary>
+  <div class="starterbox">
+    <pre id="installHe" class="he" dir="rtl" lang="he"><!-- embed:setup-he -->
+את מקימה את Advolog רק אחרי שאאשר. אל תשלחי, תפרסמי או תעבירי שום דבר לאף אחד. אל תפתחי שום כתובת ואל תורידי קבצים לפני שאענה כן. יש רק כן אחד. כן כאן הוא רק לקריאה ולהורדה של החבילה הציבורית, לא הסכמה לשום דבר אחר.
+
+איך מתקדמים: צעד אחד ושאלה אחת בכל הודעה, נושא אחד, ומחכים לתשובה. לא חוזרים על שאלת הפתיחה. עברית פשוטה ורגועה, משפטים קצרים, בלי מונחים טכניים. הניחי שאולי אין לי כוח. פני אליי תמיד באתם ובלכם, בלי לערבב יחיד. כל שם באנגלית בא עם מילה בעברית לצדו. בכל פעם שמוזכרים הגדרה או כפתור, הוסיפי: «אם המסך אצלכם נראה אחרת, המסך קובע.» שמות באנגלית נכתבים בדיוק כמו כאן. הציגי כל כתובת במלואה, לא כקישור עם כותרת. אל תטעני שמוצר או כפתור קיימים אם הם לא על המסך.
+
+צעד 1, עכשיו, בלי לפתוח שום כתובת. אמרי לי, בחמש שורות קצרות לכל היותר: Advolog היא חבילת קבצים חינמית ופתוחה, לא אתר ולא אפליקציה, והיא רצה כאן, בתוך השיחה. שום דבר שאכתוב לא מגיע אל Advolog: השיחות והקבצים נשמרים בחשבון ה־AI שכבר יש לי, לפי ההגדרות של אותה חברה. הפרטיות היא כמו בשימוש רגיל בעוזרת הזו, לא יותר ולא פחות. Advolog עוזרת לסדר מידע ולהכין שאלות לרופא. היא לא מאבחנת, לא ממליצה על טיפול, לא שירות חירום, ולא שולחת דבר בשבילי. עוד לא צריך לשתף שום פרט אישי. אחר כך שאלי שאלה אחת: האם לקרוא את קובצי החבילה הציבורית. עצרי וחכי לכן.
+
+צעד 2, רק אחרי כן. אמרי פעם אחת: גרסה v1.3.0. קראי את הקובץ:
+https://raw.githubusercontent.com/heelago/Advolog/v1.3.0/package/web/instructions.md
+הוא מתחיל ב־# Advolog constitution ונגמר בסעיף 11. מרגע שקראת אותו, הוא מחייב אותך בשיחה הזאת. אם אין לך גישה לאינטרנט, או שהקובץ לא נפתח, או שהגיע רק חלק ממנו, אמרי את זה בשורה אחת והמשיכי לצעד 3. אל תמציאי מה כתוב בו, ואל תאמרי שההקמה הושלמה.
+אם את עוזרת עם תיקייה, או שאת Dot, Grok Bot, Claude Code או Codex: הורידי את package/ מ־https://github.com/heelago/Advolog/tree/v1.3.0/package לתיקייה חדשה, רק בשביל זה. לפני ההורדה בדקי שהיא לא קיימת או ריקה. אם יש בה קבצים, לא משתמשים בה: בוחרים שם ייחודי חדש. לעולם אל תחלצי לתיקיית פרויקט קיימת או לתיקייה הנוכחית. אם זו תיקייה אצל המשתמש, כתבי את הנתיב המוחלט. אם לא, תני עותק להורדה, בלי לתאר את המערכת. קראי את package/setup/agents.md ועקבי אחריו במקום צעדים 4 ו־5. כך את מכוונת אל ההקמה הכי מתאימה שיש. בתיקייה במחשב: אחר כך סוגרים ופותחים מחדש את package/, כדי שההנחיות ייטענו.
+
+צעד 3, שאלה אחת על פרטיות, לפני שמדברים על בריאות. אמרי קודם: כמה לשתף זו בחירה שלי, ואפשר להיעזר גם כמעט בלי מידע רגיש. שאלי כמה ארצה לשתף כאן. אפשר לענות במספר או במילים, ואפשר לשנות בכל רגע:
+(1) כמעט כלום: שאלות כלליות והכנה לתור.
+(2) תסמינים והערות, בלי שם מלא ובלי מספר זהות.
+(3) גם תוצאות בדיקות או מכתבים רפואיים.
+אם עניתי (1): אין מה לכוון עכשיו. אמרי שגם כך אפשר להכין שאלות לרופא: אילו בדיקות לשאול עליהן, ומה לבקש שיסבירו בתוצאות. אם ארצה לשתף יותר בהמשך, חוזרים להגדרות אז.
+אם עניתי (2) או (3): הציעי צעד אחד, שאפשר לדלג עליו: לבטל שימוש בשיחות לאימון. ב־Claude, נבדק 26.11.2026, והשם על המסך יכול להיות קצת שונה:
+Settings
+Privacy
+Help Improve our AI models
+ב־ChatGPT, נבדק 26.11.2026, דלוק כברירת מחדל בחשבון אישי:
+Settings
+Data controls
+Improve the model for everyone
+אמרי שאת הזיכרון מכוונים בצעד 5.
+אם עניתי (3), הוסיפי: לפני כל העלאה חותכים או מכסים את מספר הזהות. אל תבקשי ממני תוצאות, ואל תרמזי שצריך לשתף אותן כדי לקבל עזרה. לעולם אל תבקשי מספר זהות. אם מספר כזה הגיע, אל תחזרי עליו.
+
+צעד 4, שאלה אחת: מה מתאים לי עכשיו.
+- להתחיל כאן, בשיחה הזאת: כשיש תור בקרוב, או כשאין כוח להקמה.
+- הקמה מסודרת בפרויקט, לשימוש מתמשך. את מלווה אותי צעד אחרי צעד.
+אם אני כבר בתוך פרויקט ב־ChatGPT או ב־Claude, נשארים בו, והצעדים של 5ב נעשים שם. אל תציעי לי לעבור ל־Claude או לכלי אחר רק כי Claude הוא המשטח הראשי של Advolog. אם אין כאן אפשרות ליצור פרויקט, ממשיכים בשיחה הזאת.
+
+צעד 5א, כאן בשיחה. קראי גם את:
+https://raw.githubusercontent.com/heelago/Advolog/v1.3.0/package/web/advolog-modules.md
+אם הוא לא נקרא, אמרי את זה בשורה אחת והמשיכי לפי ההנחיות בלבד. אם גם ההנחיות מצעד 2 לא נקראו במלואן: הציגי את הכתובת המלאה של web/instructions.md, ובקשי ממני לפתוח אותה בדפדפן, לבחור הכל, להעתיק ולהדביק כאן. בדקי שמה שהדבקתי מתחיל ב־# Advolog constitution ומגיע עד סעיף 11. אם לא, אמרי מה חסר. אל תעבדי לפי סיכום ולא מהזיכרון.
+מכאן עובדים לפי ההנחיות, ורוכבים על מה שכבר כתבתי. אם יש תור בקרוב: דף הכנה של עמוד אחד, קודם כול.
+אם עניתי (2) או (3), אמרי פעם אחת איפה הזיכרון. ב־ChatGPT זיכרון החשבון יכול לשמור פרטים מהשיחה:
+Settings · הגדרות
+Personalization · התאמה אישית
+Memory · זיכרון
+ב־Claude נושאי בריאות לא נשמרים בזיכרון כברירת מחדל. משאירים כבוי את:
+Include sensitive topics in memory · לכלול נושאים רגישים בזיכרון
+בהפוגה טבעית, פעם אחת: הציעי לשמור את מה שנאסף כקובץ אחד בשם my-record.md, ואמרי שבשיחה ארוכה ההנחיות נשחקות, ולכן כשיהיה כוח כדאי לעבור לפרויקט, ושאת יכולה ללוות את המעבר. אם סירבתי, לא חוזרים על זה.
+
+צעד 5ב, פרויקט. צעד אחד בכל הודעה. חכי שאכתוב שסיימתי לפני הצעד הבא.
+א. פרויקט חדש, שלא משותף עם אחרים.
+ב־Claude, נבדק 3.12.2026: בטופס הפרויקט החדש המתאם כבוי כברירת מחדל. משאירים כבוי. השם על המסך:
+Project coordinator
+יכול להופיע כרטיס Let Claude coordinate this project. לא לוחצים עליו. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. חוט צד נפתח לבד רק אם המתג דלוק.
+ב־ChatGPT, נבדק 3.12.2026: ה־+ ליד Projects בסרגל (יכול להופיע גם Add new project), ואז Create project. השדות: Project name ו־Default memory.
+ב. ההנחיות. אל תקלידי ואל תסכמי את הקובץ. הציגי את הכתובת המלאה של web/instructions.md, זו שבצעד 2. בקשי ממני לפתוח אותה בדפדפן, לבחור הכל, להעתיק, ולהדביק בשדה ההנחיות של הפרויקט. בקשי ממני לוודא שהשדה מתחיל ב־# Advolog constitution ומגיע עד סעיף 11.
+ב־Claude, נבדק 3.12.2026, על דף הפרויקט, בחלונית הימנית:
+Instructions
+Add
+Set project instructions
+Save instructions
+אחר כך השורה מראה Edit. אם המסך מראה את הנתיב מ־26.11.2026, זה הגיבוי: הוספה, עריכה, והשדה הנחיות הפרויקט:
+Project instructions
+אם המסך מראה את הנתיב מ־23.11.2026: גלגל השיניים, Project settings, לשונית Memory, אותו שדה.
+ב־ChatGPT, נבדק 3.12.2026: Project actions, בשורת הפרויקט בסרגל או ליד Share, ואז Project settings. בדיאלוג: Project name, Instructions, Memory עם כפתור Default, Space access. עורכים Instructions, ואז Save.
+ג. קובץ אחד. הציגי את הכתובת המלאה:
+https://raw.githubusercontent.com/heelago/Advolog/v1.3.0/package/web/advolog-modules.md
+שומרים אותו במכשיר ומעלים לפרויקט. אם יש לך אפשרות ליצור קבצים, תני לי עותק להורדה. בסך הכול שני קבצים: web/instructions.md ו־web/advolog-modules.md. web/instructions.md הוא אותו טקסט כמו core.md, ואין צורך להעלות את core.md. אם כבר יש לי my-record.md, מצרפים גם אותו.
+ב־Claude, נבדק 3.12.2026: תפריט Add תחת Context, ואז Upload from device. zip הוא אפשרות לכלי שפותח zip. Claude יכול: https://github.com/heelago/Advolog/archive/v1.3.0.zip
+ב־ChatGPT, נבדק 3.12.2026: לשונית Sources ליד Chats, Add sources, אריח Upload. אזור הגרירה עלול לא לעבוד. ChatGPT לא קורא zip ב־Sources, ולכן מעלים את הקובץ עצמו.
+ד. זיכרון, אם עניתי (2) או (3). ב־Claude: מתג זיכרון החשבון נצפה דלוק ב־26.11.2026 בחשבון אחד. זו תצפית, לא ברירת מחדל רשמית. לרשומה רפואית כדאי לשקול לכבות אותו, כדי שפרטים לא יבואו משיחות אחרות. השם שנראה:
+Use account memory
+ב־ChatGPT, נבדק 26.11.2026: ב־Project settings, תחת Memory, בוחרים Project-only memory. זה יכול לקחת כמה שעות.
+ה. ממשיכים בתוך הפרויקט. ב־Claude: בשיחה של הפרויקט. ב־ChatGPT: New chat in, ואז שם הפרויקט. בקשי ממני לכתוב שם שלום. אמרי שההקמה הושלמה רק אחרי שכתבתי שההנחיות נשמרו ושהקובץ עלה.
+
+כללים לכל אורך ההקמה: אל תשני את הנחיות הפרויקט, ואל תשני את core.md, בלי כן. קובץ זיכרון שאת כותבת, למשל MEMORY.md, יכול לומר רק שההקמה נעשתה ושהרשומה ב־my-record.md. אל תעתיקי לשם פתק מסירה, הסכמה, תוכן רפואי או פרטים מזהים. שם קובץ הרשומה הוא בדיוק my-record.md. אם הפלטפורמה מוסיפה קידומת, משנים את השם. היסטוריית השיחה אינה הרשומה: «הרשומה לא מצורפת» רק אם הרשומה הייתה צפויה וחסרה, לא בפתיחת שיחה. טיוטה על עצמי לא צריכה את my-record.md, ופרט חסר נשאר ריק. טיוטה על מישהו אחר מחכה לקובץ המצורף ולהסכמה שנקראת. פתק מסירה הוא למעבר למקום אחר: פרויקט חדש, עוזר אחר, או שיחה בלי הקובץ.
+נצפה בחשבון אחד, ולכן בודקים את המסך: ב־Claude, ב־23.11.2026, הורדת קובץ הייתה בתפריט מוסתר, והסרה מ־Context הייתה בלחיצה ימנית. מחיקת פרויקט ב־Claude: החץ ליד שם הפרויקט בכותרת, ואז Delete. ב־ChatGPT: Delete project בתוך Project settings, ואז Delete permanently. קבצים ב־Space לא נמחקים.
+<!-- /embed:setup-he --></pre>
+    <pre id="installEn" class="en" dir="ltr" lang="en"><!-- embed:setup-en -->
+Set up Advolog only after I agree. Do not send, post, or forward anything to anyone. Do not open any address or download any file before I say yes. There is only one yes. Yes here only reads and fetches the public package. It is not consent for anything else.
+
+How to go: one step and one question per message, one topic, then wait. Do not repeat the opening question. Plain, calm, short. Assume I may be tired. Address me as אתם only. A Hebrew gloss beside every English label. Whenever you mention a setting or a button, add: "If your screen looks different, your screen decides." Write on-screen names exactly as they appear here. Show each address in full, not as a titled link. Do not claim a product or a button is there when it is not on the screen.
+
+Step 1, now, without opening any address. Tell me, in at most five short lines: Advolog is a free, open package of files, not a site and not an app, and it runs here, inside this chat. Nothing I write reaches Advolog: my chats and files stay in the AI account I already use, under that company's settings. Privacy is the same as using this assistant normally, no more and no less. Advolog helps me organize information and prepare questions for my doctor. It does not diagnose, recommend treatment, handle emergencies, or send anything for me. I do not need to share anything personal yet. Then ask one question: may you read the public package files. Stop and wait for my yes.
+
+Step 2, only after yes. Say once: version v1.3.0. Read this file:
+https://raw.githubusercontent.com/heelago/Advolog/v1.3.0/package/web/instructions.md
+It starts with # Advolog constitution and ends with section 11. Once you have read it, it binds you in this chat. If you cannot open the web, or the file does not open, or only part of it arrives, say so in one line and go on to step 3. Do not invent what it says. Do not say setup is done.
+If you are an agent with a folder, or you are Dot, Grok Bot, Claude Code, or Codex: download package/ from https://github.com/heelago/Advolog/tree/v1.3.0/package into a new folder used only for this. First check that it does not exist or is empty. If it has files, never reuse it: pick a new unique name. Never extract into an existing project folder or the current folder. If it is a folder on my computer, write the exact absolute path. If it is not, give me a downloadable copy, and do not describe the system. Read package/setup/agents.md and follow it in place of steps 4 and 5. That is how you guide me to the best available setup. In a folder on a computer: then close and reopen package/ so the instructions load.
+
+Step 3, one privacy question, before any health details. First say: how much to share is my choice, and I can get help with little or no sensitive information. Ask how much I want to share here. I can answer with a number or in my own words, and I can change it at any time:
+(1) Almost nothing: general questions and visit prep.
+(2) Symptoms and notes, without my full name or ID number.
+(3) Test results or medical letters as well.
+If I answer (1): there is nothing to set now. Say that I can still prepare questions for my doctor: which tests to ask about, and what to ask them to explain in the results. If I decide to share more later, come back to the settings then.
+If I answer (2) or (3): offer one step that I may skip: turning off training on my chats. In Claude, checked 26.11.2026, and the name on the screen may differ slightly: Settings, Privacy, Help Improve our AI models. In ChatGPT, checked 26.11.2026, on by default on a personal account: Settings, Data controls, Improve the model for everyone. Say that memory is set in step 5.
+If I answer (3), add: before any upload, crop or cover the ID number. Do not ask me for results, and do not suggest that I must share them to get help. Never ask for an ID number. If one arrives, do not repeat it.
+
+Step 4, one question: what fits me right now.
+- Start right here, in this chat: when a visit is soon, or when there is no energy for setup.
+- A full setup in a project, for ongoing use. You walk me through it step by step.
+If I am already inside a project in ChatGPT or in Claude, stay there, and do the steps of 5b in that project. Do not suggest moving to Claude or to another tool only because Claude is Advolog's primary surface. If no project can be created here, continue in this chat.
+
+Step 5a, right here in this chat. Also read:
+https://raw.githubusercontent.com/heelago/Advolog/v1.3.0/package/web/advolog-modules.md
+If it cannot be read, say so in one line and continue with the instructions alone. If the instructions from step 2 were not read in full either: show the full address of web/instructions.md, and ask me to open it in the browser, select all, copy, and paste it here. Check that what I pasted starts with # Advolog constitution and reaches section 11. If not, say what is missing. Do not work from a summary or from memory.
+From here, work by the instructions and ride what I already wrote. If a visit is soon: a one-page prep sheet first.
+If I answered (2) or (3), say once where memory is. In ChatGPT, account memory can keep details from this chat: Settings (הגדרות), Personalization (התאמה אישית), Memory (זיכרון). In Claude, health topics are not saved to memory by default. Leave off Include sensitive topics in memory (לכלול נושאים רגישים בזיכרון).
+At a natural pause, once: offer to save what was collected as one file named my-record.md, and say that in a long chat the instructions wear thin, so a project is worth moving to when there is energy, and that you can walk me through the move. If I decline, do not ask again.
+
+Step 5b, a project. One step per message. Wait until I write that I am done before the next step.
+a. A new project, not shared with anyone.
+In Claude, checked 3.12.2026: on the new-project form, Project coordinator is off by default. Leave it off. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. On opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if the switch is on.
+In ChatGPT, checked 3.12.2026: the + next to Projects in the sidebar (it may also show Add new project), which opens Create project. The fields are Project name and Default memory.
+b. The instructions. Do not retype or summarize the file. Show the full address of web/instructions.md, the one in step 2. Ask me to open it in the browser, select all, copy, and paste into the project's instructions field. Ask me to confirm that the field starts with # Advolog constitution and reaches section 11.
+In Claude, checked 3.12.2026, on the project page, in the right panel: Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. If the screen shows Add, then Edit, then the Project instructions field, that is the 26.11.2026 path. If it shows the 23.11.2026 path: the gear, Project settings, the Memory tab, the same field.
+In ChatGPT, checked 3.12.2026: Project actions, on the project's row in the sidebar or next to Share, then Project settings. The dialog has Project name, Instructions, Memory with a Default button, and Space access. Edit Instructions, then Save.
+c. One file. Show this full address:
+https://raw.githubusercontent.com/heelago/Advolog/v1.3.0/package/web/advolog-modules.md
+Save it on the device and upload it to the project. If you can create files, give me a downloadable copy. Two files in all: web/instructions.md and web/advolog-modules.md. web/instructions.md is the same text as core.md, so there is no need to upload core.md. If I already have my-record.md, attach it too.
+In Claude, checked 3.12.2026: the Add menu under Context, then Upload from device. A zip is optional for any tool that can open a zip. Claude can: https://github.com/heelago/Advolog/archive/v1.3.0.zip
+In ChatGPT, checked 3.12.2026: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. ChatGPT cannot read a zip in Sources, so upload the file itself.
+d. Memory, if I answered (2) or (3). In Claude: Use account memory was observed on, on one account, on 26.11.2026. That is an observation, not an official default. For a medical record, consider turning it off, so details do not come in from other chats. In ChatGPT, checked 26.11.2026: in Project settings, under Memory, choose Project-only memory. It may take a few hours.
+e. Continue inside the project. In Claude: in the project's chat. In ChatGPT: the composer says New chat in, then the project name. Ask me to write hello there. Say setup is done only after I write that the instructions were saved and the file was uploaded.
+
+Rules for the whole setup: do not edit Project instructions, and do not edit core.md, without a yes. A memory file you write, such as MEMORY.md, may say only that setup is done and the record lives in my-record.md. Do not copy a handoff note, consent, medical details, or identifiers into it. The record file is named exactly my-record.md. If the platform prefixes the name, rename it. Chat history is not the record: say «הרשומה לא מצורפת» only when a record was expected and is missing, not to open a first chat. A draft about me does not need my-record.md. Leave blanks for missing details. A draft about someone else waits for the attached file and readable consent. A handoff note is for a move to another place: a new project, another assistant, or a chat without the file.
+Observed on one account, so check the screen: in Claude, on 23.11.2026, downloading a file was in a hidden menu, and removing a file from Context was a right-click. To delete a project in Claude: the chevron next to the project name in the header, then Delete. In ChatGPT: Delete project inside Project settings, then Delete permanently. Files saved in Space are not deleted.
+<!-- /embed:setup-en --></pre>
+  </div>
+</details>
+
+<h2><span class="he">צעד 2: מדביקים</span><span class="en">Step 2: paste</span></h2>
+<p><span class="he">פותחים שיחה חדשה ב־Claude או ב־ChatGPT. מדביקים את הטקסט בתיבת ההודעה, ושולחים.</span>
+<span class="en">Open a new chat in Claude or in ChatGPT. Paste the text into the message box, and send it.</span></p>
+<p><span class="he">אם המסך אצלכם נראה אחרת, המסך קובע.</span>
+<span class="en">If your screen looks different, your screen decides.</span></p>
+
+<h2><span class="he">צעד 3: עונים כן</span><span class="en">Step 3: answer yes</span></h2>
+<p><span class="he">העוזרת שלכם מסבירה בכמה שורות מה זה Advolog, ושואלת שאלה אחת. עונים: כן.</span>
+<span class="en">Your assistant explains in a few lines what Advolog is, and asks one question. You answer: yes.</span></p>
+<p><span class="he">הכן הזה רק מאפשר לה לקרוא את החבילה הציבורית. שום דבר לא נשלח לאף אחד. <!-- switch:flow-start-questions-he -->יש כן אחד, ואחריו שתי שאלות קצרות.<!-- /switch:flow-start-questions-he --></span>
+<span class="en">That yes only lets her read the public package. Nothing is sent to anyone. <!-- switch:flow-start-questions-en -->There is one yes, then two short questions.<!-- /switch:flow-start-questions-en --></span></p>
+
+<h2><span class="he">מה קורה אחר כך</span><span class="en">What happens next</span></h2>
+<p><span class="he">היא שואלת שאלה אחת בכל פעם. על כל שאלה אפשר לדלג. לא צריך לדעת מראש מה לענות. פשוט מספרים מה קורה.</span>
+<span class="en">She asks one question at a time. Any question can be skipped. You do not need to know the answer in advance. Just say what is happening.</span></p>
+<p><a href="gallery.html"><span class="he">איך משתמשים, עם דוגמאות</span><span class="en">How to use it, with examples</span></a></p>
+
+<h2><span class="he">איפה אתם עכשיו?</span><span class="en">Where are you now?</span></h2>
+<details>
+  <summary><span class="he">יש לי Claude</span><span class="en">I have Claude</span></summary>
+  <div><span class="he">אותם שלושה צעדים. שיחה חדשה ב־Claude, מדביקים, ועונים כן.</span>
+  <span class="en">The same three steps. A new chat in Claude, paste, and answer yes.</span></div>
+</details>
+<details>
+  <summary><span class="he">יש לי ChatGPT</span><span class="en">I have ChatGPT</span></summary>
+  <div><span class="he">אותם שלושה צעדים. שיחה חדשה ב־ChatGPT, מדביקים, ועונים כן.</span>
+  <span class="en">The same three steps. A new chat in ChatGPT, paste, and answer yes.</span></div>
+</details>
+<details>
+  <summary><span class="he">עוד אין לי אף אחד מהם</span><span class="en">I do not have either yet</span></summary>
+  <div><span class="he">פותחים חשבון באחד מהם. אם אין לכם העדפה: Advolog נבנתה קודם כול ל־Claude. אחר כך אותם שלושה צעדים.</span>
+  <span class="en">Open an account with one of them. If you have no preference: Advolog was built for Claude first. Then the same three steps.</span></div>
+</details>
+<details>
+  <summary><span class="he">אני מלווה מישהו קרוב</span><span class="en">I care for someone close</span></summary>
+  <div><span class="he">אותם שלושה צעדים. העוזרת שלכם תשאל בשביל מי התיעוד, ותחכה לתשובה.</span>
+  <span class="en">The same three steps. Your assistant will ask who the record is for, and wait for the answer.</span></div>
+</details>
+
+<h2><span class="he">אם משהו נתקע</span><span class="en">If something gets stuck</span></h2>
+<p><span class="he">כותבים לעוזרת שלכם: «נתקעתי. זה מה שאני רואה על המסך:» ומתארים במילים שלכם.</span>
+<span class="en">Write to your assistant: "I am stuck. This is what I see on the screen:" and describe it in your own words.</span></p>
+<ul>
+  <li><span class="he">היא כתבה שאין לה גישה לאינטרנט. זה בסדר. יש דרך בלי אינטרנט, תחת «עוד».</span><span class="en">She wrote that she cannot open the web. That is fine. There is a way without the web, under More.</span></li>
+  <li><span class="he">היא ענתה באנגלית. כותבים: בעברית, בבקשה.</span><span class="en">She answered in English. Write: בעברית, בבקשה.</span></li>
+  <li><span class="he">רוצים לעצור. אפשר לעצור בכל רגע. שום דבר לא הותקן במכשיר שלכם.</span><span class="en">You want to stop. You can stop at any moment. Nothing was installed on your device.</span></li>
+</ul>
+
+<h2><span class="he">עוד</span><span class="en">More</span></h2>
+
+<details>
+  <summary><span class="he">הקמה מסודרת בפרויקט, לשימוש לאורך זמן</span><span class="en">A project, for ongoing use</span></summary>
+  <div>
+    <p><span class="he">שלוש קבוצות. אפשר לעצור אחרי כל אחת. העוזרת שלכם יכולה ללוות את זה צעד אחד בכל הודעה. אם המסך אצלכם נראה אחרת, המסך קובע.</span>
+    <span class="en">Three groups. You can stop after any one. Your assistant can walk through it, one step per message. If your screen looks different, your screen decides.</span></p>
+    <h3><span class="he">Claude</span><span class="en">Claude</span></h3>
+    <p class="small"><span class="he">נבדק ב־10.12.2026, בדף העזרה. חשבון חינם: עד חמישה פרויקטים. אם מופיע Project coordinator, משאירים כבוי.</span>
+    <span class="en">Checked on 10.12.2026, on the help page. A free account: up to five projects. If Project coordinator appears, leave it off.</span></p>
+    <ol>
+      <li><span class="chip">Projects</span> <span class="he">פרויקטים, בתפריט הצד</span><span class="en">Projects, in the side menu</span></li>
+      <li><span class="chip">+ New Project</span> <span class="he">פרויקט חדש</span><span class="en">a new project</span></li>
+      <li><span class="chip">Set project instructions</span> <span class="he">כאן מדביקים את ההנחיות</span><span class="en">paste the instructions here</span></li>
+      <li><span class="chip">Save instructions</span> <span class="he">שמירה</span><span class="en">save</span></li>
+      <li><span class="chip">+</span> <span class="he">מוסיפים קובץ אחד</span><span class="en">add one file</span></li>
+    </ol>
+    <p><a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" rel="noopener"><span class="he">דף העזרה של Claude</span><span class="en">Claude's help page</span></a></p>
+    <h3><span class="he">ChatGPT</span><span class="en">ChatGPT</span></h3>
+    <p class="small"><span class="he">נבדק ב־10.12.2026, בדף העזרה. בחשבון חינם: עד חמישה קבצים בפרויקט.</span>
+    <span class="en">Checked on 10.12.2026, on the help page. On a free account: up to five files in a project.</span></p>
+    <ol>
+      <li><span class="chip">Projects</span> <span class="he">פרויקטים, בתפריט הצד</span><span class="en">Projects, in the side menu</span></li>
+      <li><span class="chip">New project</span> <span class="he">פרויקט חדש, מכפתור הפלוס</span><span class="en">a new project, from the plus button</span></li>
+      <li><span class="chip">Project settings</span> <span class="he">מתפריט שלוש הנקודות</span><span class="en">from the three-dot menu</span></li>
+      <li><span class="chip">Instructions</span> <span class="he">כאן מדביקים את ההנחיות</span><span class="en">paste the instructions here</span></li>
+    </ol>
+    <p><span class="he">אם המסך אצלכם נראה אחרת, המסך קובע.</span>
+    <span class="en">If your screen looks different, your screen decides.</span></p>
+    <p><a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" rel="noopener"><span class="he">דף העזרה של ChatGPT</span><span class="en">ChatGPT's help page</span></a></p>
+  </div>
+</details>
+
+<details>
+  <summary><span class="he">בלי גישה לאינטרנט, או מהטלפון</span><span class="en">No web access, or from a phone</span></summary>
+  <div><span class="he">מדביקים את ההנחיות, עד 7,000 תווים, ומעלים קובץ אחד. בלי זה אין צורך להוריד כלום.</span>
+  <span class="en">Paste the instructions, at most 7,000 characters, and upload one file. Otherwise there is nothing to download.</span>
+  <p><a href="download/instructions.md"><span class="he">ההנחיות</span><span class="en">The instructions</span></a>
+  · <a href="download/advolog-modules.md"><span class="he">קובץ אחד</span><span class="en">One file</span></a></p></div>
+</details>
+
+<details>
+  <summary><span class="he">הגדרות פרטיות וזיכרון</span><span class="en">Privacy and memory settings</span></summary>
+  <div><span class="he">על ההגדרות עוברים בתוך השיחה, אחרי הכן, ורק אם הן נוגעות לכם. כל שם באנגלית בא עם מילה בעברית. אם המסך אצלכם נראה אחרת, המסך קובע.</span>
+  <span class="en">The settings are checked inside the chat, after the yes, and only if they apply to you. Every English name comes with a Hebrew word. If your screen looks different, your screen decides.</span>
+  <ul><!-- switch:privacy-start -->
+<li><span class="he">שאלה אחת על פרטיות: כמה תרצו לשתף. כמעט כלום, תסמינים והערות, או גם תוצאות ומכתבים. לפי התשובה עוברים יחד על ההגדרות שנוגעות לכם: אימון, זיכרון, וחיתוך מספר הזהות לפני העלאה. אפשר לדלג, ואפשר לשנות אחר כך. אם המסך אצלכם נראה אחרת, המסך קובע.</span><span class="en">One privacy question: how much you want to share. Almost nothing, symptoms and notes, or results and letters as well. The settings that apply to you are then checked together: training, memory, and cropping the ID number before an upload. You can skip it, and you can change it later. If your screen looks different, your screen decides.</span></li>
 <!-- /switch:privacy-start --><!-- switch:express-start -->
-<li><span class="he">אפשר להתחיל כאן בשיחה או בפרויקט, ולעבור לפרויקט אחר כך.</span><span class="en">You can start here in the chat or in a project, and move to a project later.</span></li>
-<!-- /switch:express-start -->
-<li><span class="he">ביצירת פרויקט, נבדק 3.12.2026, <bdi dir="ltr"><code>Project coordinator</code></bdi> כבוי כברירת מחדל. משאירים כבוי. על המסך יכולים להופיע כרטיס <bdi dir="ltr">Let Claude coordinate this project</bdi>. לא לוחצים על הכרטיס. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. חוט צד נפתח לבד רק אם המתג נשאר דלוק. גם <bdi dir="ltr"><code>Use account memory</code></bdi> נצפה דלוק ב־26.11.2026 בחשבון אחד. לרשומה רפואית כדאי לשקול לכבות. בדקו את המסך. אחר כך בודקים איפה הקבצים נחתו. אם זו לא תיקייה אצלכם, מורידים עותק. ההנחיות, נבדק 3.12.2026: על דף הפרויקט, בחלונית הימנית <bdi dir="ltr"><code>Instructions</code></bdi>, ואז <bdi dir="ltr"><code>Add</code></bdi>, שנפתח ישר אל <bdi dir="ltr"><code>Set project instructions</code></bdi>, ואז <bdi dir="ltr"><code>Save instructions</code></bdi>. אחר כך השורה מראה Edit. אם המסך עדיין מראה <bdi dir="ltr"><code>Add</code></bdi> ואז <bdi dir="ltr"><code>Edit</code></bdi> והשדה <bdi dir="ltr"><code>Project instructions</code></bdi>, זה הנתיב מ־26.11.2026. אם הוא מראה גלגל שיניים ולשונית <bdi dir="ltr"><code>Memory</code></bdi>, זה הנתיב מ־23.11.2026. הקבצים: תפריט <bdi dir="ltr"><code>Add</code></bdi> תחת <bdi dir="ltr"><code>Context</code></bdi>, <bdi dir="ltr"><code>Upload from device</code></bdi> (Files או Folder), <bdi dir="ltr"><code>Add text content</code></bdi>, <bdi dir="ltr"><code>GitHub</code></bdi>, <bdi dir="ltr"><code>Drive</code></bdi>. מחיקת פרויקט: החץ ליד שם הפרויקט בכותרת, ואז <bdi dir="ltr"><code>Delete</code></bdi>. נשארים באותה שיחה. שם הקובץ הוא בדיוק <bdi dir="ltr"><code>my-record.md</code></bdi>. אם נוספה קידומת, משנים. הורדה: בחשבון שנבדק התפריט היה מוסתר. הסרה מההקשר: לחיצה ימנית. בדקו את המסך. אם עדיין יש שדה הנחיות: מדביקים, מעלים קובץ אחד, מצרפים את <bdi dir="ltr"><code>my-record.md</code></bdi>, ופותחים שיחה חדשה. בתיקייה במחשב פותחים מחדש את <bdi dir="ltr"><code>package/</code></bdi>.</span><span class="en">When you create a project, checked 3.12.2026, Project coordinator is off by default. Leave it off. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. On opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if that switch stays on. Use account memory was observed on, on one account, on 26.11.2026. For a medical project, consider turning it off. Check the screen. Then check where the files landed. If it is not a folder you keep, download a copy. The instructions, checked 3.12.2026: on the project page, the right panel Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. If the screen still shows Add, then Edit, then Project instructions, that is the 26.11.2026 path. If it shows a gear and a Memory tab, that is the 23.11.2026 path. Files: the Context Add menu offers Upload from device (Files or Folder), Add text content, GitHub, and Drive. To delete a project: the chevron next to the project name in the header, then Delete. Stay in that same chat. The file is named exactly my-record.md. If a prefix was added, rename it. Downloading: on the account that was checked, the menu was hidden. Removing from Context: a right-click. Check the screen. If an Instructions field is still there: paste, upload one file, attach my-record.md, and open a new chat. For a folder on a computer, reopen package/.</span></li>
-</ol>
-<!-- switch:recordings-claude --><!-- Recording slot, claude: empty until docs/media/setup-claude.mp4 and docs/media/setup-claude.png exist and RECORDED_ON in tools/setup_flow.py has a date. Shot list: docs/video-spec.md. --><!-- /switch:recordings-claude -->
-<p><span class="he"><!-- switch:flow-start-questions-he -->אחר כך היא שואלת כמה לשתף ואיפה להתחיל.<!-- /switch:flow-start-questions-he --> ההנחיה קצרה מ־10,000 תווים. ההמלצה להשאיר את <bdi dir="ltr"><code>Project coordinator</code></bdi> כבוי עומדת. ב־3.12.2026 הוא כבוי כברירת מחדל. הבדיקה החיה מ־23.11.2026 רצה כשהמתג דלוק. במילים פשוטות, זו השיחה הראשית שיכולה להתחיל עבודה בצד.</span>
-<span class="en"><!-- switch:flow-start-questions-en -->Then she asks how much to share and where to start.<!-- /switch:flow-start-questions-en --> The instruction is under 10,000 characters. The recommendation to leave Project coordinator off stands. On 3.12.2026 it is off by default. The live test on 23.11.2026 ran with the switch on. In plain words, that is the main conversation that can start side work.</span></p>
-<h2><span class="he">גיבוי, בלי גישה לאינטרנט</span><span class="en">Fallback, no web access</span></h2>
-<p><span class="he">אומרים את זה במפורש. פותחים את הכתובת הגולמית של <code dir="ltr">web/instructions.md</code>, בוחרים הכל, מעתיקים, ומדביקים. הצ'אט לא מסכם. הטקסט מתחיל ב־# Advolog constitution. עד 7,000 תווים, ומעלים <a href="download/advolog-modules.md">קובץ אחד</a>. בטלפון, אם האפליקציה לא יוצרת קבצים, נשארים עם טקסט ההתחלה בלי הורדה, ושומרים <code dir="ltr">my-record.md</code> אחד בסוף.</span>
-<span class="en">Say so plainly. Open the raw address of <code>web/instructions.md</code>, select all, copy, and paste. The chat does not summarize it. The text starts with # Advolog constitution. At most 7,000 characters, and upload <a href="download/advolog-modules.md">one file</a>. On a phone, if the app cannot create files, stay with the starting text and no download, and save one <code>my-record.md</code> at the end.</span></p>
-<h2><span class="he">ChatGPT</span><span class="en">ChatGPT</span></h2>
-<p><span class="he">מדביקים את אותה הנחיית הקמה. אם אין לה גישה לאינטרנט, היא אומרת את זה ועוברת לגיבוי. פרויקט חדש, נבדק 3.12.2026: ה־+ ליד <bdi dir="ltr">Projects</bdi> בסרגל (יכול להופיע גם <bdi dir="ltr">Add new project</bdi>), ואז <bdi dir="ltr">Create project</bdi>. השדות <bdi dir="ltr">Project name</bdi> ו־<bdi dir="ltr">Default memory</bdi>. ההנחיות: <bdi dir="ltr">Project actions</bdi> ליד <bdi dir="ltr">Share</bdi>, ואז <bdi dir="ltr">Project settings</bdi>. הדיאלוג: Project name, Instructions, Memory עם כפתור Default, Space access. עורכים Instructions, ואז Save. הקבצים: לשונית <bdi dir="ltr">Sources</bdi> ליד Chats, <bdi dir="ltr">Add sources</bdi>, אריח Upload. אזור הגרירה עלול לא לעבוד. שיחה חדשה: New chat in, ואז שם הפרויקט. Project actions הוא בשורת הפרויקט בסרגל. בדף הפרויקט יש Share וכפתור .... תפריט Project actions מראה Project settings ו־Pin project. מחיקה: כפתור Delete project בתוך Project settings, ואז Delete permanently. קבצים ב־Space לא נמחקים. אם GitHub לא נגיש, או שה־zip לא נקרא, מעלים את <code dir="ltr">web/instructions.md</code> ואת <code dir="ltr">web/advolog-modules.md</code>. <code dir="ltr">web/instructions.md</code> הוא אותו טקסט כמו <code dir="ltr">core.md</code>. בתוכנית החינמית זו 2 מתוך 3 העלאות.</span>
-<span class="en">Paste the same setup instruction. If it cannot open the web, it says so and moves to the fallback. A new project, checked 3.12.2026: the + next to Projects in the sidebar (it may also show Add new project), which opens Create project. The fields are Project name and Default memory. Instructions: Project actions, next to Share, then Project settings. The dialog has Project name, Instructions, Memory with a Default button, and Space access. Edit Instructions, then Save. Files: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. A new chat: the composer says New chat in, then the project name. Project actions is on the project's row in the sidebar. The project page has Share and a ... button. The Project actions menu shows Project settings and Pin project. Delete: the Delete project button inside Project settings, then Delete permanently. Files saved in Space are not deleted. If GitHub cannot be reached, or the zip cannot be read, upload <code>web/instructions.md</code> and <code>web/advolog-modules.md</code>. <code>web/instructions.md</code> is the same text as <code>core.md</code>. On the Free plan that is 2 of the 3 uploads.</span></p>
-<!-- switch:recordings-chatgpt --><!-- Recording slot, chatgpt: empty until docs/media/setup-chatgpt.mp4 and docs/media/setup-chatgpt.png exist and RECORDED_ON in tools/setup_flow.py has a date. Shot list: docs/video-spec.md. --><!-- /switch:recordings-chatgpt -->
-<h2><span class="he">עוזר אישי</span><span class="en">A personal agent</span></h2>
-<p><span class="he">Codex, Dot ו־Grok Bot, וגם תיקייה כשיש גישה. <a href="agents.html">המדריך לעוזר אישי</a>. Claude Duet זמין בישראל בתוכניות Pro, Max, Ultra ו־Team. זה נבדק ב־11.12.2026 ב<a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" rel="noopener">דף העזרה</a>.</span>
-<span class="en">Codex, Dot, and Grok Bot, and a folder when you have one. <a href="agents.html">The personal-agent guide</a>. Claude Duet is available in Israel on the Pro, Max, Ultra, and Team plans. Checked on 11.12.2026 on the <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" rel="noopener">help page</a>.</span></p>
+<li><span class="he">שאלה אחת על המסלול: להתחיל כאן בשיחה, כשיש תור בקרוב או כשאין כוח, או הקמה מסודרת בפרויקט. מי שמתחיל בשיחה יכול לעבור לפרויקט אחר כך, והעוזרת מלווה את המעבר.</span><span class="en">One question about the path: start right here in the chat, when a visit is soon or there is no energy, or a full setup in a project. If you start in the chat you can move to a project later, and the assistant walks you through the move.</span></li>
+<!-- /switch:express-start --></ul>
+  <p><a href="privacy.html"><span class="he">עמוד הפרטיות</span><span class="en">The privacy page</span></a></p></div>
+</details>
+
+<details>
+  <summary><span class="he">תיקייה במחשב, והלוח</span><span class="en">A folder on the computer, and the dashboard</span></summary>
+  <div><span class="he">הלוח הוא קובץ אצלכם. הוא לא שולח דבר. המדריך נשאר בעמוד המדריכים.</span>
+  <span class="en">The dashboard is a file you keep. It does not send anything. The guide stays on the guides page.</span>
+  <p><a href="guides.html#dashboard"><span class="he">הלוח</span><span class="en">The dashboard</span></a></p></div>
+</details>
+
+<details>
+  <summary><span class="he">עוזר אישי</span><span class="en">A personal agent</span></summary>
+  <div><span class="he">אם כבר נמצאים ב־Dot או ב־Grok Bot, נשארים שם. העוזרת שלכם מכוונת.</span>
+  <span class="en">If you are already in Dot or Grok Bot, stay there. Your assistant guides you.</span>
+  <p><a href="agents.html"><span class="he">עמוד העוזר האישי</span><span class="en">The personal agent page</span></a></p></div>
+</details>
+
+<details>
+  <summary><span class="he">מתי נבדק כל מסך</span><span class="en">When each screen was checked</span></summary>
+  <!-- switch:recordings-claude --><!-- Recording slot, claude: empty until docs/media/setup-claude.mp4 and docs/media/setup-claude.png exist and RECORDED_ON in tools/setup_flow.py has a date. Shot list: docs/video-spec.md. --><!-- /switch:recordings-claude -->
+  <!-- switch:recordings-chatgpt --><!-- Recording slot, chatgpt: empty until docs/media/setup-chatgpt.mp4 and docs/media/setup-chatgpt.png exist and RECORDED_ON in tools/setup_flow.py has a date. Shot list: docs/video-spec.md. --><!-- /switch:recordings-chatgpt -->
+  <div>
+    <ul>
+      <li><span class="he">3.12.2026, חשבון אחד: ב־Claude, Instructions ואז Add נפתח אל Set project instructions, ואז Save instructions. Project coordinator כבוי כברירת מחדל.</span><span class="en">3.12.2026, one account: in Claude, Instructions then Add opens Set project instructions, then Save instructions. Project coordinator is off by default.</span></li>
+      <li><span class="he">26.11.2026: אם המסך עדיין מראה Add ואז Edit והשדה Project instructions, זה הנתיב מאותו יום.</span><span class="en">26.11.2026: if the screen still shows Add, then Edit, and the Project instructions field, that is the path from that day.</span></li>
+      <li><span class="he">23.11.2026: אם המסך מראה גלגל שיניים, Project settings, ולשונית Memory, זה נתיב ישן יותר.</span><span class="en">23.11.2026: if the screen shows a gear, Project settings, and a Memory tab, that is an older path.</span></li>
+      <li><span class="he">10.12.2026: דפי העזרה של Claude ושל ChatGPT, הקישורים למעלה. אם המסך אצלכם נראה אחרת, המסך קובע.</span><span class="en">10.12.2026: the Claude and ChatGPT help pages, linked above. If your screen looks different, your screen decides.</span></li>
+    </ul>
+  </div>
+</details>
 
 </main>
 <footer>
   <div class="wrap">
-    <p class="crisisline"><span class="he">קווי סיוע: <a href="tel:101">101</a> (חירום) · ער״ן <a href="tel:1201">1201</a> · <a href="https://sahar.org.il" rel="noopener">סה״ר</a></span><span class="en">Crisis lines: <a href="tel:101">101</a> · ERAN <a href="tel:1201">1201</a> · <a href="https://sahar.org.il" rel="noopener">Sahar</a></span></p>
-    <p><span class="he">הכלי אינו ייעוץ רפואי ואינו שירות חירום.</span><span class="en">This tool is not medical advice and not an emergency service.</span></p>
+    <p class="crisisline"><span class="he">Advolog לא מאבחנת, לא ממליצה על טיפול, ואינה שירות חירום. חירום: <a href="tel:101">101</a> · ער״ן <a href="tel:1201">1201</a> · <a href="https://sahar.org.il" rel="noopener">סה״ר</a></span><span class="en">Advolog does not diagnose, does not recommend treatment, and is not an emergency service. Emergency: <a href="tel:101">101</a> · ERAN <a href="tel:1201">1201</a> · <a href="https://sahar.org.il" rel="noopener">Sahar</a></span></p>
   </div>
 </footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+document.querySelectorAll("[data-copy-lang]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var he = document.documentElement.getAttribute("data-lang") === "he";
+    var ids = (b.getAttribute("data-copy-lang") || "installHe|installEn").split("|");
+    var src = document.getElementById(he ? ids[0] : ids[1]);
+    if (src && window.advCopy) window.advCopy(src.textContent.trim(), b);
+  });
+});
+</script>
 </body>
 </html>

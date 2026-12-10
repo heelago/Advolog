@@ -59,8 +59,8 @@
     <nav class="topnav" aria-label="ניווט ראשי" data-aria-he="ניווט ראשי" data-aria-en="Main navigation">
       <a href="#does"><span class="he">איך זה עוזר</span><span class="en">How it helps</span></a>
       <a href="#demo"><span class="he">דוגמה</span><span class="en">See it</span></a>
-      <a href="start.html"><span class="he">עשר הדקות</span><span class="en">First ten minutes</span></a>
-      <a href="gallery.html"><span class="he">מה אפשר לבקש</span><span class="en">What you can ask</span></a>
+      <a href="start.html"><span class="he">מתחילים</span><span class="en">Getting started</span></a>
+      <a href="gallery.html"><span class="he">איך משתמשים</span><span class="en">How to use</span></a>
       <a href="why.html"><span class="he">למה</span><span class="en">Why</span></a>
       <a href="#starter"><span class="he">להתחיל</span><span class="en">Start</span></a>
       <a href="privacy.html"><span class="he">פרטיות</span><span class="en">Privacy</span></a>
@@ -119,7 +119,7 @@
         </p>
         <p class="sub"><span class="he">לא צריך ללמוד רפואה כדי להגיע לרופא מוכנים.</span><span class="en">You shouldn't have to study medicine to walk into an appointment prepared.</span></p>
         <div class="ctas">
-          <a class="btn brass" href="#starter"><span class="he">להתחיל בלי התקנה</span><span class="en">Start without installing</span></a>
+          <a class="btn brass" href="start.html"><span class="he">מתחילים</span><span class="en">Getting started</span></a>
           <a class="btn line" href="#package"><span class="he">להוריד את הערכה המלאה</span><span class="en">Download the full package</span></a>
         </div>
         <p class="under muted">
@@ -490,9 +490,20 @@
       <p style="margin:-28px 0 26px"><!-- switch:flow-get-intro --><span class="he">שיחה חדשה ב־Claude או ב־ChatGPT. עונים כן, והעוזרת קוראת את החבילה הציבורית. אחר כך שואלים כמה לשתף, ואיפה להתחיל.</span><span class="en">A new chat in Claude or ChatGPT. You answer yes, and the assistant reads the public package. Then you are asked how much to share, and where to start.</span><!-- /switch:flow-get-intro --></p>
       <div class="ways">
         <div class="way" id="package">
-          <h3><span class="he">הדרך הראשית. Claude קודם.</span><span class="en">The primary path. Claude first.</span></h3>
-          <p><span class="he">אין צורך לבדוק הגדרות לפני ההדבקה: בהנחיה עצמה אין שום מידע אישי. שום דבר לא נשלח לאף אחד בשמכם. יש רק כן אחד, והוא לקריאת החבילה הציבורית. אם לעוזרת אין גישה לאינטרנט, היא אומרת את זה ומובילה למסלול הגיבוי שלמטה. הפרטיות היא כמו בשימוש רגיל באותו מודל, לא יותר ולא פחות.</span>
-          <span class="en">There is no need to check settings before you paste: the instruction itself holds no personal information. Nothing is sent to anyone on your behalf. There is only one yes, and it is for reading the public package. If the assistant cannot open the web, it says so and leads you to the fallback below. Privacy is the same as using that model normally, no more and no less.</span></p>
+          <h3><span class="he">שלושה צעדים</span><span class="en">Three steps</span></h3>
+          <ol>
+            <li><span class="he">מעתיקים את הטקסט. הוא בשביל העוזרת שלכם.</span><span class="en">Copy the text. It is for your assistant.</span></li>
+            <li><span class="he">מדביקים בשיחה חדשה, ב־Claude או ב־ChatGPT, ושולחים. אם המסך אצלכם נראה אחרת, המסך קובע.</span><span class="en">Paste it into a new chat, in Claude or ChatGPT, and send. If your screen looks different, your screen decides.</span></li>
+            <li><span class="he">עונים כן. הכן הזה רק לקריאת החבילה הציבורית. שום דבר לא נשלח.</span><span class="en">Answer yes. That yes is only for reading the public package. Nothing is sent.</span></li>
+          </ol>
+          <p><a href="start.html"><span class="he">העמוד המלא: מתחילים</span><span class="en">The full page: Getting started</span></a>
+          · <a href="gallery.html"><span class="he">איך משתמשים</span><span class="en">How to use</span></a></p>
+          <div class="copybar">
+              <button class="btn ink" type="button" data-copy-lang="installHe|installHe"><span class="he">העתקת הטקסט</span><span class="en">Copy the text</span></button>
+              <button class="btn line" type="button" data-copy-lang="installEn|installEn"><span class="he">העתקה באנגלית</span><span class="en">Copy the English version</span></button>
+          </div>
+          <details class="promptdetails">
+            <summary><span class="he">להציג את הטקסט</span><span class="en">Show the text</span></summary>
           <div class="starterbox">
             <pre id="installHe" class="he" dir="rtl" lang="he"><!-- embed:setup-he -->
 אל תשלחי דבר ואל תפתחי כתובת לפני שאענה כן. הכן הוא לקריאת החבילה הציבורית.
@@ -619,11 +630,10 @@ Rules for the whole setup: do not edit Project instructions, and do not edit cor
 Observed on one account, so check the screen: in Claude, on 23.11.2026, downloading a file was in a hidden menu, and removing a file from Context was a right-click. To delete a project in Claude: the chevron next to the project name in the header, then Delete. In ChatGPT: Delete project inside Project settings, then Delete permanently. Files saved in Space are not deleted.
 <!-- /embed:setup-en --></pre>
             <!-- switch:buttons-launchbar --><!-- /switch:buttons-launchbar -->
-            <div class="copybar">
-              <button class="btn ink" type="button" data-copy-lang="installHe|installHe"><span class="he">העתקת ההנחיה בעברית</span><span class="en">Copy the Hebrew instruction</span></button>
-              <button class="btn line" type="button" data-copy-lang="installEn|installEn"><span class="he">העתקה באנגלית</span><span class="en">Copy the English version</span></button>
-            </div>
           </div>
+          </details>
+          <details>
+          <summary><span class="he">עוד: שמירת ההנחיות בפרויקט</span><span class="en">More: saving the instructions in a project</span></summary>
           <h3><span class="he">הצעד האחרון באתר, גם אחרי הורדה וגם בגיבוי.</span><span class="en">The last web step, after a download and on the fallback.</span></h3>
           <p><span class="he">שומרים את ההנחיות (עד 7,000 תווים) במקום שההקמה שנבחרה שומרת אותן, ומעלים קובץ אחד. בפרויקט Claude, נבדק 3.12.2026: בחלונית הימנית <bdi dir="ltr"><code>Instructions</code></bdi>, ואז <bdi dir="ltr"><code>Add</code></bdi>, שנפתח ישר אל <bdi dir="ltr"><code>Set project instructions</code></bdi>, ואז <bdi dir="ltr"><code>Save instructions</code></bdi>. אחר כך השורה מראה Edit. <bdi dir="ltr"><code>Project coordinator</code></bdi> כבוי כברירת מחדל. משאירים כבוי. אם המסך מראה <bdi dir="ltr"><code>Add</code></bdi> ואז <bdi dir="ltr"><code>Edit</code></bdi> והשדה <bdi dir="ltr"><code>Project instructions</code></bdi>, זה הנתיב מ־26.11.2026. אם הוא מראה גלגל שיניים ולשונית <bdi dir="ltr"><code>Memory</code></bdi>, זה הנתיב מ־23.11.2026. הקבצים: תפריט <bdi dir="ltr"><code>Add</code></bdi> תחת <bdi dir="ltr"><code>Context</code></bdi>. נשארים בשיחה הראשית. אם עדיין יש שדה הנחיות, מדביקים שם. בלי זה ההמשך לא מחזיק את עמודי הבטיחות. בתיקייה במחשב סוגרים ופותחים מחדש את <bdi dir="ltr"><code>package/</code></bdi>. ה־zip נשאר רק למי שכבר מוריד תיקייה ביד. אם לעוזרת אין גישה לאינטרנט, עושים את הצעד הזה ביד.</span>
           <span class="en">Save the instructions (at most 7,000 characters) where the chosen setup keeps them, and upload one file. On a Claude Project, checked 3.12.2026: the right panel Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. Project coordinator is off by default. Leave it off. If the screen shows Add, then Edit, then Project instructions, that is the 26.11.2026 path. If it shows a gear and a Memory tab, that is the 23.11.2026 path. Files: the Context Add menu. Stay in the main conversation. If an Instructions field is still there, paste into it. Without this, the continuation does not keep the safety walls. For a folder on a computer, close and reopen package/. The zip stays only for someone who already downloads a folder by hand. If the assistant cannot open the web, do this step by hand.</span></p>
@@ -633,7 +643,8 @@ Observed on one account, so check the screen: in Claude, on 23.11.2026, download
             <a class="btn ink" href="advolog.zip" download><span class="he">הערכה לתיקייה (zip)</span><span class="en">Folder package (zip)</span></a>
             <a class="btn line" href="guides.html" style="margin-inline-start:8px"><span class="he">מדריכי ההתקנה</span><span class="en">Setup guides</span></a>
           </p>
-          <p class="muted small"><span class="he">גרסה 1.3.0 · 4.12.2026. הדרך הראשית היא ההנחיה למעלה. <a href="start.html">עשר הדקות הראשונות</a>.<!-- switch:recordings-link-he --><!-- /switch:recordings-link-he --></span><span class="en">Version 1.3.0 · 4.12.2026. The primary path is the instruction above. <a href="start.html">The first ten minutes</a>.<!-- switch:recordings-link-en --><!-- /switch:recordings-link-en --></span></p>
+          </details>
+          <p class="muted small"><span class="he">גרסה 1.3.0 · 4.12.2026. הדרך הראשית היא שלושת הצעדים. <a href="start.html">מתחילים</a>.<!-- switch:recordings-link-he --><!-- /switch:recordings-link-he --></span><span class="en">Version 1.3.0 · 4.12.2026. The primary path is the three steps. <a href="start.html">Getting started</a>.<!-- switch:recordings-link-en --><!-- /switch:recordings-link-en --></span></p>
           <pre id="instructionsSrc" hidden><!-- embed:instructions -->
 # Advolog constitution
 
@@ -725,7 +736,7 @@ A wish that crosses a wall gets a gentle no. An update is `[pending]` only.
 <!-- /embed:instructions --></pre>
         </div>
         <div class="way" id="starter">
-          <h3><span class="he">להתחיל עכשיו, הדבקה אחת, בלי קבצים.</span><span class="en">Start now, one paste, no files.</span></h3>
+          <h3><span class="he">עוד: בלי גישה לאינטרנט</span><span class="en">More: with no web access</span></h3>
           <p><span class="he">מעתיקים את פרומפט הפתיחה, מדביקים אותו בשיחה חדשה ב־ChatGPT או Claude ומספרים מה קורה. אם תרצו לעבור אחר כך לגרסה המלאה, אפשר להוציא מהשיחה סיכום נקי, לשמור אותו ולהמשיך ממנו.</span>
           <span class="en">Copy the starter prompt, paste it into a new ChatGPT or Claude conversation, and tell it what is happening. If you later move to the full package, you can export a clean summary from the conversation, save it, and continue from there.</span></p>
           <details class="promptdetails">
@@ -1037,7 +1048,7 @@ Begin now, by riding whatever my first message was.
           <a href="guides.html"><span class="he">מדריכי התקנה</span><span class="en">Setup guides</span></a>
           <a href="privacy.html"><span class="he">פרטיות</span><span class="en">Privacy</span></a>
           <a href="doctors.html"><span class="he">לרופאים</span><span class="en">For doctors</span></a>
-          <a href="gallery.html"><span class="he">מה אפשר לבקש</span><span class="en">What you can ask</span></a>
+          <a href="gallery.html"><span class="he">איך משתמשים</span><span class="en">How to use</span></a>
           <a href="why.html"><span class="he">למה</span><span class="en">Why</span></a>
           <a data-repo="/blob/main/CONTRIBUTING.md" href="#"><span class="he">לתרומת קוד</span><span class="en">Contribute</span></a>
           <a href="form.html"><span class="he">טופס פתיחה</span><span class="en">Onboarding form</span></a>
