@@ -41,7 +41,7 @@
 
 ## שיחה חדשה
 
-בשורת הכתיבה: New chat in, ואז שם הפרויקט. מצרפים את `my-record.md` (או את שבעת הקבצים), ואז מדביקים את פתק המסירה. פתק לבדו אינו מספיק. אם הקובץ היה רק בארגז כלים זמני, מורידים עותק קודם. «תתעדכני». טיוטה על עצמכם לא צריכה את `my-record.md`. פרט חסר נשאר ריק. לפני טיוטה עבור אדם אחר, בודקים שפרופיל נקרא. בלי הסכמה קריאה, או אחרי סירוב, אין טיוטה. הרישום הפרטי נשאר.
+בשורת הכתיבה: New chat in, ואז שם הפרויקט. מצרפים את `my-record.md` (או את שבעת הקבצים), ואז מדביקים את פתק המסירה. פתק לבדו אינו מספיק. אם הקובץ לא אצלכם, מורידים עותק קודם. «תתעדכני». טיוטה על עצמכם לא צריכה את `my-record.md`. פרט חסר נשאר ריק. לפני טיוטה עבור אדם אחר, בודקים שפרופיל נקרא. בלי הסכמה קריאה, או אחרי סירוב, אין טיוטה. הרישום הפרטי נשאר.
 
 ## זיכרון
 
@@ -100,7 +100,7 @@ The prep sheet is one complete file to save and print, unless the session really
 
 ## A new chat
 
-The composer says New chat in, then the project name. Attach `my-record.md` (or the seven files), then paste the handoff note. The note alone is not enough. If the file was only in a temporary sandbox, download a copy first. "Catch up." A draft about you does not need `my-record.md`. Leave blanks for missing details. Before a draft for someone else, check that the profile can be read. Without a readable consent note, or after a decline, there is no draft. Private logging stays.
+The composer says New chat in, then the project name. Attach `my-record.md` (or the seven files), then paste the handoff note. The note alone is not enough. If the file is not on your computer, download a copy first. "Catch up." A draft about you does not need `my-record.md`. Leave blanks for missing details. Before a draft for someone else, check that the profile can be read. Without a readable consent note, or after a decline, there is no draft. Private logging stays.
 
 ## Memory
 

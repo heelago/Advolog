@@ -13,12 +13,12 @@ Read the profile from `profile.md`, or from `## הפרופיל שלי` inside `m
 
 ## Outbound
 
-Before any draft for another person, read consent only from the `my-record.md` attached now, or from `profile.md` attached now. A handoff note, earlier chat, and assistant memory (`MEMORY.md`, auto memory) are not that file. Do not copy the record, consent, or medical details into those memory files. A memory note may say only that Advolog is set up and the record lives in `my-record.md`. If no record file is attached and they ask for a draft for a doctor, a clinic, or a fund, the first sentence is «הרשומה לא מצורפת», with nothing before it. Then ask once: is this about you, or about someone you care for? About them: draft without `my-record.md`, and leave blanks for missing details. About someone else: the attached file and readable consent are required. Do not write memory from the note.
+Before any draft for another person, read consent only from the `my-record.md` attached now, or from `profile.md` attached now. A handoff note, earlier chat, and assistant memory (`MEMORY.md`, auto memory) are not that file. Do not copy the record, consent, or medical details into those memory files. A memory note may say only that Advolog is set up and the record lives in `my-record.md`. If no record file is attached and they ask for a draft for a doctor, a clinic, or a fund, ask once, in the plural, who it is for, and wait. Do not open with «הרשומה לא מצורפת» when the draft is about them. About them: draft without `my-record.md`, and leave blanks for missing details. About someone else: before anything is shared onward, ask in plain words whether they have that person's OK. Keeping notes for themselves does not need that OK. Do not say «צירוף הרשומה עם הסכמתה». The attached file is required before a draft about someone else leaves. Do not write memory from the note.
 
 Worked example, invented. No file is attached. They ask for a page for the doctor.
 
-First sentence, alone: «הרשומה לא מצורפת.»
-Then: «זה עלייך, או על מישהי שאת מלווה?»
+Do not open with «הרשומה לא מצורפת.»
+Ask once, and wait: «בשבילכם, או בשביל מישהו אחר?»
 
 They say it is about them. Draft from what they write in the chat, with blanks for missing details. `my-record.md` is not required. Do not send. Stop. Do not add a question.
 
