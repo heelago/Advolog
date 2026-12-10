@@ -100,97 +100,82 @@ def _pair(he: str, en: str) -> str:
 
 def _get_intro() -> str:
     he_mid = _pick(
-        "אחר כך שתי שאלות קצרות: כמה תרצו לשתף, ואיפה להתחיל, כאן בשיחה או בפרויקט מסודר.",
-        "אחר כך שאלה קצרה אחת: כמה תרצו לשתף. ואז מקימים יחד פרויקט מסודר.",
-        "אחר כך שאלה קצרה אחת: איפה להתחיל, כאן בשיחה או בפרויקט מסודר.",
-        "אחר כך מקימים יחד פרויקט מסודר, צעד אחרי צעד.",
+        "אחר כך שואלים כמה לשתף, ואיפה להתחיל.",
+        "אחר כך שואלים כמה לשתף.",
+        "אחר כך שואלים איפה להתחיל.",
+        "",
     )
     en_mid = _pick(
-        "Then two short questions: how much you want to share, and where to start, right here in the chat or in a project.",
-        "Then one short question: how much you want to share. Then a project is set up together.",
-        "Then one short question: where to start, right here in the chat or in a project.",
-        "Then a project is set up together, step by step.",
+        "Then you are asked how much to share, and where to start.",
+        "Then you are asked how much to share.",
+        "Then you are asked where to start.",
+        "",
     )
-    chose = PRIVACY_MENU or EXPRESS_LANE
-    he_set = "על ההגדרות עוברים יחד, בתוך השיחה, לפי מה שבחרתם." if chose else "על ההגדרות עוברים יחד, בתוך השיחה."
-    en_set = (
-        "The settings are checked together, inside the chat, according to what you chose."
-        if chose
-        else "The settings are checked together, inside the chat."
-    )
-    he = (
-        "מדביקים הנחיה אחת בשיחה חדשה, ב־Claude או ב־ChatGPT. עוד לפני שמשתפים משהו, "
-        "העוזרת מסבירה בקצרה מה Advolog ושואלת כן אחד, רק לקריאת החבילה הציבורית. "
-        f"{he_mid} {he_set} לא מורידים zip ביד."
-    )
-    en = (
-        "Paste one instruction into a new chat, in Claude or in ChatGPT. Before you share anything, "
-        "the assistant explains briefly what Advolog is and asks for one yes, only to read the public package. "
-        f"{en_mid} {en_set} You do not download a zip by hand."
-    )
+    he = f"שיחה חדשה ב־Claude או ב־ChatGPT. עונים כן, והעוזרת קוראת את החבילה הציבורית. {he_mid}".strip()
+    en = f"A new chat in Claude or ChatGPT. You answer yes, and the assistant reads the public package. {en_mid}".strip()
     return _pair(he, en)
 
 
 def _start_questions_he() -> str:
     return _pick(
-        "יש כן אחד, ואחריו שתי שאלות קצרות.",
-        "יש כן אחד, ואחריו שאלה קצרה אחת.",
-        "יש כן אחד, ואחריו שאלה קצרה אחת.",
-        "יש כן אחד.",
+        "אחר כך: כמה לשתף, ואיפה להתחיל.",
+        "אחר כך: כמה לשתף.",
+        "אחר כך: איפה להתחיל.",
+        "",
     )
 
 
 def _start_questions_en() -> str:
     return _pick(
-        "There is one yes, then two short questions.",
-        "There is one yes, then one short question.",
-        "There is one yes, then one short question.",
-        "There is one yes.",
+        "Then: how much to share, and where to start.",
+        "Then: how much to share.",
+        "Then: where to start.",
+        "",
     )
 
 
 def _readme_he() -> str:
     return _pick(
-        "ואחריו שתי שאלות קצרות: כמה לשתף, ואיפה להתחיל",
-        "ואחריו שאלה קצרה אחת: כמה לשתף",
-        "ואחריו שאלה קצרה אחת: איפה להתחיל",
-        "ואחריו מקימים יחד פרויקט",
+        "אחר כך שואלים כמה לשתף, ואיפה להתחיל.",
+        "אחר כך שואלים כמה לשתף.",
+        "אחר כך שואלים איפה להתחיל.",
+        "",
     )
 
 
 def _readme_en() -> str:
     return _pick(
-        "then two short questions: how much to share, and where to start",
-        "then one short question: how much to share",
-        "then one short question: where to start",
-        "then sets up a project with you",
+        "Then you are asked how much to share, and where to start.",
+        "Then you are asked how much to share.",
+        "Then you are asked where to start.",
+        "",
     )
 
 
 def _package_readme_he() -> str:
     return _pick(
-        "ואחריו שואלת כמה לשתף ואיפה להתחיל",
-        "ואחריו שואלת כמה לשתף",
-        "ואחריו שואלת איפה להתחיל",
-        "ואחריו מקימה איתכם פרויקט",
+        "אחר כך: כמה לשתף, ואיפה להתחיל.",
+        "אחר כך: כמה לשתף.",
+        "אחר כך: איפה להתחיל.",
+        "",
     )
 
 
 def _package_readme_en() -> str:
     return _pick(
-        "then asks how much to share and where to start",
-        "then asks how much to share",
-        "then asks where to start",
-        "then sets up a project with you",
+        "Then: how much to share, and where to start.",
+        "Then: how much to share.",
+        "Then: where to start.",
+        "",
     )
 
 
 def _setup_claude_he() -> str:
     return _pick(
-        "ואז שואלת כמה תרצו לשתף ואיפה להתחיל",
-        "ואז שואלת כמה תרצו לשתף",
-        "ואז שואלת איפה להתחיל",
-        "ואז מקימה איתכם פרויקט",
+        "אחר כך שואלים כמה לשתף, ואיפה להתחיל.",
+        "אחר כך שואלים כמה לשתף.",
+        "אחר כך שואלים איפה להתחיל.",
+        "",
     )
 
 
@@ -220,27 +205,21 @@ def _matrix_en() -> str:
 def _start_privacy() -> str:
     if PRIVACY_MENU:
         he = (
-            "שאלה אחת על פרטיות: כמה תרצו לשתף. כמעט כלום, תסמינים והערות, או גם תוצאות ומכתבים. "
-            "לפי התשובה עוברים יחד על ההגדרות שנוגעות לכם: אימון, זיכרון, וחיתוך מספר הזהות לפני העלאה. "
-            "אפשר לדלג, ואפשר לשנות אחר כך. אם המסך אצלכם נראה אחרת, המסך קובע."
+            "כמה לשתף: כמעט כלום, תסמינים והערות, או גם תוצאות ומכתבים. אפשר לדלג. "
+            "אם המסך אצלכם נראה אחרת, המסך קובע."
         )
         en = (
-            "One privacy question: how much you want to share. Almost nothing, symptoms and notes, "
-            "or results and letters as well. The settings that apply to you are then checked together: "
-            "training, memory, and cropping the ID number before an upload. You can skip it, and you can "
-            "change it later. If your screen looks different, your screen decides."
+            "How much to share: almost nothing, symptoms and notes, or results and letters too. "
+            "You can skip it. If your screen looks different, your screen decides."
         )
     else:
         he = (
-            "צעד אחד על פרטיות, לפני שמדברים על בריאות: כמה לשתף זו בחירה שלכם. "
-            "העוזרת מציעה לבטל אימון על השיחות ומזכירה לחתוך את מספר הזהות לפני העלאה. "
-            "את הזיכרון מכוונים בהמשך. אפשר לדלג. אם המסך אצלכם נראה אחרת, המסך קובע."
+            "לפני בריאות: אפשר לבטל אימון על השיחות, ולחתוך את מספר הזהות לפני העלאה. אפשר לדלג. "
+            "אם המסך אצלכם נראה אחרת, המסך קובע."
         )
         en = (
-            "One privacy step, before any health details: how much to share is your choice. "
-            "The assistant offers to turn off training on your chats and reminds you to crop the ID "
-            "number before an upload. Memory is set later. You can skip it. If your screen looks "
-            "different, your screen decides."
+            "Before health details: you can turn off training on chats, and crop the ID number "
+            "before an upload. You can skip it. If your screen looks different, your screen decides."
         )
     return f"\n<li>{_pair(he, en)}</li>\n"
 
@@ -253,27 +232,24 @@ def _start_path() -> str:
     if not EXPRESS_LANE:
         return ""
     he = (
-        "שאלה אחת על המסלול: להתחיל כאן בשיחה, כשיש תור בקרוב או כשאין כוח, או הקמה מסודרת בפרויקט. "
-        "מי שמתחיל בשיחה יכול לעבור לפרויקט אחר כך, והעוזרת מלווה את המעבר."
+        "איפה להתחיל: כאן בשיחה, או בפרויקט. אפשר לעבור לפרויקט אחר כך."
     )
     en = (
-        "One question about the path: start right here in the chat, when a visit is soon or there is "
-        "no energy, or a full setup in a project. If you start in the chat you can move to a project "
-        "later, and the assistant walks you through the move."
+        "Where to start: here in the chat, or in a project. You can move to a project later."
     )
     return f"\n<li>{_pair(he, en)}</li>\n"
 
 
 def _guides_he() -> str:
     if EXPRESS_LANE:
-        return "העוזרת מסבירה, שואלת כן אחד, ואחריו עוברים יחד על הפרטיות ועל המסלול, בתוך השיחה."
-    return "העוזרת מסבירה, שואלת כן אחד, ואחריו עוברים יחד על הפרטיות ועל הפרויקט, בתוך השיחה."
+        return "העוזרת שואלת אם לקרוא את החבילה, ואחר כך כמה לשתף ואיפה להתחיל."
+    return "העוזרת שואלת אם לקרוא את החבילה, ואחר כך מקימה פרויקט."
 
 
 def _guides_en() -> str:
     if EXPRESS_LANE:
-        return "The assistant explains and asks for one yes. Privacy and the path are then checked together, inside the chat."
-    return "The assistant explains and asks for one yes. Privacy and the project are then set up together, inside the chat."
+        return "The assistant asks whether to read the package, then how much to share and where to start."
+    return "The assistant asks whether to read the package, then sets up a project."
 
 
 EXPRESS_RULE_OFF = "Do not begin onboarding in a chat that will not keep those instructions."

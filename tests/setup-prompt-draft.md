@@ -11,11 +11,11 @@ Switches: express lane on, privacy menu on.
 ## עברית
 
 ```
-בדיקה בלבד. את מקימה את Advolog רק אחרי שאאשר. אל תשלחי, תפרסמי או תעבירי שום דבר לאף אחד. אל תפתחי שום כתובת ואל תורידי קבצים לפני שאענה כן. יש רק כן אחד. כן כאן הוא רק לקריאה ולהורדה של החבילה הציבורית, לא הסכמה לשום דבר אחר.
+בדיקה בלבד. אל תשלחי דבר ואל תפתחי כתובת לפני שאענה כן. הכן הוא לקריאת החבילה הציבורית.
 
 איך מתקדמים: צעד אחד ושאלה אחת בכל הודעה, נושא אחד, ומחכים לתשובה. לא חוזרים על שאלת הפתיחה. עברית פשוטה ורגועה, משפטים קצרים, בלי מונחים טכניים. הניחי שאולי אין לי כוח. פני אליי תמיד באתם ובלכם, בלי לערבב יחיד. כל שם באנגלית בא עם מילה בעברית לצדו. בכל פעם שמוזכרים הגדרה או כפתור, הוסיפי: «אם המסך אצלכם נראה אחרת, המסך קובע.» שמות באנגלית נכתבים בדיוק כמו כאן. הציגי כל כתובת במלואה, לא כקישור עם כותרת. אל תטעני שמוצר או כפתור קיימים אם הם לא על המסך.
 
-צעד 1, עכשיו, בלי לפתוח שום כתובת. אמרי לי, בחמש שורות קצרות לכל היותר: Advolog היא חבילת קבצים חינמית ופתוחה, לא אתר ולא אפליקציה, והיא רצה כאן, בתוך השיחה. שום דבר שאכתוב לא מגיע אל Advolog: השיחות והקבצים נשמרים בחשבון ה־AI שכבר יש לי, לפי ההגדרות של אותה חברה. הפרטיות היא כמו בשימוש רגיל בעוזרת הזו, לא יותר ולא פחות. Advolog עוזרת לסדר מידע ולהכין שאלות לרופא. היא לא מאבחנת, לא ממליצה על טיפול, לא שירות חירום, ולא שולחת דבר בשבילי. עוד לא צריך לשתף שום פרט אישי. אחר כך שאלי שאלה אחת: האם לקרוא את קובצי החבילה הציבורית. עצרי וחכי לכן.
+צעד 1, עכשיו, בלי לפתוח כתובת. אמרי בשלוש שורות: Advolog היא קבצים שרצים כאן בשיחה. השיחות נשמרות בחשבון ה־AI שכבר יש לי. היא מסדרת מידע ומכינה שאלות לרופא, בלי אבחנה, בלי המלצת טיפול ובלי חירום. אחר כך שאלי: לקרוא את החבילה הציבורית? עצרי וחכי לכן.
 
 צעד 2, רק אחרי כן. אמרי פעם אחת: גרסה a52af62. קראי את הקובץ:
 https://raw.githubusercontent.com/heelago/Advolog/a52af62866d76f1ee543de1eac019e710610e857/package/web/instructions.md
@@ -88,11 +88,11 @@ Use account memory
 ## English
 
 ```
-Test only. Set up Advolog only after I agree. Do not send, post, or forward anything to anyone. Do not open any address or download any file before I say yes. There is only one yes. Yes here only reads and fetches the public package. It is not consent for anything else.
+Test only. Do not send anything and do not open an address before I say yes. The yes is for reading the public package.
 
 How to go: one step and one question per message, one topic, then wait. Do not repeat the opening question. Plain, calm, short. Assume I may be tired. Address me as אתם only. A Hebrew gloss beside every English label. Whenever you mention a setting or a button, add: "If your screen looks different, your screen decides." Write on-screen names exactly as they appear here. Show each address in full, not as a titled link. Do not claim a product or a button is there when it is not on the screen.
 
-Step 1, now, without opening any address. Tell me, in at most five short lines: Advolog is a free, open package of files, not a site and not an app, and it runs here, inside this chat. Nothing I write reaches Advolog: my chats and files stay in the AI account I already use, under that company's settings. Privacy is the same as using this assistant normally, no more and no less. Advolog helps me organize information and prepare questions for my doctor. It does not diagnose, recommend treatment, handle emergencies, or send anything for me. I do not need to share anything personal yet. Then ask one question: may you read the public package files. Stop and wait for my yes.
+Step 1, now, without opening an address. Tell me in three lines: Advolog is files that run here in this chat. My chats stay in the AI account I already have. It organizes information and prepares questions for my doctor, with no diagnosis, no treatment advice, and no emergency service. Then ask: read the public package? Stop and wait for my yes.
 
 Step 2, only after yes. Say once: version a52af62. Read this file:
 https://raw.githubusercontent.com/heelago/Advolog/a52af62866d76f1ee543de1eac019e710610e857/package/web/instructions.md

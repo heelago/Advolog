@@ -1,6 +1,6 @@
 # Advolog
 
-Advolog helps patients and caregivers walk into an appointment with one orderly page: what happened, what was tried, and which questions are worth asking. It is a package, not a site and not a wrapper: nothing passes through it, and the same package opens wherever permissions are already given. Whichever way you open it, your assistant guides you to the best available setup. It runs inside the Claude, ChatGPT, or personal agent you already have, with no account and no server of its own. It does not diagnose, recommend treatment, or handle emergencies.
+Advolog helps patients and caregivers walk into an appointment with one orderly page: what happened, what was tried, and which questions are worth asking. The files open in the Claude, ChatGPT, or personal agent you already have. The chats stay in that account. It does not diagnose, recommend treatment, or handle emergencies.
 
 You shouldn't have to study medicine to walk into an appointment prepared.
 
@@ -8,7 +8,7 @@ You shouldn't have to study medicine to walk into an appointment prepared.
 
 Claude is the primary surface. Check whether you have a Claude Project: one main conversation, and it starts the side work. One long session gets heavy. If the screen still shows a project with an Instructions field, that still works. You do not download a zip by hand.
 
-Paste the English block in `package/web/setup-from-repo.md` into a new chat (Hebrew is the first block). The assistant explains, asks for one yes, <!-- switch:flow-readme-en -->then two short questions: how much to share, and where to start<!-- /switch:flow-readme-en -->. Only that yes reads the public package.
+Paste the English block in `package/web/setup-from-repo.md` into a new chat (Hebrew is the first block). The assistant asks whether to read the public package. <!-- switch:flow-readme-en -->Then you are asked how much to share, and where to start.<!-- /switch:flow-readme-en -->
 
 If the assistant cannot open the web: paste `package/core.md` (at most 7,000 characters) and upload `package/web/advolog-modules.md`. The zip remains a fallback for a folder you already download by hand.
 
