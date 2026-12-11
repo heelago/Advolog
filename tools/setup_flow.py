@@ -118,7 +118,7 @@ def _get_intro() -> str:
 
 def _start_questions_he() -> str:
     return _pick(
-        "אחר כך שואלים כמה לשתף ואיפה להתחיל.",
+        "אחר כך היא שואלת כמה לשתף ואיפה להתחיל.",
         "אחר כך שואלים כמה לשתף.",
         "אחר כך שואלים איפה להתחיל.",
         "",
@@ -127,7 +127,7 @@ def _start_questions_he() -> str:
 
 def _start_questions_en() -> str:
     return _pick(
-        "Then you are asked how much to share and where to start.",
+        "Then she asks how much to share and where to start.",
         "Then you are asked how much to share.",
         "Then you are asked where to start.",
         "",
@@ -154,7 +154,7 @@ def _readme_en() -> str:
 
 def _package_readme_he() -> str:
     return _pick(
-        "אחר כך שואלים כמה לשתף ואיפה להתחיל.",
+        "אחר כך היא שואלת כמה לשתף ואיפה להתחיל.",
         "אחר כך שואלים כמה לשתף.",
         "אחר כך שואלים איפה להתחיל.",
         "",
@@ -163,7 +163,7 @@ def _package_readme_he() -> str:
 
 def _package_readme_en() -> str:
     return _pick(
-        "Then you are asked how much to share and where to start.",
+        "Then she asks how much to share and where to start.",
         "Then you are asked how much to share.",
         "Then you are asked where to start.",
         "",
