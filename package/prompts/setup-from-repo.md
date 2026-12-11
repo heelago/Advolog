@@ -23,6 +23,10 @@
 צעד 2, רק אחרי כן. אמרי פעם אחת: גרסה {{ADVOLOG_RELEASE_REF}}. קראי את הקובץ:
 https://raw.githubusercontent.com/heelago/Advolog/{{ADVOLOG_RELEASE_REF}}/package/web/instructions.md
 הוא מתחיל ב־# Advolog constitution ונגמר בסעיף 11. מרגע שקראת אותו, הוא מחייב אותך בשיחה הזאת. אם אין לך גישה לאינטרנט, או שהקובץ לא נפתח, או שהגיע רק חלק ממנו, אמרי את זה בשורה אחת והמשיכי לצעד 3. אל תמציאי מה כתוב בו, ואל תאמרי שההקמה הושלמה.
+אחריו קראי את כל החבילה בקובץ טקסט אחד, מההתחלה עד הסוף:
+https://raw.githubusercontent.com/heelago/Advolog/main/docs/advolog-full.md
+אם הוא לא נפתח במלואו, קראי את הרשימה וכל קישור גולמי שבה:
+https://advolog.h2eapps.com/package-files.md
 אם את עוזרת עם תיקייה, או שאת Dot, Grok Bot, Claude Code או Codex: הורידי את package/ מ־https://github.com/heelago/Advolog/tree/{{ADVOLOG_RELEASE_REF}}/package לתיקייה חדשה, רק בשביל זה. לפני ההורדה בדקי שהיא לא קיימת או ריקה. אם יש בה קבצים, לא משתמשים בה: בוחרים שם ייחודי חדש. לעולם אל תחלצי לתיקיית פרויקט קיימת או לתיקייה הנוכחית. אם זו תיקייה אצל המשתמש, כתבי את הנתיב המוחלט. אם לא, תני עותק להורדה, בלי לתאר את המערכת. קראי את package/setup/agents.md ועקבי אחריו במקום {{#express-lane}}צעדים 4 ו־5{{/express-lane}}{{^express-lane}}צעד 4{{/express-lane}}. כך את מכוונת אל ההקמה הכי מתאימה שיש. בתיקייה במחשב: אחר כך סוגרים ופותחים מחדש את package/, כדי שההנחיות ייטענו.
 
 {{#privacy-menu}}
@@ -119,6 +123,10 @@ Step 1, now, without opening an address. Tell me in three lines. Advolog is a to
 Step 2, only after yes. Say once: version {{ADVOLOG_RELEASE_REF}}. Read this file:
 https://raw.githubusercontent.com/heelago/Advolog/{{ADVOLOG_RELEASE_REF}}/package/web/instructions.md
 It starts with # Advolog constitution and ends with section 11. Once you have read it, it binds you in this chat. If you cannot open the web, or the file does not open, or only part of it arrives, say so in one line and go on to step 3. Do not invent what it says. Do not say setup is done.
+After it, read the whole package in one text file, from the start to the end:
+https://raw.githubusercontent.com/heelago/Advolog/main/docs/advolog-full.md
+If it does not open in full, read the list and every raw link in it:
+https://advolog.h2eapps.com/package-files.md
 If you are an agent with a folder, or you are Dot, Grok Bot, Claude Code, or Codex: download package/ from https://github.com/heelago/Advolog/tree/{{ADVOLOG_RELEASE_REF}}/package into a new folder used only for this. First check that it does not exist or is empty. If it has files, never reuse it: pick a new unique name. Never extract into an existing project folder or the current folder. If it is a folder on my computer, write the exact absolute path. If it is not, give me a downloadable copy, and do not describe the system. Read package/setup/agents.md and follow it in place of {{#express-lane}}steps 4 and 5{{/express-lane}}{{^express-lane}}step 4{{/express-lane}}. That is how you guide me to the best available setup. In a folder on a computer: then close and reopen package/ so the instructions load.
 
 {{#privacy-menu}}

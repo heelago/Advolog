@@ -209,9 +209,80 @@ def instructions_document() -> str:
     return read(PKG / "core.md")
 
 
+FULL_RAW = "https://raw.githubusercontent.com/heelago/Advolog/main/"
+SKIP_FULL = {
+    "advolog-chatgpt-bundle.md",
+}
+SKIP_FULL_DIRS = {"web"}
+
+
+def package_text_files() -> list[Path]:
+    """Text files a chat can read. Generated copies are listed, not inlined twice."""
+    files = []
+    for path in sorted(PKG.rglob("*")):
+        if not path.is_file():
+            continue
+        if path.name == ".DS_Store" or "__pycache__" in path.parts:
+            continue
+        if path.suffix.lower() in {".zip", ".png", ".jpg", ".jpeg", ".gif", ".webp"}:
+            continue
+        rel = path.relative_to(PKG)
+        if rel.parts and rel.parts[0] in SKIP_FULL_DIRS:
+            continue
+        if path.name in SKIP_FULL:
+            continue
+        files.append(path)
+    return files
+
+
+def full_package_document() -> str:
+    parts = [
+        "# Advolog, the whole package\n",
+        "This file is one plain-text copy of the package. package/core.md is the constitution, and it wins on any conflict.\n",
+        "package/web/ and package/advolog-chatgpt-bundle.md are generated from these files, so they are not copied again here.\n",
+        "Every file, including those, is listed at https://advolog.h2eapps.com/package-files.md\n",
+    ]
+    for path in package_text_files():
+        rel = "package/" + path.relative_to(PKG).as_posix()
+        body = path.read_text(encoding="utf-8")
+        if not body.endswith("\n"):
+            body += "\n"
+        parts.append(f"\n===== FILE {rel} =====\n")
+        parts.append(body)
+        parts.append(f"===== END {rel} =====\n")
+    return "".join(parts)
+
+
+def package_index_document() -> str:
+    lines = [
+        "# קבצי החבילה\n",
+        "כל קובץ כאן הוא טקסט. פותחים את הקישור הגולמי וקוראים אותו כמו שהוא.\n",
+        "החבילה כולה נמצאת בקובץ אחד.\n",
+        FULL_RAW + "docs/advolog-full.md\n",
+        "# The package files\n",
+        "Every file here is text. Open the raw link and read it as it is.\n",
+        "The whole package is in one file.\n",
+        FULL_RAW + "docs/advolog-full.md\n",
+    ]
+    for path in sorted(PKG.rglob("*")):
+        if not path.is_file():
+            continue
+        if path.name == ".DS_Store" or "__pycache__" in path.parts:
+            continue
+        if path.suffix.lower() in {".zip", ".png", ".jpg", ".jpeg", ".gif", ".webp"}:
+            continue
+        rel = "package/" + path.relative_to(PKG).as_posix()
+        lines.append(rel)
+        lines.append(FULL_RAW + rel)
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
 def planned_outputs() -> dict[str, str]:
     """Relative path (from repo root, posix) -> file text."""
     out: dict[str, str] = {}
+    out["docs/advolog-full.md"] = full_package_document()
+    out["docs/package-files.md"] = package_index_document()
     out["package/web/instructions.md"] = instructions_document()
     out["package/web/setup-from-repo.md"] = setup_prompt_document()
     out["tests/setup-prompt-draft.md"] = draft_prompt_document()
