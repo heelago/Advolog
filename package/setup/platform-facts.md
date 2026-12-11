@@ -6,7 +6,7 @@
      The 7,000-character Instructions cap is Heela's rule. Live test T1 still
      confirms the field holds it. OpenAI publishes no official limit. -->
 
-**Version:** 1.3.0 · facts checked 2026-11-11.
+**Version:** 1.3.1 · facts checked 2026-11-11.
 
 **Pending, because they need a live test:** G5 (Instructions field size; no official number), G8 (whether project files are read in full or searched), C4's confirmation that the modules do not trigger project RAG (T3), C2's multi-folder zip (T4), and T5, T6, T7. Steps are at the end of this file.
 

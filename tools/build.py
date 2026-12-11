@@ -243,9 +243,9 @@ def apply_fact_blocks(text: str) -> str:
     return text
 
 
-# The intended next tag is v1.3.1. It does not exist yet: RELEASE_REF moves
-# only in the release-prep commit, on Heela's word (tests/setup-flow.md, "At tag time").
-RELEASE_REF = "v1.3.0"
+# RELEASE_REF is the tag this build points at. Moved to v1.3.1 on 11.12.2026,
+# on Heela's word (tests/setup-flow.md, "At tag time").
+RELEASE_REF = "v1.3.1"
 RELEASE_PLACEHOLDER = "{{ADVOLOG_RELEASE_REF}}"
 
 # Test draft only (tests/setup-prompt-draft.md). The content commit the draft

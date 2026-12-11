@@ -64,4 +64,4 @@ Advolog לא נבנתה בחלל ריק. אלה העבודות שהיא נשענ
 
 MIT (`LICENSE`). הכלי אינו ייעוץ רפואי.
 
-גרסה 1.3.0 (4.12.2026). מה השתנה: [`CHANGELOG.md`](CHANGELOG.md). אנגלית: [`README.en.md`](README.en.md).
+גרסה 1.3.1 (11.12.2026). מה השתנה: [`CHANGELOG.md`](CHANGELOG.md). אנגלית: [`README.en.md`](README.en.md).

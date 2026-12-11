@@ -113,7 +113,7 @@ Not tested and not added: `temporary-chat`, `incognito`, `model=`, or any other 
 
 `python3 tools/flow_states.py` copies the repository to a temporary folder, flips each switch, and runs the build and the check there. It never edits this tree. These are file checks, not live runs.
 
-## At tag time (v1.3.1, intended, not created)
+## At tag time (v1.3.1, created 11.12.2026)
 
 When Heela decides the tag, one release-prep commit changes these, then runs the build and the check:
 

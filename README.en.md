@@ -64,4 +64,4 @@ Know of work that belongs here? Open an issue on GitHub.
 
 MIT (`LICENSE`). This tool is not medical advice.
 
-Version 1.3.0 (4.12.2026). What changed: [`CHANGELOG.md`](CHANGELOG.md). Hebrew: [`README.md`](README.md).
+Version 1.3.1 (11.12.2026). What changed: [`CHANGELOG.md`](CHANGELOG.md). Hebrew: [`README.md`](README.md).
