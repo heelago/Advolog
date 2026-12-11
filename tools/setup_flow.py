@@ -118,18 +118,18 @@ def _get_intro() -> str:
 
 def _start_questions_he() -> str:
     return _pick(
-        "אחר כך: כמה לשתף, ואיפה להתחיל.",
-        "אחר כך: כמה לשתף.",
-        "אחר כך: איפה להתחיל.",
+        "אחר כך שואלים כמה לשתף ואיפה להתחיל.",
+        "אחר כך שואלים כמה לשתף.",
+        "אחר כך שואלים איפה להתחיל.",
         "",
     )
 
 
 def _start_questions_en() -> str:
     return _pick(
-        "Then: how much to share, and where to start.",
-        "Then: how much to share.",
-        "Then: where to start.",
+        "Then you are asked how much to share and where to start.",
+        "Then you are asked how much to share.",
+        "Then you are asked where to start.",
         "",
     )
 
@@ -154,18 +154,18 @@ def _readme_en() -> str:
 
 def _package_readme_he() -> str:
     return _pick(
-        "אחר כך: כמה לשתף, ואיפה להתחיל.",
-        "אחר כך: כמה לשתף.",
-        "אחר כך: איפה להתחיל.",
+        "אחר כך שואלים כמה לשתף ואיפה להתחיל.",
+        "אחר כך שואלים כמה לשתף.",
+        "אחר כך שואלים איפה להתחיל.",
         "",
     )
 
 
 def _package_readme_en() -> str:
     return _pick(
-        "Then: how much to share, and where to start.",
-        "Then: how much to share.",
-        "Then: where to start.",
+        "Then you are asked how much to share and where to start.",
+        "Then you are asked how much to share.",
+        "Then you are asked where to start.",
         "",
     )
 
@@ -205,11 +205,11 @@ def _matrix_en() -> str:
 def _start_privacy() -> str:
     if PRIVACY_MENU:
         he = (
-            "כמה לשתף: כמעט כלום, תסמינים והערות, או גם תוצאות ומכתבים. אפשר לדלג. "
+            "אפשר לשתף כמעט כלום, או תסמינים והערות, או גם תוצאות ומכתבים. אפשר לדלג. "
             "אם המסך אצלכם נראה אחרת, המסך קובע."
         )
         en = (
-            "How much to share: almost nothing, symptoms and notes, or results and letters too. "
+            "You can share almost nothing, or symptoms and notes, or results and letters too. "
             "You can skip it. If your screen looks different, your screen decides."
         )
     else:
@@ -232,10 +232,10 @@ def _start_path() -> str:
     if not EXPRESS_LANE:
         return ""
     he = (
-        "איפה להתחיל: כאן בשיחה, או בפרויקט. אפשר לעבור לפרויקט אחר כך."
+        "אפשר להתחיל כאן בשיחה או בפרויקט, ולעבור לפרויקט אחר כך."
     )
     en = (
-        "Where to start: here in the chat, or in a project. You can move to a project later."
+        "You can start here in the chat or in a project, and move to a project later."
     )
     return f"\n<li>{_pair(he, en)}</li>\n"
 
