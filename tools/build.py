@@ -209,16 +209,24 @@ def instructions_document() -> str:
     return read(PKG / "core.md")
 
 
-FULL_RAW = "https://raw.githubusercontent.com/heelago/Advolog/main/"
-SKIP_FULL = {
-    "advolog-chatgpt-bundle.md",
-}
-SKIP_FULL_DIRS = {"web"}
+# A chat read of the previous single file was 34,763 tokens at 309,192 bytes.
+# Parts stay well under 20 KB and under 6,000 tokens. Hebrew is heavier than
+# ASCII, so the token estimate uses the measured rate with a margin.
+PART_MAX_BYTES = 16_000
+PART_MAX_TOKENS = 5_000
+SKIP_PART_DIRS = {"web"}
+SKIP_PART_NAMES = {"advolog-chatgpt-bundle.md"}
 
 
-def package_text_files() -> list[Path]:
-    """Text files a chat can read. Generated copies are listed, not inlined twice."""
-    files = []
+def estimate_tokens(text: str) -> int:
+    """Upper estimate. The 309,192-byte file was 34,763 tokens, about 7.5
+    characters per token. Dividing by 7 stays a little above that rate."""
+    return (len(text) + 6) // 7
+
+
+def package_text_files() -> list[tuple[str, str]]:
+    """Source text, in read order. Generated copies are listed in the index only."""
+    found = []
     for path in sorted(PKG.rglob("*")):
         if not path.is_file():
             continue
@@ -227,43 +235,118 @@ def package_text_files() -> list[Path]:
         if path.suffix.lower() in {".zip", ".png", ".jpg", ".jpeg", ".gif", ".webp"}:
             continue
         rel = path.relative_to(PKG)
-        if rel.parts and rel.parts[0] in SKIP_FULL_DIRS:
+        if rel.parts and rel.parts[0] in SKIP_PART_DIRS:
             continue
-        if path.name in SKIP_FULL:
+        if path.name in SKIP_PART_NAMES:
             continue
-        files.append(path)
-    return files
-
-
-def full_package_document() -> str:
-    parts = [
-        "# Advolog, the whole package\n",
-        "This file is one plain-text copy of the package. package/core.md is the constitution, and it wins on any conflict.\n",
-        "package/web/ and package/advolog-chatgpt-bundle.md are generated from these files, so they are not copied again here.\n",
-        "Every file, including those, is listed at https://advolog.h2eapps.com/package-files.md\n",
-    ]
-    for path in package_text_files():
-        rel = "package/" + path.relative_to(PKG).as_posix()
         body = path.read_text(encoding="utf-8")
         if not body.endswith("\n"):
             body += "\n"
-        parts.append(f"\n===== FILE {rel} =====\n")
-        parts.append(body)
-        parts.append(f"===== END {rel} =====\n")
-    return "".join(parts)
+        found.append(("package/" + rel.as_posix(), body))
+    return found
 
 
-def package_index_document() -> str:
-    lines = [
-        "# קבצי החבילה\n",
-        "כל קובץ כאן הוא טקסט. פותחים את הקישור הגולמי וקוראים אותו כמו שהוא.\n",
-        "החבילה כולה נמצאת בקובץ אחד.\n",
-        FULL_RAW + "docs/advolog-full.md\n",
-        "# The package files\n",
-        "Every file here is text. Open the raw link and read it as it is.\n",
-        "The whole package is in one file.\n",
-        FULL_RAW + "docs/advolog-full.md\n",
-    ]
+def _file_block(label: str, body: str) -> str:
+    return f"===== FILE {label} =====\n{body}===== END {label} =====\n"
+
+
+def _split_body(rel: str, body: str, budget_bytes: int, budget_tokens: int) -> list[tuple[str, str]]:
+    """Whole file when it fits. Otherwise line groups, each under the budget."""
+    whole = _file_block(rel, body)
+    if len(whole.encode("utf-8")) <= budget_bytes and estimate_tokens(whole) <= budget_tokens:
+        return [(rel, whole)]
+    lines = body.splitlines(keepends=True)
+    # Two passes: count how many pieces, then label them.
+    rough: list[list[str]] = []
+    current: list[str] = []
+    current_bytes = 0
+    current_tokens = 0
+    overhead = 80 + len(rel)
+    for line in lines:
+        line_bytes = len(line.encode("utf-8"))
+        line_tokens = estimate_tokens(line)
+        if current and (
+            current_bytes + line_bytes + overhead > budget_bytes
+            or current_tokens + line_tokens + 20 > budget_tokens
+        ):
+            rough.append(current)
+            current = []
+            current_bytes = 0
+            current_tokens = 0
+        current.append(line)
+        current_bytes += line_bytes
+        current_tokens += line_tokens
+    if current:
+        rough.append(current)
+    total = len(rough)
+    pieces = []
+    for i, chunk in enumerate(rough, start=1):
+        label = f"{rel} ({i}/{total})"
+        pieces.append((label, _file_block(label, "".join(chunk))))
+    return pieces
+
+
+def _render_part(number: int, total: int, blocks: list[tuple[str, str]]) -> str:
+    names = ", ".join(label for label, _ in blocks)
+    header = f"חלק {number} מתוך {total}\nהקבצים בחלק הזה: {names}\n\n"
+    body = "\n".join(text for _, text in blocks)
+    name = f"advolog-part-{number:02d}.md"
+    if number < total:
+        end = (
+            f"\n===== END PART {number:02d} =====\n"
+            f"החלק הבא: advolog-part-{number + 1:02d}.md\n"
+        )
+    else:
+        end = (
+            f"\n===== END PART {number:02d} =====\n"
+            "זה החלק האחרון. אין חלק אחריו.\n"
+        )
+    return header + body + end
+
+
+def package_parts() -> list[tuple[str, str]]:
+    """Numbered plain-text parts. Each stays under the byte and token caps."""
+    pieces: list[tuple[str, str]] = []
+    reserve = 600
+    budget_bytes = PART_MAX_BYTES - reserve
+    budget_tokens = PART_MAX_TOKENS - 80
+    for rel, body in package_text_files():
+        pieces.extend(_split_body(rel, body, budget_bytes, budget_tokens))
+    groups: list[list[tuple[str, str]]] = []
+    current: list[tuple[str, str]] = []
+    current_bytes = 0
+    current_tokens = 0
+    for label, text in pieces:
+        text_bytes = len(text.encode("utf-8"))
+        text_tokens = estimate_tokens(text)
+        if current and (
+            current_bytes + text_bytes + reserve > PART_MAX_BYTES
+            or current_tokens + text_tokens + 80 > PART_MAX_TOKENS
+        ):
+            groups.append(current)
+            current = []
+            current_bytes = 0
+            current_tokens = 0
+        current.append((label, text))
+        current_bytes += text_bytes
+        current_tokens += text_tokens
+    if current:
+        groups.append(current)
+    total = len(groups)
+    rendered = []
+    for i, blocks in enumerate(groups, start=1):
+        text = _render_part(i, total, blocks)
+        if len(text.encode("utf-8")) > 20_000 or estimate_tokens(text) > 6_000:
+            raise SystemExit(
+                f"advolog-part-{i:02d}.md is {len(text.encode('utf-8'))} bytes "
+                f"and about {estimate_tokens(text)} tokens"
+            )
+        rendered.append((f"docs/advolog-part-{i:02d}.md", text))
+    return rendered
+
+
+def all_package_paths() -> list[str]:
+    paths = []
     for path in sorted(PKG.rglob("*")):
         if not path.is_file():
             continue
@@ -271,9 +354,43 @@ def package_index_document() -> str:
             continue
         if path.suffix.lower() in {".zip", ".png", ".jpg", ".jpeg", ".gif", ".webp"}:
             continue
-        rel = "package/" + path.relative_to(PKG).as_posix()
+        paths.append("package/" + path.relative_to(PKG).as_posix())
+    return paths
+
+
+def package_index_document(part_names: list[str]) -> str:
+    """Parts first, as relative links. Per-file links use the release tag."""
+    total = len(part_names)
+    lines = [
+        "# קבצי החבילה",
+        "",
+        "קוראים את החלקים לפי הסדר, מהראשון עד האחרון. כל חלק נגמר בשורת END. בחלק האחרון כתוב שאין חלק אחריו.",
+        "החלקים נמצאים באותה תיקייה כמו העמוד הזה.",
+        "",
+    ]
+    for i, name in enumerate(part_names, start=1):
+        lines.append(f"{i}. [חלק {i} מתוך {total}]({name})")
+    lines.extend([
+        "",
+        "# The package files",
+        "",
+        "Read the parts in order, from the first to the last. Every part ends with an END line. The last part says there is no part after it.",
+        "The parts are in the same folder as this page.",
+        "",
+    ])
+    for i, name in enumerate(part_names, start=1):
+        lines.append(f"{i}. [Part {i} of {total}]({name})")
+    lines.extend([
+        "",
+        "אלה אותם קבצים, כל אחד בנפרד, בגרסה הזאת.",
+        "",
+        "These are the same files, one by one, at this version.",
+        "",
+    ])
+    raw = f"https://raw.githubusercontent.com/heelago/Advolog/{RELEASE_REF}/"
+    for rel in all_package_paths():
         lines.append(rel)
-        lines.append(FULL_RAW + rel)
+        lines.append(raw + rel)
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
@@ -281,8 +398,12 @@ def package_index_document() -> str:
 def planned_outputs() -> dict[str, str]:
     """Relative path (from repo root, posix) -> file text."""
     out: dict[str, str] = {}
-    out["docs/advolog-full.md"] = full_package_document()
-    out["docs/package-files.md"] = package_index_document()
+    parts = package_parts()
+    for rel, text in parts:
+        out[rel] = text
+    out["docs/package-files.md"] = package_index_document(
+        [Path(rel).name for rel, _ in parts]
+    )
     out["package/web/instructions.md"] = instructions_document()
     out["package/web/setup-from-repo.md"] = setup_prompt_document()
     out["tests/setup-prompt-draft.md"] = draft_prompt_document()
@@ -632,9 +753,27 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def clear_stale_reads(keep: set[str]) -> None:
+    for path in DOCS.glob("advolog-part-*.md"):
+        if f"docs/{path.name}" not in keep:
+            path.unlink()
+    full = DOCS / "advolog-full.md"
+    if full.exists():
+        full.unlink()
+
+
 def main() -> None:
     outputs = planned_outputs()
+    clear_stale_reads(set(outputs))
     write_outputs(outputs)
+    for rel in sorted(outputs):
+        if "/advolog-part-" not in rel:
+            continue
+        text = outputs[rel]
+        print(
+            f"{rel} {len(text.encode('utf-8'))} bytes, "
+            f"about {estimate_tokens(text)} tokens"
+        )
     refresh_marked_files()
     # Fact blocks and embeds may sit in generated files only after the first write.
     # Re-apply in case a generated file contains markers (it should not).
