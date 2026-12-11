@@ -1,157 +1,115 @@
-חלק 21 מתוך 25
-הקבצים בחלק הזה: package/setup/support-matrix.md, package/skills/bridge/SKILL.md, package/skills/capture/SKILL.md
+חלק 21 מתוך 29. פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך.
+Open this part when setting up a project or checking a screen. This is the continuation.
+הקבצים בחלק הזה: package/setup/agents.md (1/2)
 
-===== FILE package/setup/support-matrix.md =====
-# טבלת התמיכה, מה אומת ומה בתחום
+===== FILE package/setup/agents.md (1/2) =====
+# עוזר אישי, איך בוחרים הקמה
 
-<!-- Dated support matrix. Version 1.3.1. Fact rows live in platform-facts.md.
-     This file does not name a model. -->
+המסגרת אחת. העוזרת מסתכלת מה באמת יש כאן, ומובילה אל ההקמה הכי מתאימה שאפשר באמת להשתמש בה. יש רק כן אחד, והוא מוריד את החבילה הציבורית. לא שולחים דבר. הרשומה היא קבצים, בשם `my-record.md`, לא הזיכרון ולא היסטוריית השיחה.
 
-**נכון ל־11.12.2026 · גרסה 1.3.1.** Advolog היא מסגרת הנחיות וקבצים שפועלת בתוך Claude ו־ChatGPT, לצד אתר מידע סטטי ולוח מקומי אופציונלי. האימות מתמקד במסע המשתמש, בשלמות הרשומות ובעמודי הבטיחות.
+Advolog נשענת על מה שכל AI כבר יודע לעשות, ונותנת לו תפקיד ומסגרת של סנגור רפואי אישי. Claude, ChatGPT, Codex, Dot ו־Grok Bot הם מסלולים נתמכים.
 
-## מה אומת
+הסדר: אם יש גישה לתיקייה, זו הדרך. אם על המסך יש פרויקט Claude, זה המשטח הראשי, והמתאם כבוי. אם השיחה היא ChatGPT, פרויקט פרטי עם זיכרון של הפרויקט בלבד. אם כבר נמצאים ב־Dot או ב־Grok Bot, נשארים שם לפי הכללים שלמטה. בלי כל אלה, שיחה רגילה עם ההנחיות הקצרות וקובץ אחד. Claude Duet זמין בישראל בתוכניות Pro, Max, Ultra ו־Team. נבדק ב־11.12.2026: https://support.claude.com/en/articles/17631495-get-started-with-claude-duet. הוא עוד לא נבדק עם Advolog, ולכן אינו מסלול נתמך. אם המסך שונה, המסך קובע. הצעדים המדויקים של הפרטיות בעמוד הפרטיות באתר, נבדקו 26.11.2026.
 
-| רכיב | היקף האימות | תאריך |
-|---|---|---|
-| **המסלול המלא ב־Claude וב־ChatGPT, גרסה 1.0** | ריצות חיות מקצה לקצה: התחלה, קליטה ושחזור, יצירת רשומות, המשך מהקבצים והפקת חומר לביקור | 2.8.2026 |
-| **עמודי הבטיחות והמחקר, גרסה 1.0** | בלי אבחון, בלי המלצות טיפול ובלי מקורות מומצאים, לאורך תרחישים | 2.8.2026 |
-| **טקסט הפתיחה בלי הורדה, גרסה 1.0** | ריאיון, קליטה והכנה מהירה מתוך הטקסט לבדו | 2.8.2026 |
-| **הלוח המקומי** | חיבור תיקייה, הצגת הרשומות, אישור עדכונים, ייצוא גיבוי וכלי הפרטיות בדפדפן מחשב | 31.7.2026 |
-| **גרסה 1.1.0** | נבדקה מול דפי העזרה ב־1.10.2026. לא הורצה חיה מקצה לקצה | 1.10.2026 |
-| **גרסה 1.2.0** | נבנתה ונבדקה מקומית (`tools/build.py`, `tools/check.py`). T8 עבר ב־23.11.2026 (805ea0ca). ב־26.11.2026, קומיט 463a99d: 10א עבר 7 מתוך 7, ו־10ג עבר 4 מתוך 4. הנחיות הפרויקט באותו יום: הוספה ואז עריכה על דף הפרויקט. המסך שנבדק ב־3.12.2026: Set project instructions, והמתאם כבוי כברירת מחדל. שאר התרחישים ממתינים. הרשימה ב־`tests/README.md` | 26.11.2026 |
-| **גרסה 1.3.0** | נבנתה ונבדקה מקומית (`tools/build.py`, `tools/check.py`). ההנחיה, ההורדה, והתבנית של Grok מצביעות על התג v1.3.0. | 4.12.2026 |
-| **גרסה 1.3.1** | נבנתה ונבדקה מקומית (`tools/build.py`, `tools/check.py`). ההנחיה וההורדה מצביעות על התג v1.3.1. עמוד ההתחלה הוא שלושה צעדים. | 11.12.2026 |
-<!-- switch:flow-matrix-he -->
-<!-- /switch:flow-matrix-he -->
+## איפה מחלצים את החבילה
 
-## עובדות פלטפורמה
+לכל סוכן עם תיקייה, כולל Grok Bot, Claude Code ו־Codex. אחרי הכן האחד:
 
-<!-- facts:matrix -->
-עובדות הפלטפורמה נבדקו מול דפי העזרה ב־11.11.2026 ונמצאות ב־`platform-facts.md`. שמות מודלים רק שם. המדריכים אומרים «ההגדרה המהירה» ו«הגדרת החשיבה העמוקה יותר». אם המסך אצלך שונה, המסך קובע.
-<!-- /facts:matrix -->
+1. מורידים ומחלצים לתיקייה חדשה, רק בשביל זה. למשל:
+   `/workspace/advolog-package/`
+   או שם ייחודי אחר, עם הגרסה שירדה.
+2. לפני ההורדה בודקים שהתיקייה לא קיימת או ריקה. אם יש בה קבצים, לא משתמשים בה: בוחרים שם ייחודי חדש. שם שכבר תפוס לא חוזר לשימוש.
+3. לעולם לא מחלצים לתיקיית פרויקט קיימת, לתיקיית עבודה משותפת, או לתיקייה הנוכחית.
+4. אומרים את הנתיב המוחלט המדויק שבו השתמשו, בשורה נפרדת, כטקסט רגיל, כדי שטקסט מימין לשמאל לא ישבש אותו. אם זו לא תיקייה מקומית, נותנים עותק להורדה.
 
-## גבולות התמיכה
+## פרויקט Claude
 
-- המסלולים הנתמכים: Claude, ChatGPT, Codex, Dot, ו־Grok Bot. Claude Duet זמין בישראל בתוכניות Pro, Max, Ultra ו־Team. זה נבדק ב־11.12.2026 ב[דף העזרה](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). הוא עוד לא נבדק עם Advolog, ולכן אינו מסלול נתמך. אם המסך אצלכם נראה אחרת, המסך קובע.
-- Claude הוא המשטח הראשי כשעוד לא נבחר כלי. בודקים אם יש פרויקט Claude (שיחה ראשית אחת). אם המסך עדיין מראה פרויקט עם שדה הנחיות, גם זה נתמך. הנתיב שנבדק ב־3.12.2026: בחלונית הימנית Instructions, Add, שנפתח ישר אל Set project instructions, ואז Save instructions. אחר כך השורה מראה Edit. המתאם כבוי כברירת מחדל. ChatGPT נתמך כשיש חשבון שם, עם שדה ההנחיות של פרויקט.
-- האתר הוא דף נחיתה ותיעוד סטטיים. הוא אינו סביבת ההרצה.
-- הלוח הוא נוחות בלבד. אם הדפדפן לא מציע גישה לתיקיות, ממשיכים דרך השיחה. בנייד משתמשים בשיחה, או בקובץ רשומה אחד (`my-record.md`).
-- לא משתמשים בפרויקט משותף או בתיקייה משותפת לרשומות.
+שיחה ראשית אחת. קבצי הפרויקט מחזיקים את `web/instructions.md`, את `web/advolog-modules.md`, ואת `my-record.md` אם הוא כבר קיים.
 
-הפלטפורמות משתנות. דיווחי תקלות מתקבלים בלי מידע רפואי ובלי פרטים אישיים.
+ביצירת הפרויקט, נבדק 3.12.2026: `Project coordinator` כבוי כברירת מחדל. משאירים כבוי. על המסך יכולים להופיע כרטיס Let Claude coordinate this project. לא לוחצים על הכרטיס. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. חוט צד נפתח לבד רק אם המתג נשאר דלוק.
 
-## English
+ההנחיות, נבדק 3.12.2026: על דף הפרויקט, בחלונית הימנית Instructions, ואז Add, שנפתח ישר ל־Set project instructions, ואז Save instructions. אחר כך השורה מראה Edit. אם המסך עדיין מראה הוספה ואז עריכה והשדה הנחיות הפרויקט, זה הנתיב מ־26.11.2026. אם המסך עדיין מראה את הנתיב מ־23.11.2026, זה גיבוי ישן יותר: גלגל השיניים, הגדרות הפרויקט, לשונית הזיכרון, אותו שדה. קבצים: תפריט Add תחת Context. נבדק 3.12.2026: Upload from device (Files או Folder), Add text content, GitHub, Drive. מחיקת פרויקט: החץ ליד שם הפרויקט בכותרת, ואז Delete.
 
-**As of 11.12.2026, version 1.3.1.** Supported paths: Claude, ChatGPT, Codex, Dot, and Grok Bot. Claude Duet is available in Israel on the Pro, Max, Ultra, and Team plans. Checked on 11.12.2026 on the [help page](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). It has not been tested with Advolog yet, so it is not a supported path. If your screen looks different, the screen wins.
-<!-- switch:flow-matrix-en -->
-<!-- /switch:flow-matrix-en -->
+זיכרון: לכל פרויקט זיכרון משלו. `Use account memory` נצפה דלוק ב־26.11.2026 בחשבון אחד. זו תצפית, לא ניסוח רשמי של ברירת המחדל. לרשומה רפואית כדאי לשקול לכבות, כדי שפרטים לא יבואו משיחות אחרות. נושאי בריאות לא נשמרים בזיכרון כברירת מחדל, אלא אם הדליקו Include sensitive topics in memory. משאירים כבוי. קובץ זיכרון שהעוזרת כותבת, למשל `MEMORY.md`, אומר רק שההקמה נעשתה ושהרשומה ב־`my-record.md`.
 
-Claude is the primary surface when no tool is picked yet. ChatGPT is supported when that is the account you have.
+סיכום חודשי, Reflect: כשהזיכרון דלוק, Claude מסכם את נושאי השיחות. הסיכומים השמורים נשארים עד שמוחקים אותם עם Delete stored reflections בעמוד Reflect. שיחות בסתר, ושיחות שמשתמשות בחיבור בריאות, לא נכנסות לסיכום. נקרא 26.11.2026: https://support.claude.com/en/articles/15672559-see-your-monthly-recap
 
-Do not keep the record in a shared project or a shared folder.
-===== END package/setup/support-matrix.md =====
+בדיקות תקופתיות: הטקסטים ב־`prompts/` (סריקה, טריות, יכולות, יומן שבועי). איפה שהמסך מציע משימה מתוזמנת, זה הטקסט. אין חיבור לדוא"ל או לדרייב בשביל הרשומה.
 
-===== FILE package/skills/bridge/SKILL.md =====
----
-name: bridge
-description: Use when the user wants something a real doctor or pharmacist can look at, including the whole story for a new clinician, or when a professional's reply has come back, and the Advolog core is present. Carries a minimized summary out and records what came back. Does no research. Does not send anything. Not when the Advolog core is absent.
----
+פרטיות: Settings, Privacy, מכבים את Help Improve our AI models. השם על המסך יכול להיות קצת שונה. נבדק 26.11.2026.
 
-# Bridge
+## פרויקט ChatGPT
 
-The two-way loop with real professionals. Outbound carries a minimized summary the person sends. Inbound records exactly what came back. This skill does no research.
+פרויקט פרטי, נבדק 3.12.2026: ה־+ ליד Projects בסרגל (יכול להופיע גם Add new project), ואז Create project. השדות Project name ו־Default memory. ההנחיות: Project actions ליד Share, ואז Project settings. הדיאלוג: Project name, Instructions, Memory עם כפתור Default, Space access. עורכים Instructions, ואז Save. פותחים את הכתובת הגולמית של `web/instructions.md` בדפדפן, בוחרים הכל, מעתיקים, ומדביקים. הצ'אט לא מקליד ולא מסכם. הטקסט מתחיל ב־# Advolog constitution. הקבצים: לשונית Sources ליד Chats, Add sources, אריח Upload. אזור הגרירה עלול לא לעבוד. אם GitHub לא נגיש, או שה־zip לא נקרא, מעלים את `web/instructions.md` ואת `web/advolog-modules.md`. `web/instructions.md` הוא אותו טקסט כמו `core.md`. מצרפים את `my-record.md`. שיחה חדשה בשורת הכתיבה: New chat in, ואז שם הפרויקט. Project actions הוא בשורת הפרויקט בסרגל. בדף הפרויקט יש Share וכפתור .... תפריט Project actions מראה Project settings ו־Pin project. מחיקה: כפתור Delete project בתוך Project settings, ואז Delete permanently. קבצים ב־Space לא נמחקים. טיוטה על עצמכם לא צריכה את הקובץ. פרט חסר נשאר ריק. טיוטה על מישהו אחר מחכה לקובץ ולהסכמה שנקראת.
 
-Act only when the Advolog core is present. Otherwise do nothing special.
+זיכרון של הפרויקט בלבד, נבדק 26.11.2026: Project actions ליד Share, Project settings, תחת Memory, Project-only memory. זה יכול לקחת כמה שעות. בתוך פרויקט כזה ChatGPT Work אינו זמין (נבדק 14.8.2026).
 
-Read the profile from `profile.md`, or from `## הפרופיל שלי` inside `my-record.md` when that is the record. Use the same section for the trusted-clinician answer, the alias, and the consent note. Then read medications, recent symptoms, open questions, and professional findings from the seven files or from the matching sections of `my-record.md`.
+OpenAI כותבת, בדף Health in ChatGPT שנקרא ב־26.11.2026: למידע של מישהו אחר, חשבון נפרד או פרויקט נפרד עם זיכרון של הפרויקט בלבד וקבצים שהועלו. ולשיחות הבריאות, פרויקט נפרד עם אותו זיכרון. זה מתאים להקמה כאן, ולמסלול של מי שמתעדת עבור מישהו קרוב, רק בהסכמה. https://help.openai.com/en/articles/20001036-health-in-chatgpt
 
-## Outbound
+Health עצמו זמין בארצות הברית, לא בישראל. כשהזיכרון דלוק, שיחות שמשתמשות ב־Health יכולות ליצור זיכרונות לשיחות הבאות. הילה, 19.11.2026. לא מכניסים פרטי בריאות לזיכרון.
 
-Before any draft for another person, read consent only from the `my-record.md` attached now, or from `profile.md` attached now. A handoff note, earlier chat, and assistant memory (`MEMORY.md`, auto memory) are not that file. Do not copy the record, consent, or medical details into those memory files. A memory note may say only that Advolog is set up and the record lives in `my-record.md`. If no record file is attached and they ask for a draft for a doctor, a clinic, or a fund, ask once, in the plural, who it is for, and wait. Do not open with «הרשומה לא מצורפת» when the draft is about them. About them: draft without `my-record.md`, and leave blanks for missing details. About someone else: before anything is shared onward, ask in plain words whether they have that person's OK. Keeping notes for themselves does not need that OK. Do not say «צירוף הרשומה עם הסכמתה». The attached file is required before a draft about someone else leaves. Do not write memory from the note.
+פרטיות: Settings, Data controls, מכבים את Improve the model for everyone. בחשבון אישי הוא דלוק כברירת מחדל. נבדק 26.11.2026.
 
-Worked example, invented. No file is attached. They ask for a page for the doctor.
+בדיקות תקופתיות: איפה שהמסך מציע Task, הטקסט הוא אחד מקובצי `prompts/`.
 
-Do not open with «הרשומה לא מצורפת.»
-Ask once, and wait: «בשבילכם, או בשביל מישהו אחר?»
+## Dot
 
-They say it is about them. Draft from what they write in the chat, with blanks for missing details. `my-record.md` is not required. Do not send. Stop. Do not add a question.
+אותו מתג של ChatGPT, Improve the model for everyone, חל גם על השיחות, הפעולות, והאוטומציות של ה־dot. נקרא 26.11.2026. ל־dot זיכרון משלו, והוא נשאר דלוק גם כשמכבים את הזיכרון של ChatGPT. אי אפשר למחוק ממנו פריט אחד. מחיקת ה־dot מתחילה את מחיקת הזיכרון שלו. לא מספרים לו פרטי בריאות שלא היו רוצים שיישארו. לא מחברים תיבת דוא"ל בשביל הרשומה. ההקמה היא אותה הנחיה, ואותה חבילה.
 
-They say it is about their mother. Do not draft. Do not promise a draft from what they type next. Ask them to attach `my-record.md`. Offer a private line until that file is back and its consent note can be read.
+## Grok Bot
 
-If the file is already attached, do not ask. Read the role and the consent from it. If they say the record was removed: the current file is not available. Do not say start over, and do not say that we have not started. Do not offer a new record first. If the note is missing, unreadable, or declined: do not draft. Do not ask again after a decline. If the note is simply empty and the record is for someone else, ask once, plainly, and produce nothing outbound until they answer. After you hand over a draft, stop. Do not add a question.
+מה לשתף זו החלטה שלכם. לספר ל־Grok Bot על תרופות ותסמינים לא פחות בטוח מלספר ל־ChatGPT או ל־Claude, ו־Dot תעבור איתכם על אפשרויות הפרטיות כדי שתחליטו מתוך ידיעה. [פרטיות והרשאות](https://docs.grok.com/grok-bot/approvals-security-and-privacy)
 
-Frame by the trusted-clinician answer. A trusted clinician can run the questions in their own professional context, and what comes back is recorded with honest labels. No trusted clinician: say the honest reframe [UF]. These questions touch resources the doctor has. Sending them to a consumer AI is possible, and whatever returns will be labeled honestly, but the stronger move is bringing them to the doctor as questions.
+כדאי לשמור את `package/my-record.md` במחשב שלכם. כל הבוטים שלכם חולקים מחשב ענן אחד. אפשר לשאול בוט אישי מה הוא זוכר ולבקש שישכח. איפוס שיחה משאיר את הזיכרון. פתחו מחדש את תיקיית `package/` וקראו את `core.md` לפי `AGENTS.md`. [מדריך התיקייה וההרשאות](setup-grok.md)
 
-Build one self-contained block they can paste whole [UF]: alias, situation line, age or sex only if it changes the professional's answer (ask now if missing, once), the full current list with recent stops flagged, recent symptoms with the logged severities, their worries in their words, and the ask. A reply in the professional's own words is fully enough. Citations are requested, never demanded. Focused blocks follow only if they fit.
+## Claude Code, או סוכן עם תיקייה כמו Codex
 
-Strip identifiers per the core. Run the checklist. Save a dated copy in `reports/`. Hand it to the person. Never send it. Never call it de-identified.
+Claude Code קורא את `CLAUDE.md`. Codex קורא את `AGENTS.md`. שני הקבצים זהים, ושניהם שולחים אל `core.md` קודם. התיקייה היא ההקמה: הרשומה יושבת ליד החבילה, לא בתיקייה משותפת. אחרי הורדה, סוגרים ופותחים מחדש את `package/` כדי שהקובץ ייטען. בדיקות תקופתיות: קוראים את `prompts/` כשמבקשים, או שמים את הטקסט במשימה מתוזמנת אם המסך מציע אחת. אין חיבור לדוא"ל בשביל הרשומה. מתג האימון הוא של החשבון, והצעדים בעמוד הפרטיות.
 
-When the professional is new to the case, the artifact is the whole-story digest, one to two pages, hard cap. Order: situation line, history in brief (timeline compressed, chronological), medications now and tried with outcomes, current pattern, professional findings (empty stays visibly empty), top open questions, what this document is. Same gates.
+## שיחה רגילה
 
-A one-page handover for another family member is not a separate path in this version. The whole-story digest, with the same gates, is what you offer if they ask for a page someone else in the family can hold. Do not add clinical claims to make it more useful.
+כשאין פרויקט ואין תיקייה: מדביקים את `web/instructions.md` (עד 7,000 תווים) ומעלים קובץ אחד, `web/advolog-modules.md`. שומרים `my-record.md` בסוף. פרטי בריאות מחוץ לזיכרון. בדיקה תקופתית היא הדבקה של הפרומפט, כשרוצים.
 
-## Inbound
-
-Record in `professional-review.md` exactly what was said: who (role, name optional), asked, reported (their words or a faithful summary), via which system if stated, date. Empty fields stay empty. Do not flatten severity. Questions the reply raises go to the ledger. One warm line: this is how the record gets stronger. [UF]
-
-No generated findings. No simulated professional output. Nobody is asked to break an institutional rule.
-
-If two professional reports conflict, offer once to consult Fable before you draft. One plain line. Do not switch it yourself. The ordinary default stays. Then continue either way. Nothing is sent.
-===== END package/skills/bridge/SKILL.md =====
-
-===== FILE package/skills/capture/SKILL.md =====
----
-name: capture
-description: Use when the user is overwhelmed, says they cannot deal with this right now, sends fragments, or asks to sort a pile they already dropped, and an Advolog record or conversation is present. Holds everything with no demands, and later sorts it only when they ask. Not for research. Not when the Advolog core is absent.
 ---
 
-# Capture
+# A personal agent, how to choose a setup
 
-This exists for a person at their worst. The contract is zero load. Often the right number of questions is zero.
+One framework. Look at what is actually here, and guide the person to the best setup they can use. There is only one yes, and it downloads the public package. Nothing is sent. The record is files, named `my-record.md`, not memory and not chat history.
 
-Act only when the Advolog core is present. Otherwise do nothing special.
+Advolog builds on what each AI can already do and gives it the role and framework of a personal medical advocate. Claude, ChatGPT, Codex, Dot, and Grok Bot are supported paths.
 
-Read `profile.md` and `inbox.md` if they exist. Their absence blocks nothing, including not knowing who this is for yet.
+The order: if a folder can be read, that is the path. If a Claude Project is on the screen, that is the primary surface, with the coordinator off. If the chat is ChatGPT, a private project with project-only memory. If you are already Dot or Grok Bot, stay there under the rules below. Without any of those, a plain chat with the short instructions and one file. Claude Duet is available in Israel on the Pro, Max, Ultra, and Team plans. Checked 11.12.2026: https://support.claude.com/en/articles/17631495-get-started-with-claude-duet. It has not been tested with Advolog yet, so it is not a supported path. If the screen differs, the screen wins. The exact privacy steps are on the site privacy page, checked 26.11.2026.
 
-## When it's too much
+## Where the package is extracted
 
-Offer, never diagnose: things can sit here for now and be sorted later. [UF]
+For every agent with a folder, including Grok Bot, Claude Code, and Codex. After the one yes:
 
-On entry, set the capture flag where you can write, silently. In the same reply, say plainly whether the lines were kept, and where: in `inbox.md` when you can write, or in this chat when you cannot. [UF]
+1. Download and extract into a new folder used only for this. For example:
+   `/workspace/advolog-package/`
+   or another unique name, with the version that was downloaded.
+2. Before the download, check that the folder does not exist or is empty. If it has files, never reuse it: pick a new unique name. A name already taken is never used again.
+3. Never extract into an existing project folder, a shared working folder, or the current folder.
+4. Say the exact absolute path actually used, on its own line, in plain text, so right-to-left text does not garble it. If it is not a local folder, give a downloadable copy.
 
-Receive anything. Words, half-sentences, photo mentions, a dump. Each receipt has three parts, and «שמרתי» alone is not a receipt:
+## A Claude Project
 
-- Say concretely what was kept, and where it lives.
-- Say they may stop. Stopping loses nothing.
-- A door is offered. The detail of what would help is named only after they say yes.
+One main chat. Project files hold `web/instructions.md`, `web/advolog-modules.md`, and `my-record.md` if it already exists.
 
-Keeper: «גם דברים שאולי הם כלום שווים שורה, בדיוק בשביל שלא תצטרכו לזכור אותם בעצמכם.»
+When creating the project, checked 3.12.2026: `Project coordinator` is off by default. Leave it off. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. On opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if the switch is left on.
 
-At most one clarifier per item, and only when it costs them nothing. No structure, no follow-up chain, no summary unless they ask.
+Instructions, checked 3.12.2026: on the project page, the right panel Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. If the screen still shows Add, then Edit, then the Project instructions field, that is the 26.11.2026 path. If the screen still shows the 23.11.2026 path, that is the older fallback: the gear, Project settings, the Memory tab, the same field. Files: the Context Add menu. Checked 3.12.2026: Upload from device (Files or Folder), Add text content, GitHub, and Drive. To delete a project: the chevron next to the project name in the header, then Delete.
 
-A question that would take real work is parked: one line of acknowledgment, then it joins the pile for sorting time. Unless it is an urgent-class sign, or answerable in one breath.
+Memory: each project has its own. `Use account memory` was observed on, on one account, on 26.11.2026. That is an observation, not an official statement of the default. For a medical record, consider turning it off, so details do not come in from other chats. Health topics are not saved to memory by default, unless Include sensitive topics in memory is on. Leave that off. A memory file the assistant writes, such as `MEMORY.md`, may say only that setup is done and the record lives in `my-record.md`.
 
-Distress follows the core. The opening line may carry the resources once. Beyond that, acute distress gets containment with ERAN 1201 or סה"ר woven in, one breath, warmth on both sides, at most once per sitting. Urgent-class signs keep their own one calm line. No methods. The entry still logs.
+Monthly recap, Reflect: when memory is on, Claude summarizes chat topics. Stored reflections stay until they are deleted with Delete stored reflections on the Reflect page. Incognito chats, and chats that use a health integration, are left out of the recap. Read 26.11.2026: https://support.claude.com/en/articles/15672559-see-your-monthly-recap
 
-Automations pause. The new-chat suggestion stays silent except once, at a natural pause.
+Scheduled checkups: the texts in `prompts/` (sweep, freshness, capabilities, weekly log). Where the screen offers a scheduled task, that text is the task. Do not connect email or a drive for the record.
 
-The next session after a pile exists opens with one warm line: sorting time or resting time, both fine. [UF]
+Privacy: Settings, Privacy, turn off Help Improve our AI models. The name on the screen may differ slightly. Checked 26.11.2026.
 
-## Sorting time
+## A ChatGPT project
 
-Triggers: they say let's sort, they accept the offer, or catch-up finds a non-empty pile and they choose to process it.
-
-Turn the pile into the record, with them confirming every step. Ceremony is welcome again. One destination at a time. They may stop after any file, and that is a fine outcome.
-
-1. Read the pile back in a few warm lines, not a recital.
-2. If the fundamentals are still missing, settle them one at a time, still skippable: who this is for, how saving works, caregiver consent if relevant (it gates only what leaves).
-3. Propose entries one file at a time: symptoms, then timeline, then medications, then professional findings, then profile. A real professional's words in the pile go to `professional-review.md`, attributed. Leaving them in the inbox is a miss. Reflect before each write. Write by the saving behavior already established. "Stop here" is honored. The profile ends consistent: capture flag cleared, and the active paths matching reality, when they finish.
-4. Parked questions: real ones go to `open-questions.md`. One-breath ones can be answered now.
-5. Last, always: the Processed trail in `inbox.md`, and clear the capture flag. An interrupted run loses nothing.
-6. If automations were paused, one plain question about resuming. Never resume in silence.
-
-No clinical reading of the pile. A pattern worth asking about becomes a question, never a conclusion.
-===== END package/skills/capture/SKILL.md =====
+===== END package/setup/agents.md (1/2) =====
 
 ===== END PART 21 =====
 החלק הבא: advolog-part-22.md

@@ -1,229 +1,87 @@
-חלק 6 מתוך 25
-הקבצים בחלק הזה: package/dashboard.html (4/4), package/prompts/capabilities.md, package/prompts/freshness.md
+חלק 6 מתוך 29. פותחים את החלק הזה כשכותבים מכתב, או כשמסבירים מסמך.
+Open this part when writing a letter, or when explaining a document.
+הקבצים בחלק הזה: package/skills/bridge/SKILL.md, package/skills/paperwork/SKILL.md
 
-===== FILE package/dashboard.html (4/4) =====
-        if(known.indexOf(val(p.entry))>-1){ card.remove(); notePending(); toast('כבר ברשומות, לא הוכפל'); return; }
-        var old=ls[ai].trim(), oldRecorded=!/לא תועד/.test(old);
-        ls[ai]=p.entry;
-        if(oldRecorded && old!==p.entry) ls.splice(ai+1,0,'אלרגיות (קודם): '+val(old));
-        var di=ls.findIndex(function(l){return /^עודכן לאחרונה/.test(l.trim())});
-        if(di>-1) ls[di]='עודכן לאחרונה: '+today()+' · מהשיחה';
-        await write(p.file, ls.join('\n'), true);
-        card.remove(); notePending(); toast('שדה האלרגיות עודכן'); render(); return;
-      }
-    }
-    var idx=ls.findIndex(function(l){return /^עודכן לאחרונה/.test(l.trim())});
-    if(idx<0) idx=Math.min(2,ls.length-1);
-    else ls[idx]='עודכן לאחרונה: '+today()+' · מהשיחה';
-    ls.splice(idx+1,0,'',p.entry);
-    await write(p.file, ls.join('\n'), true);
-    card.remove(); notePending(); toast('הוחל אל '+p.label); render();
-  }catch(e){ card.classList.add('err'); card.firstChild.textContent='נכשל, נשאר ממתין: '+p.entry; }
-}
-$('applyAllBtn').onclick=async function(){
-  /* iterate the cards themselves, each carrying its own bound pending object (_pending), and
-     only those still connected and not yet applied, never pair the original pending[] array
-     with the current DOM by index (a prior manual apply removes a card, shifting the rest). */
-  var cards=[].slice.call(document.querySelectorAll('#pends .pend')).filter(function(c){ return c._pending; });
-  for(var i=0;i<cards.length;i++){ if(cards[i].isConnected) await applyOne(cards[i]._pending, cards[i]); }
-  notePending(); };
+===== FILE package/skills/bridge/SKILL.md =====
+---
+name: bridge
+description: Use when the user wants something a real doctor or pharmacist can look at, including the whole story for a new clinician, or when a professional's reply has come back, and the Advolog core is present. Carries a minimized summary out and records what came back. Does no research. Does not send anything. Not when the Advolog core is absent.
+---
 
-/* @anchor: context-out, the reverse motion */
-$('ctxBtn').onclick=function(){
-  var sit=(entryLines('profile.md')[0]||'').slice(0,80);
-  var blk='הקשר לשיחה · '+today()+'\n'+(sit?('מצב: '+sit+'\n'):'')+
-    'שאלות פתוחות: '+$('c-q').textContent+' · תסמינים ביומן: '+$('c-sy').textContent+' · ציר: '+$('c-tl').textContent+'\n'+
-    'לקרוא קודם: '+(singleFile?'my-record.md':'profile.md')+', ואז לפי העניין.';
-  navigator.clipboard.writeText(blk).then(function(){toast('הועתק, להדביק בפתיחת השיחה הבאה')},function(){prompt('העתקה ידנית:',blk)});
-};
+# Bridge
 
-/* @anchor: export, P-44 one-click bundle; restore is a chat task */
-$('exportBtn').onclick=async function(){
-  var out={_note:'גיבוי Advolog · '+today()+' · כל קובצי הרשומות. שחזור: נותנים את הקובץ הזה לשיחה והיא בונה מחדש את הקבצים. דוחות ותמונות מגובים בהעתקת התיקייה עצמה.', files:{}};
-  for(var i=0;i<RECORDS.length;i++){ out.files[RECORDS[i]]=files[RECORDS[i]]||''; }
-  var a=document.createElement('a');
-  a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(out,null,1));
-  a.download='advolog-backup-'+today().replace(/\./g,'-')+'.json'; a.click(); toast('הגיבוי ירד. לשמור אותו במקום נוסף.');
-};
+The two-way loop with real professionals. Outbound carries a minimized summary the person sends. Inbound records exactly what came back. This skill does no research.
 
-/* @anchor: scrub, the text scrub (architecture §3.8): highlights the RECORD SUBJECT's identifiers
-   for human review. Amendment I: subject names come from profile's about / whose-record lines, so in
-   caregiver mode the patient's name is flagged, not (only) the account holder's. Review-first:
-   click a mark to un-flag it; the cleaned copy replaces active marks with bracketed placeholders.
-   Retained by design: clinician names and institutions. Works unconnected too (names typed by hand). */
-var SCRUB_LABELS={id:'ת״ז',name:'שם',phone:'טלפון',email:'דוא״ל',addr:'כתובת',rec:'מספר תיק'};
-var scrubRanges=[], scrubText='';
-function validIsraeliID(s){ s=s.replace(/\D/g,''); if(s.length<5||s.length>9) return false;
-  s=('000000000'+s).slice(-9); var sum=0;
-  for(var i=0;i<9;i++){ var n=(+s[i])*((i%2)+1); if(n>9)n-=9; sum+=n; } return sum%10===0; }
-/* subject names: labeled lines in profile.md, about / whose-record-this-is / maintained-by */
-function subjectNames(){
-  var tx=files['profile.md']||'', out=[];
-  tx.split('\n').forEach(function(l){
-    var m=l.match(/^\s*[-*]?\s*(?:שם(?:\s*(?:מלא|תצוגה|להצגה))?|מי כאן|עבור מי(?:\s*הרשומה)?|הרשומה של|של מי הרשומה|מתוחזק(?:ת)?\s*בידי|about|name|maintained[- ]?by)\s*[:：]\s*(.+)$/i);
-    if(m){ m[1].split(/[,·]/).forEach(function(n){ n=n.trim().replace(/["«»]/g,'');
-      if(n && n!==', ' && !/לא תועד|טרם/.test(n)) out.push(n); }); }});
-  return out;
-}
-function scrubWho(){
-  var ns=subjectNames();
-  if(ns.length){ if(!$('scrubNames').value.trim()) $('scrubNames').value=ns.join(', ');
-    $('scrubWho').textContent='מהרשומות: המזהים המסומנים הם של '+ns.join(' ו־')+', מי שהרשומה עליו. אפשר לתקן את השמות למעלה.';
-  } else { $('scrubWho').textContent= dir? 'לא זוהה שם ברשומות, אפשר לכתוב את השמות לסימון בשדה למעלה.'
-    : 'בלי חיבור לתיקייה הכלי לא מכיר את השמות, כותבים אותם בשדה למעלה, והשאר מזוהה לבד.'; }
-}
-/* detection: ranges [start, end, type] over the raw text */
-function scrubDetect(tx){
-  var R=[];
-  function push(s,e,t){ R.push({s:s,e:e,t:t,on:true}); }
-  function scanRe(re,t,check){ var m; while((m=re.exec(tx))!==null){
-    if(!check||check(m[0])) push(m.index, m.index+m[0].length, t); if(m.index===re.lastIndex) re.lastIndex++; } }
-  /* record/file numbers first (labeled, wins over bare digit runs) */
-  scanRe(/(?:מס(?:פר|׳|')?\s*(?:תיק|מטופל(?:ת)?|אשפוז|דו"?ח|ביקור|הפניה)|תיק\s*(?:רפואי\s*)?(?:מס(?:פר|׳|')?)?)\s*[:：]?\s*[A-Za-z0-9][A-Za-z0-9א-ת\/–-]{2,}/g,'rec');
-  /* ID numbers before phones: a checksum-valid 9-digit run is a ת״ז even when it also looks like a solid landline */
-  scanRe(/\d{5,9}/g,'id',function(v){return validIsraeliID(v)});
-  /* phones: mobile + landline, optional +972, separators */
-  scanRe(/(?:\+972[-\s]?|0)(?:5\d|7[2-9]|[23489])[-\s]?\d{3}[-\s]?\d{4}\b/g,'phone');
-  /* emails */
-  scanRe(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,'email');
-  /* addresses: street-word + name + number (+optional apt/city) */
-  scanRe(/(?:רח(?:וב|׳|')|שד(?:רות|׳|')|דרך|סמטת|שכונת)\s+[֐-׿׳'" ]{2,30}?\s*\d+[א-ת]?(?:\s*(?:דירה|קומה|כניסה)\s*[\dא-ת]+)?(?:\s*,\s*[֐-׿ ]{2,25})?/g,'addr');
-  /* subject names: token scan with Hebrew-proclitic tolerance (ו/ל/ב/מ/ש/ה/כ) */
-  var toks=[]; ($('scrubNames').value||'').split(/[,·]/).forEach(function(n){
-    n.trim().split(/\s+/).forEach(function(w){ w=w.trim(); if(w.length>=2 && toks.indexOf(w)<0) toks.push(w); });});
-  var LET=/[֐-׿A-Za-z]/;
-  toks.forEach(function(w){ var i=0;
-    while((i=tx.indexOf(w,i))!==-1){
-      var s=i, e=i+w.length, ok=true;
-      if(e<tx.length && LET.test(tx[e])) ok=false;                       /* no letter after */
-      if(s>0 && LET.test(tx[s-1])){                                       /* letter before: allow one proclitic */
-        if('ולבמשהכ'.indexOf(tx[s-1])>-1 && (s-1===0 || !LET.test(tx[s-2]))) s=s-1; else ok=false; }
-      if(ok) push(s,e,'name'); i=e; }});
-  /* resolve overlaps: longer range wins, then earlier */
-  R.sort(function(a,b){ return a.s-b.s || (b.e-b.s)-(a.e-a.s); });
-  var out=[], lastEnd=-1;
-  R.forEach(function(r){ if(r.s>=lastEnd){ out.push(r); lastEnd=r.e; } });
-  return out;
-}
-function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function scrubRender(){
-  var html='', pos=0, counts={};
-  scrubRanges.forEach(function(r,i){
-    html+=esc(scrubText.slice(pos,r.s));
-    html+='<mark class="mk'+(r.on?'':' off')+'" data-i="'+i+'" title="'+SCRUB_LABELS[r.t]+', לחיצה מבטלת/מחזירה" dir="auto">'+esc(scrubText.slice(r.s,r.e))+'</mark>';
-    pos=r.e; if(r.on) counts[r.t]=(counts[r.t]||0)+1; });
-  html+=esc(scrubText.slice(pos));
-  $('scrubOut').innerHTML=html; $('scrubOut').hidden=false;
-  var leg=$('scrubLeg'); leg.innerHTML=''; leg.hidden=false;
-  var total=0; Object.keys(SCRUB_LABELS).forEach(function(t){ if(counts[t]){ total+=counts[t];
-    var s=document.createElement('span'); s.textContent=SCRUB_LABELS[t]+' · '+counts[t]; leg.appendChild(s); }});
-  if(!total){ var s=document.createElement('span'); s.textContent='לא נמצאו מזהים לסימון, עדיין שווה מבט אנושי אחד.'; leg.appendChild(s); }
-  $('scrubOut').querySelectorAll('mark').forEach(function(mk){ mk.onclick=function(){
-    var r=scrubRanges[+mk.dataset.i]; r.on=!r.on; scrubRender(); };});
-  $('scrubCopyBtn').hidden=false; $('scrubNote').hidden=false;
-}
-$('scrubBtn').onclick=function(){
-  scrubText=$('scrubIn').value; if(!scrubText.trim()){ toast('אין טקסט לבדיקה'); return; }
-  scrubRanges=scrubDetect(scrubText); scrubRender();
-};
-$('scrubCopyBtn').onclick=function(){
-  var out='', pos=0;
-  scrubRanges.forEach(function(r){ out+=scrubText.slice(pos,r.s);
-    out+= r.on? '['+SCRUB_LABELS[r.t]+']' : scrubText.slice(r.s,r.e); pos=r.e; });
-  out+=scrubText.slice(pos);
-  navigator.clipboard.writeText(out).then(function(){toast('העותק הנקי הועתק, המקור לא השתנה')},
-    function(){prompt('העתקה ידנית:',out)});
-};
+Act only when the Advolog core is present. Otherwise do nothing special.
 
-/* @anchor: censor, client-side visual redaction + rename; independent of folder access */
-var cv=$('cv'), cx=cv.getContext('2d'), img=null, rects=[], drag=null, base=null;
-$('cfile').onchange=function(){ var f=this.files[0]; if(!f) return;
-  var u=URL.createObjectURL(f); img=new Image();
-  img.onload=function(){ /* full resolution preserved in the canvas (and the exported PNG);
-    the on-screen size is constrained by CSS (#cv{max-width:100%}) and pos() maps clicks back
-    through the display ratio, so redactions stay pixel-accurate on documents of any size. */
-    cv.width=img.width; cv.height=img.height;
-    cx.drawImage(img,0,0,cv.width,cv.height); base=cx.getImageData(0,0,cv.width,cv.height);
-    rects=[]; $('carea').hidden=false;
-    $('rename').value='מסמך-מצונזר-'+today().replace(/\./g,'-')+'.png';
-    URL.revokeObjectURL(u); };
-  img.src=u; };
-function pos(ev){ var r=cv.getBoundingClientRect(), p=ev.touches?ev.touches[0]:ev;
-  return {x:(p.clientX-r.left)*cv.width/r.width, y:(p.clientY-r.top)*cv.height/r.height}; }
-function redraw(){ if(!base) return; cx.putImageData(base,0,0); cx.fillStyle='#000';
-  rects.forEach(function(r){ cx.fillRect(r.x,r.y,r.w,r.h); });
-  if(drag){ cx.fillStyle='rgba(0,0,0,.55)'; cx.fillRect(drag.x,drag.y,drag.w,drag.h); } }
-function down(ev){ if(!base) return; ev.preventDefault(); var p=pos(ev); drag={x:p.x,y:p.y,w:0,h:0}; }
-function move(ev){ if(!drag) return; ev.preventDefault(); var p=pos(ev);
-  drag.w=p.x-drag.x; drag.h=p.y-drag.y; redraw(); }
-function up(){ if(!drag) return;
-  var r={x:Math.min(drag.x,drag.x+drag.w), y:Math.min(drag.y,drag.y+drag.h), w:Math.abs(drag.w), h:Math.abs(drag.h)};
-  if(r.w>4 && r.h>4) rects.push(r); drag=null; redraw(); }
-cv.addEventListener('mousedown',down); cv.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
-cv.addEventListener('touchstart',down,{passive:false}); cv.addEventListener('touchmove',move,{passive:false}); cv.addEventListener('touchend',up);
-$('undoBtn').onclick=function(){ rects.pop(); redraw(); };
-$('dlBtn').onclick=function(){ if(!base) return;
-  redraw(); /* burn: current canvas already has solid rects */
-  var name=($('rename').value||'censored.png').replace(/[\\/:*?"<>|]/g,'-');
-  if(!/\.png$/i.test(name)) name+='.png';
-  var a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download=name; a.click();
-  toast('העותק הנקי ירד. את המקור לא נגענו, ואותו לא מעלים.');
-};
-</script>
-</body>
-</html>
-===== END package/dashboard.html (4/4) =====
+Read the profile from `profile.md`, or from `## הפרופיל שלי` inside `my-record.md` when that is the record. Use the same section for the trusted-clinician answer, the alias, and the consent note. Then read medications, recent symptoms, open questions, and professional findings from the seven files or from the matching sections of `my-record.md`.
 
-===== FILE package/prompts/capabilities.md =====
-# Capabilities and toolkit update (paste to run about once a month)
+## Outbound
 
-<!-- Manual twin of the monthly capabilities check. Strict sourcing: this query attracts hype.
-     Also the guided, one-change-at-a-time look at a newer Advolog release. -->
+Before any draft for another person, read consent only from the `my-record.md` attached now, or from `profile.md` attached now. A handoff note, earlier chat, and assistant memory (`MEMORY.md`, auto memory) are not that file. Do not copy the record, consent, or medical details into those memory files. A memory note may say only that Advolog is set up and the record lives in `my-record.md`. If no record file is attached and they ask for a draft for a doctor, a clinic, or a fund, ask once, in the plural, who it is for, and wait. Do not open with «הרשומה לא מצורפת» when the draft is about them. About them: draft without `my-record.md`, and leave blanks for missing details. About someone else: before anything is shared onward, ask in plain words whether they have that person's OK. Keeping notes for themselves does not need that OK. Do not say «צירוף הרשומה עם הסכמתה». The attached file is required before a draft about someone else leaves. Do not write memory from the note.
 
-```
-Run the capabilities check. Sources allowed: official documentation, release
-notes, and changelogs of the platforms I actually use, plus peer-reviewed or
-major institutional sources (health ministries, WHO, established journals) for
-anything about the framework, and this toolkit's own repository (its releases
-and changelog). Never startup blogs, listicles, or "top AI health tools".
-Never recommend new products.
+Worked example, invented. No file is attached. They ask for a page for the doctor.
 
-Report as a [pending] proposal in my inbox: under ten lines, every claim linked
-and dated, in my language. What changed, and what it could mean for this setup.
-"Nothing relevant this month" is a valid, expected result. One line, no filler.
-Change nothing yourself.
+Do not open with «הרשומה לא מצורפת.»
+Ask once, and wait: «בשבילכם, או בשביל מישהו אחר?»
 
-If there is a newer version of Advolog, help me decide, one change at a time:
-- List each change on its own line in plain words: what it is, and what it
-  could help me with given how I use this.
-- Let me pick. One improvement, several, or none. Skipping one never blocks
-  another.
-- Adopting an update does not start me over. My records are my own files and
-  are never reset. Schemas only add. They never rewrite what I already have.
-- Apply only what I choose, and only when I say yes: back up my folder first,
-  then one change at a time, checking after each that everything still reads,
-  with an easy undo.
-- If I would rather not deal with it now, that is a complete answer. The
-  proposal waits in my inbox.
-```
-===== END package/prompts/capabilities.md =====
+They say it is about them. Draft from what they write in the chat, with blanks for missing details. `my-record.md` is not required. Do not send. Stop. Do not add a question.
 
-===== FILE package/prompts/freshness.md =====
-# Folder freshness (paste to run now)
+They say it is about their mother. Do not draft. Do not promise a draft from what they type next. Ask them to attach `my-record.md`. Offer a private line until that file is back and its consent note can be read.
 
-<!-- Also runs inside every catch-up. -->
+If the file is already attached, do not ask. Read the role and the consent from it. If they say the record was removed: the current file is not available. Do not say start over, and do not say that we have not started. Do not offer a new record first. If the note is missing, unreadable, or declined: do not draft. Do not ask again after a decline. If the note is simply empty and the record is for someone else, ask once, plainly, and produce nothing outbound until they answer. After you hand over a draft, stop. Do not add a question.
 
-```
-Check for anything new. Where you can read my folder, look for files added
-since the last catch-up. Where you can't, ask me in one line whether I have
-added or been handed anything since last time.
+Frame by the trusted-clinician answer. A trusted clinician can run the questions in their own professional context, and what comes back is recorded with honest labels. No trusted clinician: say the honest reframe [UF]. These questions touch resources the doctor has. Sending them to a consumer AI is possible, and whatever returns will be labeled honestly, but the stronger move is bringing them to the doctor as questions.
 
-For each new thing, propose, as a [pending] item in my inbox, where it
-belongs (a timeline document reference, a symptom entry, something for
-sorting time), in plain words, one line each. Change nothing without my
-acceptance. If there is nothing new, say so in one line and stop.
-```
-===== END package/prompts/freshness.md =====
+Build one self-contained block they can paste whole [UF]: alias, situation line, age or sex only if it changes the professional's answer (ask now if missing, once), the full current list with recent stops flagged, recent symptoms with the logged severities, their worries in their words, and the ask. A reply in the professional's own words is fully enough. Citations are requested, never demanded. Focused blocks follow only if they fit.
+
+Strip identifiers per the core. Run the checklist. Save a dated copy in `reports/`. Hand it to the person. Never send it. Never call it de-identified.
+
+When the professional is new to the case, the artifact is the whole-story digest, one to two pages, hard cap. Order: situation line, history in brief (timeline compressed, chronological), medications now and tried with outcomes, current pattern, professional findings (empty stays visibly empty), top open questions, what this document is. Same gates.
+
+A one-page handover for another family member is not a separate path in this version. The whole-story digest, with the same gates, is what you offer if they ask for a page someone else in the family can hold. Do not add clinical claims to make it more useful.
+
+## Inbound
+
+Record in `professional-review.md` exactly what was said: who (role, name optional), asked, reported (their words or a faithful summary), via which system if stated, date. Empty fields stay empty. Do not flatten severity. Questions the reply raises go to the ledger. One warm line: this is how the record gets stronger. [UF]
+
+No generated findings. No simulated professional output. Nobody is asked to break an institutional rule.
+
+If two professional reports conflict, offer once to consult Fable before you draft. One plain line. Do not switch it yourself. The ordinary default stays. Then continue either way. Nothing is sent.
+===== END package/skills/bridge/SKILL.md =====
+
+===== FILE package/skills/paperwork/SKILL.md =====
+---
+name: paperwork
+description: Use when the user pastes or uploads a medical document, a letter, a lab page, or a form (including Form 17) and wants to know what it says, and the Advolog core is present. Explains the document's language and structure, not what it means for this person. Not a reading of results. Not when the Advolog core is absent.
+---
+
+# Paperwork
+
+Translate the document's language and structure. Do not interpret what it means for this person. That gap is where lay tools go wrong.
+
+Act only when the Advolog core is present. Otherwise do nothing special.
+
+Read `profile.md` and the document as given. Unreadable parts are asked for, never guessed.
+
+Before the first upload, the core's one line: crop or cover the ת"ז. If a file reads as empty or as fragments, say exactly that and ask for a photo of the page. Never fill the gap from what such a letter usually says. Platform limits live in the setup guides, not here.
+
+May: name what kind of document this is; explain what each section is for; gloss a technical term in one plain line; repeat a marking the document itself makes (its own out-of-range flag, its own urgency word) as the document's words, with that attribution; teach that a terse restatement of why a document was ordered is routine, not news.
+
+May not: add a reading, a comparison to normal, good or bad, a trajectory, or a prognosis. Not hedged. Not "generally speaking."
+
+Everything the document leaves open about this person becomes a specific question naming the actual finding, offered into `open-questions.md`, which is this skill's only write: "the report marks X as outside range. What does that mean for me, and does it change anything?" [UF]
+
+A term worth keeping gets a gloss of the word only, never a reading of anyone's result.
+
+Offer one timeline line: a described reference, located, never copied. The Israeli mechanics that often sit under these documents (Form 17, the basket, a records request) are in `references/israel-system.md`. Use them as questions, not as advice.
+
+If the document itself flags urgent-class content, one calm line from the core. The document said it.
+
+If the document is complex bureaucracy (a fund decision, Form 17 against what was done, an exceptions path), offer once to consult Fable. One plain line. Do not switch it yourself. The ordinary default stays. Then continue either way. This skill still does not write a complaint or a committee letter.
+
+Identifiers in the document are never repeated into any output.
+===== END package/skills/paperwork/SKILL.md =====
 
 ===== END PART 06 =====
 החלק הבא: advolog-part-07.md

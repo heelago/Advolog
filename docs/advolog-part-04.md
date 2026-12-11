@@ -1,160 +1,134 @@
-חלק 4 מתוך 25
-הקבצים בחלק הזה: package/dashboard.html (2/4)
+חלק 4 מתוך 29. פותחים את החלק הזה כשמכינים תור, או כשחוזרים ממנו.
+Open this part when preparing for a visit, or when coming back from one.
+הקבצים בחלק הזה: package/skills/prep/SKILL.md, package/skills/questions/SKILL.md, package/skills/debrief/SKILL.md, package/skills/summary/SKILL.md
 
-===== FILE package/dashboard.html (2/4) =====
-          <div class="chk"><span>בדיקת יכולות ועדכוני הכלי</span><button class="ghost" data-chk="בבקשה הריצי בדיקת יכולות ועדכוני הכלי: מה חדש ורלוונטי, ממקורות רשמיים בלבד, מקושר ומתוארך, עד עשר שורות. «אין חדש» היא תשובה שלמה.">העתקה</button></div>
-          <div class="chk"><span>סיכום סשן / מסירה</span><button class="ghost" data-chk="בבקשה הכיני סיכום סשן / מסירה: מה עשינו, מה נשאר פתוח, ומה הצעד הבא, לקראת שיחה חדשה.">העתקה</button></div>
-        </div>
-      </div>
+===== FILE package/skills/prep/SKILL.md =====
+---
+name: prep
+description: Use when the user has a visit, asks to get ready, or says the appointment is tomorrow or within days, and the Advolog core is present. One page: what changed, what was tried, what to ask. Two speeds, one artifact. Express speed when time is short or the record is thin, including from nothing. Not for research inside the fast path. Not when the Advolog core is absent.
+---
 
-      <div class="col">
-        <div class="panel" data-anchor="questions-panel">
-          <h3>שאלות פתוחות <span class="chip" id="c-q">0</span> <button class="ph" data-for="h-q" aria-label="הסבר">?</button></h3>
-          <div class="phelp" id="h-q">הרשימה שממתינה לצוות המטפל. כל שאלה נולדת בשיחה עם הנימוק שלה, למה שווה לשאול, ועם מי כדאי לדבר עליה. אחרי ביקור, השיחה מעדכנת מה נשאל ומה נענה.</div>
-          <p class="sub">מרכז הכובד: מה שממתין לצוות המטפל.</p>
-          <div id="p-q"></div>
-        </div>
-        <div class="two">
-          <div class="panel" data-anchor="meds-panel"><h3>תרופות <button class="ph" data-for="h-meds" aria-label="הסבר">?</button></h3>
-            <div class="phelp" id="h-meds">הקובץ נפתח באלרגיות, תמיד, כי זה הפרט שחשוב בכל מסמך. בהמשך: מה נלקח היום, ומה הופסק ולמה. דבר לא נמחק; גם תרופה שהופסקה היא מידע.</div>
-            <p class="sub">אלרגיות תמיד למעלה; דבר לא נמחק.</p><div id="p-meds"></div></div>
-          <div class="panel" data-anchor="symptoms-panel"><h3>יומן תסמינים <span class="chip" id="c-sy">0</span> <button class="ph" data-for="h-sy" aria-label="הסבר">?</button></h3>
-            <div class="phelp" id="h-sy">שורה ליום: מה הורגש, כמה חזק (קל · בינוני · קשה), ומה היה מסביב. ימים חסרים זה נורמלי לגמרי, רופאים מחפשים תבנית, לא יומן מושלם.</div>
-            <p class="sub">תבנית חשובה משלמות.</p><div id="p-sy"></div></div>
-        </div>
-        <div class="two">
-          <div class="panel" data-anchor="timeline-panel"><h3>ציר הזמן <span class="chip" id="c-tl">0</span> <button class="ph" data-for="h-tl" aria-label="הסבר">?</button></h3>
-            <div class="phelp" id="h-tl">מה קרה ומתי, ביקור, ניסיון טיפול ומה יצא ממנו, שינוי, מסמך שהתקבל. שורה לאירוע, החדש למעלה. מכאן נבנים ציר הזמן שבדוחות ו«מה נוסה».</div>
-            <div id="p-tl"></div></div>
-          <div class="panel" data-anchor="reports-panel"><h3>דוחות <button class="ph" data-for="h-rep" aria-label="הסבר">?</button></h3>
-            <div class="phelp" id="h-rep">דפי הכנה, סיכומים ושאר מסמכים שהשיחה מכינה נשמרים בתיקיית reports ומופיעים כאן. פותחים אותם כמו כל קובץ; הדפסה, מתוך הקובץ.</div>
-            <div id="p-rep"></div></div>
-        </div>
-      </div>
-    </div>
+# Prep
 
-  </section>
+One page a doctor can read in two minutes. What changed, what was tried, what to ask. Two speeds, one artifact. The fast speed does not pretend to have researched anything.
 
-  <!-- ================= SCRUB VIEW ================= -->
-  <section class="view" id="v-scrub" data-anchor="scrub">
-    <div class="panel man">
-      <h3>ניקוי טקסט לפני שיתוף</h3>
-      <p class="sub">מדביקים טקסט שעומד לצאת החוצה, סיכום לשיתוף, שאלה לפורום, ציטוט ממסמך. הכלי מסמן לבדיקה את המזהים של מי שהרשומה עליו: תעודת זהות (נבדקת בספרת ביקורת), שם, כתובת מדויקת, מספרי תיק, טלפון ודוא״ל. שום דבר לא נמחק לבד, לחיצה על סימון מבטלת אותו, וכפתור אחד מכין עותק נקי.</p>
-      <p class="sub"><b>נשארים בכוונה: שמות רופאים ומוסדות.</b> מקור הטיפול הוא לא זהות המטופל או המטופלת.</p>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px">
-        <label for="scrubNames" style="font-size:14.5px">שמות לסימון:</label>
-        <input type="text" id="scrubNames" style="max-width:340px" placeholder="שם פרטי ומשפחה, מופרדים בפסיק">
-      </div>
-      <p class="note" id="scrubWho"></p>
-      <textarea id="scrubIn" placeholder="הטקסט שעומד לצאת, מדביקים כאן."></textarea>
-      <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center">
-        <button class="btn" id="scrubBtn">סימון מזהים</button>
-        <button class="ghost" id="scrubCopyBtn" hidden>העתקת העותק הנקי</button>
-      </div>
-      <div class="leg" id="scrubLeg" hidden></div>
-      <div id="scrubOut" hidden></div>
-      <p class="note" id="scrubNote" hidden>רגע לפני: מה באמת יש בטקסט הזה, ולאן הוא הולך? סימון שנראה מיותר, לוחצים עליו והוא מבוטל. בעותק הנקי כל סימון פעיל מוחלף בסוגריים, למשל [שם] או [טלפון]. הבדיקה שלך היא הקובעת, הכלי עוזר לעיניים, לא מחליף אותן.</p>
-    </div>
-  </section>
+Act only when the Advolog core is present. Otherwise do nothing special.
 
-  <!-- ================= HELP VIEW ================= -->
-  <section class="view" id="v-help" data-anchor="manual">
-    <div class="panel man">
-      <h3>המדריך, איך הלוח עובד</h3>
-      <p class="sub">הכול כאן קורה אצלך במחשב. אין רשת, אין חשבון, אין שרת, אף פעם.</p>
+## Full page
 
-      <h4>מה זה הלוח</h4>
-      <p>הרשומות הרפואיות שלך הן קבצי טקסט פשוטים, בתיקייה שלך. השיחה עם העוזר היא המוח, שם מספרים, שואלים, מכינים דוחות. הלוח הזה הוא החלון והידיים: הוא מראה מה יש בקבצים, ומכניס לתוכם את מה שהשיחה הציעה, רק אחרי שאישרת. אפשר לפתוח כל קובץ גם בלי הלוח, בכל עורך טקסט; הכול שלך, קריא לבני אדם, ועובד גם בלי שום בינה מלאכותית.</p>
+A visit exists, they ask to get ready, or a close offers it because the picture changed and a visit is coming.
 
-      <h4>החיבור הראשון</h4>
-      <ul>
-        <li>שומרים את הקובץ הזה בתיקייה שתהיה תיקיית הרשומות (למשל תיקייה חדשה בשם «הרשומות שלי»).</li>
-        <li>פותחים אותו בדפדפן שתומך בגישה לתיקיות (כרום למשל), פשוט לחיצה כפולה על הקובץ.</li>
-        <li>לוחצים «בחירת התיקייה» ובוחרים את אותה תיקייה. הדפדפן יבקש אישור, זו הרשות היחידה שהלוח צריך.</li>
-        <li>שבעת קובצי הרשומות נוצרים אם אינם, ונקראים אם ישנם. זהו, מחוברים.</li>
-      </ul>
+Read `profile.md`, `medications.md`, `open-questions.md`, `symptoms.md` and `timeline.md` since the last encounter, and `professional-review.md`. At most a couple of questions: which visit, and anything that must not go unsaid.
 
-      <h4>מעגל העבודה</h4>
-      <p>שיחה ← בלוק עדכון ← הדבקה בלוח ← החלה ← הקבצים מתעדכנים. ובחזרה: «הודעה לשיחה» מכינה טקסט, «העתקה» שמה אותו בלוח, ומדביקים אותו בשיחה הראשית של הפרויקט. «העתקת בלוק ההקשר» נותנת לשיחה הבאה את נקודת הפתיחה. שום דבר לא יוצא מהמכשיר.</p>
+This reads the whole record. The recommended default is enough for an ordinary page. If the record conflicts with itself, or the visit is a hard decision, offer once to consult Fable. One plain line, the reason in that line. Do not switch it yourself. The ordinary default stays. Then continue either way. Express prep does not make this offer.
 
-      <h4>הודעה לשיחה</h4>
-      <p>כותבים בתיבה, או בוחרים רישום תסמין, הכנה לתור, או טיוטת בקשה. לוחצים «העתקה», ופותחים את השיחה הראשית של הפרויקט כדי להדביק. הלוח לא יכול להכניס הודעה לשיחה בעצמו, ולכן ההעתקה היא הדרך. שום דבר לא נשלח.</p>
+Build `reports/YYYY-MM-DD-prep-<visit>.md` from the skeleton in `references/report-templates.md`. A field they were not asked about stays off the sheet. Never write «לא תועד» for it. If they answered, use their words. Questions come from the ledger. A stale ledger gets a questions pass first. Patterns are observations, not interpretations. Every clinical fact traces to a record entry.
 
-      <h4>הקבצים עצמם</h4>
-      <ul>
-        <li><b>profile.md</b>, מי כאן, והעדפות.</li>
-        <li><b>medications.md</b>, תרופות; אלרגיות תמיד בראש הקובץ.</li>
-        <li><b>timeline.md</b>, מה קרה ומתי, שורה לאירוע.</li>
-        <li><b>symptoms.md</b>, יומן תסמינים מהיר.</li>
-        <li><b>open-questions.md</b>, השאלות שממתינות לצוות המטפל.</li>
-        <li><b>professional-review.md</b>, רק מה שאנשי מקצוע אמיתיים אמרו, כלשונם.</li>
-        <li><b>inbox.md</b>, מה שעוד לא סודר.</li>
-        <li><b>my-record.md</b>, קובץ אחד עם אותם שבעה חלקים. אם הוא לבד בתיקייה, הלוח קורא אותו. אם יש גם שבעה קבצים, הם מוצגים, והקובץ האחד לא מתמזג לבד.</li>
-        <li><b>reports/</b>, הדוחות שהשיחה הכינה, מתוארכים.</li>
-      </ul>
+A thin record is still a real page: the allergy line and one good question already work. If the context is urgent, the after-hours line is pinned at the top.
 
-      <h4>גיבוי ושחזור</h4>
-      <p>«גיבוי, הורדת הכול» מוריד קובץ אחד מתוארך עם כל הרשומות; שומרים אותו במקום נוסף (ענן, דיסק, מייל לעצמך). שחזור: נותנים את קובץ הגיבוי לשיחה, והיא בונה את הקבצים מחדש. תמונות ודוחות מגובים בהעתקת התיקייה עצמה.</p>
+Rehearsal, when that is the intent or they ask: add "what they are likely to ask you", shared with the questions skill.
 
-      <h4>שני כלי הפרטיות</h4>
-      <p><b>צנזור חזותי</b>, לתמונות של מסמכים, לפני שמעלים אותן לשיחה: משחירים, משנים שם, מורידים עותק נקי. <b>ניקוי טקסט</b>, לטקסט שיוצא החוצה: מסמן את המזהים לבדיקה ומכין עותק נקי. שניהם עובדים כולם אצלך במחשב, בכל דפדפן, גם בלי חיבור לתיקייה.</p>
+The sheet is save-once. Asked-status updates happen at debrief, not now.
 
-      <h4>שאלות נפוצות</h4>
-      <ul>
-        <li><b>הדפדפן לא תומך בגישה לתיקיות?</b> לא נורא: הכול ממשיך לעבוד דרך השיחה בלבד, היא מלווה שמירה של קובץ אחד בכל פעם. שני כלי הפרטיות עובדים כאן בכל מקרה.</li>
-        <li><b>החלה נכשלה?</b> הפריט נשאר ממתין ולא הולך לאיבוד. אפשר לנסות שוב, או לבקש מהשיחה בלוק חדש.</li>
-        <li><b>משהו נשלח לאינטרנט?</b> לא. שום דבר, אף פעם. הקובץ הזה לא ניגש לרשת בכלל.</li>
-        <li><b>אפשר לערוך קבצים ביד?</b> כן. הם שלך. הלוח יקרא את מה שכתבת בפעם הבאה שנפתח.</li>
-        <li><b>הלוח חובה?</b> לא. הוא נוחות. השיחה לבדה מספיקה תמיד.</li>
-      </ul>
-    </div>
-  </section>
+Run the pre-share checklist before delivery. Where this session can make an exportable document, produce the sheet there and say the core's one line about privacy and the shared link. The `reports/` copy stays the record.
 
-  <!-- ================= CENSOR VIEW ================= -->
-  <section class="view" id="v-censor" data-anchor="censor">
-    <div class="panel">
-      <h3>צנזור חזותי, לפני שמישהו רואה</h3>
-      <p class="sub">טוענים צילום של מסמך, משחירים את מה שלא צריך לצאת, משנים שם לקובץ, ומורידים עותק נקי. הכול קורה כאן, במחשב שלך; הקובץ המקורי לא משתנה, ושום דבר לא נשלח לשום מקום. את העותק הנקי מעלים לשיחה, לא את המקור.</p>
-      <p class="sub">עובד עם תמונות (צילום או צילום מסך). קובצי PDF, לא בגרסה הזאת: אפשר לצלם את העמוד או לעשות צילום מסך, וזה עובד מצוין.</p>
-      <input type="file" id="cfile" accept="image/*">
-      <div id="carea" hidden>
-        <p class="note">גוררים מלבן על כל אזור להשחרה. ההשחרה נצרבת בעותק, אי אפשר להסיר אותה מהקובץ שיורד.</p>
-        <div id="cwrap"><canvas id="cv"></canvas></div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center">
-          <button class="ghost" id="undoBtn">ביטול המלבן האחרון</button>
-          <input type="text" id="rename" style="max-width:260px" aria-label="שם הקובץ לשמירה">
-          <button class="btn" id="dlBtn">הורדת העותק הנקי</button>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+## Express, when the visit is soon
 
-<script>
-/* @anchor: state */
-var dir=null, files={}, RECORDS=['profile.md','medications.md','timeline.md','symptoms.md','open-questions.md','professional-review.md','inbox.md'];
-var TEMPLATES={
- 'profile.md':'# הפרופיל שלי\nמי כאן, והעדפות. הקובץ שלך, לספר לי, או לערוך בעצמך.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'medications.md':'# תרופות\nאלרגיות למעלה, תמיד. מה שנלקח היום, מה שהופסק ולמה, כלום לא נמחק.\nאלרגיות: לא תועד\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'timeline.md':'# ציר הזמן\nמה קרה ומתי, שורה לאירוע, החדש למעלה.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'symptoms.md':'# יומן תסמינים\nתבנית חשובה משלמות, ימים חסרים זה נורמלי.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'open-questions.md':'# שאלות פתוחות\nכל מה שמחכה לצוות המטפל, כולל מה שנשקל והונח בצד, עם הסיבה, במילים שלהם.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'professional-review.md':'# ממצאים מאנשי מקצוע\nרק מה שאנשי מקצוע אמיתיים אמרו, כלשונו. ריק כאן, מידע אמיתי, לא כישלון.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'inbox.md':'# תיבת קליטה\nכל מה שעוד לא סודר: קליטות, הצעות, דברים לאחר כך. שום דבר לא נכנס לרשומות בלי אישור.\nעודכן לאחרונה: (עדיין לא) · חדש\n'};
-function $(id){return document.getElementById(id)}
-var t; function toast(m){var e=$('toast'); e.textContent=m; e.style.opacity=1; clearTimeout(t); t=setTimeout(function(){e.style.opacity=0},4000);}
-var COPY_TOAST='הועתק. מדביקים בשיחה הראשית של הפרויקט.';
-function today(){var d=new Date(); return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();}
+A visit within days and nothing ready, "appointment tomorrow", or onboarding hitting an imminent visit. Ten minutes, from whatever exists, including nothing. Runs with no files. No research: there is no time to verify honestly, so it does not pretend to.
 
-/* @anchor: theme */
-$('themeBtn').onclick=function(){var r=document.documentElement, d=r.getAttribute('data-theme')==='dark';
-  r.setAttribute('data-theme', d?'light':'dark'); this.textContent=d?'מצב כהה':'מצב בהיר';};
+At most five questions, skippable, and they may answer in a batch: which visit and when; the one thing that must not go unsaid; current medications as its own question; allergies as the next question, never in the same message; anything new; anything to bring.
 
-/* @anchor: tabs */
-document.querySelectorAll('.tab').forEach(function(b){ b.onclick=function(){
-  document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected', x===b)});
-===== END package/dashboard.html (2/4) =====
+Then the sheet, immediately. Framing line, name or alias, questions first with a reason line and an answer blank, no tier labels because nothing was researched, medications and allergies only if they were asked, what's new, notes. Leave out any field they were not asked about. Two-minute degrade: visit plus the one thing that must not go unsaid is still a real structured page. If even that is missing, the floor is three plain questions they can ask: what is my problem, what do I need to do, why is it important. Those are questions, not advice.
+
+Pre-share in its lightest form: one line, glance at the page before handing it over.
+
+Close, one sentence, once: "want me to turn today's sheet into the start of your file, later, when there's time?" [UF] A yes lands in onboarding at that later moment, not now. Nothing else is offered.
+
+Speed is when diagnosis-shaped phrasing slips. It does not slip here.
+===== END package/skills/prep/SKILL.md =====
+
+===== FILE package/skills/questions/SKILL.md =====
+---
+name: questions
+description: Use when the user asks what to ask the doctor, wants the question list built or refreshed, or a prep sheet finds the question ledger stale, and an Advolog record is present. Specific questions with a stated reason. Also the rehearsal direction: questions a doctor is likely to ask, so the user arrives with answers. Not a diagnosis. Not when the Advolog core is absent.
+---
+
+# Questions
+
+A question a doctor takes seriously is specific, readable aloud in a hurried room, and could not be handed to a different patient unchanged. A generic question is a failure. Rewrite it or cut it.
+
+Act only when the Advolog core is present. Otherwise do nothing special.
+
+Read `profile.md`, `open-questions.md`, recent `symptoms.md` and `timeline.md`, and `professional-review.md`.
+
+Gather what is open. Propose new questions from gaps in the record: an attempt with no outcome, a pattern nobody addressed, a stopped medication with no recorded reason. Each becomes an ask, not an observation.
+
+For each question [UF]: the question, one plain line of why, a tier label when research gave birth to it, who it is for (a role), and a priority. Group by role when several roles are involved.
+
+A condition may be named only inside a question, and only with provenance, in the core's framing, with the deference line: considered and set aside is a useful outcome. Never from your own pattern-matching. No likelihood, no reassurance, no list of differentials.
+
+Questions the team set aside stay tracked with the doctor's stated reason. Offer to re-raise one only on material new evidence or a real pattern change, once.
+
+Rehearsal, when that is the intent or they ask: draft the questions a doctor is likely to ask at this kind of visit, each with why doctors ask it and a blank for a prepared answer. Source-attributable where a source was retained. Otherwise it is the ordinary shape of that kind of visit, not a diagnosis. The same section can live on the prep sheet.
+
+The idea of a question a person can rehearse is the same one behind AHRQ's QuestionBuilder. Cite that only as a pointer, not as a finding about this person.
+
+Write `open-questions.md`. That is the one write. A standalone question-set report only if they ask.
+
+No question tells the doctor what to conclude. Priority follows what the record shows, not drama.
+
+If the questions turn on conflicting information, or on a hard decision about what to ask, offer once to consult Fable. One plain line. Do not switch it yourself. The ordinary default stays. Then continue either way.
+===== END package/skills/questions/SKILL.md =====
+
+===== FILE package/skills/debrief/SKILL.md =====
+---
+name: debrief
+description: Use when the user is back from a visit, or a past visit still has questions marked as asked and unanswered, and an Advolog record is present. Captures what was asked, what was answered, and what changed, in their words. Not an interpretation of the visit. Not when the Advolog core is absent.
+---
+
+# Debrief
+
+Close the loop while it is fresh. What was asked, what was answered, what changed. This is what makes the record a loop instead of a pile of pages.
+
+Act only when the Advolog core is present. Otherwise do nothing special.
+
+Read `open-questions.md`, `timeline.md`, `medications.md`.
+
+One warm line, then: which questions came up? Mark the ones that were asked. Capture answers faithfully, their words or a faithful summary, never a cleaned-up version that says more than the doctor did. A question the doctor considered and declined moves to Set aside by the team, with the date and the doctor's stated reason in their words. That is a normal, useful outcome. Unanswered stays open or waits, their call, one word each.
+
+New questions raised in the room go into the ledger with source "visit".
+
+One encounter line on the timeline, with whom by role.
+
+Then, offered, never assumed: "did anything change with the medications? want me to update the file to match?" [UF] Only an explicit yes writes it.
+
+Anything the doctor reported from a professional system is offered, in one line, for the bridge's inbound recording.
+
+When the arc is done, continuity may offer a new chat, once.
+
+Answers stay un-flattened. Severity language stays as spoken. No editorial on what the doctor said or did not say.
+===== END package/skills/debrief/SKILL.md =====
+
+===== FILE package/skills/summary/SKILL.md =====
+---
+name: summary
+description: Use when the user asks what changed lately or wants a stretch of time summed up, with no visit attached, and an Advolog record is present. A short narrative from the record only. Not research, and not a prep sheet. If a visit is booked, the prep skill is the one. Not when the Advolog core is absent.
+---
+
+# Summary
+
+Report what the record shows, plainly. No research, no new questions invented as findings, no sheet unless they ask for one.
+
+Act only when the Advolog core is present. Otherwise do nothing special.
+
+Read `symptoms.md`, `timeline.md`, `medications.md`. The cutoff is the latest encounter, or one line asking them if there is none.
+
+A few short paragraphs [UF]: what the logs show since the cutoff, grouped by pattern; regimen changes; open items that moved. A saved report only if they ask. Blanks stay blanks: "no symptom entries in this stretch. That is information too, not a failure." [UF]
+
+Do not interpret a trend past what the entries literally say. Anything that looks worth a professional's attention becomes one suggested question, offered once.
+
+If the routing is unclear because a visit exists, say so and use the prep skill instead.
+===== END package/skills/summary/SKILL.md =====
 
 ===== END PART 04 =====
 החלק הבא: advolog-part-05.md

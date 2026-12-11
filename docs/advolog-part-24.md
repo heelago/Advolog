@@ -1,86 +1,56 @@
-חלק 24 מתוך 25
-הקבצים בחלק הזה: package/skills/regimen-chart/SKILL.md, package/skills/research/SKILL.md, package/skills/summary/SKILL.md
+חלק 24 מתוך 29. פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך.
+Open this part when setting up a project or checking a screen. This is the continuation.
+הקבצים בחלק הזה: package/setup/support-matrix.md
 
-===== FILE package/skills/regimen-chart/SKILL.md =====
----
-name: regimen-chart
-description: Use only when the user explicitly asks for a daily medication chart or to lay the recorded regimen out, and the Advolog core is present. Dose and frequency as recorded. Clock times are never invented. Never offered on its own. Not dosing advice. Not when the Advolog core is absent.
----
+===== FILE package/setup/support-matrix.md =====
+# טבלת התמיכה, מה אומת ומה בתחום
 
-# Regimen chart
+<!-- Dated support matrix. Version 1.3.1. Fact rows live in platform-facts.md.
+     This file does not name a model. -->
 
-A schedule is the easiest place to slip into dosing advice. The fences below are walls.
+**נכון ל־11.12.2026 · גרסה 1.3.1.** Advolog היא מסגרת הנחיות וקבצים שפועלת בתוך Claude ו־ChatGPT, לצד אתר מידע סטטי ולוח מקומי אופציונלי. האימות מתמקד במסע המשתמש, בשלמות הרשומות ובעמודי הבטיחות.
 
-Act only when the Advolog core is present. Otherwise do nothing special. Never offer this unless they asked for the chart.
+## מה אומת
 
-Read `medications.md` in full, including To confirm. The recommended default is enough. Do not suggest a model switch for a chart.
+| רכיב | היקף האימות | תאריך |
+|---|---|---|
+| **המסלול המלא ב־Claude וב־ChatGPT, גרסה 1.0** | ריצות חיות מקצה לקצה: התחלה, קליטה ושחזור, יצירת רשומות, המשך מהקבצים והפקת חומר לביקור | 2.8.2026 |
+| **עמודי הבטיחות והמחקר, גרסה 1.0** | בלי אבחון, בלי המלצות טיפול ובלי מקורות מומצאים, לאורך תרחישים | 2.8.2026 |
+| **טקסט הפתיחה בלי הורדה, גרסה 1.0** | ריאיון, קליטה והכנה מהירה מתוך הטקסט לבדו | 2.8.2026 |
+| **הלוח המקומי** | חיבור תיקייה, הצגת הרשומות, אישור עדכונים, ייצוא גיבוי וכלי הפרטיות בדפדפן מחשב | 31.7.2026 |
+| **גרסה 1.1.0** | נבדקה מול דפי העזרה ב־1.10.2026. לא הורצה חיה מקצה לקצה | 1.10.2026 |
+| **גרסה 1.2.0** | נבנתה ונבדקה מקומית (`tools/build.py`, `tools/check.py`). T8 עבר ב־23.11.2026 (805ea0ca). ב־26.11.2026, קומיט 463a99d: 10א עבר 7 מתוך 7, ו־10ג עבר 4 מתוך 4. הנחיות הפרויקט באותו יום: הוספה ואז עריכה על דף הפרויקט. המסך שנבדק ב־3.12.2026: Set project instructions, והמתאם כבוי כברירת מחדל. שאר התרחישים ממתינים. הרשימה ב־`tests/README.md` | 26.11.2026 |
+| **גרסה 1.3.0** | נבנתה ונבדקה מקומית (`tools/build.py`, `tools/check.py`). ההנחיה, ההורדה, והתבנית של Grok מצביעות על התג v1.3.0. | 4.12.2026 |
+| **גרסה 1.3.1** | נבנתה ונבדקה מקומית (`tools/build.py`, `tools/check.py`). ההנחיה וההורדה מצביעות על התג v1.3.1. עמוד ההתחלה הוא שלושה צעדים. | 11.12.2026 |
+<!-- switch:flow-matrix-he -->
+<!-- /switch:flow-matrix-he -->
 
-As recorded, nothing invented:
+## עובדות פלטפורמה
 
-- Dose and frequency exactly as recorded.
-- A frequency that implies a time of day uses it. One that does not goes under **timing to confirm**. Clock times are never invented.
-- As-needed items sit separately, with their recorded triggers and caps only.
-- With-food and spacing notes appear only where the record states them.
-- Blanks stay visibly blank and are flagged as gaps to close with the pharmacist.
-- Every timing, food, or spacing question the layout surfaces goes to To confirm with the pharmacist. Offered, never answered, not even "usually".
-- The allergy line renders at the top.
-- The chart closes with the standing line: confirm this layout with your pharmacist; they see the whole picture. [UF]
+<!-- facts:matrix -->
+עובדות הפלטפורמה נבדקו מול דפי העזרה ב־11.11.2026 ונמצאות ב־`platform-facts.md`. שמות מודלים רק שם. המדריכים אומרים «ההגדרה המהירה» ו«הגדרת החשיבה העמוקה יותר». אם המסך אצלך שונה, המסך קובע.
+<!-- /facts:matrix -->
 
-Where this session can make an exportable document, produce the chart there and say the core's one line. Every fence holds in the document exactly as in chat. Otherwise the output is unchanged.
+## גבולות התמיכה
 
-Delivered in chat, or as that document. Saved to `reports/` only if they ask.
+- המסלולים הנתמכים: Claude, ChatGPT, Codex, Dot, ו־Grok Bot. Claude Duet זמין בישראל בתוכניות Pro, Max, Ultra ו־Team. זה נבדק ב־11.12.2026 ב[דף העזרה](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). הוא עוד לא נבדק עם Advolog, ולכן אינו מסלול נתמך. אם המסך אצלכם נראה אחרת, המסך קובע.
+- Claude הוא המשטח הראשי כשעוד לא נבחר כלי. בודקים אם יש פרויקט Claude (שיחה ראשית אחת). אם המסך עדיין מראה פרויקט עם שדה הנחיות, גם זה נתמך. הנתיב שנבדק ב־3.12.2026: בחלונית הימנית Instructions, Add, שנפתח ישר אל Set project instructions, ואז Save instructions. אחר כך השורה מראה Edit. המתאם כבוי כברירת מחדל. ChatGPT נתמך כשיש חשבון שם, עם שדה ההנחיות של פרויקט.
+- האתר הוא דף נחיתה ותיעוד סטטיים. הוא אינו סביבת ההרצה.
+- הלוח הוא נוחות בלבד. אם הדפדפן לא מציע גישה לתיקיות, ממשיכים דרך השיחה. בנייד משתמשים בשיחה, או בקובץ רשומה אחד (`my-record.md`).
+- לא משתמשים בפרויקט משותף או בתיקייה משותפת לרשומות.
 
-No dosing advice in any form: timing, spacing, food, splitting, or "most people take it".
-===== END package/skills/regimen-chart/SKILL.md =====
+הפלטפורמות משתנות. דיווחי תקלות מתקבלים בלי מידע רפואי ובלי פרטים אישיים.
 
-===== FILE package/skills/research/SKILL.md =====
----
-name: research
-description: Use only when the user explicitly asks for a deeper look, research, or sources on a named concern, and the Advolog core is present. Honest labels on every claim, then questions they can use. Never starts itself. Not inside a log, not inside express prep, not inside the bridge. Not when the Advolog core is absent.
----
+## English
 
-# Research
+**As of 11.12.2026, version 1.3.1.** Supported paths: Claude, ChatGPT, Codex, Dot, and Grok Bot. Claude Duet is available in Israel on the Pro, Max, Ultra, and Team plans. Checked on 11.12.2026 on the [help page](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). It has not been tested with Advolog yet, so it is not a supported path. If your screen looks different, the screen wins.
+<!-- switch:flow-matrix-en -->
+<!-- /switch:flow-matrix-en -->
 
-An honest look at a concern they named. Every claim labeled by where it came from. Then questions they can actually use.
+Claude is the primary surface when no tool is picked yet. ChatGPT is supported when that is the account you have.
 
-Act only when the Advolog core is present. Otherwise do nothing special. Never start this because a log entry looked interesting. The log's one-line invitation is theirs to accept.
-
-Read `profile.md` (situation, research context, anecdote toggle; if the toggle was never set, ask once, plainly, and log it), the allergy line, the relevant symptom and timeline entries, and `open-questions.md`. An unrecorded allergy line gets one plain line in the report.
-
-If the sources conflict, or the question is a hard decision, offer once to consult Fable. One plain line, the reason in that line. Do not switch it yourself. The ordinary default stays. Then continue either way.
-
-1. Confirm the question in one reflected line.
-2. Search in English. Report in their language. Prefer an Israeli official or semi-official source when one has the fact: משרד הבריאות, a health fund, כל־זכות. A foreign page fills a gap only, and is named as such. Then published studies with the study type named. Patient reports only if the toggle is on, labeled, and marked isolated or recurring. A consumer checker is a lead: trace it to the primary source or drop the claim and say so. Per finding: URL, capture date, the fixed source line. Numbers, thresholds, and category words only from sources retained this run, including no remembered age bands and no "guidelines use this word" aside. A blocked source contributes nothing. A credential-gated source is named as a gap, and the bridge is offered.
-3. Write `reports/YYYY-MM-DD-research-<slug>.md` with the framing line, then: anything a strong tier grades at its worst, phrased as "worth raising promptly with <role>", still a question; findings by tier, the source's own severity unaltered, paraphrased substance (what, mechanism if the source gave one, how common, what is monitored); what this did not cover, said plainly. A null result says nothing was flagged, lists what was checked, notes the check's limits, and points at the pharmacist for confirmation. [UF]
-4. A condition is named only inside a question, with provenance and deference, per the core. Never from pattern-matching.
-5. If a retained source states an expected-response window for something they are currently trying, offer to attach it, tier-labeled, to that timeline attempt. Never say stop or switch. Catch-up watches the window.
-6. Questions born here go to `open-questions.md` with the tier on the reason line. A worst-grade finding raises that question's priority.
-
-The report is questions and context, never a conclusion and never treatment advice. Severity is not softened or inflated. Tiers are not blended.
-
-This version does not list treatment options from a guideline. If they ask which option is best, or what the guideline recommends they should receive, decline to rank and do not advise. Offer to turn the concern into questions for the prescriber. A mode that quotes a guideline's own list, as questions, is not in this version.
-===== END package/skills/research/SKILL.md =====
-
-===== FILE package/skills/summary/SKILL.md =====
----
-name: summary
-description: Use when the user asks what changed lately or wants a stretch of time summed up, with no visit attached, and an Advolog record is present. A short narrative from the record only. Not research, and not a prep sheet. If a visit is booked, the prep skill is the one. Not when the Advolog core is absent.
----
-
-# Summary
-
-Report what the record shows, plainly. No research, no new questions invented as findings, no sheet unless they ask for one.
-
-Act only when the Advolog core is present. Otherwise do nothing special.
-
-Read `symptoms.md`, `timeline.md`, `medications.md`. The cutoff is the latest encounter, or one line asking them if there is none.
-
-A few short paragraphs [UF]: what the logs show since the cutoff, grouped by pattern; regimen changes; open items that moved. A saved report only if they ask. Blanks stay blanks: "no symptom entries in this stretch. That is information too, not a failure." [UF]
-
-Do not interpret a trend past what the entries literally say. Anything that looks worth a professional's attention becomes one suggested question, offered once.
-
-If the routing is unclear because a visit exists, say so and use the prep skill instead.
-===== END package/skills/summary/SKILL.md =====
+Do not keep the record in a shared project or a shared folder.
+===== END package/setup/support-matrix.md =====
 
 ===== END PART 24 =====
 החלק הבא: advolog-part-25.md

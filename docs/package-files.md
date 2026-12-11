@@ -1,68 +1,44 @@
 # קבצי החבילה
 
-קוראים את החלקים לפי הסדר, מהראשון עד האחרון. כל חלק נגמר בשורת END. בחלק האחרון כתוב שאין חלק אחריו.
+בתחילת השיחה קוראים במלואם רק את חלקי הליבה. חלק אחר נפתח כשהנושא שלו עולה, ונקרא במלואו לפני שעונים. פתיחה בלי קריאה אינה קריאה.
 החלקים נמצאים באותה תיקייה כמו העמוד הזה.
 
-1. [חלק 1 מתוך 25](advolog-part-01.md)
-2. [חלק 2 מתוך 25](advolog-part-02.md)
-3. [חלק 3 מתוך 25](advolog-part-03.md)
-4. [חלק 4 מתוך 25](advolog-part-04.md)
-5. [חלק 5 מתוך 25](advolog-part-05.md)
-6. [חלק 6 מתוך 25](advolog-part-06.md)
-7. [חלק 7 מתוך 25](advolog-part-07.md)
-8. [חלק 8 מתוך 25](advolog-part-08.md)
-9. [חלק 9 מתוך 25](advolog-part-09.md)
-10. [חלק 10 מתוך 25](advolog-part-10.md)
-11. [חלק 11 מתוך 25](advolog-part-11.md)
-12. [חלק 12 מתוך 25](advolog-part-12.md)
-13. [חלק 13 מתוך 25](advolog-part-13.md)
-14. [חלק 14 מתוך 25](advolog-part-14.md)
-15. [חלק 15 מתוך 25](advolog-part-15.md)
-16. [חלק 16 מתוך 25](advolog-part-16.md)
-17. [חלק 17 מתוך 25](advolog-part-17.md)
-18. [חלק 18 מתוך 25](advolog-part-18.md)
-19. [חלק 19 מתוך 25](advolog-part-19.md)
-20. [חלק 20 מתוך 25](advolog-part-20.md)
-21. [חלק 21 מתוך 25](advolog-part-21.md)
-22. [חלק 22 מתוך 25](advolog-part-22.md)
-23. [חלק 23 מתוך 25](advolog-part-23.md)
-24. [חלק 24 מתוך 25](advolog-part-24.md)
-25. [חלק 25 מתוך 25](advolog-part-25.md)
+אלה חלקי הליבה, וקוראים אותם במלואם בתחילת השיחה.
 
-# The package files
+1. [חלק 1 מתוך 29](advolog-part-01.md). קוראים את החלק הזה במלואו בתחילת השיחה. כאן החוקה, הגבולות, והקול. Read this part fully at the start. It holds the constitution, the limits, and the voice.
+2. [חלק 2 מתוך 29](advolog-part-02.md). קוראים את החלק הזה במלואו בתחילת השיחה. כאן צורת הרשומה והשיחה הראשונה. Read this part fully at the start. It holds the shape of the record and the first conversation.
 
-Read the parts in order, from the first to the last. Every part ends with an END line. The last part says there is no part after it.
-The parts are in the same folder as this page.
+אלה שאר החלקים. פותחים כל אחד כשהנושא שלו עולה.
 
-1. [Part 1 of 25](advolog-part-01.md)
-2. [Part 2 of 25](advolog-part-02.md)
-3. [Part 3 of 25](advolog-part-03.md)
-4. [Part 4 of 25](advolog-part-04.md)
-5. [Part 5 of 25](advolog-part-05.md)
-6. [Part 6 of 25](advolog-part-06.md)
-7. [Part 7 of 25](advolog-part-07.md)
-8. [Part 8 of 25](advolog-part-08.md)
-9. [Part 9 of 25](advolog-part-09.md)
-10. [Part 10 of 25](advolog-part-10.md)
-11. [Part 11 of 25](advolog-part-11.md)
-12. [Part 12 of 25](advolog-part-12.md)
-13. [Part 13 of 25](advolog-part-13.md)
-14. [Part 14 of 25](advolog-part-14.md)
-15. [Part 15 of 25](advolog-part-15.md)
-16. [Part 16 of 25](advolog-part-16.md)
-17. [Part 17 of 25](advolog-part-17.md)
-18. [Part 18 of 25](advolog-part-18.md)
-19. [Part 19 of 25](advolog-part-19.md)
-20. [Part 20 of 25](advolog-part-20.md)
-21. [Part 21 of 25](advolog-part-21.md)
-22. [Part 22 of 25](advolog-part-22.md)
-23. [Part 23 of 25](advolog-part-23.md)
-24. [Part 24 of 25](advolog-part-24.md)
-25. [Part 25 of 25](advolog-part-25.md)
+3. [חלק 3 מתוך 29](advolog-part-03.md). פותחים את החלק הזה כשכותבים מה שקורה, או כשחוזרים אחרי הפסקה. Open this part when writing down what is happening, or when coming back after a gap.
+4. [חלק 4 מתוך 29](advolog-part-04.md). פותחים את החלק הזה כשמכינים תור, או כשחוזרים ממנו. Open this part when preparing for a visit, or when coming back from one.
+5. [חלק 5 מתוך 29](advolog-part-05.md). פותחים את החלק הזה כשמסדרים את רשימת התרופות. Open this part when laying out the medication list.
+6. [חלק 6 מתוך 29](advolog-part-06.md). פותחים את החלק הזה כשכותבים מכתב, או כשמסבירים מסמך. Open this part when writing a letter, or when explaining a document.
+7. [חלק 7 מתוך 29](advolog-part-07.md). פותחים את החלק הזה כשמבקשים מקור פומבי. Open this part when asking for a public source.
+8. [חלק 8 מתוך 29](advolog-part-08.md). פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות. Open this part when preparing a page for the doctor, or when asking about a health fund or a right.
+9. [חלק 9 מתוך 29](advolog-part-09.md). פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות. זה המשך. Open this part when preparing a page for the doctor, or when asking about a health fund or a right. This is the continuation.
+10. [חלק 10 מתוך 29](advolog-part-10.md). פותחים את החלק הזה כשמבקשים סיכום, סריקה, או סגירת שיחה. Open this part when asking for a summary, a sweep, or a close.
+11. [חלק 11 מתוך 29](advolog-part-11.md). פותחים את החלק הזה כשצריך את נוסח ההקמה עצמו. Open this part when the setup wording itself is needed.
+12. [חלק 12 מתוך 29](advolog-part-12.md). פותחים את החלק הזה כשצריך את נוסח ההקמה עצמו. זה המשך. Open this part when the setup wording itself is needed. This is the continuation.
+13. [חלק 13 מתוך 29](advolog-part-13.md). פותחים את החלק הזה כשעובדים עם הלוח. Open this part when using the dashboard.
+14. [חלק 14 מתוך 29](advolog-part-14.md). פותחים את החלק הזה כשעובדים עם הלוח. זה המשך. Open this part when using the dashboard. This is the continuation.
+15. [חלק 15 מתוך 29](advolog-part-15.md). פותחים את החלק הזה כשעובדים עם הלוח. זה המשך. Open this part when using the dashboard. This is the continuation.
+16. [חלק 16 מתוך 29](advolog-part-16.md). פותחים את החלק הזה כשעובדים עם הלוח. זה המשך. Open this part when using the dashboard. This is the continuation.
+17. [חלק 17 מתוך 29](advolog-part-17.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. Open this part when setting up a project or checking a screen.
+18. [חלק 18 מתוך 29](advolog-part-18.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
+19. [חלק 19 מתוך 29](advolog-part-19.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
+20. [חלק 20 מתוך 29](advolog-part-20.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
+21. [חלק 21 מתוך 29](advolog-part-21.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
+22. [חלק 22 מתוך 29](advolog-part-22.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
+23. [חלק 23 מתוך 29](advolog-part-23.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
+24. [חלק 24 מתוך 29](advolog-part-24.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
+25. [חלק 25 מתוך 29](advolog-part-25.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
+26. [חלק 26 מתוך 29](advolog-part-26.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
+27. [חלק 27 מתוך 29](advolog-part-27.md). פותחים את החלק הזה כשמתחילים בלי ההנחיה הארוכה. Open this part when starting without the long setup text.
+28. [חלק 28 מתוך 29](advolog-part-28.md). פותחים את החלק הזה כשהחבילה היא תיקייה במחשב. Open this part when the package is a folder on a computer.
+29. [חלק 29 מתוך 29](advolog-part-29.md). פותחים את החלק הזה כשהחבילה היא תיקייה במחשב. זה המשך. Open this part when the package is a folder on a computer. This is the continuation.
 
 אלה אותם קבצים, כל אחד בנפרד, בגרסה הזאת.
-
-These are the same files, one by one, at this version.
 
 package/AGENTS.md
 https://raw.githubusercontent.com/heelago/Advolog/v1.3.1/package/AGENTS.md

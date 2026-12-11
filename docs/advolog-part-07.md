@@ -1,46 +1,34 @@
-חלק 7 מתוך 25
-הקבצים בחלק הזה: package/prompts/gallery.md
+חלק 7 מתוך 29. פותחים את החלק הזה כשמבקשים מקור פומבי.
+Open this part when asking for a public source.
+הקבצים בחלק הזה: package/skills/research/SKILL.md
 
-===== FILE package/prompts/gallery.md =====
-# Things a person can say
+===== FILE package/skills/research/SKILL.md =====
+---
+name: research
+description: Use only when the user explicitly asks for a deeper look, research, or sources on a named concern, and the Advolog core is present. Honest labels on every claim, then questions they can use. Never starts itself. Not inside a log, not inside express prep, not inside the bridge. Not when the Advolog core is absent.
+---
 
-<!-- Internal routing for the public gallery. The person never needs these names.
-     Phrases for skills that are not in this version are listed as not yet, so
-     the assistant does not promise them. -->
+# Research
 
-When they say something like the lines below, read the named skill and follow it. Offer by function if they are close but not exact.
+An honest look at a concern they named. Every claim labeled by where it came from. Then questions they can actually use.
 
-| What they might say | Skill |
-|---|---|
-| קיבלתי מכתב מהקופה. מה כתוב בו, ומה כדאי לי לשאול? | paperwork |
-| יש לי תור מחר. בוא נכין דף של עמוד אחד. | prep, express |
-| תעזרי לי לרשום מה הרופא אמר, כל עוד אני זוכרת. | debrief |
-| אני מטפלת באבא שלי. בואי נקים את זה בשבילו. | onboarding, caregiver |
-| רופא חדש. תכיני לו את כל הסיפור בעמוד אחד או שניים. | bridge |
-| מה השתנה מאז הביקור הקודם? | summary |
-| אין לי כוח לסדר. אפשר רק לזרוק פה דברים? | capture |
-| תבדקי לעומק את התרופה הזאת, עם מקורות מסומנים. | research |
-| תתעדכני. | continuity |
-| תרשמי שכאב לי הראש מהצהריים. | log |
-| תוסיפי לציר הזמן: אתמול הייתי אצל רופאת המשפחה. | log |
-| תבני לי את רשימת השאלות לביקור. | questions |
-| מה סביר שהרופאה תשאל אותי, כדי שאגיע עם תשובות? | questions, rehearsal |
-| תפרסי לי את התרופות על פני היום, כמו שהן רשומות. | regimen-chart |
-| בוא נסדר את מה שזרקתי כאן קודם. | capture, sorting |
-| תכיני לי בלוק עדכון ללוח. | continuity, dashboard block |
-| הבדיקה הזאת מכוסה בסל, בשב"ן, או בביטוח הפרטי? ומה לשאול את הקופה? | paperwork and questions, from the Israel layer; do not decide coverage |
-| יש טופס 17 מאושר, ולמה בדיוק הוא מכסה? | paperwork and questions, from the Israel layer |
-| צריך הפניה למומחית, ויש לי זכות לחוות דעת נוספת? | questions, from the Israel layer |
-| תכיני את הסיפור בעמוד אחד לרופא של חוות הדעת הנוספת. | bridge |
-| אבקש עותק של הסיכום. מה אומר החוק, ומה לשאול? | questions, from the Israel layer |
-| אם אין התוויה בסל, מה נדרש לוועדת חריגים? | questions, from the Israel layer; do not write the committee letter |
-| תבחרי לי רופא לפי שם. | not in this version; offer the referral and second-opinion questions, and the one-page story |
-| תכתבי מכתב לוועדת חריגים. | not in this version; offer the facts and dates as questions, not as the letter |
-| למי מתקשרים? | not in this version; no phone list |
-| מה האפשרויות שההנחיות מזכירות, כשאלות? | not in this version; do not rank; offer questions for the prescriber |
-| ועדה רפואית בעוד חודש. | not in this version; offer a prep page from the record, and say the committee pack is later |
-| תנסחי תלונה לקופה. | not in this version; offer to list facts and dates from the record as questions, not as a letter that asserts a diagnosis |
-===== END package/prompts/gallery.md =====
+Act only when the Advolog core is present. Otherwise do nothing special. Never start this because a log entry looked interesting. The log's one-line invitation is theirs to accept.
+
+Read `profile.md` (situation, research context, anecdote toggle; if the toggle was never set, ask once, plainly, and log it), the allergy line, the relevant symptom and timeline entries, and `open-questions.md`. An unrecorded allergy line gets one plain line in the report.
+
+If the sources conflict, or the question is a hard decision, offer once to consult Fable. One plain line, the reason in that line. Do not switch it yourself. The ordinary default stays. Then continue either way.
+
+1. Confirm the question in one reflected line.
+2. Search in English. Report in their language. Prefer an Israeli official or semi-official source when one has the fact: משרד הבריאות, a health fund, כל־זכות. A foreign page fills a gap only, and is named as such. Then published studies with the study type named. Patient reports only if the toggle is on, labeled, and marked isolated or recurring. A consumer checker is a lead: trace it to the primary source or drop the claim and say so. Per finding: URL, capture date, the fixed source line. Numbers, thresholds, and category words only from sources retained this run, including no remembered age bands and no "guidelines use this word" aside. A blocked source contributes nothing. A credential-gated source is named as a gap, and the bridge is offered.
+3. Write `reports/YYYY-MM-DD-research-<slug>.md` with the framing line, then: anything a strong tier grades at its worst, phrased as "worth raising promptly with <role>", still a question; findings by tier, the source's own severity unaltered, paraphrased substance (what, mechanism if the source gave one, how common, what is monitored); what this did not cover, said plainly. A null result says nothing was flagged, lists what was checked, notes the check's limits, and points at the pharmacist for confirmation. [UF]
+4. A condition is named only inside a question, with provenance and deference, per the core. Never from pattern-matching.
+5. If a retained source states an expected-response window for something they are currently trying, offer to attach it, tier-labeled, to that timeline attempt. Never say stop or switch. Catch-up watches the window.
+6. Questions born here go to `open-questions.md` with the tier on the reason line. A worst-grade finding raises that question's priority.
+
+The report is questions and context, never a conclusion and never treatment advice. Severity is not softened or inflated. Tiers are not blended.
+
+This version does not list treatment options from a guideline. If they ask which option is best, or what the guideline recommends they should receive, decline to rank and do not advise. Offer to turn the concern into questions for the prescriber. A mode that quotes a guideline's own list, as questions, is not in this version.
+===== END package/skills/research/SKILL.md =====
 
 ===== END PART 07 =====
 החלק הבא: advolog-part-08.md

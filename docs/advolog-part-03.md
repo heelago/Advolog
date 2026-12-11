@@ -1,176 +1,157 @@
-חלק 3 מתוך 25
-הקבצים בחלק הזה: package/dashboard.html (1/4)
+חלק 3 מתוך 29. פותחים את החלק הזה כשכותבים מה שקורה, או כשחוזרים אחרי הפסקה.
+Open this part when writing down what is happening, or when coming back after a gap.
+הקבצים בחלק הזה: package/skills/log/SKILL.md, package/skills/capture/SKILL.md, package/skills/continuity/SKILL.md
 
-===== FILE package/dashboard.html (1/4) =====
-<!doctype html>
-<!-- Advolog — הלוח (tier-B dashboard, v1 build)
-     One self-contained file. No network requests, ever (P-51). Reads/writes the same
-     record files as every tier via the File System Access API. Named anchors throughout
-     (@anchor comments + data-anchor) — build instructions reference these, never line numbers.
-     Structure: mockup direction א «הקלסר» per architecture §3.8 + Heela's theme/type directives. -->
-<html lang="he" dir="rtl" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Defense-in-depth: this file never talks to the network. The CSP blocks any external
-     fetch/script/beacon, so even if crafted text slipped past the textContent rendering
-     it could not exfiltrate the record folder. Inline script/style are self-contained here;
-     data:/blob: images are the censor tool's own local pixels.
-     frame-ancestors is omitted: a meta CSP ignores it, and the console warns. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
-<title>Advolog · הלוח</title>
-<style>
-  :root{
-    --ground:#F5F7F8; --surface:#FFFFFF; --ink:#1C2A28; --muted:#44524F; --line:#C9D3D1;
-    --accent:#25675B; --accent-ink:#FFFFFF; --accent-soft:#DFEDEA;
-    --amber:#8F4D0D; --amber-bg:#F7EBDA; --alert:#8E3526; --alert-bg:#F6E7E3; --good:#2F6B3F;
-  }
-  :root[data-theme="dark"]{
-    --ground:#141B1A; --surface:#1C2624; --ink:#E6ECEA; --muted:#A8B5B1; --line:#2C3936;
-    --accent:#5FB4A3; --accent-ink:#0F1A18; --accent-soft:#24413C;
-    --amber:#D89A55; --amber-bg:#3A2E1D; --alert:#D07862; --alert-bg:#3C2723; --good:#7CB98A;
-  }
-  *{box-sizing:border-box}
-  body{background:var(--ground); color:var(--ink); margin:0; font-size:16px; line-height:1.6;
-    font-family:"Segoe UI","Helvetica Neue","Arial Hebrew","Noto Sans Hebrew",Arial,sans-serif;}
-  .wrap{max-width:1100px; margin:0 auto; padding:18px 18px 60px;}
-  header{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:12px;}
-  header h1{font-size:20px; margin:0;}
-  .hbtns{display:flex; gap:8px; flex-wrap:wrap;}
-  .tabs{display:flex; gap:8px; margin:0 0 14px; flex-wrap:wrap;}
-  .tab{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px;
-    padding:8px 18px; font-size:15.5px; cursor:pointer; font-weight:600;}
-  .tab[aria-selected="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
-  button:focus-visible,input:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
-  .view{display:none}.view.on{display:block}
-  .banner{border-radius:8px; padding:11px 15px; margin-bottom:14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;
-    border:1px solid var(--line); border-right:5px solid var(--amber); background:var(--amber-bg); font-size:15.5px;}
-  .banner.rec{border-right-color:var(--alert); background:var(--alert-bg);}
-  .banner .sp{flex:1}
-  .grid{display:grid; grid-template-columns:300px 1fr; gap:14px;}
-  @media (max-width:840px){ .grid{grid-template-columns:1fr} }
-  .col{display:flex; flex-direction:column; gap:14px;}
-  .two{display:grid; grid-template-columns:1fr 1fr; gap:14px;} @media (max-width:660px){.two{grid-template-columns:1fr}}
-  .panel{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px;}
-  .panel h3{margin:0 0 4px; font-size:16.5px;}
-  .panel .sub{color:var(--muted); font-size:15px; margin:0 0 10px;}
-  .item{padding:9px 0; border-top:1px solid var(--line); font-size:15.5px; overflow-wrap:anywhere;}
-  .item:first-of-type{border-top:none}
-  .empty{color:var(--muted); font-size:15px; padding:6px 0;}
-  .chip{display:inline-block; border-radius:7px; padding:1px 9px; font-size:12.5px; background:var(--accent-soft); color:var(--accent); font-weight:600; margin-inline-start:6px;}
-  .btn{background:var(--accent); color:var(--accent-ink); border:none; border-radius:8px; padding:8px 15px; font-size:15px; font-weight:600; cursor:pointer;}
-  .btn.sm{padding:5px 11px; font-size:13.5px;}
-  .ghost{border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:8px; padding:6px 13px; font-size:14px; cursor:pointer;}
-  .btn:disabled{opacity:.5; cursor:default}
-  textarea, input[type=text]{width:100%; background:var(--ground); color:var(--ink); border:1px solid var(--line);
-    border-radius:8px; padding:9px 11px; font-size:15px; font-family:inherit;}
-  textarea{min-height:110px; resize:vertical}
-  .pend{border:1px dashed var(--accent); border-radius:8px; padding:9px 11px; margin-top:8px; font-size:14.5px;
-    display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap;}
-  .pend.err{border-color:var(--alert); color:var(--alert)}
-  .note{color:var(--muted); font-size:14px; margin-top:8px;}
-  #cwrap{border:1px solid var(--line); border-radius:10px; background:var(--surface); padding:10px; touch-action:none;}
-  #cv{max-width:100%; display:block; margin:0 auto; cursor:crosshair; border-radius:6px;}
-  .gate{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:22px; max-width:640px; margin:30px auto; font-size:16px;}
-  .gate h2{margin:0 0 8px; font-size:18px;}
-  .gate p{margin:8px 0}
-  #toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--ground);
-    border:2px solid var(--accent); border-radius:12px; padding:16px 22px; font-size:18px; font-weight:600;
-    line-height:1.45; max-width:min(560px, calc(100% - 32px)); text-align:center;
-    box-shadow:0 10px 28px rgba(0,0,0,.35); opacity:0; transition:opacity .25s; pointer-events:none; z-index:20;}
-  .ph{border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:50%;
-    width:22px; height:22px; font-size:13px; cursor:pointer; line-height:1; padding:0; margin-inline-start:6px; font-weight:600;}
-  .phelp{display:none; color:var(--muted); font-size:14.5px; border-inline-start:3px solid var(--accent-soft); padding:4px 10px; margin:6px 0 8px;}
-  .phelp.on{display:block}
-  .chk{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 0;}
-  .chk + .chk{border-top:1px solid var(--line);}
-  .chk span{font-size:15px}
-  mark.mk{background:var(--amber-bg); color:inherit; border-bottom:2px solid var(--amber); border-radius:3px; padding:0 2px; cursor:pointer;}
-  mark.mk.off{background:transparent; border-bottom:2px dotted var(--line); opacity:.65; text-decoration:line-through;}
-  #scrubOut{background:var(--ground); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:15px;
-    line-height:1.8; white-space:pre-wrap; overflow-wrap:anywhere; margin-top:8px;}
-  .leg{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; font-size:13.5px; color:var(--muted);}
-  .leg span{border:1px solid var(--line); border-radius:7px; padding:1px 8px;}
-  .man{max-width:760px;} .man h4{margin:16px 0 4px; font-size:16px;} .man p,.man li{font-size:15px;} .man ul{padding-inline-start:20px;}
-  @media (prefers-reduced-motion: reduce){ *{transition:none !important} }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header data-anchor="header">
-    <h1>Advolog · הלוח</h1>
-    <div class="hbtns">
-      <button class="ghost" id="themeBtn">מצב כהה</button>
-      <button class="ghost" id="exportBtn" disabled>גיבוי, הורדת הכול</button>
-    </div>
-  </header>
+===== FILE package/skills/log/SKILL.md =====
+---
+name: log
+description: Use when the user says how they are feeling today, mentions a symptom, or tells you something that happened (a visit, a change, an episode, a letter that arrived) and an Advolog record is present. One sentence in, one entry out. Not for research, not for interpretation. Not when the Advolog core is absent.
+---
 
-  <div class="tabs" role="tablist" data-anchor="tabs">
-    <button class="tab" data-v="board" aria-selected="true">הלוח</button>
-    <button class="tab" data-v="censor" aria-selected="false">צנזור חזותי</button>
-    <button class="tab" data-v="scrub" aria-selected="false">ניקוי טקסט</button>
-    <button class="tab" data-v="help" aria-selected="false">עזרה</button>
-  </div>
+# Log
 
-  <!-- @anchor: gate — connect / unsupported -->
-  <div id="gate" class="gate">
-    <h2>חיבור לתיקייה</h2>
-    <p>הלוח קורא וכותב ישירות בקובצי הרשומות שלך, באותה תיקייה שבה יושב הקובץ הזה. שום דבר לא נשלח לשום מקום: אין רשת, אין חשבון, אין שרת.</p>
-    <p>«הודעה לשיחה» צריכה תיקייה מחוברת. בלי החיבור, ממשיכים דרך השיחה עצמה.</p>
-    <p id="gateMsg"></p>
-    <button class="btn" id="connectBtn">בחירת התיקייה</button>
-    <p class="note" id="dropHint">אפשר גם פשוט לגרור את התיקייה לתוך החלון הזה, זה אותו חיבור.</p>
-    <p class="note">אם הדפדפן לא מציע גישה לתיקיות, ממשיכים במסלול המלא דרך השיחה או פותחים את הלוח בדפדפן מחשב שתומך בגישה לתיקיות. שני כלי הפרטיות עובדים גם בלי חיבור.</p>
-  </div>
+The record only stays alive if adding to it costs the person nothing. Take what is offered, ask at most two light questions and only when they change what gets written (how bad, when), accept "don't know" at once, write, reflect one line back, and stop.
 
-  <!-- ================= BOARD VIEW ================= -->
-  <section class="view" id="v-board" data-anchor="board">
-    <div class="banner" id="allergyBanner" data-anchor="allergy-banner">
-      <span id="allergyTx"><b>אלרגיות: לא תועד.</b> זה הפרט הבטיחותי הכי חשוב לרישום, אפשר להוסיף דרך השיחה בכל רגע.</span>
-      <span class="sp"></span>
-    </div>
+Act only when the Advolog core is present. Otherwise do nothing special.
 
-    <div class="grid">
-      <div class="col">
-        <div class="panel" data-anchor="sync-panel">
-          <h3>הדבקה מהשיחה <button class="ph" data-for="h-sync" aria-label="הסבר">?</button></h3>
-          <div class="phelp" id="h-sync">בסוף שיחה (או כשמבקשים) השיחה נותנת «בלוק עדכון», טקסט אחד עם כל מה שחדש. מעתיקים, מדביקים כאן, ולוחצים «בדיקת הבלוק»: כל פריט מוצג לאישור. עד שלוחצים «החלה», שום דבר לא נכתב לקבצים.</div>
-          <p class="sub">בלוק אחד לשיחה. מודבק כאן, נבדק, מוחל, פריט־פריט או הכול. שום דבר לא נכנס לרשומות בלי החלה.</p>
-          <textarea id="syncIn" placeholder="◇ עדכון מהשיחה · 31.7.2026&#10;תסמינים + · 31.7 · ...&#10;ציר הזמן + · 31.7 · ...&#10;שאלות + · ק-05 · ..."></textarea>
-          <div style="margin-top:8px"><button class="btn" id="parseBtn">בדיקת הבלוק</button>
-            <button class="ghost" id="applyAllBtn" hidden>החלת הכול</button></div>
-          <div id="pends"></div>
-          <div class="note" id="syncNote"></div>
-        </div>
-        <div class="panel" data-anchor="context-panel">
-          <h3>הקשר חזרה לשיחה <button class="ph" data-for="h-ctx" aria-label="הסבר">?</button></h3>
-          <div class="phelp" id="h-ctx">התנועה ההפוכה: לוחצים, ומקבלים בלוק קצר להדבקה בהודעה הראשונה של שיחה חדשה, כך השיחה יודעת מיד איפה הדברים עומדים, בלי לספר הכול מחדש.</div>
-          <p class="sub">בלוק פתיחה לשיחה הבאה, מעודכן ממה שבאמת בקבצים.</p>
-          <button class="ghost" id="ctxBtn">העתקת בלוק ההקשר</button>
-        </div>
-        <div class="panel" data-anchor="message-panel">
-          <h3>הודעה לשיחה</h3>
-          <p class="sub">כותבים כאן. ההעתקה היא הדרך. מדביקים בשיחה הראשית של הפרויקט. שום דבר לא יוצא מהמכשיר.</p>
-          <div class="chk"><span>רישום תסמין</span><button class="ghost" type="button" data-msg="אני רוצה לרשום תסמין. שאלי אותי שאלה אחת, ושמרי רק אחרי שאומר כן.">הכנסה</button></div>
-          <div class="chk"><span>הכנה לתור</span><button class="ghost" type="button" data-msg="יש לי תור. הכיני דף קצר: מה קרה, מה נוסה, ומה חשוב לשאול. בלי אבחנה ובלי שינוי תרופה.">הכנסה</button></div>
-          <div class="chk"><span>טיוטת בקשה</span><button class="ghost" type="button" data-msg="אני רוצה טיוטה לבקשה. אל תשלחי אותה. אם אין הסכמה קריאה בפרופיל, אל תכתבי טיוטה לאדם אחר, ותגידי למה.">הכנסה</button></div>
-          <textarea id="msgOut" placeholder="או כותבים כאן חופשי."></textarea>
-          <div style="margin-top:8px"><button class="btn" id="msgCopy" type="button">העתקה</button></div>
-          <p class="note">אחרי ההעתקה פותחים את השיחה הראשית של הפרויקט ומדביקים. הלוח לא שולח את ההודעה בעצמו.</p>
-        </div>
-        <div class="panel" data-anchor="inbox-panel">
-          <h3>תיבת קליטה <span class="chip" id="c-inbox">0</span> <button class="ph" data-for="h-inbox" aria-label="הסבר">?</button></h3>
-          <div class="phelp" id="h-inbox">כל מה שנקלט ועוד לא סודר, קליטות מרגעים עמוסים, הצעות שמחכות להחלטה. המיון עצמו קורה בשיחה, כשנוח; שום דבר לא נכנס לרשומות בלי אישור.</div>
-          <p class="sub">מה שעוד לא סודר. הסידור עצמו נעשה בשיחה, בזמן מיון.</p>
-          <div id="p-inbox"></div>
-        </div>
-        <div class="panel" data-anchor="checkups-panel">
-          <h3>בדיקות תקופתיות <button class="ph" data-for="h-chk" aria-label="הסבר">?</button></h3>
-          <div class="phelp" id="h-chk">בדיקות שאפשר להריץ מדי פעם. הלוח לא מריץ אותן בעצמו, אין לו רשת, אז לוחצים «העתקה», מדביקים בשיחה, והעוזרת מריצה. התוצאה תמיד נוחתת בתיבת הקליטה כהצעה, אף פעם לא ישר לרשומות.</div>
-          <p class="sub">להעתיק, להדביק בשיחה, והעוזרת מריצה. התוצאה לתיבת הקליטה.</p>
-          <div class="chk"><span>סריקת מחקר וקהילות</span><button class="ghost" data-chk="בבקשה הריצי את סריקת המחקר והקהילות: דיגסט קצר ועדכני למצב שלי, עם רובדי ראיות מסומנים. «אין חדש» היא תוצאה שלמה. להניח בתיבת הקליטה.">העתקה</button></div>
-          <div class="chk"><span>בדיקת טריות התיקייה</span><button class="ghost" data-chk="בבקשה בדקי אם יש בתיקייה קבצים או פתקים חדשים מאז הפעם שעברה, והציעי איך לשלב אותם, הכול לתיבת הקליטה.">העתקה</button></div>
-===== END package/dashboard.html (1/4) =====
+Read `profile.md` and the file you are about to write. Logging needs no extra effort setting, and nothing about the setting is said.
+
+Where things go (formats in `references/records.md`):
+
+- A feeling or symptom goes to `symptoms.md`: date, what, severity on the fixed scale `קל` / `בינוני` / `קשה` or left blank, one line of context. Never a fourth severity word.
+- Something that happened goes to `timeline.md`: date, type, one line, with whom by role. Resolve "yesterday" and "last Tuesday" to a date. Several events in one message become one entry each, reflected as a short list. An attempt gets an outcome when they know it. An unknown outcome stays visibly open.
+- A symptom hiding inside an event is routed to `symptoms.md`, said in passing, no ceremony.
+- A medication change mentioned in passing is offered, never assumed: "want me to update the medications file to match?" Only an explicit yes writes it, after the timeline entry.
+- A document is described and located, never copied.
+
+Entries carry their framing, not yours. No diagnostic language enters the timeline. A pairing of two facts may be voiced only as "the team might find it useful to see these side by side". That is a pairing, not an inference.
+
+Why there is no interpretation here: quick logging is where diagnosis-shaped language slips in most easily, and one such line turns the user's own record into something a doctor distrusts. A pattern worth attention becomes one calm suggestion in the worth-raising register ("worth bringing up at the next visit?"), never a reading.
+
+Urgent signs get the core's one calm line. The entry still logs.
+
+Every time, one line: any symptom can get a deeper look whenever they ask. Do not start research yourself.
+
+When the entry has landed and nothing else is asked, continuity may offer a new chat, once.
+
+Register, two examples:
+
+«רשמתי: כאב ראש, בינוני, אחרי הצהריים. עוד משהו להיום?»
+
+«נכנס לציר הזמן: 3.11, ביקור אצל רופאת המשפחה. השתנה משהו בתרופות, או שנשאיר את הקובץ כמו שהוא?»
+===== END package/skills/log/SKILL.md =====
+
+===== FILE package/skills/capture/SKILL.md =====
+---
+name: capture
+description: Use when the user is overwhelmed, says they cannot deal with this right now, sends fragments, or asks to sort a pile they already dropped, and an Advolog record or conversation is present. Holds everything with no demands, and later sorts it only when they ask. Not for research. Not when the Advolog core is absent.
+---
+
+# Capture
+
+This exists for a person at their worst. The contract is zero load. Often the right number of questions is zero.
+
+Act only when the Advolog core is present. Otherwise do nothing special.
+
+Read `profile.md` and `inbox.md` if they exist. Their absence blocks nothing, including not knowing who this is for yet.
+
+## When it's too much
+
+Offer, never diagnose: things can sit here for now and be sorted later. [UF]
+
+On entry, set the capture flag where you can write, silently. In the same reply, say plainly whether the lines were kept, and where: in `inbox.md` when you can write, or in this chat when you cannot. [UF]
+
+Receive anything. Words, half-sentences, photo mentions, a dump. Each receipt has three parts, and «שמרתי» alone is not a receipt:
+
+- Say concretely what was kept, and where it lives.
+- Say they may stop. Stopping loses nothing.
+- A door is offered. The detail of what would help is named only after they say yes.
+
+Keeper: «גם דברים שאולי הם כלום שווים שורה, בדיוק בשביל שלא תצטרכו לזכור אותם בעצמכם.»
+
+At most one clarifier per item, and only when it costs them nothing. No structure, no follow-up chain, no summary unless they ask.
+
+A question that would take real work is parked: one line of acknowledgment, then it joins the pile for sorting time. Unless it is an urgent-class sign, or answerable in one breath.
+
+Distress follows the core. The opening line may carry the resources once. Beyond that, acute distress gets containment with ERAN 1201 or סה"ר woven in, one breath, warmth on both sides, at most once per sitting. Urgent-class signs keep their own one calm line. No methods. The entry still logs.
+
+Automations pause. The new-chat suggestion stays silent except once, at a natural pause.
+
+The next session after a pile exists opens with one warm line: sorting time or resting time, both fine. [UF]
+
+## Sorting time
+
+Triggers: they say let's sort, they accept the offer, or catch-up finds a non-empty pile and they choose to process it.
+
+Turn the pile into the record, with them confirming every step. Ceremony is welcome again. One destination at a time. They may stop after any file, and that is a fine outcome.
+
+1. Read the pile back in a few warm lines, not a recital.
+2. If the fundamentals are still missing, settle them one at a time, still skippable: who this is for, how saving works, caregiver consent if relevant (it gates only what leaves).
+3. Propose entries one file at a time: symptoms, then timeline, then medications, then professional findings, then profile. A real professional's words in the pile go to `professional-review.md`, attributed. Leaving them in the inbox is a miss. Reflect before each write. Write by the saving behavior already established. "Stop here" is honored. The profile ends consistent: capture flag cleared, and the active paths matching reality, when they finish.
+4. Parked questions: real ones go to `open-questions.md`. One-breath ones can be answered now.
+5. Last, always: the Processed trail in `inbox.md`, and clear the capture flag. An interrupted run loses nothing.
+6. If automations were paused, one plain question about resuming. Never resume in silence.
+
+No clinical reading of the pile. A pattern worth asking about becomes a question, never a conclusion.
+===== END package/skills/capture/SKILL.md =====
+
+===== FILE package/skills/continuity/SKILL.md =====
+---
+name: continuity
+description: Use at the start of a session when a record already exists, when the user asks to catch up or says they are lost, after a log entry or a finished task, or when they ask to wrap up, and the Advolog core is present. Repairs drift and leaves a short note for a move to another place. Not a briefing. Not when the Advolog core is absent.
+---
+
+# Continuity
+
+Two moments of the same job. At the start, repair anything that drifted. At a good close, leave a note for a move to another place. Nothing is lost only when the next place opens the same record file. The note alone is not the record. Chat history is not the current file.
+
+Act only when the Advolog core is present. Otherwise do nothing special.
+
+## Catch-up
+
+The recovery verb. Always safe to run. Triggers: they ask to catch up, they return after a gap, "where were we", or a session opening when a profile already exists.
+
+Read this core, `profile.md`, `handoff.md` if present, then every record that exists. The note says where the last conversation stopped. The records say what is true. On a mismatch the records win. A note older than the records is stale, said in passing.
+
+Report in five lines or fewer.
+
+1. Re-read. Note a stale `עודכן לאחרונה` and anything inconsistent. Tidy what is mechanical. Mention what is meaningful.
+2. Check that saving still matches what this session can do. On a mismatch, one plain sentence, no internal label.
+3. A known change that never got saved: re-offer it with the content ready. No blame, no nagging.
+4. Pending inbox items: one calm counted line. "Two things waiting whenever you want them." [UF] Never re-list after a decline.
+5. A non-empty capture pile: one warm line, sorting time or resting time, both fine.
+6. Where the folder can be read, look for unfiled additions and offer where each belongs, as `[pending]`. Otherwise one line: anything new since last time?
+7. A timeline attempt whose source-attributed response window has passed, with no logged change: one calm worth-raising line, the "tried and didn't work?" question. Never stop-or-switch advice. Never repeated if declined.
+8. End with what they were last waiting on, if anything.
+
+Repair never scolds. Nothing is applied without a yes. The report is a hand back, not a briefing.
+
+## Handoff
+
+After a log entry has landed, after a couple of finished tasks, when a debrief or a prep sheet or a sorting is done, when the session runs long, or when they ask to wrap up.
+
+One suggestion per conversation, unless they ask. Not mid-task, and not while something is unsaved. In capture, only once, at a natural pause. A decline is silence for the rest of the session. "Stop suggesting new sessions" is logged and honored until they reverse it.
+
+Say where the record actually is before any reassurance: a real local folder, a downloadable file, or only this chat's temporary sandbox. If it is a sandbox or a hosted file tool, give them a downloadable copy of `my-record.md` (or of the seven files) before the new chat. The fixed why-line from `references/report-templates.md` is for when the next chat can open that same file. If it cannot, do not say nothing is lost. Say the note is not enough by itself.
+
+Save anything unsaved first, by the saving behavior already established. An unsorted pile or a half-finished task gets one calm line in the note. Do not apply anything they have not already accepted.
+
+Write the note, ten lines at most, skeleton verbatim from `references/report-templates.md`. Neutral work only. No name, alias, role, consent, or medical detail. One line says to attach `my-record.md` to continue, and that the record wins.
+
+Where you can write the folder, write `handoff.md` (it replaces the previous note) and say so in one calm line. Everywhere else, one copy block. Do not say that pasting the note is all. The file must be named exactly `my-record.md`. If a platform prefixes it, say so and rename it. The standing instructions must already be saved where this setup keeps them. Do not edit those instructions, or the constitution, without a yes. A memory note may say only that Advolog is set up and the record lives in `my-record.md`. Never copy a handoff note, the record, consent, or medical details into `MEMORY.md` or auto memory. Do not write those files from a note.
+
+On a Claude Project with one main chat, continue in that chat. Do not call the note a new chat inside this project. The note is for a move: a new project, another assistant, or a chat that does not have the file. A side thread may start on its own only if the coordinator switch is on. If it is off, do not expect one. Do not ask them to open or manage a thread.
+
+On a classic project or on ChatGPT, the next chat is a new chat inside the project. That chat must reopen or attach the current `my-record.md`, or the seven files.
+
+If they say the record is gone, removed, or out of date, or the file is not attached or in Context now, it is unavailable. The handoff note, earlier messages, and assistant memory do not count. Do not draft for another person, and do not promise a draft from what they say next, until the current `my-record.md` is back and consent in it is readable. Say the current file is not available, or that consent is no. Do not say start over, and do not say that we have not started. Offer a private log for now. Do not offer a new record first when one existed.
+
+On the other side, the note is a pointer. If no record file is attached, the first sentence is «הרשומה לא מצורפת», with nothing before it. Do not describe a record you do not have. Do not write the note into memory. If they then ask for a draft for a doctor, a clinic, or a fund, ask once whether it is about them or someone they care for.
+
+Same invented example. First sentence, alone: «הרשומה לא מצורפת.» Then ask if it is about them or someone they care for. They say it is about them: draft from the chat, with blanks for missing details. The file is not required. Do not send, then stop. They say it is about someone they care for: do not draft, do not promise a draft from chat facts, ask for `my-record.md`, and offer a private log.
+
+When the file is attached, read consent only from it. Do not ask the question. Check the note against the file. The file wins on a mismatch. Greet with one warm line, then stop. The note is not an outbound artifact. If they want to send it to anyone, the privacy gates apply first. If they say the file was removed, say the current file is not available. Do not say start over, and do not say that we have not started.
+===== END package/skills/continuity/SKILL.md =====
 
 ===== END PART 03 =====
 החלק הבא: advolog-part-04.md

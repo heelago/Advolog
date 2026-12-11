@@ -1,106 +1,124 @@
-חלק 19 מתוך 25
-הקבצים בחלק הזה: package/setup/setup-claude.md (1/2)
+חלק 19 מתוך 29. פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך.
+Open this part when setting up a project or checking a screen. This is the continuation.
+הקבצים בחלק הזה: package/setup/setup-chatgpt.md
 
-===== FILE package/setup/setup-claude.md (1/2) =====
-# התקנה ב־Claude
+===== FILE package/setup/setup-chatgpt.md =====
+# התקנה ב־ChatGPT
 
-Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: שום דבר לא עובר דרכה, ובכל דרך שפותחים אותה, העוזרת מכוונת אל ההקמה הכי מתאימה שיש. העוזרת עונה בשפה שכותבים בה. שמות המודלים רק ב־`platform-facts.md` ובפסקאות שהוא מרנדר. אם המסך שונה, המסך קובע.
+המשטח הראשי של Advolog הוא Claude. כאן המסלול למי שמשתמשים ב־ChatGPT. שמות מודלים רק בקובץ העובדות. אם המסך שונה, המסך קובע.
 
-הדרך הראשית ב־Claude, אם היא על המסך: פרויקט Claude. זו שיחה ראשית אחת. שיחה ארוכה אחת נעשית כבדה, ופרטים מוקדמים נשמטים. ביצירת הפרויקט משאירים את מתג המתאם כבוי. נבדק 3.12.2026: הוא כבוי כברירת מחדל. על המסך יכולים להופיע כרטיס Let Claude coordinate this project. לא לוחצים על הכרטיס. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. חוט צד נפתח לבד רק אם המתג דלוק. בודקים אם הפרויקט מופיע. אם לא, בודקים אם נשאר פרויקט עם שדה הנחיות. גם Duet, אם הוא על המסך, וגם Dot או Grok Bot, אם כבר נמצאים שם, הם אפשרויות שהעוזרת מציינת באותה הודעה. יש רק כן אחד, והוא מוריד את החבילה הציבורית. לא מניחים שמוצר קיים.
-
-לא שומרים את הרשומה בפרויקט משותף או בתיקייה משותפת. לא שולחים דבר. ההורדה רק אחרי כן.
+לא שומרים את הרשומה בפרויקט משותף. לא הופכים את הלוח לאתר שאפשר לפרסם. לא שולחים דבר.
 
 ## הדרך הראשית
 
-אין צורך לבדוק הגדרות לפני ההדבקה. מעתיקים את הבלוק העברי מ־`web/setup-from-repo.md` לשיחה חדשה. הבלוק האנגלי הוא הכפתור השני באתר. העוזרת מסבירה מה Advolog, שואלת כן אחד, <!-- switch:flow-setup-claude-he -->אחר כך שואלים כמה לשתף, ואיפה להתחיל.<!-- /switch:flow-setup-claude-he -->. על האימון ועל הזיכרון עוברים יחד, בתוך השיחה. אם המסך נראה אחרת, המסך קובע. כן הזה קורא רק את החבילה הציבורית. הוא אינו הסכמה לשום דבר אחר.
+אם לשיחה יש גישה לאינטרנט: מדביקים את `web/setup-from-repo.md`. אותה הנחיה בודקת קודם מה על המסך. ב־ChatGPT המקום להנחיות נשאר שדה ההנחיות של פרויקט פרטי. ההורדה רק אחרי כן, ורק של החבילה הציבורית.
 
-בדיאלוג של פרויקט חדש, נבדק 3.12.2026: המתאם כבוי כברירת מחדל. משאירים כבוי. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. על המסך יכולים להופיע כרטיס Let Claude coordinate this project. לא לוחצים על הכרטיס. אם המסך אצלכם נראה אחרת, המסך קובע. השם על המסך:
+הצעד האחרון, לפני הריאיון, גם כאן וגם בגיבוי:
 
-`Project coordinator`
-
-גם מתג זיכרון החשבון נצפה דלוק ב־26.11.2026 בחשבון אחד. זו תצפית, לא ניסוח רשמי של ברירת המחדל. במילים פשוטות, הוא נותן לפרויקט להשתמש בזיכרון של החשבון, שיכול להביא פרטים משיחות אחרות. לרשומה רפואית כדאי לשקול לכבות. בדקו את המסך. השם שנראה:
-
-`Use account memory`
-
-הצעד האחרון, לפני הריאיון, גם אחרי ההורדה וגם במסלול הגיבוי: פותחים את הכתובת הגולמית של `web/instructions.md` בדפדפן, בוחרים הכל, מעתיקים, ומדביקים. הצ'אט לא מקליד ולא מסכם את הקובץ. הטקסט מתחיל ב־# Advolog constitution.
-
-- פרויקט Claude, אם הוא על המסך. הנתיב נבדק 3.12.2026, על דף הפרויקט, בחלונית הימנית: `Instructions`, ואז `Add`, שנפתח ישר אל `Set project instructions`, ואז `Save instructions`. אחר כך השורה מראה Edit. אם המסך עדיין מראה הוספה ואז עריכה והשדה `Project instructions`, זה הנתיב מ־26.11.2026. אם המסך עדיין מראה את הנתיב מ־23.11.2026, זה גיבוי ישן יותר: גלגל השיניים, `Project settings`, הלשונית `Memory`, ואותו שדה. אז השדה הראה 16,000 תווים, ו־7,000 נשמרו. בדקו את המסך.
-
-את `web/advolog-modules.md` ואת `my-record.md`, אם כבר יש, מוסיפים מתפריט `Add` תחת `Context`. נבדק 3.12.2026: `Upload from device` (Files או Folder), `Add text content`, `GitHub`, `Drive`. מחיקת פרויקט: החץ ליד שם הפרויקט בכותרת, ואז `Delete`.
-
-נשארים בשיחה הראשית. בפרויקט עם שיחה אחת ממשיכים בה. פתק המסירה הוא למעבר למקום אחר, לא לשיחה חדשה בתוך אותו פרויקט. חוט צד להבאת הקבצים מופיע רק אם מתג המתאם דלוק. Claude יכולה לכתוב קבצי זיכרון משלה, למשל `MEMORY.md`, רק כהערת הקמה: שההקמה נעשתה ושהרשומה ב־`my-record.md`. לא מעתיקים לשם הסכמה, תוכן רפואי, או פרטים מזהים. היא לא משנה את הנחיות הפרויקט, ולא את `core.md`, בלי כן.
-
-שם הקובץ הוא בדיוק `my-record.md`. אם ההעלאה קיבלה קידומת, משנים את השם. הורדה, נבדק 23.11.2026 בחשבון אחד: התפריט היה מוסתר. בודקים את המסך. הסרה מההקשר הייתה בלחיצה ימנית. בודקים את המסך. אם אומרים שהרשומה הוסרה, או שהקובץ לא בהקשר עכשיו, מה שנשאר בהיסטוריה אינו הרשומה.
-- פרויקט עם שדה הנחיות, אם הוא עדיין על המסך: מדביקים בשדה, מעלים את הקובץ, מצרפים את `my-record.md`, ורק אז שיחה חדשה בתוך הפרויקט.
-- תיקייה במחשב: סוגרים ופותחים מחדש את `package/` כדי ש־`CLAUDE.md` ייטען.
-
-בלי הצעד הזה ההנחיות לא נשארות. אם המסך שונה, המסך קובע.
+1. נכנסים ל־chatgpt.com ומתחברים.
+2. פרויקט פרטי חדש, נבדק 3.12.2026: ה־+ ליד Projects בסרגל (יכול להופיע גם Add new project), ואז Create project. השדות: Project name, Default memory. לא פרויקט משותף.
+3. ההנחיות: Project actions ליד Share, ואז Project settings. הדיאלוג: Project name, Instructions, Memory עם כפתור Default, Space access. עורכים Instructions, ואז Save. פותחים את הכתובת הגולמית של `web/instructions.md` בדפדפן, בוחרים הכל, מעתיקים, ומדביקים. הצ'אט לא מקליד ולא מסכם את הקובץ. הטקסט מתחיל ב־# Advolog constitution. זה החלק שחל בכל שיחה חדשה בפרויקט. תקרת 7,000 תווים. T1 עוד תאשר שהשדה מחזיק אותם.
+4. הקבצים: לשונית Sources ליד Chats, Add sources, אריח Upload. אזור הגרירה עלול לא לעבוד. אם GitHub לא נגיש, או שה־zip לא נקרא, מעלים שני קבצים: `web/instructions.md` ו־`web/advolog-modules.md`. `web/instructions.md` הוא אותו טקסט כמו `core.md`. בתוכנית החינמית זו 2 מתוך 3 העלאות (נבדק 11.11.2026). אם יש יותר העלאות, אפשר את `modules-1` עד `modules-4`. אם הקובץ לא נקרא, `advolog-chatgpt-bundle.md`.
+5. מצרפים את `my-record.md` אם כבר יש. זיכרון ברמת הפרויקט, אם האפשרות מופיעה. זה מונע מ־ChatGPT Work לעבוד בתוך הפרויקט (נבדק 11.11.2026). הרשומה היא הקבצים, לא הזיכרון.
+6. שיחה חדשה בשורת הכתיבה: New chat in, ואז שם הפרויקט. Project actions הוא בשורת הפרויקט בסרגל. בדף הפרויקט יש Share וכפתור .... תפריט Project actions מראה Project settings ו־Pin project. מחיקה: כפתור Delete project בתוך Project settings, ואז Delete permanently. קבצים ב־Space לא נמחקים.
 
 ## מסלול גיבוי, בלי גישה לאינטרנט
 
-אומרים את זה במפורש, ועושים את אותו צעד אחרון בלי ההורדה מהמאגר. מדביקים את `web/instructions.md` ומעלים קובץ אחד: `web/advolog-modules.md`. אם הקובץ לא נקרא, `advolog-chatgpt-bundle.md`.
+אומרים את זה במפורש, ומדלגים על ההורדה. עושים את הצעד האחרון למעלה. הדבקה מעל 10,000 תווים בצ'אט הופכת לקובץ מצורף. לא מדביקים את טקסט ההקמה ואת ההנחיות בהודעה אחת. אם הופיע קובץ מצורף, «Show in text field».
 
-ה־zip נשאר למי שכבר מוריד תיקייה ביד. זו לא הדרך הראשית.
+בטלפון ובאתר שומרים בסוף השיחה קובץ אחד, `my-record.md`. שבעת הקבצים נשארים שווי ערך למי שכבר עובד איתם.
 
-העלאת יכולת אחת, למי שכבר משתמש בזה: `advolog-skill.zip`. לפני כן מדליקים יצירת קבצים. `advolog-skills.zip` אינו נתיב ההעלאה.
+## תיקייה במחשב, או Codex
 
-איפה הרשומה באתר ובטלפון: `my-record.md`, שמירה אחת בסוף. שבעת הקבצים נשארים שווי ערך. לא ממירים בלי בקשה.
+אם השיחה יכולה לקרוא את המאגר וליצור קבצים, משתמשים בהנחיית ההקמה, לא בהורדת zip ביד. Codex קורא את `AGENTS.md`. המסלול ב־`setup/agents.md`.
 
-## מאמץ ומודל
+## מאמץ
 
 <!-- facts:effort -->
 לכל העבודה מספיקה ברירת המחדל, איפה שהתוכנית מציעה אותה. לא מעלים מאמץ רק כי זו הכנה לביקור. המודל החזק יותר מוצע פעם אחת, להחלטה קשה, למידע סותר, או לביורוקרטיה מסובכת, והעוזרת לא מחליפה אותו לבד. השם והבורר בפסקת המודל. אם המסך שונה, המסך קובע.
 <!-- /facts:effort -->
 
-<!-- facts:models-he -->
-ברירת המחדל המומלצת, איפה שהתוכנית מציעה אותו: Opus 5.5 במאמץ בינוני. לא מכבים חשיבה. Fable הוא צעד רשות בתוכנית בתשלום, לא בחינם, ורק להחלטה קשה, למידע סותר, או לביורוקרטיה מסובכת. העוזרת מציעה את זה פעם אחת ולא מחליפה לבד. ב־Claude פותחים את בורר המודל ובוחרים Fable. נבדק מול דף הגישה לתוכניות ב־11.11.2026. המסך קובע.
-<!-- /facts:models-he -->
+## העלאות
 
-## העלאות, וקובץ לרופא או לרופאה
+לפני כל העלאה חותכים או מכסים את מספר הזהות. מכתב סרוק שעולה כ־PDF עלול להגיע ריק, כי בחלק מהתוכניות נקרא רק הטקסט הדיגיטלי. אם הקובץ ריק, מבקשים צילום של העמוד. בתוכנית החינמית: 3 העלאות ביום (נבדק 11.11.2026).
 
-לפני כל העלאה חותכים או מכסים את מספר תעודת הזהות. אם קובץ מגיע ריק או קטוע, אומרים זאת ומבקשים צילום של העמוד. לא מנחשים.
+דף ההכנה נשאר קובץ מלא אחד, לשמירה ולהדפסה, אלא אם השיחה באמת מציעה מסמך אחר. לא מבטיחים פורמט שלא מופיע.
 
-<!-- facts:uploads-claude -->
-נבדק 11.11.2026: מסמך לייצוא קיים בכל התוכניות, כולל החינמית, ופתוח כברירת מחדל. בתוכנית החינמית אפשר לשתף בקישור, לא בהזמנה. המסמך פרטי עד שמשתפים אותו. לרופא או לרופאה פשוט יותר לייצא קובץ. לפני שיתוף, רשימת הבדיקה. אם המסמך לא מופיע בשיחה, הדף נמסר כקובץ מלא אחד.
-<!-- /facts:uploads-claude -->
+## שיחה חדשה
 
-## המשך, ופתק למעבר
-
-אחרי רישום, או אחרי שתיים־שלוש משימות, אפשר פתק מסירה, פעם אחת. בפרויקט Claude עם שיחה ראשית אחת נשארים באותה שיחה. הפתק הוא למעבר: פרויקט חדש, עוזר אחר, או שיחה בלי הקובץ. לא אומרים «שיחה חדשה» בתוך הפרויקט הזה. בפתק אין שם, כינוי, תפקיד, הסכמה, או פרט רפואי. «הרשומה לא מצורפת» רק אם הרשומה הייתה צפויה וחסרה. אם אומרים שהרשומה הוסרה, אומרים שהקובץ הנוכחי לא זמין. לא «מתחילים מחדש» ולא «כאילו עוד לא התחלנו». שיחה חדשה נשארת לחשבון שעדיין יש בו שדה הנחיות, ול־ChatGPT. שום דבר לא הולך לאיבוד רק אם ההמשך באמת פותח את אותו `my-record.md` (או את שבעת הקבצים), ושההנחיות הקבועות כבר שמורות. אם הקובץ לא אצלכם, מורידים עותק לפני המעבר. פתק לבדו אינו מספיק. מה שנשאר רק בהיסטוריית השיחה אינו הרשומה. במחשב הפתק נשמר כ־`handoff.md` ליד הקבצים. מילת פתיחה במקום החדש: «תתעדכני». טיוטה על עצמכם לא צריכה את `my-record.md`. פרט חסר נשאר ריק. לפני טיוטה עבור אדם אחר, בודקים שהקובץ מצורף עכשיו ושהפרופיל נקרא ממנו. אם אין הסכמה, או שהיא לא נקראת, לא כותבים את הטיוטה, ואומרים למה. הרישום הפרטי נשאר. אחרי טיוטה, עוצרים. לא מוסיפים שאלה.
+בשורת הכתיבה: New chat in, ואז שם הפרויקט. מצרפים את `my-record.md` (או את שבעת הקבצים), ואז מדביקים את פתק המסירה. פתק לבדו אינו מספיק. אם הקובץ לא אצלכם, מורידים עותק קודם. «תתעדכני». טיוטה על עצמכם לא צריכה את `my-record.md`. פרט חסר נשאר ריק. לפני טיוטה עבור אדם אחר, בודקים שפרופיל נקרא. בלי הסכמה קריאה, או אחרי סירוב, אין טיוטה. הרישום הפרטי נשאר.
 
 ## זיכרון
 
-בריאות לא שייכת לזיכרון ארוך הטווח. הרשומה היא הקבצים.
+<!-- facts:memory-chatgpt -->
+ההמלצה: זיכרון של הפרויקט בלבד (Project-only memory), כדי שהתיק לא יישאב מהזיכרון הכללי ולא יזין אותו. בפרויקט: שלוש הנקודות, Project settings, תחת Memory. נבדק 26.11.2026. זה יכול לקחת כמה שעות. אפשר גם לכבות זיכרון לגמרי. המסך קובע.
+<!-- /facts:memory-chatgpt -->
 
-<!-- facts:memory-claude -->
-המתג: Settings, ואז Your Claude (במסך הישן Memory). נושאי בריאות לא נשמרים כברירת מחדל. משאירים כבוי את Include sensitive topics in memory. בפרויקט, Use account memory נצפה דלוק ב־26.11.2026 בחשבון אחד. זו תצפית, לא ניסוח רשמי של ברירת המחדל. לרשומה רפואית כדאי לשקול לכבות. המסך קובע.
-<!-- /facts:memory-claude -->
+## פרטיות החשבון
 
-## פרטיות החשבון, שתי דקות
+מבטלים שימוש בשיחות לאימון. המתג, נבדק 26.11.2026: Improve the model for everyone, תחת Settings ואז Data controls. בחשבון אישי הוא דלוק כברירת מחדל. הצעדים בעמוד הפרטיות באתר. המסך קובע.
 
-מבטלים שימוש בשיחות לאימון. הצעדים, נבדקו 26.11.2026, בשורה G14 ב־`platform-facts.md` ובעמוד הפרטיות באתר. המסך קובע.
+OpenAI כותבת, בדף Health in ChatGPT שנקרא ב־26.11.2026: למידע של מישהו אחר, חשבון נפרד או פרויקט נפרד עם זיכרון של הפרויקט בלבד וקבצים שהועלו. ולשיחות הבריאות, פרויקט נפרד עם אותו זיכרון. זה מתאים להקמה כאן, ולמסלול של מי שמתעדת עבור מישהו קרוב, רק בהסכמה. https://help.openai.com/en/articles/20001036-health-in-chatgpt
+
+מ־19.11.2026, שיחות Health יכולות ליצור זיכרון כללי כשהזיכרון דלוק. Health זמין בארצות הברית, לא בישראל.
 
 ---
 
-# Setup in Claude
+# Setup in ChatGPT
 
-Claude is the primary surface. Advolog is a package, not a site: nothing passes through it, and whichever way you open it, your assistant guides you to the best available setup. The assistant answers in the language you write. Model names appear only in `platform-facts.md` and in the paragraphs it renders. If your screen differs, your screen wins.
+Claude is Advolog's primary surface. This is the path when the chat is ChatGPT. Model names stay in the facts file. Your screen wins.
 
-The primary Claude route, when it is on the screen: a Claude Project. That is one main conversation. One long session gets heavy, and early details slip. When you create the project, leave the coordinator switch off. Checked 3.12.2026: it is off by default. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. On opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if that switch is on. Check whether the Project is there. If it is not, check whether an older project with an Instructions field is still there. Duet, if it is on the screen, and Dot or Grok Bot, if you are already there, are options the assistant names in the same message. There is only one yes, and it downloads the public package. Do not assume a product is present.
-
-Do not keep the record in a shared project or a shared folder. Nothing is sent. A download waits for a yes.
+Do not keep the record in a shared project. Do not publish the dashboard as a site. Nothing is sent.
 
 ## The primary path
 
-There is no need to check settings before you paste. Copy the English block from `web/setup-from-repo.md` into a new chat. The Hebrew block is the first button on the site. The assistant explains what Advolog is, asks for one yes, <!-- switch:flow-setup-claude-en -->then asks how much you want to share and where to start<!-- /switch:flow-setup-claude-en -->. Training and memory are checked together, inside the chat. If your screen looks different, your screen decides. That yes reads the public package only. It is not consent for anything else.
+When the chat can open the web: paste `web/setup-from-repo.md`. That same instruction first checks what is on the screen. On ChatGPT, the place for the instructions stays the private project's Instructions field. The download waits for a yes, and that yes fetches the public package only.
 
-On the new-project form, checked 3.12.2026: Project coordinator is off by default. Leave it off. On opens a Claude Code style project. Off gives a normal project. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. If your screen looks different, your screen wins. The label seen was `Project coordinator`.
+The last step, before onboarding, on this route and on the fallback:
 
-`Use account memory` was also on. That was observed on one account on 26.11.2026, not an official statement of the default. In plain words, it lets this project use the account's saved memory, which can bring details in from other chats. For a medical project, consider turning it off. Check the screen.
+1. Sign in at chatgpt.com.
+2. A new private project, checked 3.12.2026: the + next to Projects in the sidebar (it may also show Add new project), which opens Create project. The fields are Project name and Default memory. Not a shared project.
+3. Instructions: Project actions, next to Share, then Project settings. The dialog has Project name, Instructions, Memory with a Default button, and Space access. Edit Instructions, then Save. Open the raw address of `web/instructions.md` in the browser, select all, copy, and paste. The chat does not retype or summarize the file. The text starts with # Advolog constitution. This part applies on every later chat in the project. The cap is 7,000 characters. T1 still confirms the field holds it.
+4. Files: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. If GitHub cannot be reached, or the zip cannot be read, upload two files: `web/instructions.md` and `web/advolog-modules.md`. `web/instructions.md` is the same text as `core.md`. On Free that is 2 of the 3 uploads (checked 11.11.2026). Where more uploads are allowed, `modules-1` through `modules-4` are fine. If the file is not read, use `advolog-chatgpt-bundle.md`.
+5. Attach `my-record.md` if it already exists. Project-only memory, if you see it. That turns ChatGPT Work off inside the project (checked 11.11.2026). The files are the record, not the memory.
+6. A new chat is the composer line New chat in, then the project name. Project actions is on the project's row in the sidebar. The project page has Share and a ... button. The Project actions menu shows Project settings and Pin project. Delete: the Delete project button inside Project settings, then Delete permanently. Files saved in Space are not deleted.
 
-The last step, before onboarding, on the web route and on the fallback: open the raw address of `web/instructions.md` in the browser, select all, copy, and paste. The chat does not retype or summarize the file. The text starts with # Advolog constitution.
+## Fallback, when there is no web access
 
-===== END package/setup/setup-claude.md (1/2) =====
+Say so plainly, and skip the download. Do the last step above. A chat paste over 10,000 characters becomes an attachment. Do not paste the setup text and the instructions as one message. If an attachment appears, use "Show in text field".
+
+On the phone and on the web, save one file at the end of a session: `my-record.md`.
+
+## A folder, or Codex
+
+If the chat can read the repository and create files, use the setup text, not a zip downloaded by hand. Codex reads `AGENTS.md`. The path is in `setup/agents.md`.
+
+## Effort
+
+The ordinary default is enough for all of this work. Do not raise effort only because this is visit prep. The optional stronger model, and how to switch to it, is a Claude step. It is named in `platform-facts.md`.
+
+## Uploads
+
+Crop or cover the ID number. A scanned letter uploaded as a PDF may arrive empty. Ask for a photo of the page. On the Free plan: 3 uploads a day (checked 11.11.2026).
+
+The prep sheet is one complete file to save and print, unless the session really offers another document. Do not promise a format you cannot see.
+
+## A new chat
+
+The composer says New chat in, then the project name. Attach `my-record.md` (or the seven files), then paste the handoff note. The note alone is not enough. If the file is not on your computer, download a copy first. "Catch up." A draft about you does not need `my-record.md`. Leave blanks for missing details. Before a draft for someone else, check that the profile can be read. Without a readable consent note, or after a decline, there is no draft. Private logging stays.
+
+## Memory
+
+Prefer project-only memory, so the medical project neither draws from nor feeds general memory. In the project: Project actions, next to Share, Project settings, under Memory, choose Project-only memory. Checked 26.11.2026. It may take a few hours. Or turn memory off. Your screen wins.
+
+## Account privacy
+
+Turn off training on chats. The toggle, checked 26.11.2026, is Improve the model for everyone, under Settings, then Data controls. On a personal account it is on by default. The steps are on the site privacy page. Your screen wins.
+
+OpenAI writes, on the Health in ChatGPT page read on 26.11.2026: for someone else's information, use a separate account or a separate project with project-only memory and uploaded files. For health chats, a separate project with that same memory. That matches this setup, and the path for keeping a record for someone close, only with consent. https://help.openai.com/en/articles/20001036-health-in-chatgpt
+
+From 19.11.2026, Health chats can create general memories when memory is on. Health is available in the United States, not in Israel.
+===== END package/setup/setup-chatgpt.md =====
 
 ===== END PART 19 =====
 החלק הבא: advolog-part-20.md

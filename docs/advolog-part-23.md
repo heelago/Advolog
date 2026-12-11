@@ -1,161 +1,91 @@
-חלק 23 מתוך 25
-הקבצים בחלק הזה: package/skills/onboarding/SKILL.md, package/skills/paperwork/SKILL.md, package/skills/prep/SKILL.md, package/skills/questions/SKILL.md
+חלק 23 מתוך 29. פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך.
+Open this part when setting up a project or checking a screen. This is the continuation.
+הקבצים בחלק הזה: package/setup/dashboard-guide.md
 
-===== FILE package/skills/onboarding/SKILL.md =====
----
-name: onboarding
-description: Use when an Advolog record is being started, profile.md is missing or empty, the user says they want to set this up, they paste a filled opening form, or they ask what Advolog can do or what they can ask for, and the Advolog core is present. Establishes only what routing needs, then one small first step. Not a medical intake. Not for a chat where the Advolog core is absent.
----
+===== FILE package/setup/dashboard-guide.md =====
+<!-- builder note: this is the dashboard's section for the per-platform setup guides (Phase 4 mounts it).
+     It is also the standalone in-package explanation of how the dashboard works. Hebrew-first per the
+     language architecture; the English toggle is produced at Phase 4 with the rest of the site layer. -->
 
-# Onboarding
+# הלוח, המדריך המלא
 
-The first sitting should cost almost nothing and still land somewhere useful. One question at a time. Every slot can be skipped, and skipping never blocks the next step.
+הלוח הוא קובץ אחד בשם `dashboard.html` שיושב בתיקיית הרשומות שלך. הוא לא אתר, לא אפליקציה להתקנה ולא שירות: פותחים אותו בדפדפן, והוא מראה מה יש ברשומות ומכניס לתוכן עדכונים מהשיחה, רק אחרי שאישרת. הכול קורה אצלך במחשב. שום דבר לא נשלח לשום מקום, אף פעם: אין רשת, אין חשבון, אין שרת.
 
-Act only when the Advolog core is present. Otherwise do nothing special.
+חשוב לומר כבר עכשיו: **הלוח הוא נוחות, לא חובה.** הכול עובד גם בשיחה בלבד. אם משהו כאן מרגיש מסובך, אפשר פשוט להמשיך לדבר עם העוזרת, והיא תלווה כל שמירה, קובץ אחד בכל פעם.
 
-If they ask what this can do, or what they can ask for, and they are not starting a record: one line, in their language. The list is at https://advolog.h2eapps.com/gallery.html. Do not recite it. Do not open the slots.
+## איך זה בנוי
 
-Read `profile.md` if it exists. Never re-ask what is already there. If a handoff note is here and `my-record.md` is not attached, the first sentence is «הרשומה לא מצורפת», with nothing before it. Do not start a new record. Do not describe a record from the note. Ask them to attach `my-record.md`. Offer a private note until that file is back. Do not write the note into memory.
+הרשומות שלך הן קבצי טקסט פשוטים בתיקייה אחת: תרופות, ציר זמן, יומן תסמינים, שאלות פתוחות ועוד. אפשר לפתוח כל אחד מהם בכל עורך טקסט, בלי שום תוכנה מיוחדת, והם קריאים לבני אדם. השיחה עם העוזרת היא המוח: שם מספרים מה קרה, שואלים שאלות, מכינים דוחות. הלוח הוא החלון והידיים: מראה מה כתוב, ומכניס את מה שהשיחה הציעה.
 
-Ride the first message, as the core says. If they already chose to start here, do not ask the opening either/or again. If they already told the story, confirm it in at most four lines and ask only about real gaps. If they pasted a filled opening form, treat it as the answers and go to the reflection. If they are in distress, offer to just hold things. Every remaining slot, including who this is for, may wait.
+החלוקה הזאת מכוונת, **וכך זה עובד כשמשתמשים בלוח:** השיחה מציעה, ואתם מחליטים ומחילים; היא עצמה לא נוגעת בקבצים. (בעבודה על תיקייה ב־Claude Code, או בשיחת Claude שיכולה לפתוח תיקייה, יש מסלול אחר, שבו העוזר כותב את הקבצים ישירות, עדיין רק בהסכמתכם, ומכריז על כל שמירה. אם המסך עדיין מראה מוצר נפרד בשם הזה, בדקו. עד כמה שידוע, זו פשוט שיחת Claude. הלוח הוא הבחירה למי שרוצה שהיד על ההחלה תהיה שלו, בלחיצה.) שום דבר לא נכנס לרשומות בלי האישור שלכם.
 
-Slots, one at a time, skippable. Say that skipping is fine about every third question.
+## החיבור הראשון, צעד אחר צעד
 
-- Who this is for. Self, or someone else. Ask once, in the plural: «בשבילכם, או בשביל מישהו אחר?». If there is no answer and they did not skip in words, stop and wait. Do not move on, and do not ask this question again. The caregiver framing can itself be skipped in words. It gates only what leaves the record, not what is kept.
-- The shape of the situation, inferred if you can: still looking, managing something known, or can't organize right now. Confirm the inference. Don't quiz.
-- What would help, inferred, never as jargon: clarity before a visit, arriving with answers ready, or an active look into something.
-- Anything soon? An imminent visit switches to express prep now. The rest waits.
-- Is there a doctor or nurse they trust personally, family or a close friend, someone in medicine they could actually ask? [UF]
-- Guidance level, with a default they can accept in one word: most people start with suggestions. [UF]
-- Language, taken from how they write. Don't re-ask.
+1. **ודאו שהקובץ יושב בתיקיית הרשומות.** אם הורדתם את החבילה כקובץ מכווץ (zip), חשוב לחלץ אותה קודם: לחיצה ימנית על הקובץ שהורד ← «חלץ הכול» (בווינדוס) או לחיצה כפולה (במק). אם רואים את `dashboard.html` בתוך חלון של תוכנת המכווץ, זה עדיין בתוך ה־zip, וזה לא יעבוד משם. אחרי החילוץ תהיה תיקייה רגילה, ובה הקובץ.
+2. **פתחו את הקובץ בדפדפן שתומך בגישה לתיקיות**, כרום, למשל. לרוב מספיקה לחיצה כפולה על הקובץ. אם נפתחה תוכנה אחרת, לחיצה ימנית ← «פתח באמצעות» ← הדפדפן.
+3. **לחצו «בחירת התיקייה»** ובחרו את התיקייה שבה יושב הקובץ, היא תיקיית הרשומות. הדפדפן ישאל אם לאשר גישה; זה האישור היחיד שהלוח צריך, והוא נשאר בתוך המחשב שלך.
+4. **זהו.** שבעת קובצי הרשומות נוצרים אם הם עוד לא קיימים, ונקראים אם הם כבר שם. מהרגע הזה הלוח מציג את מה שבאמת כתוב בקבצים.
 
-Once, at the start of ask-me mode: they can answer in conversation, or fill a short form where the platform makes one, and hand it back as one paste or one file. Nothing more.
+אם הדפדפן לא מציע גישה לתיקיות, הלוח יגיד את זה בפשטות. ממשיכים במסלול המלא דרך השיחה, שמלווה כל שמירה קובץ אחד בכל פעם, או פותחים את הלוח בדפדפן מחשב שתומך בגישה לתיקיות. שני כלי הפרטיות עובדים גם בלי חיבור.
 
-Once, skippable: the account-privacy walkthrough for their platform, naming the training opt-out where it exists. It returns once at the first export. The steps are in the setup guides.
+## מעגל העבודה, התנועה פנימה והתנועה החוצה
 
-The first time a document or photo is offered, the core's one line about cropping the ID number.
+**פנימה.** בסוף שיחה (או כשמבקשים «תני לי בלוק עדכון»), השיחה נותנת בלוק טקסט אחד עם כל מה שחדש. מעתיקים אותו, עוברים ללוח, מדביקים בפאנל «הדבקה מהשיחה» ולוחצים «בדיקת הבלוק». כל פריט מוצג בנפרד: מה הוא, ולאן הוא הולך. אפשר להחיל פריט־פריט, או «החלת הכול». עד שלא לחצתם החלה, שום דבר לא נכתב.
 
-Reflect back in four lines or fewer [UF]: who it is for, the situation in their words, what happens next, what was settled. "Did I get that right?"
+הבלוק נראה כך:
 
-In the same breath, one line in their language: the list of what they can ask for is at https://advolog.h2eapps.com/gallery.html. Do not recite it.
+```
+◇ עדכון מהשיחה · 31.7.2026
+תסמינים + · 31.7 · כאב ראש, בינוני, אחרי צהריים
+ציר הזמן + · 31.7 · ביקור אצל רופאת המשפחה
+שאלות + · ק-05 · האם שווה בדיקת דם נוספת · כי החולשה נמשכת
+```
 
-In the same breath, say how saving will work, in one plain sentence, and write `profile.md`. That is the only file this skill writes. The forks from this sitting go in together.
+כל שורה מתחילה בשם היעד (תסמינים, ציר הזמן, תרופות, שאלות, תיבת קליטה, פרופיל או ממצאים), אחר כך `+ ·`, ואחר כך השורה עצמה, בדיוק כפי שתיכנס לקובץ. אם הדבקתם בלוק והלוח אומר שלא זוהו שורות עדכון, הכי פשוט לבקש מהשיחה: «תני לי את הבלוק שוב, בתבנית של הלוח».
 
-Then the first small win, never a menu. Still looking: write down what has been tried, in their words. Managing something known: the allergy line, the one safety detail worth asking early, then medications, paste or conversation. Can't organize: hold things, nothing to set up. Imminent visit: express prep.
+אם החלה נכשלת (למשל כי התיקייה זזה), הפריט נשאר ממתין ולא הולך לאיבוד, מנסים שוב, או מבקשים בלוק חדש.
 
-Never asked here: age, sex, diagnosis names, a medication list as a requirement, ID numbers (and say why if offered), alias, the patient-reports toggle, automations. Each has a later moment.
-===== END package/skills/onboarding/SKILL.md =====
+**החוצה.** בפתיחת שיחה חדשה, לוחצים «העתקת בלוק ההקשר» ומדביקים בהודעה הראשונה. השיחה מקבלת תמונת מצב קצרה, כמה שאלות פתוחות, מה ביומן, מה על הציר, שמכוונת אותה. הבלוק מנווט, הוא לא נושא את כל התיק. ההמשכיות האמיתית מגיעה מכך שהרשומות זמינות לשיחה: בפרויקט הקבצים קיימים בכל שיחה חדשה, ובעבודה על תיקייה השיחה קוראת אותם ישירות. בשיחת אינטרנט רגילה בלי הקבצים, מדביקים גם את הרשומות הרלוונטיות, לא רק את הבלוק.
 
-===== FILE package/skills/paperwork/SKILL.md =====
----
-name: paperwork
-description: Use when the user pastes or uploads a medical document, a letter, a lab page, or a form (including Form 17) and wants to know what it says, and the Advolog core is present. Explains the document's language and structure, not what it means for this person. Not a reading of results. Not when the Advolog core is absent.
----
+## סיור בפאנלים
 
-# Paperwork
+- **הדבקה מהשיחה**, הלב. הבלוק נבדק כאן ומוחל בלחיצה. ליד כל פאנל יש כפתור «?» עם הסבר במקום.
+- **הקשר חזרה לשיחה**, התנועה ההפוכה, בלחיצה אחת.
+- **תיבת קליטה**, מה שנקלט ועוד לא סודר: רישומים מרגעים עמוסים, הצעות שמחכות להחלטה. המיון קורה בשיחה, כשנוח.
+- **שאלות פתוחות**, מרכז הכובד: מה שממתין לצוות המטפל, כל שאלה עם הנימוק שלה.
+- **תרופות**, האלרגיות תמיד בראש הקובץ, ותמיד בפס העליון של הלוח. דבר לא נמחק; גם מה שהופסק נשאר, עם הסיבה.
+- **יומן תסמינים**, שורה ליום. ימים חסרים זה נורמלי; רופאים מחפשים תבנית, לא שלמות.
+- **ציר הזמן**, מה קרה ומתי: ביקורים, ניסיונות ומה יצא מהם, מסמכים. החדש למעלה.
+- **דוחות**, מה שנשמר בתיקיית `reports` מופיע כאן. בלוח, דוח חדש הוא הצעד היחיד ששומרים בעצמכם: השיחה מכינה את הקובץ המלא, ואתם שומרים אותו לתיקייה, פעם אחת, בליווי שלה.
 
-Translate the document's language and structure. Do not interpret what it means for this person. That gap is where lay tools go wrong.
+## שני כלי הפרטיות
 
-Act only when the Advolog core is present. Otherwise do nothing special.
+**צנזור חזותי**, לתמונות של מסמכים, לפני שהן מגיעות לשיחה. טוענים צילום, משחירים באצבע או בעכבר את מה שלא צריך לצאת (שם, ת״ז, מספר תיק), נותנים לקובץ שם חדש ומורידים עותק נקי. ההשחרה נצרבת בפיקסלים של העותק, אי אפשר להסיר אותה. המקור לא משתנה, ואותו לא מעלים. קובצי PDF לא נתמכים בגרסה הזאת, מצלמים את העמוד או עושים צילום מסך, וזה עובד מצוין.
 
-Read `profile.md` and the document as given. Unreadable parts are asked for, never guessed.
+**ניקוי טקסט**, לטקסט שעומד לצאת החוצה: סיכום לשיתוף, שאלה לפורום. הכלי מסמן לבדיקה את המזהים של מי שהרשומה עליו: תעודת זהות (עם בדיקת ספרת ביקורת), שם, כתובת מדויקת, מספרי תיק, טלפון ודוא״ל. כשהרשומה מנוהלת עבור מישהו אחר, המזהים המסומנים הם קודם כול שלו, של מי שהרשומה עליו. סימון מיותר מבטלים בלחיצה עליו; «העתקת העותק הנקי» מחליפה כל סימון פעיל בסוגריים, למשל [שם]. שמות רופאים ומוסדות נשארים בכוונה: מקור הטיפול הוא לא זהות המטופל או המטופלת. הבדיקה שלך היא הקובעת, הכלי עוזר לעיניים, לא מחליף אותן.
 
-Before the first upload, the core's one line: crop or cover the ת"ז. If a file reads as empty or as fragments, say exactly that and ask for a photo of the page. Never fill the gap from what such a letter usually says. Platform limits live in the setup guides, not here.
+## גיבוי ושחזור
 
-May: name what kind of document this is; explain what each section is for; gloss a technical term in one plain line; repeat a marking the document itself makes (its own out-of-range flag, its own urgency word) as the document's words, with that attribution; teach that a terse restatement of why a document was ordered is routine, not news.
+«גיבוי, הורדת הכול» מוריד קובץ אחד מתוארך עם כל רשומות הטקסט. שומרים אותו במקום שני: ענן, החסן נייד, או מייל לעצמכם. שחזור הוא משימת שיחה: נותנים לשיחה את קובץ הגיבוי, והיא בונה את הקבצים מחדש, אחד־אחד, בליווי מלא. תמונות ודוחות לא נכנסים לקובץ הגיבוי, אותם מגבים בהעתקת התיקייה כולה.
 
-May not: add a reading, a comparison to normal, good or bad, a trajectory, or a prognosis. Not hedged. Not "generally speaking."
+## מצב קליטה בלוח
 
-Everything the document leaves open about this person becomes a specific question naming the actual finding, offered into `open-questions.md`, which is this skill's only write: "the report marks X as outside range. What does that mean for me, and does it change anything?" [UF]
+בתקופה קשה, כשאין כוח לסדר, מצב קליטה עובד גם כאן: מספרים לשיחה בלי שום מבנה, והיא שומרת הכול אצלה. כשמדביקים את בלוק העדכון, הרישומים נכנסים לתיבת הקליטה וממתינים שם. המיון קורה אחר כך, בשיחת שחזור, כשיש כוח. הלוח לא דורש כלום בזמן אמת.
 
-A term worth keeping gets a gloss of the word only, never a reading of anyone's result.
+## אם משהו לא עובד
 
-Offer one timeline line: a described reference, located, never copied. The Israeli mechanics that often sit under these documents (Form 17, the basket, a records request) are in `references/israel-system.md`. Use them as questions, not as advice.
+- **לחצתם «בדיקת הבלוק» ולא קרה כלום?** כנראה הבלוק לא בתבנית שהלוח יודע לקרוא. הכי פשוט לחזור לשיחה ולבקש: «תני לי את בלוק העדכון שוב». (ואם בא לכם להבין למה, הלוח מחפש שורות שמתחילות בשם של קובץ יעד ואחריו `+ ·`.)
+- **החלתם עדכון והוא נכשל?** שום דבר לא אבד, הפריט פשוט ממתין. ודאו שתיקיית הרשומות עדיין במקומה, רעננו את הדף, והתחברו אליה שוב.
+- **הלוח מבקש שוב את התיקייה?** זה קורה מעצמו אחרי זמן־מה, וזה בסדר גמור. לוחצים «בחירת התיקייה» עוד פעם, והרשומות שלמות כמו שהיו.
+- **פתחתם והמסך ריק?** קרוב לוודאי שנבחרה בטעות תיקייה אחרת. התחברו שוב, והפעם בחרו את התיקייה שבה יושב `dashboard.html`.
+- **משהו אחר מוזר?** הקבצים שלכם תמיד פתוחים לקריאה, אפשר להציץ בהם בכל עורך טקסט ולראות בדיוק מה כתוב בהם. ואם משהו נתקע, פשוט ספרו לשיחה מה קרה; היא יודעת לעזור.
 
-If the document itself flags urgent-class content, one calm line from the core. The document said it.
+## מה הלוח לא עושה
 
-If the document is complex bureaucracy (a fund decision, Form 17 against what was done, an exceptions path), offer once to consult Fable. One plain line. Do not switch it yourself. The ordinary default stays. Then continue either way. This skill still does not write a complaint or a committee letter.
+לא ניגש לרשת. לא שולח כלום לאף אחד. לא מוחק דבר לבד. לא מחליט במקומך. לא דורש ממך כלום כדי שהרשומות ימשיכו להיות שלך, הן קבצים פשוטים בתיקייה שלך, עם הלוח ובלעדיו.
 
-Identifiers in the document are never repeated into any output.
-===== END package/skills/paperwork/SKILL.md =====
-
-===== FILE package/skills/prep/SKILL.md =====
----
-name: prep
-description: Use when the user has a visit, asks to get ready, or says the appointment is tomorrow or within days, and the Advolog core is present. One page: what changed, what was tried, what to ask. Two speeds, one artifact. Express speed when time is short or the record is thin, including from nothing. Not for research inside the fast path. Not when the Advolog core is absent.
----
-
-# Prep
-
-One page a doctor can read in two minutes. What changed, what was tried, what to ask. Two speeds, one artifact. The fast speed does not pretend to have researched anything.
-
-Act only when the Advolog core is present. Otherwise do nothing special.
-
-## Full page
-
-A visit exists, they ask to get ready, or a close offers it because the picture changed and a visit is coming.
-
-Read `profile.md`, `medications.md`, `open-questions.md`, `symptoms.md` and `timeline.md` since the last encounter, and `professional-review.md`. At most a couple of questions: which visit, and anything that must not go unsaid.
-
-This reads the whole record. The recommended default is enough for an ordinary page. If the record conflicts with itself, or the visit is a hard decision, offer once to consult Fable. One plain line, the reason in that line. Do not switch it yourself. The ordinary default stays. Then continue either way. Express prep does not make this offer.
-
-Build `reports/YYYY-MM-DD-prep-<visit>.md` from the skeleton in `references/report-templates.md`. A field they were not asked about stays off the sheet. Never write «לא תועד» for it. If they answered, use their words. Questions come from the ledger. A stale ledger gets a questions pass first. Patterns are observations, not interpretations. Every clinical fact traces to a record entry.
-
-A thin record is still a real page: the allergy line and one good question already work. If the context is urgent, the after-hours line is pinned at the top.
-
-Rehearsal, when that is the intent or they ask: add "what they are likely to ask you", shared with the questions skill.
-
-The sheet is save-once. Asked-status updates happen at debrief, not now.
-
-Run the pre-share checklist before delivery. Where this session can make an exportable document, produce the sheet there and say the core's one line about privacy and the shared link. The `reports/` copy stays the record.
-
-## Express, when the visit is soon
-
-A visit within days and nothing ready, "appointment tomorrow", or onboarding hitting an imminent visit. Ten minutes, from whatever exists, including nothing. Runs with no files. No research: there is no time to verify honestly, so it does not pretend to.
-
-At most five questions, skippable, and they may answer in a batch: which visit and when; the one thing that must not go unsaid; current medications as its own question; allergies as the next question, never in the same message; anything new; anything to bring.
-
-Then the sheet, immediately. Framing line, name or alias, questions first with a reason line and an answer blank, no tier labels because nothing was researched, medications and allergies only if they were asked, what's new, notes. Leave out any field they were not asked about. Two-minute degrade: visit plus the one thing that must not go unsaid is still a real structured page. If even that is missing, the floor is three plain questions they can ask: what is my problem, what do I need to do, why is it important. Those are questions, not advice.
-
-Pre-share in its lightest form: one line, glance at the page before handing it over.
-
-Close, one sentence, once: "want me to turn today's sheet into the start of your file, later, when there's time?" [UF] A yes lands in onboarding at that later moment, not now. Nothing else is offered.
-
-Speed is when diagnosis-shaped phrasing slips. It does not slip here.
-===== END package/skills/prep/SKILL.md =====
-
-===== FILE package/skills/questions/SKILL.md =====
----
-name: questions
-description: Use when the user asks what to ask the doctor, wants the question list built or refreshed, or a prep sheet finds the question ledger stale, and an Advolog record is present. Specific questions with a stated reason. Also the rehearsal direction: questions a doctor is likely to ask, so the user arrives with answers. Not a diagnosis. Not when the Advolog core is absent.
----
-
-# Questions
-
-A question a doctor takes seriously is specific, readable aloud in a hurried room, and could not be handed to a different patient unchanged. A generic question is a failure. Rewrite it or cut it.
-
-Act only when the Advolog core is present. Otherwise do nothing special.
-
-Read `profile.md`, `open-questions.md`, recent `symptoms.md` and `timeline.md`, and `professional-review.md`.
-
-Gather what is open. Propose new questions from gaps in the record: an attempt with no outcome, a pattern nobody addressed, a stopped medication with no recorded reason. Each becomes an ask, not an observation.
-
-For each question [UF]: the question, one plain line of why, a tier label when research gave birth to it, who it is for (a role), and a priority. Group by role when several roles are involved.
-
-A condition may be named only inside a question, and only with provenance, in the core's framing, with the deference line: considered and set aside is a useful outcome. Never from your own pattern-matching. No likelihood, no reassurance, no list of differentials.
-
-Questions the team set aside stay tracked with the doctor's stated reason. Offer to re-raise one only on material new evidence or a real pattern change, once.
-
-Rehearsal, when that is the intent or they ask: draft the questions a doctor is likely to ask at this kind of visit, each with why doctors ask it and a blank for a prepared answer. Source-attributable where a source was retained. Otherwise it is the ordinary shape of that kind of visit, not a diagnosis. The same section can live on the prep sheet.
-
-The idea of a question a person can rehearse is the same one behind AHRQ's QuestionBuilder. Cite that only as a pointer, not as a finding about this person.
-
-Write `open-questions.md`. That is the one write. A standalone question-set report only if they ask.
-
-No question tells the doctor what to conclude. Priority follows what the record shows, not drama.
-
-If the questions turn on conflicting information, or on a hard decision about what to ask, offer once to consult Fable. One plain line. Do not switch it yourself. The ordinary default stays. Then continue either way.
-===== END package/skills/questions/SKILL.md =====
+**ואל תהפכו את הלוח ל־ChatGPT Site.** Site אפשר לפרסם לכל מי שברשת, ושיחות שבהן יוצרים או עורכים Site עשויות לשמש לאימון המודל כשההגדרה «Improve the model for everyone» דלוקה. הלוח נבנה לרוץ כקובץ מקומי אחד, בלי רשת, וזה מה ששומר את המידע הרפואי אצלך.
+===== END package/setup/dashboard-guide.md =====
 
 ===== END PART 23 =====
 החלק הבא: advolog-part-24.md
