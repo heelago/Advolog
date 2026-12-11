@@ -163,6 +163,10 @@ html[data-lang="he"] .demo .who{font-family:var(--text-he); letter-spacing:0; te
 .promptdetails summary{width:fit-content; font-size:var(--fs-small); font-weight:500; text-decoration:underline; text-decoration-color:var(--brass); text-underline-offset:3px;}
 .promptdetails summary::before{font-size:var(--fs-label);}
 .promptdetails[open] summary{margin-bottom:12px;}
+.chip{display:inline-block; font-family:var(--mono); font-size:13px; border:1px solid var(--hair); background:var(--paper); padding:2px 8px; margin-inline-end:8px;}
+.openings{list-style:none; padding:0}
+.openings li{margin:12px 0; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center}
+.openings .btn{padding:8px 14px}
 
 /* ── paths grid ──────────────────────────────────────── */
 .paths{display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--hair); border-inline-end:none;}
