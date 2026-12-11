@@ -83,7 +83,7 @@ Local copies of every opened source are in `marketing/_src/` (box only, not for 
 - A Leumit study of 464,119 patients (Golan-Cohen et al., *Primary Health Care Research & Development*, 2025, https://doi.org/10.1017/s1463423625100364) used EMR-recorded visit durations for 2020 to 2021, but publishes only annual accumulated minutes per patient, not a per-visit mean.
 - An observational IMAJ study (320 recorded encounters, 7 family doctors and 9 consultants) found a mean of 9.02 minutes: 10.39 with family doctors, 7.93 with consultants (https://www.ima.org.il/MedicineIMAJ/Article.aspx?aId=1395). Too small and undated for a graphic.
 - Slot times of 10 to 15 minutes appear only in journalism.
-- Result: default (a) stands. No minutes figure on any graphic; keep «לרופא יש חמש דקות» as rhetoric, never next to a measured number.
+- Result: default (a) stands. No minutes figure on any graphic; keep «לרופא יש כמה דקות» as rhetoric, never next to a measured number.
 
 **Decision 27: caregivers.** Closed through D20 (see above).
 
