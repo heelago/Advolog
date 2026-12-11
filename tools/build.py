@@ -251,7 +251,7 @@ RELEASE_PLACEHOLDER = "{{ADVOLOG_RELEASE_REF}}"
 # Test draft only (tests/setup-prompt-draft.md). The content commit the draft
 # points at. A pin commit changes only this line and the regenerated draft,
 # and never points at itself.
-DRAFT_PIN = "5a11f64ff6ec051987758bd7092ae027724209c5"
+DRAFT_PIN = "75c4a66a44e9757468a0bb0ca83d64bf2a3d8da0"
 
 
 def resolve_release(text: str, ref: str = RELEASE_REF, version: str | None = None) -> str:
