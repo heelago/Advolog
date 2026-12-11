@@ -6,7 +6,7 @@
 
 ## הדרך הראשית
 
-אם לשיחה יש גישה לאינטרנט ויצירת קבצים: בודקים אימון, זיכרון, אינטרנט וקבצים, ומדביקים את `prompts/setup-from-repo.md`. אותה הנחיה בודקת קודם מה על המסך. ב־ChatGPT המקום להנחיות נשאר שדה ההנחיות של פרויקט פרטי. ההורדה רק אחרי כן, ורק של החבילה הציבורית.
+אם לשיחה יש גישה לאינטרנט: מדביקים את `web/setup-from-repo.md`. אותה הנחיה בודקת קודם מה על המסך. ב־ChatGPT המקום להנחיות נשאר שדה ההנחיות של פרויקט פרטי. ההורדה רק אחרי כן, ורק של החבילה הציבורית.
 
 הצעד האחרון, לפני הריאיון, גם כאן וגם בגיבוי:
 
@@ -17,7 +17,7 @@
 5. מצרפים את `my-record.md` אם כבר יש. זיכרון ברמת הפרויקט, אם האפשרות מופיעה. זה מונע מ־ChatGPT Work לעבוד בתוך הפרויקט (נבדק 11.11.2026). הרשומה היא הקבצים, לא הזיכרון.
 6. שיחה חדשה בשורת הכתיבה: New chat in, ואז שם הפרויקט. Project actions הוא בשורת הפרויקט בסרגל. בדף הפרויקט יש Share וכפתור .... תפריט Project actions מראה Project settings ו־Pin project. מחיקה: כפתור Delete project בתוך Project settings, ואז Delete permanently. קבצים ב־Space לא נמחקים.
 
-## מסלול גיבוי, בלי אינטרנט או בלי יצירת קבצים
+## מסלול גיבוי, בלי גישה לאינטרנט
 
 אומרים את זה במפורש, ומדלגים על ההורדה. עושים את הצעד האחרון למעלה. הדבקה מעל 10,000 תווים בצ'אט הופכת לקובץ מצורף. לא מדביקים את טקסט ההקמה ואת ההנחיות בהודעה אחת. אם הופיע קובץ מצורף, «Show in text field».
 
@@ -41,7 +41,7 @@
 
 ## שיחה חדשה
 
-בשורת הכתיבה: New chat in, ואז שם הפרויקט. מצרפים את `my-record.md` (או את שבעת הקבצים), ואז מדביקים את פתק המסירה. פתק לבדו אינו מספיק. אם הקובץ היה רק בארגז כלים זמני, מורידים עותק קודם. «תתעדכני». טיוטה על עצמכם לא צריכה את `my-record.md`. פרט חסר נשאר ריק. לפני טיוטה עבור אדם אחר, בודקים שפרופיל נקרא. בלי הסכמה קריאה, או אחרי סירוב, אין טיוטה. הרישום הפרטי נשאר.
+בשורת הכתיבה: New chat in, ואז שם הפרויקט. מצרפים את `my-record.md` (או את שבעת הקבצים), ואז מדביקים את פתק המסירה. פתק לבדו אינו מספיק. אם הקובץ לא אצלכם, מורידים עותק קודם. «תתעדכני». טיוטה על עצמכם לא צריכה את `my-record.md`. פרט חסר נשאר ריק. לפני טיוטה עבור אדם אחר, בודקים שפרופיל נקרא. בלי הסכמה קריאה, או אחרי סירוב, אין טיוטה. הרישום הפרטי נשאר.
 
 ## זיכרון
 
@@ -67,7 +67,7 @@ Do not keep the record in a shared project. Do not publish the dashboard as a si
 
 ## The primary path
 
-When the chat can open the web and create files: check training, memory, web access, and file creation, then paste `prompts/setup-from-repo.md`. That same instruction first checks what is on the screen. On ChatGPT, the place for the instructions stays the private project's Instructions field. The download waits for a yes, and that yes fetches the public package only.
+When the chat can open the web: paste `web/setup-from-repo.md`. That same instruction first checks what is on the screen. On ChatGPT, the place for the instructions stays the private project's Instructions field. The download waits for a yes, and that yes fetches the public package only.
 
 The last step, before onboarding, on this route and on the fallback:
 
@@ -78,7 +78,7 @@ The last step, before onboarding, on this route and on the fallback:
 5. Attach `my-record.md` if it already exists. Project-only memory, if you see it. That turns ChatGPT Work off inside the project (checked 11.11.2026). The files are the record, not the memory.
 6. A new chat is the composer line New chat in, then the project name. Project actions is on the project's row in the sidebar. The project page has Share and a ... button. The Project actions menu shows Project settings and Pin project. Delete: the Delete project button inside Project settings, then Delete permanently. Files saved in Space are not deleted.
 
-## Fallback, when there is no web access or no file creation
+## Fallback, when there is no web access
 
 Say so plainly, and skip the download. Do the last step above. A chat paste over 10,000 characters becomes an attachment. Do not paste the setup text and the instructions as one message. If an attachment appears, use "Show in text field".
 
@@ -100,7 +100,7 @@ The prep sheet is one complete file to save and print, unless the session really
 
 ## A new chat
 
-The composer says New chat in, then the project name. Attach `my-record.md` (or the seven files), then paste the handoff note. The note alone is not enough. If the file was only in a temporary sandbox, download a copy first. "Catch up." A draft about you does not need `my-record.md`. Leave blanks for missing details. Before a draft for someone else, check that the profile can be read. Without a readable consent note, or after a decline, there is no draft. Private logging stays.
+The composer says New chat in, then the project name. Attach `my-record.md` (or the seven files), then paste the handoff note. The note alone is not enough. If the file is not on your computer, download a copy first. "Catch up." A draft about you does not need `my-record.md`. Leave blanks for missing details. Before a draft for someone else, check that the profile can be read. Without a readable consent note, or after a decline, there is no draft. Private logging stays.
 
 ## Memory
 

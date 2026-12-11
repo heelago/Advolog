@@ -29,7 +29,7 @@ Types: encounter, attempt (outcome when known; an optional source-attributed exp
 
 ## open-questions.md
 
-`Q-NN · question · why we're asking (one line; tier label if research-born) · for whom (role) · priority · source · status`.
+`Q-NN · question · why this question (one line; tier label if research-born) · for whom (role) · priority · source · status`.
 
 Sections: Open / Asked / Answered (answer kept) / Deferred / **Set aside by the team** (date and the doctor's stated reason, in their words). A set-aside question is not restarted from zero. It may be offered again only on material new evidence or a real pattern change, once, calmly: "this was set aside when the picture was X; the picture changed. Worth re-raising?" Never nagging.
 

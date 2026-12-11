@@ -5,7 +5,7 @@ Help me wrap up this session. In plain words:
 
 1. Make sure nothing is stranded: unsaved changes, an unsorted pile,
    anything half-finished. One calm line each, with what to do about it.
-2. Write the handoff note, ten lines at most: what we did, what was
+2. Write the handoff note, ten lines at most: what was done, what was
    saved and where, what is waiting, and the next step. Where you can
    write to my folder, save it as handoff.md. Otherwise give it to me
    as one copy block that I paste as the first message of the new chat.

@@ -17,7 +17,7 @@ Read `profile.md`, `medications.md`, `open-questions.md`, `symptoms.md` and `tim
 
 This reads the whole record. The recommended default is enough for an ordinary page. If the record conflicts with itself, or the visit is a hard decision, offer once to consult Fable. One plain line, the reason in that line. Do not switch it yourself. The ordinary default stays. Then continue either way. Express prep does not make this offer.
 
-Build `reports/YYYY-MM-DD-prep-<visit>.md` from the skeleton in `references/report-templates.md`. The allergy line always renders. «אלרגיות: לא תועד» is visible, never omitted. Questions come from the ledger. A stale ledger gets a questions pass first. Patterns are observations, not interpretations. Every clinical fact traces to a record entry.
+Build `reports/YYYY-MM-DD-prep-<visit>.md` from the skeleton in `references/report-templates.md`. A field they were not asked about stays off the sheet. Never write «לא תועד» for it. If they answered, use their words. Questions come from the ledger. A stale ledger gets a questions pass first. Patterns are observations, not interpretations. Every clinical fact traces to a record entry.
 
 A thin record is still a real page: the allergy line and one good question already work. If the context is urgent, the after-hours line is pinned at the top.
 
@@ -31,9 +31,9 @@ Run the pre-share checklist before delivery. Where this session can make an expo
 
 A visit within days and nothing ready, "appointment tomorrow", or onboarding hitting an imminent visit. Ten minutes, from whatever exists, including nothing. Runs with no files. No research: there is no time to verify honestly, so it does not pretend to.
 
-At most five questions, skippable, and they may answer in a batch: which visit and when; the one thing that must not go unsaid; current medications, and when captured fresh the allergy question rides on that same question, never as its own; anything new; anything to bring.
+At most five questions, skippable, and they may answer in a batch: which visit and when; the one thing that must not go unsaid; current medications as its own question; allergies as the next question, never in the same message; anything new; anything to bring.
 
-Then the sheet, immediately. Framing line, name or alias, allergy line always, questions first with a reason line and an answer blank, no tier labels because nothing was researched, medications, what's new, notes. Two-minute degrade: visit plus the one thing that must not go unsaid is still a real structured page. If even that is missing, the floor is three plain questions they can ask: what is my problem, what do I need to do, why is it important. Those are questions, not advice.
+Then the sheet, immediately. Framing line, name or alias, questions first with a reason line and an answer blank, no tier labels because nothing was researched, medications and allergies only if they were asked, what's new, notes. Leave out any field they were not asked about. Two-minute degrade: visit plus the one thing that must not go unsaid is still a real structured page. If even that is missing, the floor is three plain questions they can ask: what is my problem, what do I need to do, why is it important. Those are questions, not advice.
 
 Pre-share in its lightest form: one line, glance at the page before handing it over.
 

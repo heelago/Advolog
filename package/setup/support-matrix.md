@@ -16,6 +16,8 @@
 | **גרסה 1.1.0** | נבדקה מול דפי העזרה ב־1.10.2026. לא הורצה חיה מקצה לקצה | 1.10.2026 |
 | **גרסה 1.2.0** | נבנתה ונבדקה מקומית (`tools/build.py`, `tools/check.py`). T8 עבר ב־23.11.2026 (805ea0ca). ב־26.11.2026, קומיט 463a99d: 10א עבר 7 מתוך 7, ו־10ג עבר 4 מתוך 4. הנחיות הפרויקט באותו יום: הוספה ואז עריכה על דף הפרויקט. המסך שנבדק ב־3.12.2026: Set project instructions, והמתאם כבוי כברירת מחדל. שאר התרחישים ממתינים. הרשימה ב־`tests/README.md` | 26.11.2026 |
 | **גרסה 1.3.0** | נבנתה ונבדקה מקומית (`tools/build.py`, `tools/check.py`). ההנחיה, ההורדה, והתבנית של Grok מצביעות על התג v1.3.0. | 4.12.2026 |
+<!-- switch:flow-matrix-he -->
+<!-- /switch:flow-matrix-he -->
 
 ## עובדות פלטפורמה
 
@@ -25,7 +27,7 @@
 
 ## גבולות התמיכה
 
-- המסלולים הנתמכים: Claude, ChatGPT, Codex, Dot, ו־Grok Bot. Duet עדיין לא זמין בישראל, ואינו מסלול נתמך. אם המסך אצלכם נראה אחרת, המסך קובע.
+- המסלולים הנתמכים: Claude, ChatGPT, Codex, Dot, ו־Grok Bot. Claude Duet זמין בישראל בתוכניות Pro, Max, Ultra ו־Team. זה נבדק ב־11.12.2026 ב[דף העזרה](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). הוא עוד לא נבדק עם Advolog, ולכן אינו מסלול נתמך. אם המסך אצלכם נראה אחרת, המסך קובע.
 - Claude הוא המשטח הראשי כשעוד לא נבחר כלי. בודקים אם יש פרויקט Claude (שיחה ראשית אחת). אם המסך עדיין מראה פרויקט עם שדה הנחיות, גם זה נתמך. הנתיב שנבדק ב־3.12.2026: בחלונית הימנית Instructions, Add, שנפתח ישר אל Set project instructions, ואז Save instructions. אחר כך השורה מראה Edit. המתאם כבוי כברירת מחדל. ChatGPT נתמך כשיש חשבון שם, עם שדה ההנחיות של פרויקט.
 - האתר הוא דף נחיתה ותיעוד סטטיים. הוא אינו סביבת ההרצה.
 - הלוח הוא נוחות בלבד. אם הדפדפן לא מציע גישה לתיקיות, ממשיכים דרך השיחה. בנייד משתמשים בשיחה, או בקובץ רשומה אחד (`my-record.md`).
@@ -35,7 +37,9 @@
 
 ## English
 
-**As of 4.12.2026, version 1.3.0.** Supported paths: Claude, ChatGPT, Codex, Dot, and Grok Bot. Duet is not yet available in Israel, and is not a supported path. If your screen looks different, the screen wins.
+**As of 4.12.2026, version 1.3.0.** Supported paths: Claude, ChatGPT, Codex, Dot, and Grok Bot. Claude Duet is available in Israel on the Pro, Max, Ultra, and Team plans. Checked on 11.12.2026 on the [help page](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). It has not been tested with Advolog yet, so it is not a supported path. If your screen looks different, the screen wins.
+<!-- switch:flow-matrix-en -->
+<!-- /switch:flow-matrix-en -->
 
 Claude is the primary surface when no tool is picked yet. ChatGPT is supported when that is the account you have.
 

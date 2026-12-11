@@ -6,7 +6,7 @@ Primary line: לא צריך ללמוד רפואה כדי להגיע לרופא �
 
 English: You shouldn't have to study medicine to walk into an appointment prepared.
 
-The hero headline stays above it and is not a measurement: אתם חיים עם זה חודשים. לרופא יש חמש דקות.
+The hero headline stays above it and is not a measurement: אתם חיים עם זה חודשים. לרופא יש כמה דקות.
 
 The phrase הסבה להייטק belongs on the why page and in a launch thread, not in the hero. The why page is not built yet, so the phrase lives only here.
 

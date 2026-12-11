@@ -8,14 +8,7 @@ Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: ש�
 
 ## הדרך הראשית
 
-לפני ההדבקה, בודקים ארבעה דברים בחשבון:
-
-1. ביטול שימוש בשיחות לאימון. ב־Claude: Help Improve our AI models. ב־ChatGPT: Improve the model for everyone, תחת Data controls. נבדק 26.11.2026. אם המסך נראה אחרת, המסך קובע.
-2. פרטי בריאות מחוץ לזיכרון.
-3. גישה לאינטרנט דלוקה, כדי שהעוזרת תוכל לקרוא את המאגר. אם היא כבויה, עוברים למסלול הגיבוי.
-4. יצירת קבצים דלוקה, כדי שהיא תוכל להוריד ולהקים. אם היא כבויה, עוברים למסלול הגיבוי.
-
-ואז מעתיקים את הבלוק העברי מ־`prompts/setup-from-repo.md` לשיחה חדשה. הבלוק האנגלי הוא הכפתור השני באתר. העוזרת קוראת את README, מסבירה מה Advolog ומה היא תעשה, ובאותה הודעה אומרת מה על המסך ושואלת כן אחד. כן הזה מוריד רק את החבילה הציבורית. הוא אינו הסכמה לשום דבר אחר.
+אין צורך לבדוק הגדרות לפני ההדבקה. מעתיקים את הבלוק העברי מ־`web/setup-from-repo.md` לשיחה חדשה. הבלוק האנגלי הוא הכפתור השני באתר. העוזרת מסבירה מה Advolog, שואלת כן אחד, <!-- switch:flow-setup-claude-he -->אחר כך שואלים כמה לשתף, ואיפה להתחיל.<!-- /switch:flow-setup-claude-he -->. על האימון ועל הזיכרון עוברים יחד, בתוך השיחה. אם המסך נראה אחרת, המסך קובע. כן הזה קורא רק את החבילה הציבורית. הוא אינו הסכמה לשום דבר אחר.
 
 בדיאלוג של פרויקט חדש, נבדק 3.12.2026: המתאם כבוי כברירת מחדל. משאירים כבוי. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. על המסך יכולים להופיע כרטיס Let Claude coordinate this project. לא לוחצים על הכרטיס. אם המסך אצלכם נראה אחרת, המסך קובע. השם על המסך:
 
@@ -39,7 +32,7 @@ Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: ש�
 
 בלי הצעד הזה ההנחיות לא נשארות. אם המסך שונה, המסך קובע.
 
-## מסלול גיבוי, בלי אינטרנט או בלי יצירת קבצים
+## מסלול גיבוי, בלי גישה לאינטרנט
 
 אומרים את זה במפורש, ועושים את אותו צעד אחרון בלי ההורדה מהמאגר. מדביקים את `web/instructions.md` ומעלים קובץ אחד: `web/advolog-modules.md`. אם הקובץ לא נקרא, `advolog-chatgpt-bundle.md`.
 
@@ -69,7 +62,7 @@ Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: ש�
 
 ## המשך, ופתק למעבר
 
-אחרי רישום, או אחרי שתיים־שלוש משימות, אפשר פתק מסירה, פעם אחת. בפרויקט Claude עם שיחה ראשית אחת נשארים באותה שיחה. הפתק הוא למעבר: פרויקט חדש, עוזר אחר, או שיחה בלי הקובץ. לא אומרים «שיחה חדשה» בתוך הפרויקט הזה. בפתק אין שם, כינוי, תפקיד, הסכמה, או פרט רפואי. אם הקובץ לא מצורף, המשפט הראשון הוא «הרשומה לא מצורפת». אם אומרים שהרשומה הוסרה, אומרים שהקובץ הנוכחי לא זמין. לא «מתחילים מחדש» ולא «כאילו עוד לא התחלנו». שיחה חדשה נשארת לחשבון שעדיין יש בו שדה הנחיות, ול־ChatGPT. שום דבר לא הולך לאיבוד רק אם ההמשך באמת פותח את אותו `my-record.md` (או את שבעת הקבצים), ושההנחיות הקבועות כבר שמורות. אם הקובץ נשאר רק בארגז כלים זמני, מורידים עותק לפני המעבר. פתק לבדו אינו מספיק. מה שנשאר רק בהיסטוריית השיחה אינו הרשומה. במחשב הפתק נשמר כ־`handoff.md` ליד הקבצים. מילת פתיחה במקום החדש: «תתעדכני». טיוטה על עצמכם לא צריכה את `my-record.md`. פרט חסר נשאר ריק. לפני טיוטה עבור אדם אחר, בודקים שהקובץ מצורף עכשיו ושהפרופיל נקרא ממנו. אם אין הסכמה, או שהיא לא נקראת, לא כותבים את הטיוטה, ואומרים למה. הרישום הפרטי נשאר. אחרי טיוטה, עוצרים. לא מוסיפים שאלה.
+אחרי רישום, או אחרי שתיים־שלוש משימות, אפשר פתק מסירה, פעם אחת. בפרויקט Claude עם שיחה ראשית אחת נשארים באותה שיחה. הפתק הוא למעבר: פרויקט חדש, עוזר אחר, או שיחה בלי הקובץ. לא אומרים «שיחה חדשה» בתוך הפרויקט הזה. בפתק אין שם, כינוי, תפקיד, הסכמה, או פרט רפואי. «הרשומה לא מצורפת» רק אם הרשומה הייתה צפויה וחסרה. אם אומרים שהרשומה הוסרה, אומרים שהקובץ הנוכחי לא זמין. לא «מתחילים מחדש» ולא «כאילו עוד לא התחלנו». שיחה חדשה נשארת לחשבון שעדיין יש בו שדה הנחיות, ול־ChatGPT. שום דבר לא הולך לאיבוד רק אם ההמשך באמת פותח את אותו `my-record.md` (או את שבעת הקבצים), ושההנחיות הקבועות כבר שמורות. אם הקובץ לא אצלכם, מורידים עותק לפני המעבר. פתק לבדו אינו מספיק. מה שנשאר רק בהיסטוריית השיחה אינו הרשומה. במחשב הפתק נשמר כ־`handoff.md` ליד הקבצים. מילת פתיחה במקום החדש: «תתעדכני». טיוטה על עצמכם לא צריכה את `my-record.md`. פרט חסר נשאר ריק. לפני טיוטה עבור אדם אחר, בודקים שהקובץ מצורף עכשיו ושהפרופיל נקרא ממנו. אם אין הסכמה, או שהיא לא נקראת, לא כותבים את הטיוטה, ואומרים למה. הרישום הפרטי נשאר. אחרי טיוטה, עוצרים. לא מוסיפים שאלה.
 
 ## זיכרון
 
@@ -95,14 +88,7 @@ Do not keep the record in a shared project or a shared folder. Nothing is sent. 
 
 ## The primary path
 
-Before pasting, check four things:
-
-1. Turn off training on chats. In Claude the label is Help Improve our AI models. In ChatGPT it is Improve the model for everyone, under Data controls. Checked 26.11.2026. If the screen differs, the screen wins.
-2. Keep health details out of memory.
-3. Web access on, so the assistant can read the repository. If it is off, use the fallback.
-4. File creation on, so it can download and set up. If it is off, use the fallback.
-
-Then paste the Hebrew block from `prompts/setup-from-repo.md` into a new chat. The English block is the second button on the site. The assistant reads the README, explains what Advolog is and what it will do, and in the same message says what is on the screen and asks for one yes. That yes downloads the public package only. It is not consent for anything else.
+There is no need to check settings before you paste. Copy the English block from `web/setup-from-repo.md` into a new chat. The Hebrew block is the first button on the site. The assistant explains what Advolog is, asks for one yes, <!-- switch:flow-setup-claude-en -->then asks how much you want to share and where to start<!-- /switch:flow-setup-claude-en -->. Training and memory are checked together, inside the chat. If your screen looks different, your screen decides. That yes reads the public package only. It is not consent for anything else.
 
 On the new-project form, checked 3.12.2026: Project coordinator is off by default. Leave it off. On opens a Claude Code style project. Off gives a normal project. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. If your screen looks different, your screen wins. The label seen was `Project coordinator`.
 
@@ -118,7 +104,7 @@ The record file is named exactly `my-record.md`. If an upload arrives with a pre
 
 Without that step the instructions do not stay. If the screen differs, the screen wins.
 
-## Fallback, when there is no web access or no file creation
+## Fallback, when there is no web access
 
 Say so plainly, and do that same last step without fetching the repository. Paste `web/instructions.md` and upload one file, `web/advolog-modules.md`. On ChatGPT Free that is also the upload cap. If that file is not read, use `advolog-chatgpt-bundle.md`.
 
@@ -144,7 +130,7 @@ Checked 11.11.2026: an exportable document exists on every plan, including Free,
 
 ## Continuing, and a note for a move
 
-After a log, or after two or three tasks, a handoff note may be offered once. On a Claude Project with one main chat, stay in that chat. The note is for a move: a new project, another assistant, or a chat without the file. Do not say "new chat" inside this project. The note has no name, alias, role, consent, or medical detail. If the file is not attached, the first sentence is that the record is not attached. If they say the record was removed, say the current file is not available. Do not say start over, and do not say that we have not started. A new chat remains for an account that still has an Instructions field, and for ChatGPT. Nothing is lost only if the continuation actually opens the same `my-record.md` (or the seven files), and the standing instructions are already saved. If the file is only in a temporary sandbox, download a copy before you move. The note alone is not enough. What remains only in the chat history is not the record. On a computer the note is `handoff.md` beside the files. Opening word in the new place: "catch up". A draft about you does not need `my-record.md`. Leave blanks for missing details. Before a draft for someone else, check that the file is attached now and that the profile is read from it. If consent is missing, unreadable, or declined, do not write the draft, and say why. Private logging stays. After a draft, stop. Do not add a question.
+After a log, or after two or three tasks, a handoff note may be offered once. On a Claude Project with one main chat, stay in that chat. The note is for a move: a new project, another assistant, or a chat without the file. Do not say "new chat" inside this project. The note has no name, alias, role, consent, or medical detail. Say the record is not attached only when a record was expected and is missing. If they say the record was removed, say the current file is not available. Do not say start over, and do not say that we have not started. A new chat remains for an account that still has an Instructions field, and for ChatGPT. Nothing is lost only if the continuation actually opens the same `my-record.md` (or the seven files), and the standing instructions are already saved. If the file is not on your computer, download a copy before you move. The note alone is not enough. What remains only in the chat history is not the record. On a computer the note is `handoff.md` beside the files. Opening word in the new place: "catch up". A draft about you does not need `my-record.md`. Leave blanks for missing details. Before a draft for someone else, check that the file is attached now and that the profile is read from it. If consent is missing, unreadable, or declined, do not write the draft, and say why. Private logging stays. After a draft, stop. Do not add a question.
 
 ## Memory
 
