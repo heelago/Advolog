@@ -1,5 +1,5 @@
-חלק 14 מתוך 29. פותחים את החלק הזה כשעובדים עם הלוח. זה המשך.
-Open this part when using the dashboard. This is the continuation.
+חלק 14 מתוך 29. פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 13. קראו מחלק 13 עד החלק הזה כקובץ אחד.
+Open this part when using the dashboard. This part continues part 13. Read from part 13 through this part as one file.
 הקבצים בחלק הזה: package/dashboard.html (2/4)
 
 ===== FILE package/dashboard.html (2/4) =====

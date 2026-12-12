@@ -1,5 +1,5 @@
-חלק 9 מתוך 29. פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות. זה המשך.
-Open this part when preparing a page for the doctor, or when asking about a health fund or a right. This is the continuation.
+חלק 9 מתוך 29. פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות. החלק הזה ממשיך את חלק 8. קראו את שני החלקים כקובץ אחד.
+Open this part when preparing a page for the doctor, or when asking about a health fund or a right. This part continues part 8. Read the two parts as one file.
 הקבצים בחלק הזה: package/references/israel-system.md
 
 ===== FILE package/references/israel-system.md =====

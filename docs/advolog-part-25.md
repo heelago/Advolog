@@ -1,5 +1,5 @@
-חלק 25 מתוך 29. פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך.
-Open this part when setting up a project or checking a screen. This is the continuation.
+חלק 25 מתוך 29. פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. החלק הזה ממשיך את חלק 24. קראו מחלק 17 עד החלק הזה כקובץ אחד.
+Open this part when setting up a project or checking a screen. This part continues part 24. Read from part 17 through this part as one file.
 הקבצים בחלק הזה: package/setup/platform-facts.md (1/2)
 
 ===== FILE package/setup/platform-facts.md (1/2) =====

@@ -461,9 +461,22 @@ def package_parts() -> list[dict]:
             current_tokens += text_tokens
         if current:
             bins.append(current)
+        first = len(packed) + 1
         for index, blocks in enumerate(bins):
-            he = group["he"] if index == 0 else group["he"] + " זה המשך."
-            en = group["en"] if index == 0 else group["en"] + " This is the continuation."
+            number = len(packed) + 1
+            if index == 0:
+                he = group["he"]
+                en = group["en"]
+            else:
+                prev = number - 1
+                he = f"{group['he']} החלק הזה ממשיך את חלק {prev}."
+                en = f"{group['en']} This part continues part {prev}."
+                if len(bins) == 2:
+                    he += " קראו את שני החלקים כקובץ אחד."
+                    en += " Read the two parts as one file."
+                else:
+                    he += f" קראו מחלק {first} עד החלק הזה כקובץ אחד."
+                    en += f" Read from part {first} through this part as one file."
             packed.append({"core": group["core"], "he": he, "en": en, "blocks": blocks})
     core_count = sum(1 for part in packed if part["core"])
     if core_count > 4:
@@ -507,7 +520,7 @@ def package_index_document(parts: list[dict]) -> str:
     lines = [
         "# קבצי החבילה",
         "",
-        "בתחילת השיחה קוראים במלואם רק את חלקי הליבה. חלק אחר נפתח כשהנושא שלו עולה, ונקרא במלואו לפני שעונים. פתיחה בלי קריאה אינה קריאה.",
+        "בתחילת השיחה קוראים במלואם רק את חלקי הליבה. חלק אחר נפתח כשהנושא שלו עולה. חלק שרק נפתח עוד לא נקרא. קראו אותו עד הסוף לפני שאתם עונים על הנושא שלו.",
         "החלקים נמצאים באותה תיקייה כמו העמוד הזה.",
         "",
         "אלה חלקי הליבה, וקוראים אותם במלואם בתחילת השיחה.",

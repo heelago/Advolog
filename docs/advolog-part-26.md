@@ -1,5 +1,5 @@
-חלק 26 מתוך 29. פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך.
-Open this part when setting up a project or checking a screen. This is the continuation.
+חלק 26 מתוך 29. פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. החלק הזה ממשיך את חלק 25. קראו מחלק 17 עד החלק הזה כקובץ אחד.
+Open this part when setting up a project or checking a screen. This part continues part 25. Read from part 17 through this part as one file.
 הקבצים בחלק הזה: package/setup/platform-facts.md (2/2), package/setup/.gitkeep
 
 ===== FILE package/setup/platform-facts.md (2/2) =====

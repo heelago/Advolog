@@ -1,5 +1,5 @@
-חלק 20 מתוך 29. פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך.
-Open this part when setting up a project or checking a screen. This is the continuation.
+חלק 20 מתוך 29. פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. החלק הזה ממשיך את חלק 19. קראו מחלק 17 עד החלק הזה כקובץ אחד.
+Open this part when setting up a project or checking a screen. This part continues part 19. Read from part 17 through this part as one file.
 הקבצים בחלק הזה: package/setup/setup-grok.md
 
 ===== FILE package/setup/setup-grok.md =====

@@ -1,6 +1,6 @@
 # קבצי החבילה
 
-בתחילת השיחה קוראים במלואם רק את חלקי הליבה. חלק אחר נפתח כשהנושא שלו עולה, ונקרא במלואו לפני שעונים. פתיחה בלי קריאה אינה קריאה.
+בתחילת השיחה קוראים במלואם רק את חלקי הליבה. חלק אחר נפתח כשהנושא שלו עולה. חלק שרק נפתח עוד לא נקרא. קראו אותו עד הסוף לפני שאתם עונים על הנושא שלו.
 החלקים נמצאים באותה תיקייה כמו העמוד הזה.
 
 אלה חלקי הליבה, וקוראים אותם במלואם בתחילת השיחה.
@@ -16,27 +16,27 @@
 6. [חלק 6 מתוך 29](advolog-part-06.md). פותחים את החלק הזה כשכותבים מכתב, או כשמסבירים מסמך. Open this part when writing a letter, or when explaining a document.
 7. [חלק 7 מתוך 29](advolog-part-07.md). פותחים את החלק הזה כשמבקשים מקור פומבי. Open this part when asking for a public source.
 8. [חלק 8 מתוך 29](advolog-part-08.md). פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות. Open this part when preparing a page for the doctor, or when asking about a health fund or a right.
-9. [חלק 9 מתוך 29](advolog-part-09.md). פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות. זה המשך. Open this part when preparing a page for the doctor, or when asking about a health fund or a right. This is the continuation.
+9. [חלק 9 מתוך 29](advolog-part-09.md). פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות. החלק הזה ממשיך את חלק 8. קראו את שני החלקים כקובץ אחד. Open this part when preparing a page for the doctor, or when asking about a health fund or a right. This part continues part 8. Read the two parts as one file.
 10. [חלק 10 מתוך 29](advolog-part-10.md). פותחים את החלק הזה כשמבקשים סיכום, סריקה, או סגירת שיחה. Open this part when asking for a summary, a sweep, or a close.
 11. [חלק 11 מתוך 29](advolog-part-11.md). פותחים את החלק הזה כשצריך את נוסח ההקמה עצמו. Open this part when the setup wording itself is needed.
-12. [חלק 12 מתוך 29](advolog-part-12.md). פותחים את החלק הזה כשצריך את נוסח ההקמה עצמו. זה המשך. Open this part when the setup wording itself is needed. This is the continuation.
+12. [חלק 12 מתוך 29](advolog-part-12.md). פותחים את החלק הזה כשצריך את נוסח ההקמה עצמו. החלק הזה ממשיך את חלק 11. קראו את שני החלקים כקובץ אחד. Open this part when the setup wording itself is needed. This part continues part 11. Read the two parts as one file.
 13. [חלק 13 מתוך 29](advolog-part-13.md). פותחים את החלק הזה כשעובדים עם הלוח. Open this part when using the dashboard.
-14. [חלק 14 מתוך 29](advolog-part-14.md). פותחים את החלק הזה כשעובדים עם הלוח. זה המשך. Open this part when using the dashboard. This is the continuation.
-15. [חלק 15 מתוך 29](advolog-part-15.md). פותחים את החלק הזה כשעובדים עם הלוח. זה המשך. Open this part when using the dashboard. This is the continuation.
-16. [חלק 16 מתוך 29](advolog-part-16.md). פותחים את החלק הזה כשעובדים עם הלוח. זה המשך. Open this part when using the dashboard. This is the continuation.
+14. [חלק 14 מתוך 29](advolog-part-14.md). פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 13. קראו מחלק 13 עד החלק הזה כקובץ אחד. Open this part when using the dashboard. This part continues part 13. Read from part 13 through this part as one file.
+15. [חלק 15 מתוך 29](advolog-part-15.md). פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 14. קראו מחלק 13 עד החלק הזה כקובץ אחד. Open this part when using the dashboard. This part continues part 14. Read from part 13 through this part as one file.
+16. [חלק 16 מתוך 29](advolog-part-16.md). פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 15. קראו מחלק 13 עד החלק הזה כקובץ אחד. Open this part when using the dashboard. This part continues part 15. Read from part 13 through this part as one file.
 17. [חלק 17 מתוך 29](advolog-part-17.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. Open this part when setting up a project or checking a screen.
-18. [חלק 18 מתוך 29](advolog-part-18.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
-19. [חלק 19 מתוך 29](advolog-part-19.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
-20. [חלק 20 מתוך 29](advolog-part-20.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
-21. [חלק 21 מתוך 29](advolog-part-21.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
-22. [חלק 22 מתוך 29](advolog-part-22.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
-23. [חלק 23 מתוך 29](advolog-part-23.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
-24. [חלק 24 מתוך 29](advolog-part-24.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
-25. [חלק 25 מתוך 29](advolog-part-25.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
-26. [חלק 26 מתוך 29](advolog-part-26.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. זה המשך. Open this part when setting up a project or checking a screen. This is the continuation.
+18. [חלק 18 מתוך 29](advolog-part-18.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. החלק הזה ממשיך את חלק 17. קראו מחלק 17 עד החלק הזה כקובץ אחד. Open this part when setting up a project or checking a screen. This part continues part 17. Read from part 17 through this part as one file.
+19. [חלק 19 מתוך 29](advolog-part-19.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. החלק הזה ממשיך את חלק 18. קראו מחלק 17 עד החלק הזה כקובץ אחד. Open this part when setting up a project or checking a screen. This part continues part 18. Read from part 17 through this part as one file.
+20. [חלק 20 מתוך 29](advolog-part-20.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. החלק הזה ממשיך את חלק 19. קראו מחלק 17 עד החלק הזה כקובץ אחד. Open this part when setting up a project or checking a screen. This part continues part 19. Read from part 17 through this part as one file.
+21. [חלק 21 מתוך 29](advolog-part-21.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. החלק הזה ממשיך את חלק 20. קראו מחלק 17 עד החלק הזה כקובץ אחד. Open this part when setting up a project or checking a screen. This part continues part 20. Read from part 17 through this part as one file.
+22. [חלק 22 מתוך 29](advolog-part-22.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. החלק הזה ממשיך את חלק 21. קראו מחלק 17 עד החלק הזה כקובץ אחד. Open this part when setting up a project or checking a screen. This part continues part 21. Read from part 17 through this part as one file.
+23. [חלק 23 מתוך 29](advolog-part-23.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. החלק הזה ממשיך את חלק 22. קראו מחלק 17 עד החלק הזה כקובץ אחד. Open this part when setting up a project or checking a screen. This part continues part 22. Read from part 17 through this part as one file.
+24. [חלק 24 מתוך 29](advolog-part-24.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. החלק הזה ממשיך את חלק 23. קראו מחלק 17 עד החלק הזה כקובץ אחד. Open this part when setting up a project or checking a screen. This part continues part 23. Read from part 17 through this part as one file.
+25. [חלק 25 מתוך 29](advolog-part-25.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. החלק הזה ממשיך את חלק 24. קראו מחלק 17 עד החלק הזה כקובץ אחד. Open this part when setting up a project or checking a screen. This part continues part 24. Read from part 17 through this part as one file.
+26. [חלק 26 מתוך 29](advolog-part-26.md). פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. החלק הזה ממשיך את חלק 25. קראו מחלק 17 עד החלק הזה כקובץ אחד. Open this part when setting up a project or checking a screen. This part continues part 25. Read from part 17 through this part as one file.
 27. [חלק 27 מתוך 29](advolog-part-27.md). פותחים את החלק הזה כשמתחילים בלי ההנחיה הארוכה. Open this part when starting without the long setup text.
 28. [חלק 28 מתוך 29](advolog-part-28.md). פותחים את החלק הזה כשהחבילה היא תיקייה במחשב. Open this part when the package is a folder on a computer.
-29. [חלק 29 מתוך 29](advolog-part-29.md). פותחים את החלק הזה כשהחבילה היא תיקייה במחשב. זה המשך. Open this part when the package is a folder on a computer. This is the continuation.
+29. [חלק 29 מתוך 29](advolog-part-29.md). פותחים את החלק הזה כשהחבילה היא תיקייה במחשב. החלק הזה ממשיך את חלק 28. קראו את שני החלקים כקובץ אחד. Open this part when the package is a folder on a computer. This part continues part 28. Read the two parts as one file.
 
 אלה אותם קבצים, כל אחד בנפרד, בגרסה הזאת.
 

@@ -1,5 +1,5 @@
-חלק 29 מתוך 29. פותחים את החלק הזה כשהחבילה היא תיקייה במחשב. זה המשך.
-Open this part when the package is a folder on a computer. This is the continuation.
+חלק 29 מתוך 29. פותחים את החלק הזה כשהחבילה היא תיקייה במחשב. החלק הזה ממשיך את חלק 28. קראו את שני החלקים כקובץ אחד.
+Open this part when the package is a folder on a computer. This part continues part 28. Read the two parts as one file.
 הקבצים בחלק הזה: package/AGENTS.md
 
 ===== FILE package/AGENTS.md =====
