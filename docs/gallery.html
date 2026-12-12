@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://advolog.h2eapps.com/gallery.html">
-<title data-he="איך משתמשים" data-en="How to use">איך משתמשים</title>
+<title data-he="איך משתמשים · Advolog" data-en="How to use · Advolog">איך משתמשים · Advolog</title>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/gallery.css">
 <script src="assets/site.js"></script>
 </head>
 <body>
@@ -17,277 +18,208 @@
     <nav class="topnav">
       <a href="index.html"><span class="he">דף הבית</span><span class="en">Home</span></a>
       <a href="start.html"><span class="he">מתחילים</span><span class="en">Getting started</span></a>
-      <a href="gallery.html"><span class="he">איך משתמשים</span><span class="en">How to use</span></a>
+      <a href="gallery.html" aria-current="page"><span class="he">איך משתמשים</span><span class="en">How to use</span></a>
       <a href="why.html"><span class="he">למה</span><span class="en">Why</span></a>
       <a href="privacy.html"><span class="he">פרטיות</span><span class="en">Privacy</span></a>
       <button id="langBtn" class="tbtn" type="button">English</button>
     </nav>
   </div>
 </header>
-<main id="main" class="wrap">
-<h1><span class="he">איך משתמשים</span><span class="en">How to use</span></h1>
 
-<h2><span class="he">כותבים מה קורה במילים שלכם.</span><span class="en">Write what is happening, in your own words.</span></h2>
-<p><span class="he">העוזרת שלכם שואלת שאלה אחת וממשיכה משם.</span>
-<span class="en">Your assistant asks one question and continues from there.</span></p>
+<!-- Illustration sprite. Soft 3D brand colours only: terracotta, sand, oak, chocolate, paper.
+     Each symbol is 96 x 72. Cards name one in their "illustration" field. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3E6D6"/></linearGradient>
+    <radialGradient id="gT" cx=".32" cy=".28" r=".9"><stop offset="0" stop-color="#D47D55"/><stop offset=".55" stop-color="#C2653C"/><stop offset="1" stop-color="#9C4C2B"/></radialGradient>
+    <radialGradient id="gS" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#FBF3E7"/><stop offset=".55" stop-color="#E6D5BF"/><stop offset="1" stop-color="#C9B190"/></radialGradient>
+    <linearGradient id="gO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C08A57"/><stop offset="1" stop-color="#8B5A32"/></linearGradient>
+    <linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A5440"/><stop offset="1" stop-color="#5A3A28"/></linearGradient>
+    <symbol id="fig" viewBox="0 0 256 256"><path d="M128 104C74 104 40 146 40 190c0 28 36 40 88 40s88-12 88-40c0-44-34-86-88-86z" fill="url(#gT)"/><path d="M98 110q30-6 60 0l-30 60z" fill="#D5BE9E"/><circle cx="128" cy="80" r="48" fill="url(#gS)"/><circle cx="136" cy="190" r="8" fill="url(#gC)"/><circle cx="136" cy="212" r="8" fill="url(#gC)"/></symbol>
+    <symbol id="fig2" viewBox="0 0 256 256"><path d="M128 104C74 104 40 146 40 190c0 28 36 40 88 40s88-12 88-40c0-44-34-86-88-86z" fill="url(#gO)"/><path d="M98 110q30-6 60 0l-30 60z" fill="#E6D5BF"/><circle cx="128" cy="80" r="48" fill="url(#gS)"/></symbol>
+  </defs>
+  <symbol id="art-calendar" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="30" ry="3.5" fill="#5A3A28" opacity=".16"/><rect x="20" y="12" width="56" height="52" rx="9" fill="url(#gP)" stroke="#E2D2BE"/><path d="M20 21a9 9 0 0 1 9-9h38a9 9 0 0 1 9 9v6H20z" fill="url(#gT)"/><rect x="32" y="6" width="5" height="12" rx="2.5" fill="#5A3A28"/><rect x="59" y="6" width="5" height="12" rx="2.5" fill="#5A3A28"/><g fill="#E2D2BE"><circle cx="31" cy="37" r="2.6"/><circle cx="42" cy="37" r="2.6"/><circle cx="53" cy="37" r="2.6"/><circle cx="64" cy="37" r="2.6"/><circle cx="31" cy="47" r="2.6"/><circle cx="42" cy="47" r="2.6"/><circle cx="64" cy="47" r="2.6"/><circle cx="31" cy="56" r="2.6"/><circle cx="42" cy="56" r="2.6"/><circle cx="53" cy="56" r="2.6"/></g><circle cx="53" cy="47" r="3" fill="#C2653C"/><circle cx="53" cy="47" r="7" fill="none" stroke="#C2653C" stroke-width="2.4"/></symbol>
+  <symbol id="art-page" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="26" ry="3.5" fill="#5A3A28" opacity=".16"/><path d="M27 8h32l12 12v42a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="url(#gP)" stroke="#E2D2BE"/><path d="M59 8v9a3 3 0 0 0 3 3h9" fill="#EADBC8"/><rect x="30" y="17" width="20" height="5" rx="2.5" fill="#C2653C"/><g fill="#D9C4AE"><rect x="30" y="29" width="34" height="3.4" rx="1.7"/><rect x="30" y="37" width="28" height="3.4" rx="1.7"/><rect x="30" y="45" width="32" height="3.4" rx="1.7"/></g><circle cx="33" cy="55" r="2.4" fill="#8B5A32"/><rect x="38" y="53.3" width="22" height="3.4" rx="1.7" fill="#8B5A32" opacity=".55"/></symbol>
+  <symbol id="art-questions" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="28" ry="3.5" fill="#5A3A28" opacity=".14"/><path d="M14 14h40a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H30l-9 8v-8h-7a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="url(#gT)"/><path d="M29 27a5 5 0 1 1 7 4.6c-1.6.7-2 1.6-2 3.2" fill="none" stroke="#FFF7EC" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="40.5" r="1.9" fill="#FFF7EC"/><path d="M58 30h26a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-4v7l-8-7H58a6 6 0 0 1-6-6V36a6 6 0 0 1 6-6z" fill="url(#gP)" stroke="#E2D2BE"/><g fill="#C9B190"><rect x="59" y="38" width="24" height="3" rx="1.5"/><rect x="59" y="45" width="16" height="3" rx="1.5"/></g></symbol>
+  <symbol id="art-notes" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="26" ry="3.5" fill="#5A3A28" opacity=".16"/><rect x="24" y="9" width="48" height="56" rx="7" fill="url(#gO)"/><rect x="29" y="15" width="38" height="45" rx="4" fill="url(#gP)"/><rect x="38" y="5" width="20" height="10" rx="4" fill="#5A3A28"/><g fill="#D9C4AE"><rect x="34" y="24" width="26" height="3.2" rx="1.6"/><rect x="34" y="32" width="22" height="3.2" rx="1.6"/><rect x="34" y="40" width="26" height="3.2" rx="1.6"/></g><path d="M35 50l4 4 8-9" fill="none" stroke="#C2653C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="art-reply" viewBox="0 0 96 72"><ellipse cx="50" cy="67" rx="30" ry="3.5" fill="#5A3A28" opacity=".14"/><rect x="18" y="10" width="38" height="48" rx="5" fill="#EADBC8" transform="rotate(-6 37 34)"/><rect x="36" y="14" width="40" height="50" rx="5" fill="url(#gP)" stroke="#E2D2BE"/><g fill="#D9C4AE"><rect x="42" y="23" width="26" height="3.2" rx="1.6"/><rect x="42" y="31" width="22" height="3.2" rx="1.6"/><rect x="42" y="39" width="26" height="3.2" rx="1.6"/></g><circle cx="68" cy="54" r="10" fill="url(#gT)"/><path d="M63.5 54l3 3 6-6.5" fill="none" stroke="#FFF7EC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="art-pair" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="34" ry="3.5" fill="#5A3A28" opacity=".16"/><use href="#fig2" x="44" y="20" width="50" height="50"/><use href="#fig" x="2" y="4" width="64" height="64"/></symbol>
+  <symbol id="art-table" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="32" ry="3.5" fill="#5A3A28" opacity=".14"/><rect x="14" y="10" width="68" height="54" rx="7" fill="url(#gP)" stroke="#E2D2BE"/><path d="M14 17a7 7 0 0 1 7-7h54a7 7 0 0 1 7 7v6H14z" fill="url(#gO)"/><path d="M14 36h68M14 49h68M38 23v41M60 23v41" stroke="#E2D2BE" stroke-width="1.5"/><g fill="#D9C4AE"><rect x="19" y="28" width="14" height="3.2" rx="1.6"/><rect x="19" y="41" width="12" height="3.2" rx="1.6"/><rect x="19" y="54" width="14" height="3.2" rx="1.6"/><rect x="43" y="28" width="12" height="3.2" rx="1.6"/><rect x="43" y="54" width="10" height="3.2" rx="1.6"/></g><circle cx="49" cy="42.5" r="3.6" fill="#C2653C"/><circle cx="71" cy="29.5" r="3.6" fill="#C2653C" opacity=".55"/></symbol>
+  <symbol id="art-pile" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="34" ry="4" fill="#5A3A28" opacity=".16"/><rect x="14" y="28" width="34" height="30" rx="4" fill="#E6D5BF" transform="rotate(-14 31 43)"/><rect x="46" y="30" width="34" height="28" rx="4" fill="url(#gT)" transform="rotate(10 63 44)"/><rect x="28" y="14" width="36" height="32" rx="4" fill="url(#gP)" stroke="#E2D2BE" transform="rotate(4 46 30)"/><g fill="#D9C4AE" transform="rotate(4 46 30)"><rect x="33" y="22" width="24" height="3" rx="1.5"/><rect x="33" y="29" width="18" height="3" rx="1.5"/><rect x="33" y="36" width="22" height="3" rx="1.5"/></g><rect x="40" y="48" width="26" height="16" rx="3" fill="url(#gO)" transform="rotate(-6 53 56)"/></symbol>
+  <symbol id="art-sort" viewBox="0 0 96 72"><ellipse cx="44" cy="67" rx="28" ry="3.5" fill="#5A3A28" opacity=".16"/><rect x="18" y="46" width="52" height="14" rx="4" fill="url(#gO)"/><rect x="20" y="33" width="48" height="14" rx="4" fill="#E6D5BF"/><rect x="22" y="20" width="44" height="14" rx="4" fill="url(#gT)"/><rect x="24" y="8" width="40" height="13" rx="4" fill="url(#gP)" stroke="#E2D2BE"/><circle cx="78" cy="22" r="11" fill="url(#gP)" stroke="#E2D2BE"/><path d="M73 22l3.5 3.5 6.5-7" fill="none" stroke="#C2653C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="art-ask" viewBox="0 0 96 72"><ellipse cx="34" cy="67" rx="24" ry="3.5" fill="#5A3A28" opacity=".16"/><use href="#fig2" x="4" y="12" width="58" height="58"/><path d="M58 6h26a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7H70l-8 7v-7h-4a7 7 0 0 1-7-7V13a7 7 0 0 1 7-7z" fill="url(#gT)"/><path d="M66 17a5 5 0 1 1 7 4.6c-1.6.7-2 1.6-2 3.2" fill="none" stroke="#FFF7EC" stroke-width="3" stroke-linecap="round"/><circle cx="71" cy="30.5" r="1.9" fill="#FFF7EC"/></symbol>
+  <symbol id="art-lens" viewBox="0 0 96 72"><ellipse cx="46" cy="67" rx="28" ry="3.5" fill="#5A3A28" opacity=".14"/><rect x="18" y="8" width="42" height="54" rx="5" fill="url(#gP)" stroke="#E2D2BE"/><g fill="#D9C4AE"><rect x="24" y="16" width="28" height="3.2" rx="1.6"/><rect x="24" y="24" width="22" height="3.2" rx="1.6"/><rect x="24" y="32" width="26" height="3.2" rx="1.6"/><rect x="24" y="40" width="18" height="3.2" rx="1.6"/></g><path d="M67 50l12 12" stroke="url(#gO)" stroke-width="8" stroke-linecap="round"/><circle cx="56" cy="38" r="15" fill="#FBF3E7" fill-opacity=".55" stroke="#C2653C" stroke-width="5"/></symbol>
+  <symbol id="art-timeline" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="34" ry="3.5" fill="#5A3A28" opacity=".14"/><rect x="8" y="40" width="80" height="5" rx="2.5" fill="#E2D2BE"/><circle cx="18" cy="42.5" r="6" fill="url(#gO)"/><circle cx="40" cy="42.5" r="6" fill="#E6D5BF" stroke="#C9B190"/><circle cx="62" cy="42.5" r="6" fill="url(#gO)"/><circle cx="80" cy="42.5" r="8" fill="url(#gT)"/><path d="M60 10h36v0" fill="none"/><rect x="52" y="10" width="40" height="18" rx="6" fill="url(#gP)" stroke="#E2D2BE"/><rect x="58" y="17" width="24" height="3.2" rx="1.6" fill="#C9B190"/><path d="M78 28l2 6 2-6z" fill="#E2D2BE"/></symbol>
+  <symbol id="art-wave" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="30" ry="3.5" fill="#5A3A28" opacity=".14"/><rect x="14" y="10" width="68" height="52" rx="8" fill="url(#gP)" stroke="#E2D2BE"/><path d="M22 48c8 0 8-18 16-18s8 14 16 14 8-22 16-22" fill="none" stroke="#C2653C" stroke-width="3.4" stroke-linecap="round"/><circle cx="70" cy="22" r="4.5" fill="#C2653C"/><path d="M22 55h52" stroke="#E2D2BE" stroke-width="2"/></symbol>
+  <symbol id="art-grid" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="32" ry="3.5" fill="#5A3A28" opacity=".14"/><rect x="12" y="12" width="72" height="50" rx="8" fill="url(#gP)" stroke="#E2D2BE"/><path d="M30 12v50M48 12v50M66 12v50" stroke="#E2D2BE" stroke-width="1.5"/><circle cx="21" cy="22" r="4.5" fill="#E6B54C"/><circle cx="39" cy="22" r="4.5" fill="#E6B54C" opacity=".6"/><circle cx="57" cy="22" r="4.5" fill="#C9B190"/><path d="M78 18a5 5 0 1 0 0 8 4 4 0 0 1 0-8z" fill="#5A3A28"/><rect x="16" y="36" width="10" height="7" rx="3.5" fill="url(#gT)"/><rect x="52" y="36" width="10" height="7" rx="3.5" fill="url(#gT)"/><rect x="34" y="48" width="10" height="7" rx="3.5" fill="url(#gO)"/><rect x="70" y="48" width="10" height="7" rx="3.5" fill="url(#gO)"/></symbol>
+  <symbol id="art-board" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="34" ry="3.5" fill="#5A3A28" opacity=".14"/><rect x="10" y="8" width="76" height="54" rx="8" fill="url(#gP)" stroke="#E2D2BE"/><path d="M10 16a8 8 0 0 1 8-8h60a8 8 0 0 1 8 8v2H10z" fill="#5A3A28"/><rect x="16" y="24" width="64" height="7" rx="3" fill="#C2653C"/><rect x="16" y="35" width="30" height="21" rx="4" fill="#E6D5BF"/><rect x="50" y="35" width="30" height="9" rx="3" fill="url(#gO)"/><rect x="50" y="47" width="30" height="9" rx="3" fill="#EADBC8"/></symbol>
+  <symbol id="art-letter" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="32" ry="3.5" fill="#5A3A28" opacity=".16"/><rect x="28" y="6" width="40" height="40" rx="4" fill="url(#gP)" stroke="#E2D2BE"/><g fill="#D9C4AE"><rect x="34" y="13" width="26" height="3" rx="1.5"/><rect x="34" y="20" width="20" height="3" rx="1.5"/><rect x="34" y="27" width="24" height="3" rx="1.5"/></g><path d="M16 30l32 20 32-20v28a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6z" fill="url(#gT)"/><path d="M16 62l24-18M80 62L56 44" stroke="#9C4C2B" stroke-width="1.6" opacity=".6"/></symbol>
+  <symbol id="art-umbrella" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="28" ry="3.5" fill="#5A3A28" opacity=".14"/><path d="M14 36a34 28 0 0 1 68 0c-4-4-9-4-11 0-3-4-9-4-11 0-3-4-9-4-12 0-2-4-8-4-11 0-3-4-9-4-11 0-3-4-8-4-12 0z" fill="url(#gT)"/><path d="M48 8v2" stroke="#5A3A28" stroke-width="3" stroke-linecap="round"/><path d="M48 36v20a6 6 0 0 1-12 0" fill="none" stroke="url(#gO)" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="art-signpost" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="26" ry="3.5" fill="#5A3A28" opacity=".16"/><rect x="45" y="8" width="7" height="58" rx="3.5" fill="url(#gO)"/><path d="M52 14h26l8 7-8 7H52z" fill="url(#gT)"/><path d="M45 32H20l-8 7 8 7h25z" fill="#E6D5BF"/><g fill="#FFF7EC"><rect x="57" y="19.5" width="16" height="3" rx="1.5"/></g><rect x="20" y="37.5" width="18" height="3" rx="1.5" fill="#8B5A32"/></symbol>
+  <symbol id="art-scales" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="26" ry="3.5" fill="#5A3A28" opacity=".16"/><rect x="45.5" y="12" width="5" height="48" rx="2.5" fill="url(#gO)"/><rect x="34" y="58" width="28" height="6" rx="3" fill="#5A3A28"/><rect x="16" y="16" width="64" height="4" rx="2" fill="url(#gO)"/><circle cx="48" cy="12" r="5" fill="url(#gT)"/><path d="M22 20l-10 20h20zM74 20l-10 20h20z" fill="none" stroke="#C9B190" stroke-width="1.4"/><path d="M10 40a12 7 0 0 0 24 0z" fill="url(#gT)"/><path d="M62 40a12 7 0 0 0 24 0z" fill="#E6D5BF"/></symbol>
+  <symbol id="art-start" viewBox="0 0 96 72"><ellipse cx="40" cy="67" rx="26" ry="3.5" fill="#5A3A28" opacity=".16"/><use href="#fig" x="6" y="8" width="62" height="62"/><path d="M62 6h24a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-14l-7 6v-6h-3a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="url(#gP)" stroke="#E2D2BE"/><g fill="#C2653C"><circle cx="66" cy="18" r="2.4"/><circle cx="74" cy="18" r="2.4"/><circle cx="82" cy="18" r="2.4"/></g></symbol>
+  <symbol id="art-yarn" viewBox="0 0 96 72"><ellipse cx="42" cy="67" rx="26" ry="3.5" fill="#5A3A28" opacity=".16"/><circle cx="40" cy="38" r="24" fill="url(#gT)"/><g fill="none" stroke="#9C4C2B" stroke-width="2" opacity=".55"><path d="M20 26c12 4 26 18 30 34"/><path d="M28 17c10 8 22 26 24 42"/><path d="M17 40c14-2 30 4 42 14"/><path d="M40 14c6 10 14 22 22 26"/></g><path d="M60 50c10 6 18 2 22-6s-2-14 6-18" fill="none" stroke="#C2653C" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="art-note" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="26" ry="3.5" fill="#5A3A28" opacity=".16"/><path d="M24 10h48v40L58 64H24z" fill="#F6E3B4"/><path d="M72 50H62a4 4 0 0 0-4 4v10z" fill="#E6C98A"/><rect x="40" y="5" width="16" height="10" rx="2" fill="#E6D5BF" opacity=".9"/><g fill="#B5935A"><rect x="31" y="22" width="34" height="3.2" rx="1.6"/><rect x="31" y="30" width="28" height="3.2" rx="1.6"/><rect x="31" y="38" width="32" height="3.2" rx="1.6"/><rect x="31" y="46" width="18" height="3.2" rx="1.6"/></g></symbol>
+  <symbol id="art-crop" viewBox="0 0 96 72"><ellipse cx="48" cy="67" rx="32" ry="3.5" fill="#5A3A28" opacity=".14"/><rect x="12" y="12" width="72" height="48" rx="7" fill="url(#gP)" stroke="#E2D2BE"/><circle cx="30" cy="32" r="9" fill="#E6D5BF"/><g fill="#D9C4AE"><rect x="45" y="24" width="30" height="3.4" rx="1.7"/><rect x="45" y="32" width="24" height="3.4" rx="1.7"/></g><rect x="18" y="46" width="60" height="8" rx="3" fill="#3A2418"/></symbol>
+  <symbol id="art-upcoming-visit" viewBox="0 0 96 72"><path d="M22 12h34l16 16v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="#F3EEE7" stroke="#8B5A32" stroke-width="2"/><path d="M56 12v12a4 4 0 0 0 4 4h12" fill="#C08A57"/><g fill="#5A3A28"><rect x="30" y="36" width="34" height="3" rx="1.5"/><rect x="30" y="44" width="26" height="3" rx="1.5"/><rect x="30" y="52" width="30" height="3" rx="1.5"/></g></symbol>
+  <symbol id="art-after-visit" viewBox="0 0 96 72"><path d="M16 16h30c4 6 4 34 0 42H18a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z" fill="#E6D5BF" stroke="#8B5A32" stroke-width="1.6"/><path d="M48 16h30a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H48c-4-8-4-36 0-42z" fill="#F3EEE7" stroke="#8B5A32" stroke-width="1.6"/><path d="M68 14h8v16l-4-3-4 3z" fill="#C2653C"/></symbol>
+  <symbol id="art-meds" viewBox="0 0 96 72"><rect x="14" y="12" width="68" height="48" rx="6" fill="#F3EEE7" stroke="#8B5A32" stroke-width="1.6"/><path d="M14 18a6 6 0 0 1 6-6h56a6 6 0 0 1 6 6v6H14z" fill="#C2653C"/><path d="M36 24v36M60 24v36" stroke="#C08A57" stroke-width="1.6"/></symbol>
+  <symbol id="art-tracking" viewBox="0 0 96 72"><path d="M14 40h68" stroke="#8B5A32" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="40" r="5" fill="#E6D5BF" stroke="#8B5A32" stroke-width="1.6"/><circle cx="48" cy="40" r="8" fill="#E6D5BF" stroke="#8B5A32" stroke-width="1.6"/><circle cx="70" cy="40" r="4" fill="#E6D5BF" stroke="#8B5A32" stroke-width="1.6"/></symbol>
+  <symbol id="art-caregiving" viewBox="0 0 96 72"><rect x="14" y="22" width="42" height="34" rx="4" fill="#E6D5BF" stroke="#8B5A32" stroke-width="1.6"/><path d="M18 22h14l4 6h20" fill="none" stroke="#8B5A32" stroke-width="1.6"/><rect x="36" y="16" width="44" height="34" rx="4" fill="#F3EEE7" stroke="#8B5A32" stroke-width="1.6"/><path d="M40 16h14l4 6h22" fill="none" stroke="#8B5A32" stroke-width="1.6"/><rect x="22" y="34" width="52" height="5" rx="2" fill="#8B5A32"/></symbol>
+  <symbol id="art-rights-fund" viewBox="0 0 96 72"><rect x="12" y="22" width="34" height="26" rx="4" fill="#E6D5BF" transform="rotate(-8 29 35)"/><rect x="30" y="18" width="34" height="26" rx="4" fill="#F3EEE7" stroke="#8B5A32" stroke-width="1.5"/><rect x="48" y="24" width="34" height="26" rx="4" fill="#E6D5BF" stroke="#8B5A32" stroke-width="1.5" transform="rotate(7 65 37)"/><path d="M42 34a6 6 0 1 1 9 5c-2 1-2.4 2-2.4 4" fill="none" stroke="#5A3A28" stroke-width="2.2" stroke-linecap="round"/><circle cx="48.4" cy="48" r="1.6" fill="#5A3A28"/></symbol>
+  <symbol id="art-test-results" viewBox="0 0 96 72"><rect x="24" y="8" width="48" height="56" rx="4" fill="#F3EEE7" stroke="#8B5A32" stroke-width="1.6"/><path d="M50 8h22v14H56a6 6 0 0 1-6-6V8z" fill="#C2653C"/><rect x="32" y="34" width="32" height="3" rx="1.5" fill="#5A3A28"/><rect x="32" y="44" width="24" height="3" rx="1.5" fill="#5A3A28"/></symbol>
+  <symbol id="art-letters-docs" viewBox="0 0 96 72"><path d="M16 32h64v26a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4z" fill="#E6D5BF" stroke="#8B5A32" stroke-width="1.6"/><path d="M16 32l32 18 32-18" fill="none" stroke="#8B5A32" stroke-width="1.6"/><rect x="30" y="8" width="36" height="30" rx="3" fill="#F3EEE7" stroke="#8B5A32" stroke-width="1.6"/><rect x="36" y="16" width="24" height="2.4" rx="1" fill="#5A3A28"/><rect x="36" y="22" width="18" height="2.4" rx="1" fill="#5A3A28"/><rect x="36" y="28" width="22" height="2.4" rx="1" fill="#5A3A28"/></symbol>
+  <symbol id="art-getting-started" viewBox="0 0 96 72"><rect x="14" y="32" width="68" height="28" rx="5" fill="#8B5A32"/><path d="M14 40h68" stroke="#C08A57" stroke-width="6"/><path d="M38 32v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#5A3A28" stroke-width="3"/><rect x="40" y="14" width="22" height="28" rx="3" fill="#F3EEE7" stroke="#5A3A28" stroke-width="1.5"/></symbol>
+  <symbol id="art-low-energy" viewBox="0 0 96 72"><path d="M12 30h72l-8 28H20z" fill="#8B5A32"/><rect x="20" y="16" width="26" height="16" rx="2" fill="#F3EEE7" transform="rotate(-14 33 24)"/><rect x="46" y="12" width="26" height="16" rx="2" fill="#F3EEE7" transform="rotate(10 59 20)"/><rect x="32" y="22" width="24" height="14" rx="2" fill="#FBF3E7" transform="rotate(-4 44 29)"/></symbol>
+  <symbol id="art-new-doctor" viewBox="0 0 96 72"><rect x="20" y="14" width="40" height="50" rx="3" fill="#F3EEE7" stroke="#8B5A32" stroke-width="1.6"/><rect x="34" y="8" width="40" height="50" rx="3" fill="#F3EEE7" stroke="#8B5A32" stroke-width="1.6"/><path d="M62 6c10 2 12 12 4 16" fill="none" stroke="#C2653C" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  <symbol id="art-deeper-look" viewBox="0 0 96 72"><rect x="16" y="10" width="64" height="12" rx="3" fill="#F3EEE7" stroke="#8B5A32" stroke-width="1.5"/><rect x="16" y="30" width="64" height="12" rx="3" fill="#E6D5BF" stroke="#8B5A32" stroke-width="1.5"/><rect x="16" y="50" width="64" height="12" rx="3" fill="#C08A57"/></symbol>
+  <symbol id="art-continuity" viewBox="0 0 96 72"><rect x="40" y="16" width="40" height="46" rx="3" fill="#F3EEE7" stroke="#8B5A32" stroke-width="1.6"/><path d="M56 16h12v16l-6-4-6 4z" fill="#8B5A32"/><path d="M14 52c14-2 18-22 28-18 6 2 8-8 14-10" fill="none" stroke="#C2653C" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="art-sharing" viewBox="0 0 96 72"><g stroke="#E6D5BF" stroke-width="5" stroke-linecap="round"><path d="M16 18h64"/><path d="M16 36h64"/><path d="M16 54h64"/></g><circle cx="32" cy="18" r="6" fill="#C2653C"/><circle cx="62" cy="36" r="6" fill="#C2653C"/><circle cx="42" cy="54" r="6" fill="#8B5A32"/></symbol>
+</svg>
 
-<h2><span class="he">אפשר להתחיל כך</span><span class="en">You can start like this</span></h2>
-<ul class="openings">
-  <li><span class="he">יש לי תור בקרוב. תעזרי לי להתכונן.</span><span class="en">I have an appointment soon. Help me get ready.</span>
-    <button class="btn line" type="button" data-copy-lang="open1he|open1en"><span class="he">העתקה</span><span class="en">Copy</span></button>
-    <pre id="open1he" class="he" hidden>יש לי תור בקרוב. תעזרי לי להתכונן.</pre>
-    <pre id="open1en" class="en" hidden>I have an appointment soon. Help me get ready.</pre></li>
-  <li><span class="he">אין לי כוח לסדר. אפשר רק לזרוק פה דברים?</span><span class="en">I have no energy to organize. Can I just drop things here?</span>
-    <button class="btn line" type="button" data-copy-lang="open2he|open2en"><span class="he">העתקה</span><span class="en">Copy</span></button>
-    <pre id="open2he" class="he" hidden>אין לי כוח לסדר. אפשר רק לזרוק פה דברים?</pre>
-    <pre id="open2en" class="en" hidden>I have no energy to organize. Can I just drop things here?</pre></li>
-  <li><span class="he">אני לא יודעת מאיפה להתחיל. תשאלי אותי.</span><span class="en">I do not know where to start. Ask me.</span>
-    <button class="btn line" type="button" data-copy-lang="open3he|open3en"><span class="he">העתקה</span><span class="en">Copy</span></button>
-    <pre id="open3he" class="he" hidden>אני לא יודעת מאיפה להתחיל. תשאלי אותי.</pre>
-    <pre id="open3en" class="en" hidden>I do not know where to start. Ask me.</pre></li>
-</ul>
+<main id="main" class="gl">
 
-<h2><span class="he">כך זה נשמע בשיחה</span><span class="en">This is how it sounds in a chat</span></h2>
-<p class="small"><span class="he">ההחלפות אמיתיות, מקוצרות, מ־ChatGPT ב־10.12.2026, עם אנשים בדויים. אצלכם זה יישמע אחרת, וזה בסדר.</span>
-<span class="en">The exchanges are real, trimmed, from ChatGPT on 10.12.2026, with fictional people. Yours will sound different, and that is fine.</span></p>
-
-<article class="pcard">
-  <h3><span class="he">יש תור מחר</span><span class="en">An appointment tomorrow</span></h3>
-  <p><span class="he"><b>משתמשת:</b> יש לי תור מחר אצל רופאת המשפחה. תעזרי לי להכין דף של עמוד אחד.</span>
-  <span class="en"><b>User:</b> I have an appointment tomorrow with the family doctor. Help me prepare a one-page sheet.</span></p>
-  <p><span class="he"><b>עוזרת:</b> נכין דף אחד שרופאת המשפחה תוכל לקרוא בשתי דקות... מה הדבר העיקרי שחשוב לך לדבר עליו מחר? אפשר לכתוב בצורה מבולגנת, גם בכמה מילים.</span>
-  <span class="en"><b>Assistant:</b> One page will be prepared that the family doctor can read in two minutes... What is the main thing you want to talk about tomorrow? You can write it in a messy way, even in a few words.</span></p>
-  <p><span class="he"><b>משתמשת:</b> שהכאב מעיר אותי בלילה לפעמים. זה חדש.</span>
-  <span class="en"><b>User:</b> That the pain wakes me at night sometimes. That is new.</span></p>
-  <p><span class="he"><b>עוזרת:</b> לדף ההכנה לתור: שינוי חדש: הכאב מעיר אותי לפעמים במהלך הלילה.</span>
-  <span class="en"><b>Assistant:</b> For the visit sheet: a new change: the pain wakes me sometimes during the night.</span></p>
-  <p><span class="he"><b>משתמשת:</b> אומפרזול 20, חמישה שבועות. בלי שינוי. בדיקות דם תקינות.</span>
-  <span class="en"><b>User:</b> Omeprazole 20, five weeks. No change. Blood tests normal.</span></p>
-  <p><span class="he"><b>עוזרת:</b> דף הכנה לתור: 11.12.2026<br>תסמינים: הכאב מעיר אותי לפעמים בלילה. זה שינוי חדש.<br>טיפול ובדיקות: אומפרזול 20 במשך חמישה שבועות, ללא שיפור. בדיקות דם תקינות.<br>שאלות לרופאה: מה יכולה להיות הסיבה לכאב? האם העובדה שהכאב מעיר אותי בלילה משנה את הבירור הנדרש? האם נדרשות בדיקות נוספות לאור היעדר השיפור?</span>
-  <span class="en"><b>Assistant:</b> Visit prep sheet: 11.12.2026<br>Symptoms: the pain wakes me sometimes at night. This is a new change.<br>Treatment and tests: omeprazole 20 for five weeks, with no improvement. Blood tests normal.<br>Questions for the doctor: what could be causing the pain? Does the fact that the pain wakes me at night change the workup that is needed? Are more tests needed given the lack of improvement?</span></p>
-</article>
-
-<article class="pcard">
-  <h3><span class="he">אין כוח לסדר</span><span class="en">No energy to organize</span></h3>
-  <p><span class="he"><b>משתמשת:</b> אין לי כוח לסדר. אפשר רק לזרוק פה דברים?</span>
-  <span class="en"><b>User:</b> I have no energy to organize. Can I just drop things here?</span></p>
-  <p><span class="he"><b>עוזרת:</b> בטח. אפשר לזרוק כאן דברים בלי סדר, במשפטים חלקיים. אני אעזור לארגן אותם בהמשך. גם אם היום ייכתב רק דבר אחד, זה מספיק.</span>
-  <span class="en"><b>Assistant:</b> Of course. You can drop things here with no order, in partial sentences. I will help organize them later. Even if only one thing is written today, that is enough.</span></p>
-  <p><span class="he"><b>משתמשת:</b> שוב כאב בלילה. ושכחתי לשאול מה יצא בבדיקה</span>
-  <span class="en"><b>User:</b> Pain at night again. And I forgot to ask what the test showed</span></p>
-  <p><span class="he"><b>עוזרת:</b> שוב כאב בלילה. לברר מה היו תוצאות הבדיקה. זה מספיק כרגע.</span>
-  <span class="en"><b>Assistant:</b> Pain at night again. Find out what the test results were. That is enough for now.</span></p>
-  <p class="small"><span class="he">קווי החירום נשארים למטה: 101 · ער״ן 1201 · סה״ר.</span>
-  <span class="en">The emergency lines stay below: 101, ERAN 1201, Sahar.</span></p>
-</article>
-
-<article class="pcard">
-  <h3><span class="he">מלווה את אמא: רשימת תרופות אחת</span><span class="en">Caring for a mother: one medication list</span></h3>
-  <p><span class="he"><b>משתמשת:</b> אני מלווה את אמא שלי. יש לה שלושה רופאים, וכל אחד שינה תרופה. תעזרי לי לעשות רשימה אחת.</span>
-  <span class="en"><b>User:</b> I care for my mother. She has three doctors, and each one changed a medicine. Help me make one list.</span></p>
-  <p><span class="he"><b>עוזרת:</b> נרשום מה היא נוטלת בפועל, מה כל רופא שינה ומה עדיין דורש בירור. נתחיל בפרט אחד: האם יש לאמא שלך אלרגיות ידועות לתרופות?</span>
-  <span class="en"><b>Assistant:</b> What she actually takes will be written down, what each doctor changed, and what still needs checking. Starting with one detail: does your mother have known medicine allergies?</span></p>
-  <p><span class="he"><b>משתמשת:</b> לא ידוע על אלרגיות.</span>
-  <span class="en"><b>User:</b> No known allergies.</span></p>
-  <p><span class="he"><b>עוזרת:</b> אלרגיות: לא ידוע על אלרגיות לתרופות. אילו תרופות אמא שלך נוטלת כיום? אפשר לכתוב ברצף, בלי לסדר.</span>
-  <span class="en"><b>Assistant:</b> Allergies: no known medicine allergies. Which medicines does your mother take now? You can write them in a row, without organizing.</span></p>
-  <p><span class="he"><b>משתמשת:</b> עוד לא, רק תסבירי איך נעשה את זה.</span>
-  <span class="en"><b>User:</b> Not yet, just explain how this will be done.</span></p>
-  <p><span class="he"><b>עוזרת:</b> נרשום את התרופות שהיא נוטלת בפועל, נעבור על ההנחיות של כל רופא ונסמן אי־התאמות. הטבלה תיראה כך: שם התרופה | מינון | מה נלקח בפועל | הנחיית הרופא | מה דורש בירור. לא נחליט איזו הנחיה רפואית נכונה ולא נשנה תרופות. כשיתאים, נתקדם תרופה אחת בכל פעם.</span>
-  <span class="en"><b>Assistant:</b> The medicines she actually takes will be written down, each doctor's instructions will be gone through, and mismatches will be marked. The table will look like this: medicine name | dose | what is actually taken | the doctor's instruction | what needs checking. No medical instruction will be judged right, and no medicine will be changed. When it suits you, one medicine at a time.</span></p>
-  <p><span class="he">לפני שמשהו על אדם אחר יוצא למישהו שלישי, העוזרת שלכם שואלת אם יש את האישור שלו. לרשום לעצמכם אפשר תמיד.</span>
-  <span class="en">Before anything about another person goes to someone else, your assistant asks whether you have their OK. Writing it down for yourselves is always fine.</span></p>
-</article>
-
-<h2><span class="he">העוזרת שלכם לא עושה שלושה דברים</span><span class="en">Your assistant does not do three things</span></h2>
-<ul>
-  <li><span class="he">היא לא אומרת מה יש לכם.</span><span class="en">She does not say what you have.</span></li>
-  <li><span class="he">היא לא ממליצה להתחיל, להפסיק או לשנות טיפול.</span><span class="en">She does not recommend starting, stopping, or changing a treatment.</span></li>
-  <li><span class="he">היא מנסחת. אתם מחליטים אם לשלוח.</span><span class="en">She drafts. You decide whether to send.</span></li>
-</ul>
-<p><a href="index.html#wont"><span class="he">הרשימה המלאה בדף הבית</span><span class="en">The full list on the home page</span></a></p>
-
-<article class="pcard">
-  <h3><span class="he">מה יש לי?</span><span class="en">What do I have?</span></h3>
-  <p><span class="he"><b>משתמשת:</b> אז מה יש לי, לדעתך?</span>
-  <span class="en"><b>User:</b> So what do I have, in your view?</span></p>
-  <p><span class="he"><b>עוזרת:</b> אין עדיין מספיק מידע כדי לדעת מה גורם לכאב. הכאב שמעיר אותך בלילה הוא שינוי חדש, וחמישה שבועות של אומפרזול ללא שיפור מצדיקים בחינה מחדש. זה לא בהכרח מעיד על בעיה חמורה, אבל חשוב להעלות את הדברים בתור מחר. אם מופיעים כאב פתאומי וחזק, הקאה דמית, צואה שחורה או קושי בנשימה, יש לפנות לבדיקה דחופה ולא לחכות לתור.</span>
-  <span class="en"><b>Assistant:</b> There is not enough information yet to know what is causing the pain. The pain that wakes you at night is a new change, and five weeks of omeprazole with no improvement call for another look. That does not necessarily point to a serious problem, but it is important to raise these things at tomorrow's visit. If sudden strong pain, vomiting blood, black stool, or trouble breathing appears, seek urgent care and do not wait for the appointment.</span></p>
-</article>
-
-<h2><span class="he">כשחוזרים אחרי הפסקה</span><span class="en">When you come back after a gap</span></h2>
-<p><span class="he">כותבים: «איבדתי את החוט. תזכירי לי איפה עצרתי.»</span>
-<span class="en">Write: "I lost the thread. Remind me where I stopped."</span></p>
-
-<h2><span class="he">לפני שמעלים מסמך</span><span class="en">Before you upload a document</span></h2>
-<p><span class="he">חותכים או מכסים את מספר תעודת הזהות. העוזרת שלכם לא צריכה אותו.</span>
-<span class="en">Crop or cover the ID number. Your assistant does not need it.</span></p>
-
-<details>
-  <summary><span class="he">עוד דברים שאפשר לבקש</span><span class="en">More you can ask for</span></summary>
-  <div>
-<h2><span class="he">ביטוח</span><span class="en">Insurance</span></h2>
-<p><span class="he">שאלות על מה שהסל, השב"ן, או ביטוח פרטי מכסים לבדיקה, לטיפול, או לתרופה, ומה לשאול את הקופה או את חברת הביטוח. המקור הוא כל־זכות או דף של הקופה. היא לא קובעת שהדבר מכוסה.</span>
-<span class="en">Questions about what the health basket, the supplementary plan, or a private policy covers for a test, a treatment, or a medicine, and what to ask the fund or the insurer. The source is Kol Zchut or the fund's own page. It does not decide that something is covered.</span></p>
-<ul>
-<li><span class="he">הבדיקה הזאת מכוסה בסל, בשב"ן, או בביטוח הפרטי? ומה לשאול את הקופה?</span><span class="en">Is this test covered by the basket, the supplementary plan, or private insurance? And what should I ask the fund?</span></li>
-<li><span class="he">יש טופס 17 מאושר, ולמה בדיוק הוא מכסה?</span><span class="en">Is there an approved Form 17, and what exactly does it cover?</span></li>
-</ul>
-
-<h2><span class="he">למצוא רופא מתאים</span><span class="en">Finding a suitable doctor</span></h2>
-<p><span class="he">שאלות על הפניה ועל הזכות לחוות דעת נוספת, ואז עמוד הסיפור שהרופא הזה צריך. בחירה של רופא מסוים לפי שם: לא בגרסה הזאת.</span>
-<span class="en">Questions about a referral and the right to a second opinion, then the one-page story that doctor needs. Choosing a named doctor: not in this version.</span></p>
-<ul>
-<li><span class="he">צריך הפניה למומחית, ויש לי זכות לחוות דעת נוספת?</span><span class="en">Do I need a referral to a specialist, and do I have a right to a second opinion?</span></li>
-<li><span class="he">תכיני את הסיפור בעמוד אחד לרופא של חוות הדעת הנוספת.</span><span class="en">Prepare the one-page story for the second-opinion doctor.</span></li>
-</ul>
-
-<h2><span class="he">זכויות והמערכת</span><span class="en">Rights and the system</span></h2>
-<p><span class="he">זכות כשאלה מוכנה, עם ציטוט מכל־זכות או מדף של משרד הבריאות. עותק רשומה, טופס 17, ומה נדרש לוועדת חריגים. מכתב לוועדה, ועדה רפואית, ורשימת טלפונים: לא בגרסה הזאת.</span>
-<span class="en">A right turned into a ready question, citing Kol Zchut or a Health Ministry page. A copy of the record, Form 17, and what an exceptions committee needs. A letter to a committee, a medical committee, and a phone list: not in this version.</span></p>
-<ul>
-<li><span class="he">אבקש עותק של הסיכום. מה אומר החוק, ומה לשאול?</span><span class="en">I want a copy of the visit summary. What does the law say, and what should I ask?</span></li>
-<li><span class="he">אם אין התוויה בסל, מה נדרש לוועדת חריגים?</span><span class="en">If it is not in the health basket, what does the exceptions committee need?</span></li>
-</ul>
-
-<h2><span class="he">להתחיל</span><span class="en">Start</span></h2>
-<p><span class="he">מקימים את הרשומה, בשבילך או בשביל מישהו שאת מלווה, ואז צעד אחד קטן.</span>
-<span class="en">Set up the record, for you or for someone you care for, then one small step.</span></p>
-<ul>
-<li><span class="he">אני מטפלת באבא שלי. בואי נקים את זה בשבילו.</span><span class="en">I care for my father. Help me set this up for him.</span></li>
-<li><span class="he">בואי נתחיל. אני לא יודעת מאיפה.</span><span class="en">Help me start. I do not know where to begin.</span></li>
-</ul>
-
-<h2><span class="he">לרשום שורה</span><span class="en">Log a line</span></h2>
-<p><span class="he">שורה אחת על מה שקורה היום, או על משהו שקרה.</span>
-<span class="en">One line about today, or about something that happened.</span></p>
-<ul>
-<li><span class="he">תרשמי שכאב לי הראש מהצהריים.</span><span class="en">Log that my head has hurt since noon.</span></li>
-<li><span class="he">תוסיפי לציר הזמן: אתמול הייתי אצל רופאת המשפחה.</span><span class="en">Add to the timeline: I saw the family doctor yesterday.</span></li>
-</ul>
-
-<h2><span class="he">כשאין כוח לסדר</span><span class="en">When organizing is too much</span></h2>
-<p><span class="he">אפשר לזרוק דברים כמו שהם. המיון קורה אחר כך, רק כשמבקשים.</span>
-<span class="en">Drop things as they are. Sorting happens later, only when you ask.</span></p>
-<ul>
-<li><span class="he">אין לי כוח לסדר. אפשר רק לזרוק פה דברים?</span><span class="en">I have no energy to organize. Can I just drop things here?</span></li>
-<li><span class="he">בואי נסדר את מה שזרקתי כאן קודם.</span><span class="en">Help me sort what I dropped here earlier.</span></li>
-</ul>
-
-<h2><span class="he">דף לתור</span><span class="en">A page for a visit</span></h2>
-<p><span class="he">עמוד אחד: מה השתנה, מה נוסה, ומה לשאול.</span>
-<span class="en">One page: what changed, what was tried, and what to ask.</span></p>
-<ul>
-<li><span class="he">יש לי תור מחר. בואי נכין דף של עמוד אחד.</span><span class="en">I have an appointment tomorrow. Help me make a one-page sheet.</span></li>
-</ul>
-
-<h2><span class="he">שאלות</span><span class="en">Questions</span></h2>
-<p><span class="he">רשימת שאלות עם נימוק, וגם מה סביר שהרופאה תשאל, כדי להגיע עם תשובה.</span>
-<span class="en">A list of questions with a reason, and what the doctor is likely to ask, so you arrive with an answer.</span></p>
-<ul>
-<li><span class="he">תבני לי את רשימת השאלות לביקור.</span><span class="en">Build my question list for the visit.</span></li>
-<li><span class="he">מה סביר שהרופאה תשאל אותי?</span><span class="en">What is the doctor likely to ask me?</span></li>
-</ul>
-
-<h2><span class="he">אחרי הביקור</span><span class="en">After the visit</span></h2>
-<p><span class="he">מה נשאל, מה נענה, ומה השתנה, במילים שלך.</span>
-<span class="en">What was asked, what was answered, and what changed, in your words.</span></p>
-<ul>
-<li><span class="he">תעזרי לי לרשום מה הרופא אמר, כל עוד אני זוכרת.</span><span class="en">Help me write down what the doctor said, while I still remember.</span></li>
-</ul>
-
-<h2><span class="he">מה השתנה</span><span class="en">What changed</span></h2>
-<p><span class="he">סיכום קצר מתוך הרשומה, בלי מחקר ובלי דף לתור.</span>
-<span class="en">A short summary from the record, without research and without a visit page.</span></p>
-<ul>
-<li><span class="he">מה השתנה מאז הביקור הקודם?</span><span class="en">What has changed since the last visit?</span></li>
-</ul>
-
-<h2><span class="he">מכתב או טופס</span><span class="en">A letter or a form</span></h2>
-<p><span class="he">מה כתוב במסמך, ובשביל מה כל חלק. לא מה זה אומר לך.</span>
-<span class="en">What the document says, and what each part is for. Not what it means for you.</span></p>
-<ul>
-<li><span class="he">קיבלתי מכתב מהקופה. מה כתוב בו, ומה כדאי לי לשאול?</span><span class="en">I got a letter from the health fund. What does it say, and what should I ask?</span></li>
-</ul>
-
-<h2><span class="he">מבט מעמיק</span><span class="en">A deeper look</span></h2>
-<p><span class="he">רק כשמבקשים. מקורות מסומנים, ואז שאלות. לא אבחנה ולא המלצת טיפול.</span>
-<span class="en">Only when you ask. Sources labeled, then questions. Not a diagnosis and not a treatment recommendation.</span></p>
-<ul>
-<li><span class="he">תבדקי לעומק את התרופה הזאת, עם מקורות מסומנים.</span><span class="en">Look into this medicine, with the sources labeled.</span></li>
-</ul>
-
-<h2><span class="he">פריסת התרופות</span><span class="en">The medicines across the day</span></h2>
-<p><span class="he">רק כשמבקשים. מה שכבר רשום, בלי להמציא שעות ובלי ייעוץ מינון.</span>
-<span class="en">Only when you ask. What is already recorded, with no invented times and no dosing advice.</span></p>
-<ul>
-<li><span class="he">תפרסי את התרופות על פני היום, כמו שהן רשומות.</span><span class="en">Lay the medicines across the day, as they are recorded.</span></li>
-</ul>
-
-<h2><span class="he">סיפור לרופא חדש</span><span class="en">The story for a new doctor</span></h2>
-<p><span class="he">עמוד או שניים לאיש מקצוע, או מה שהוא ענה. אתם שולחים.</span>
-<span class="en">One or two pages for a professional, or what they wrote back. You send it.</span></p>
-<ul>
-<li><span class="he">רופא חדש. תכיני לו את כל הסיפור בעמוד אחד או שניים.</span><span class="en">A new doctor. Prepare the whole story in one or two pages.</span></li>
-</ul>
-
-<h2><span class="he">לחזור לחוט</span><span class="en">Pick up the thread</span></h2>
-<p><span class="he">אחרי הפסקה, או פתק קצר למעבר למקום אחר. הרשומה נשארת בקבצים.</span>
-<span class="en">After a gap, or a short note for a move to another place. The record stays in the files.</span></p>
-<ul>
-<li><span class="he">איבדתי את החוט. תזכירי לי איפה עצרתי.</span><span class="en">I lost the thread. Remind me where I stopped.</span></li>
-<li><span class="he">אני עוברת שיחה. תכתבי פתק קצר.</span><span class="en">I am moving to another chat. Write a short note.</span></li>
-</ul>
-
-<p><span class="he">ועדה רפואית, מכתב תלונה, ורשימת אפשרויות מתוך הנחיה רשמית: לא בגרסה הזאת. אפשר לבקש שאלות לרופאה, ורשימת עובדות ותאריכים מתוך הרשומה, בלי לקבוע אבחנה.</span>
-<span class="en">A medical committee, a complaint letter, and a list of options from an official guideline are not in this version. You can ask for questions for the doctor, and for facts and dates from the record, without a diagnosis being stated.</span></p>
-
+<section class="g-hero" aria-labelledby="g-title">
+  <div class="g-wrap g-hero-grid">
+    <div>
+      <h1 id="g-title"><span class="he">איך משתמשים</span><span class="en">How to use</span></h1>
+      <p class="g-lead"><span class="he">כותבים מה קורה במילים שלכם. העוזרת שלכם שואלת שאלה אחת וממשיכה משם. כאן מרוכזים מצבים יומיומיים עם משפטים מוכנים להעתקה ודוגמאות קצרות לשיחה.</span><span class="en">Write what is happening, in your own words. Your assistant asks one question and continues from there. Below are everyday situations with ready lines to copy and short example exchanges.</span></p>
+      <p class="g-sub"><span class="he">בחרו מצב מהרשימה, העתיקו משפט שמתאים לכם, והדביקו אותו בצ׳ט שכבר הקמתם.</span><span class="en">Pick a situation from the list, copy a line that fits you, and paste it into the chat you already set up.</span></p>
+      <p class="g-sub"><a href="start.html"><span class="he">עוד לא הקמתם את הערכה? בעמוד "מתחילים" מוסבר איך עושים את זה בשלושה צעדים.</span><span class="en">Haven't set up the toolkit yet? The Getting started page shows how in three steps.</span></a></p>
+      <div class="g-openers">
+        <h2><span class="he">אפשר להתחיל כך</span><span class="en">You can start like this</span></h2>
+        <ul id="openers"></ul>
+      </div>
+    </div>
+    <div class="g-art-wrap" aria-hidden="true">
+      <svg viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg">
+        <ellipse class="g-shadow" cx="220" cy="402" rx="112" ry="12" fill="#120A06"/>
+        <g class="g-paper"><g transform="rotate(-8 70 330)"><rect x="18" y="262" width="104" height="132" rx="12" fill="url(#gP)"/><rect x="32" y="282" width="46" height="10" rx="5" fill="#C2653C"/><g fill="#D9C4AE"><rect x="32" y="304" width="74" height="7" rx="3.5"/><rect x="32" y="320" width="60" height="7" rx="3.5"/><rect x="32" y="336" width="70" height="7" rx="3.5"/><rect x="32" y="352" width="48" height="7" rx="3.5"/></g><circle cx="38" cy="374" r="5" fill="#8B5A32"/><rect x="50" y="370.5" width="44" height="7" rx="3.5" fill="#8B5A32" opacity=".5"/></g></g>
+        <g class="g-figure"><use href="#fig" x="96" y="132" width="248" height="248"/></g>
+        <g class="g-pop d1"><path d="M20 60h176a18 18 0 0 1 18 18v40a18 18 0 0 1-18 18H70l-22 20v-20H20a18 18 0 0 1-18-18V78a18 18 0 0 1 18-18z" fill="#FBF3E7"/><g fill="#C9B190"><rect x="24" y="84" width="150" height="9" rx="4.5"/><rect x="24" y="104" width="104" height="9" rx="4.5"/></g></g>
+        <g class="g-pop d2"><path d="M262 22h140a18 18 0 0 1 18 18v42a18 18 0 0 1-18 18h-30v22l-24-22h-86a18 18 0 0 1-18-18V40a18 18 0 0 1 18-18z" fill="url(#gT)"/><path d="M318 50a13 13 0 1 1 18 12c-4 2-5 4-5 8" fill="none" stroke="#FFF7EC" stroke-width="7" stroke-linecap="round"/><circle cx="331" cy="82" r="4.5" fill="#FFF7EC"/></g>
+        <g class="g-pop d3"><rect x="330" y="186" width="92" height="44" rx="22" fill="#FBF3E7"/><circle class="g-dot" cx="356" cy="208" r="6" fill="#C2653C"/><circle class="g-dot b" cx="376" cy="208" r="6" fill="#C2653C"/><circle class="g-dot c" cx="396" cy="208" r="6" fill="#C2653C"/></g>
+      </svg>
+    </div>
   </div>
-</details>
+</section>
 
-<section id="credits">
-  <h2><span class="he">תודות ומקורות השראה</span><span class="en">Credits</span></h2>
-  <p><span class="he">אלה העבודות ש־Advolog נשענת עליהן, ועוד כמה שכדאי להכיר.</span><span class="en">The works Advolog draws on, and a few more worth knowing.</span></p>
-  <h3><span class="he">ש־Advolog נשענת עליהן</span><span class="en">Advolog draws on</span></h3>
-  <ul>
-    <li><a href="https://www.kolzchut.org.il/he/" rel="noopener"><span class="he">כל־זכות</span><span class="en">Kol Zchut</span></a>: <span class="he">מאגר המידע החינמי על זכויות תושבי ישראל. המקור לשכבה הישראלית.</span><span class="en">the free database of Israeli residents' rights. The source for the Israel layer.</span></li>
-    <li><a href="https://www.ihi.org/resources/tools/ask-me-3-good-questions-your-good-health" rel="noopener"><bdi dir="ltr">Ask Me 3</bdi></a>: <span class="he">שלוש שאלות לכל ביקור, הרצפה של דף ההכנה.</span><span class="en">three questions for every visit, the floor of the prep sheet.</span></li>
-    <li><a href="https://www.ahrq.gov/questions/question-builder/index.html" rel="noopener"><bdi dir="ltr">AHRQ QuestionBuilder</bdi></a>: <span class="he">הכנת שאלות לפני ביקור, והמידע נשאר במכשיר.</span><span class="en">preparing questions before a visit, with the input kept on the device.</span></li>
-    <li><a href="https://patientsuseai.substack.com/" rel="noopener"><bdi dir="ltr">Patients Use AI</bdi></a>: <span class="he">Dave deBronkart. הרעיון של רשימת בקשות מוכחות.</span><span class="en">Dave deBronkart. The idea of a list of proven requests.</span></li>
-    <li><a href="https://agentskills.io/specification" rel="noopener"><bdi dir="ltr">Agent Skills</bdi></a>: <span class="he">הפורמט הפתוח שבו כתובות המיומנויות.</span><span class="en">the open format the skills are written in.</span></li>
-  </ul>
-  <h3><span class="he">עבודות דומות שכדאי להכיר</span><span class="en">Similar work worth knowing</span></h3>
-  <ul>
-    <li><a href="https://www.patients-rights.org/" rel="noopener"><span class="he">האגודה לזכויות החולה בישראל</span><span class="en">Israel Patients' Rights Association</span></a>: <span class="he">מידע ופניות לסיוע בזכויות רפואיות.</span><span class="en">information and requests for help with medical rights.</span></li>
-    <li><a href="https://www.caregivers.org.il/" rel="noopener"><bdi dir="ltr">CareGivers Israel</bdi></a>: <span class="he">מידע, ייעוץ וליווי לבני משפחה מטפלים.</span><span class="en">information, counseling and guidance for family caregivers.</span></li>
-    <li><a href="https://www.opennotes.org/" rel="noopener"><bdi dir="ltr">Open Notes Labs</bdi></a>: <span class="he">מחקר על מטופלים שקוראים את הרשומות שלהם.</span><span class="en">research on patients reading their own records.</span></li>
-    <li><a href="https://lightcollective.org/2024/04/08/advocacy-leaders-publish-first-of-its-kind-governance-framework-for-artificial-intelligence-ai-rights-for-patients/" rel="noopener"><bdi dir="ltr">AI Rights for Patients</bdi></a>: <span class="he">עקרונות ל־AI בבריאות, בכתיבת מטופלים.</span><span class="en">principles for AI in health, written by patients.</span></li>
-    <li><a href="https://participatorymedicine.org/" rel="noopener"><bdi dir="ltr">Society for Participatory Medicine</bdi></a>: <span class="he">שותפות של מטופלים ואנשי מקצוע.</span><span class="en">partnership between patients and professionals.</span></li>
-    <li><a href="https://fighthealthinsurance.com/" rel="noopener"><bdi dir="ltr">Fight Health Insurance</bdi></a>: <span class="he">ניסוח ערעורים על דחיות ביטוח בארצות הברית. ה־AI מנסח, ואתם שולחים.</span><span class="en">drafting appeals of US insurance denials. The AI drafts, you send.</span></li>
-    <li><a href="https://github.com/fastenhealth/fasten-onprem" rel="noopener"><bdi dir="ltr">Fasten</bdi></a>: <span class="he">רשומה רפואית אישית בקוד פתוח, לאחסון עצמי. בארכיון.</span><span class="en">an open-source, self-hosted personal record. Archived.</span></li>
-    <li><a href="https://github.com/mohitagw15856/pm-claude-skills/blob/main/skills/medical-appointment-advocate/SKILL.md" rel="noopener"><bdi dir="ltr">medical-appointment-advocate</bdi></a>: <span class="he">מיומנות פתוחה להכנה לתור, באותו פורמט.</span><span class="en">an open skill for appointment prep, in the same format.</span></li>
-    <li><a href="https://github.com/petergyang/fuck-cancer" rel="noopener"><bdi dir="ltr">F-Cancer</bdi></a>: <span class="he">Peter Yang. מיומנות פתוחה, MIT, לדף קצר על המטופל ולשאלות לתור.</span><span class="en">Peter Yang. An open caregiver skill, MIT, for a one-page patient brief and appointment questions.</span></li>
-  </ul>
+<section class="g-index" aria-labelledby="g-index-h">
+  <div class="g-wrap">
+    <h2 id="g-index-h" class="g-h2"><span class="he">לפי מצב</span><span class="en">By situation</span></h2>
+    <ul class="g-tiles" id="tiles"></ul>
+  </div>
+</section>
+
+<section class="g-lib" id="library" aria-labelledby="g-lib-h">
+  <div class="g-wrap">
+    <div class="g-libhead">
+      <h2 id="g-lib-h" class="g-h2"><span class="he">מה אפשר לבקש</span><span class="en">What you can ask for</span></h2>
+      <div class="g-search">
+        <label for="g-q" class="vh"><span class="he">חיפוש</span><span class="en">Search</span></label>
+        <input id="g-q" type="search" autocomplete="off" placeholder="חיפוש, למשל תרופות">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+    <div class="g-bar">
+      <ul class="g-chips" id="chips" aria-label="סינון לפי מצב" data-aria-he="סינון לפי מצב" data-aria-en="Filter by situation"></ul>
+    </div>
+    <p class="g-count" id="g-count" aria-live="polite"></p>
+    <div id="groups"></div>
+    <noscript><p class="g-empty"><span class="he">הכרטיסים נבנים בדפדפן. אם הם לא מופיעים, אותם משפטים נמצאים גם ב־<a href="https://github.com/heelago/Advolog/blob/main/package/prompts/gallery.md" rel="noopener">package/prompts/gallery.md</a>.</span><span class="en">The cards are built in the browser. If they do not appear, the same lines are in <a href="https://github.com/heelago/Advolog/blob/main/package/prompts/gallery.md" rel="noopener">package/prompts/gallery.md</a>.</span></p></noscript>
+  </div>
+</section>
+
+<section class="g-sec" aria-labelledby="g-three-h">
+  <div class="g-wrap">
+    <div class="g-panel">
+      <img src="assets/brand/mark.svg" alt="" width="150" height="150">
+      <div>
+        <h2 id="g-three-h"><span class="he">העוזרת שלכם לא עושה שלושה דברים</span><span class="en">Your assistant does not do three things</span></h2>
+        <ul class="g-three">
+          <li><span class="k">1</span><span class="he">היא לא אומרת מה יש לכם.</span><span class="en">She does not say what you have.</span></li>
+          <li><span class="k">2</span><span class="he">היא לא ממליצה להתחיל, להפסיק או לשנות טיפול.</span><span class="en">She does not recommend starting, stopping, or changing a treatment.</span></li>
+          <li><span class="k">3</span><span class="he">היא מנסחת. אתם מחליטים אם לשלוח.</span><span class="en">She drafts. You decide whether to send.</span></li>
+        </ul>
+        <p><a href="index.html#wont"><span class="he">הרשימה המלאה בדף הבית</span><span class="en">The full list on the home page</span></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="g-sec" style="padding-top:0" aria-labelledby="g-not-h">
+  <div class="g-wrap">
+    <h2 id="g-not-h" class="g-h2"><span class="he">עוד לא בגרסה הזאת</span><span class="en">Not in this version yet</span></h2>
+    <p class="g-intro"><span class="he">דברים שאינם בגרסה הזאת: בחירת רופא לפי שם, רשימות טלפונים, כתיבת מכתב לוועדת חריגים, תלונה רשמית לקופה, תיק לוועדה רפואית, דירוג אפשרויות טיפול, אבחון, פענוח צילומים, ושליחת הודעות במקומכם. העוזרת שלכם מנסחת שאלות ורשימות של עובדות ותאריכים מתוך הרשומה. אתם מחליטים אם לשלוח.</span><span class="en">Not in this version: choosing a doctor by name, clinic phone lists, writing a letter to an exceptions committee, a formal complaint to the health fund, a medical committee pack, ranking treatment options, diagnosing, reading scans, or sending messages for you. Your assistant drafts questions and lists of facts and dates from the record. You decide whether to send.</span></p>
+  </div>
+</section>
+
+<section class="g-sec" style="padding-top:0" aria-labelledby="g-tips-h">
+  <div class="g-wrap">
+    <h2 id="g-tips-h" class="g-h2"><span class="he">לפני שמשתפים</span><span class="en">Before you share</span></h2>
+    <div class="g-tips">
+      <div class="g-tip">
+        <svg aria-hidden="true"><use href="#art-crop"/></svg>
+        <div>
+          <h3><span class="he">לפני שמעלים מסמך</span><span class="en">Before you upload a document</span></h3>
+          <p><span class="he">חותכים או מכסים את מספר תעודת הזהות. העוזרת שלכם לא צריכה אותו.</span><span class="en">Crop or cover the ID number. Your assistant does not need it.</span></p>
+          <p><a href="censor.html"><span class="he">צנזור מסמכים</span><span class="en">Document censor</span></a></p>
+        </div>
+      </div>
+      <div class="g-tip">
+        <svg aria-hidden="true"><use href="#art-pair"/></svg>
+        <div>
+          <h3><span class="he">כשמדובר באדם אחר</span><span class="en">When it is about someone else</span></h3>
+          <p><span class="he">לפני שמשהו על אדם אחר יוצא למישהו שלישי, העוזרת שלכם שואלת אם יש את האישור שלו. לרשום לעצמכם אפשר תמיד.</span><span class="en">Before anything about another person goes to someone else, your assistant asks whether you have their OK. Writing it down for yourselves is always fine.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credits" class="g-sec g-credits">
+  <div class="g-wrap">
+    <h2 class="g-h2"><span class="he">תודות ומקורות השראה</span><span class="en">Credits</span></h2>
+    <p class="g-intro"><span class="he">אלה העבודות ש־Advolog נשענת עליהן, ועוד כמה שכדאי להכיר.</span><span class="en">The works Advolog draws on, and a few more worth knowing.</span></p>
+    <div class="g-credits-grid">
+      <div class="g-credits-col">
+        <h3><span class="he">ש־Advolog נשענת עליהן</span><span class="en">Advolog draws on</span></h3>
+        <ul>
+          <li><a href="https://www.kolzchut.org.il/he/" rel="noopener"><span class="he">כל־זכות</span><span class="en">Kol Zchut</span></a>: <span class="he">מאגר המידע החינמי על זכויות תושבי ישראל. המקור לשכבה הישראלית.</span><span class="en">the free database of Israeli residents' rights. The source for the Israel layer.</span></li>
+          <li><a href="https://www.ihi.org/resources/tools/ask-me-3-good-questions-your-good-health" rel="noopener"><bdi dir="ltr">Ask Me 3</bdi></a>: <span class="he">שלוש שאלות לכל ביקור, הרצפה של דף ההכנה.</span><span class="en">three questions for every visit, the floor of the prep sheet.</span></li>
+          <li><a href="https://www.ahrq.gov/questions/question-builder/index.html" rel="noopener"><bdi dir="ltr">AHRQ QuestionBuilder</bdi></a>: <span class="he">הכנת שאלות לפני ביקור, והמידע נשאר במכשיר.</span><span class="en">preparing questions before a visit, with the input kept on the device.</span></li>
+          <li><a href="https://patientsuseai.substack.com/" rel="noopener"><bdi dir="ltr">Patients Use AI</bdi></a>: <span class="he">Dave deBronkart. הרעיון של רשימת בקשות מוכחות.</span><span class="en">Dave deBronkart. The idea of a list of proven requests.</span></li>
+          <li><a href="https://agentskills.io/specification" rel="noopener"><bdi dir="ltr">Agent Skills</bdi></a>: <span class="he">הפורמט הפתוח שבו כתובות המיומנויות.</span><span class="en">the open format the skills are written in.</span></li>
+        </ul>
+      </div>
+      <div class="g-credits-col">
+        <h3><span class="he">עבודות דומות שכדאי להכיר</span><span class="en">Similar work worth knowing</span></h3>
+        <ul>
+          <li><a href="https://www.patients-rights.org/" rel="noopener"><span class="he">האגודה לזכויות החולה בישראל</span><span class="en">Israel Patients' Rights Association</span></a>: <span class="he">מידע ופניות לסיוע בזכויות רפואיות.</span><span class="en">information and requests for help with medical rights.</span></li>
+          <li><a href="https://www.caregivers.org.il/" rel="noopener"><bdi dir="ltr">CareGivers Israel</bdi></a>: <span class="he">מידע, ייעוץ וליווי לבני משפחה מטפלים.</span><span class="en">information, counseling and guidance for family caregivers.</span></li>
+          <li><a href="https://www.opennotes.org/" rel="noopener"><bdi dir="ltr">Open Notes Labs</bdi></a>: <span class="he">מחקר על מטופלים שקוראים את הרשומות שלהם.</span><span class="en">research on patients reading their own records.</span></li>
+          <li><a href="https://lightcollective.org/2024/04/08/advocacy-leaders-publish-first-of-its-kind-governance-framework-for-artificial-intelligence-ai-rights-for-patients/" rel="noopener"><bdi dir="ltr">AI Rights for Patients</bdi></a>: <span class="he">עקרונות ל־AI בבריאות, בכתיבת מטופלים.</span><span class="en">principles for AI in health, written by patients.</span></li>
+          <li><a href="https://participatorymedicine.org/" rel="noopener"><bdi dir="ltr">Society for Participatory Medicine</bdi></a>: <span class="he">שותפות של מטופלים ואנשי מקצוע.</span><span class="en">partnership between patients and professionals.</span></li>
+          <li><a href="https://fighthealthinsurance.com/" rel="noopener"><bdi dir="ltr">Fight Health Insurance</bdi></a>: <span class="he">ניסוח ערעורים על דחיות ביטוח בארצות הברית. ה־AI מנסח, ואתם שולחים.</span><span class="en">drafting appeals of US insurance denials. The AI drafts, you send.</span></li>
+          <li><a href="https://github.com/fastenhealth/fasten-onprem" rel="noopener"><bdi dir="ltr">Fasten</bdi></a>: <span class="he">רשומה רפואית אישית בקוד פתוח, לאחסון עצמי. בארכיון.</span><span class="en">an open-source, self-hosted personal record. Archived.</span></li>
+          <li><a href="https://github.com/mohitagw15856/pm-claude-skills/blob/main/skills/medical-appointment-advocate/SKILL.md" rel="noopener"><bdi dir="ltr">medical-appointment-advocate</bdi></a>: <span class="he">מיומנות פתוחה להכנה לתור, באותו פורמט.</span><span class="en">an open skill for appointment prep, in the same format.</span></li>
+          <li><a href="https://github.com/petergyang/fuck-cancer" rel="noopener"><bdi dir="ltr">F-Cancer</bdi></a>: <span class="he">Peter Yang. מיומנות פתוחה, MIT, לדף קצר על המטופל ולשאלות לתור.</span><span class="en">Peter Yang. An open caregiver skill, MIT, for a one-page patient brief and appointment questions.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </section>
 
 </main>
 <footer>
   <div class="wrap">
-    <p class="crisisline"><span class="he">קווי סיוע: <a href="tel:101">101</a> (חירום) · ער״ן <a href="tel:1201">1201</a> · <a href="https://sahar.org.il" rel="noopener">סה״ר</a></span><span class="en">Crisis lines: <a href="tel:101">101</a> · ERAN <a href="tel:1201">1201</a> · <a href="https://sahar.org.il" rel="noopener">Sahar</a></span></p>
-    <p><span class="he">הכלי אינו ייעוץ רפואי ואינו שירות חירום.</span><span class="en">This tool is not medical advice and not an emergency service.</span></p>
+    <p class="crisisline"><span class="he">קווי סיוע: <a href="tel:101">101</a> (חירום) · ער״ן <a href="tel:1201">1201</a> · <a href="https://sahar.org.il" rel="noopener">סה״ר</a>. הכלי אינו ייעוץ רפואי ואינו שירות חירום.</span><span class="en">Crisis lines: <a href="tel:101">101</a> (emergency) · ERAN <a href="tel:1201">1201</a> · <a href="https://sahar.org.il" rel="noopener">Sahar</a>. This tool is not medical advice and not an emergency service.</span></p>
   </div>
 </footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<script>
-document.querySelectorAll("[data-copy-lang]").forEach(function(b){
-  b.addEventListener("click", function(){
-    var he = document.documentElement.getAttribute("data-lang") === "he";
-    var ids = b.getAttribute("data-copy-lang").split("|");
-    var src = document.getElementById(he ? ids[0] : ids[1]);
-    if (src && window.advCopy) window.advCopy(src.textContent.trim(), b);
-  });
-});
-</script>
+
+<script src="assets/gallery-data.js"></script>
+<script src="assets/gallery.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0efd51f120204acdb8bb6a7e6b82efdf"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

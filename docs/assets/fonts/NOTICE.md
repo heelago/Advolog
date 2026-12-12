@@ -11,6 +11,10 @@ Full license text: <https://openfontlicense.org> (SIL OFL 1.1).
 | **Fraunces** (`Fraunces-*`) | Copyright The Fraunces Project Authors | https://github.com/undercasetype/Fraunces |
 | **Inter** (`Inter-*`) | Copyright The Inter Project Authors (Rasmus Andersson) | https://github.com/rsms/inter |
 | **Heebo** (`Heebo-*`) | Copyright The Heebo Project Authors (Oded Ezer) | https://github.com/OdedEzer/heebo |
+| **Rubik** (`Rubik-*`) | Copyright 2015 The Rubik Project Authors | https://github.com/googlefonts/rubik |
+
+Rubik is used on `gallery.html` only. The files are static 400, 500 and 600 instances of the
+Rubik variable font, split into Hebrew and Latin subsets.
 
 Each family is used under OFL-1.1. No Reserved Font Name is altered; these are subsetted
 (character-range-limited) copies for web performance, which the OFL expressly allows. The full

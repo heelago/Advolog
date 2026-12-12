@@ -22,6 +22,7 @@ Agent setup text must keep the new-folder extraction rule.
 from __future__ import annotations
 
 import itertools
+import json
 import re
 import sys
 import urllib.parse
@@ -679,9 +680,69 @@ def check_single_file_headers(errors: list[str]) -> None:
             errors.append(f"single-file section missing from records.md: {title}")
 
 
+def check_gallery(errors: list[str]) -> None:
+    """The How to use page is one data block. Every case needs both languages."""
+    path = ROOT / "docs" / "assets" / "gallery-data.js"
+    if not path.is_file():
+        errors.append("missing docs/assets/gallery-data.js")
+        return
+    raw = path.read_text(encoding="utf-8")
+    if "\u2014" in raw or "\u2013" in raw:
+        errors.append("gallery-data.js contains an em dash or an en dash")
+    blob = raw.split("=", 1)[1].strip().rstrip(";").strip()
+    try:
+        data = json.loads(blob)
+    except json.JSONDecodeError as exc:
+        errors.append(f"gallery-data.js is not JSON after the assignment: {exc}")
+        return
+    fields = (
+        "id", "situation", "boundary", "persona",
+        "title_he", "title_en", "when_he", "when_en",
+        "prompts_he", "prompts_en", "exchange_he", "exchange_en",
+        "limit_he", "limit_en",
+    )
+    keys = [s.get("key") for s in data.get("situations", [])]
+    if len(keys) != 14 or len(set(keys)) != 14:
+        errors.append(f"gallery situations: expected 14 unique keys, got {len(keys)}")
+    cases = data.get("cases", [])
+    if len(cases) != 33:
+        errors.append(f"gallery cases: expected 33, got {len(cases)}")
+    seen = set()
+    for case in cases:
+        cid = case.get("id", "?")
+        if cid in seen:
+            errors.append(f"duplicate gallery case {cid}")
+        seen.add(cid)
+        for field in fields:
+            if field not in case or case[field] in ("", None, []):
+                errors.append(f"gallery case {cid} is missing {field}")
+        if case.get("situation") not in keys:
+            errors.append(f"gallery case {cid} has an unknown situation")
+        he_p, en_p = case.get("prompts_he") or [], case.get("prompts_en") or []
+        if len(he_p) != len(en_p) or not he_p:
+            errors.append(f"gallery case {cid} prompt lists do not match")
+        he_turns = [ln for ln in str(case.get("exchange_he", "")).split("\n") if ln.strip()]
+        en_turns = [ln for ln in str(case.get("exchange_en", "")).split("\n") if ln.strip()]
+        if len(he_turns) != len(en_turns) or not he_turns:
+            errors.append(f"gallery case {cid} exchanges do not match")
+        hebrew = "\n".join([
+            str(case.get("title_he", "")), str(case.get("when_he", "")),
+            *he_p, str(case.get("exchange_he", "")), str(case.get("limit_he", "")),
+        ])
+        if "\u2014" in hebrew or "\u2013" in hebrew:
+            errors.append(f"gallery case {cid} has a dash in Hebrew")
+        for banned in ("אנחנו", "אלינו", "אצלנו"):
+            if banned in hebrew:
+                errors.append(f"gallery case {cid} contains {banned}")
+    page = (ROOT / "docs" / "gallery.html").read_text(encoding="utf-8")
+    if "gallery-data.js" not in page or "gallery.js" not in page:
+        errors.append("gallery.html does not load the data block and the builder")
+
+
 def main() -> int:
     errors: list[str] = []
     check_grok_files(errors)
+    check_gallery(errors)
     check_emdashes(errors)
     check_spans(errors)
     check_fixed_strings(errors)
