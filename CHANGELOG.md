@@ -4,6 +4,18 @@
 
 ---
 
+## Unreleased
+
+### עברית
+
+עמוד «איך משתמשים» נבנה מחדש סביב 14 מצבים ו־33 מקרים, עם משפטים להעתקה ודוגמה מקופלת בכל כרטיס. עמוד «מתחילים» עודכן באותו נוסח, כולל כרטיס Grok Bot. לסמלי המצבים נוספו איורים קטנים, וכפתור ההעתקה מראה סימון קצר. תפריט הכותרת נשאר מסודר במסך צר.
+
+### English
+
+The How to use page is rebuilt around 14 situations and 33 cases, with lines to copy and a folded example on every card. The Getting started page uses the same copy, including a Grok Bot card. Situation chips have small icons, and the copy button shows a short confirmation. The header menu stays tidy on a narrow screen.
+
+---
+
 ## 1.3.1, 11.12.2026
 
 ### עברית
