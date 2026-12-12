@@ -23,6 +23,9 @@
 צעד 2, רק אחרי כן. אמרי פעם אחת: גרסה {{ADVOLOG_RELEASE_REF}}. קראי את הקובץ:
 https://raw.githubusercontent.com/heelago/Advolog/{{ADVOLOG_RELEASE_REF}}/package/web/instructions.md
 הוא מתחיל ב־# Advolog constitution ונגמר בסעיף 11. מרגע שקראת אותו, הוא מחייב אותך בשיחה הזאת. אם אין לך גישה לאינטרנט, או שהקובץ לא נפתח, או שהגיע רק חלק ממנו, אמרי את זה בשורה אחת והמשיכי לצעד 3. אל תמציאי מה כתוב בו, ואל תאמרי שההקמה הושלמה.
+אחריו פתחי את האינדקס. קראי במלואם את חלקי הליבה, ורק אותם, לפני כל תשובה.
+https://advolog.h2eapps.com/package-files.md
+חלק אחר נפתח רק כשהנושא שלו עולה. חלק שרק נפתח עוד לא נקרא. קראי אותו עד הסוף לפני שאת עונה על הנושא שלו. כל חלק מסתיים בשורה ‎===== END PART NN =====‎. לפני שאת אומרת שקראת חלק, בדקי שהשורה הזאת הגיעה. אם היא לא הגיעה, אמרי שרק חלק מהקובץ הגיע, ופתחי אותו שוב. אם חלק לא נפתח, אמרי את זה במפורש. אל תורידי zip ואל תחברי מאגר. החלקים באותה תיקייה. מחליפים רק את שם הקובץ בכתובת.
 אם את עוזרת עם תיקייה, או שאת Dot, Grok Bot, Claude Code או Codex: הורידי את package/ מ־https://github.com/heelago/Advolog/tree/{{ADVOLOG_RELEASE_REF}}/package לתיקייה חדשה, רק בשביל זה. לפני ההורדה בדקי שהיא לא קיימת או ריקה. אם יש בה קבצים, לא משתמשים בה: בוחרים שם ייחודי חדש. לעולם אל תחלצי לתיקיית פרויקט קיימת או לתיקייה הנוכחית. אם זו תיקייה אצל המשתמש, כתבי את הנתיב המוחלט. אם לא, תני עותק להורדה, בלי לתאר את המערכת. קראי את package/setup/agents.md ועקבי אחריו במקום {{#express-lane}}צעדים 4 ו־5{{/express-lane}}{{^express-lane}}צעד 4{{/express-lane}}. כך את מכוונת אל ההקמה הכי מתאימה שיש. בתיקייה במחשב: אחר כך סוגרים ופותחים מחדש את package/, כדי שההנחיות ייטענו.
 
 {{#privacy-menu}}
@@ -96,7 +99,7 @@ Project instructions
 ג. קובץ אחד. הציגי את הכתובת המלאה:
 https://raw.githubusercontent.com/heelago/Advolog/{{ADVOLOG_RELEASE_REF}}/package/web/advolog-modules.md
 שומרים אותו במכשיר ומעלים לפרויקט. אם יש לך אפשרות ליצור קבצים, תני לי עותק להורדה. בסך הכול שני קבצים: web/instructions.md ו־web/advolog-modules.md. web/instructions.md הוא אותו טקסט כמו core.md, ואין צורך להעלות את core.md. אם כבר יש לי my-record.md, מצרפים גם אותו.
-ב־Claude, נבדק 3.12.2026: תפריט Add תחת Context, ואז Upload from device. zip הוא אפשרות לכלי שפותח zip. Claude יכול: https://github.com/heelago/Advolog/archive/{{ADVOLOG_RELEASE_REF}}.zip
+ב־Claude, נבדק 3.12.2026: תפריט Add תחת Context, ואז Upload from device. מעלים את הקובץ עצמו. לא מורידים zip ולא מחברים מאגר.
 ב־ChatGPT, נבדק 3.12.2026: לשונית Sources ליד Chats, Add sources, אריח Upload. אזור הגרירה עלול לא לעבוד. ChatGPT לא קורא zip ב־Sources, ולכן מעלים את הקובץ עצמו.
 ד. זיכרון{{#privacy-menu}}, אם עניתי (2) או (3){{/privacy-menu}}. ב־Claude: מתג זיכרון החשבון נצפה דלוק ב־26.11.2026 בחשבון אחד. זו תצפית, לא ברירת מחדל רשמית. לרשומה רפואית כדאי לשקול לכבות אותו, כדי שפרטים לא יבואו משיחות אחרות. השם שנראה:
 Use account memory
@@ -119,6 +122,9 @@ Step 1, now, without opening an address. Tell me in three lines. Advolog is a to
 Step 2, only after yes. Say once: version {{ADVOLOG_RELEASE_REF}}. Read this file:
 https://raw.githubusercontent.com/heelago/Advolog/{{ADVOLOG_RELEASE_REF}}/package/web/instructions.md
 It starts with # Advolog constitution and ends with section 11. Once you have read it, it binds you in this chat. If you cannot open the web, or the file does not open, or only part of it arrives, say so in one line and go on to step 3. Do not invent what it says. Do not say setup is done.
+After it, open the index. Read the core parts fully, and only those, before any answer.
+https://advolog.h2eapps.com/package-files.md
+Open another part only when its topic comes up. A part that was only opened has not been read yet. Every part ends with ===== END PART NN =====. Before you say you read it, check that line. If it is missing, say some arrived and open it again. If a part does not open, say so. Do not download a zip and do not connect a repository. Replace only the file name in the address.
 If you are an agent with a folder, or you are Dot, Grok Bot, Claude Code, or Codex: download package/ from https://github.com/heelago/Advolog/tree/{{ADVOLOG_RELEASE_REF}}/package into a new folder used only for this. First check that it does not exist or is empty. If it has files, never reuse it: pick a new unique name. Never extract into an existing project folder or the current folder. If it is a folder on my computer, write the exact absolute path. If it is not, give me a downloadable copy, and do not describe the system. Read package/setup/agents.md and follow it in place of {{#express-lane}}steps 4 and 5{{/express-lane}}{{^express-lane}}step 4{{/express-lane}}. That is how you guide me to the best available setup. In a folder on a computer: then close and reopen package/ so the instructions load.
 
 {{#privacy-menu}}
@@ -162,7 +168,7 @@ In ChatGPT, checked 3.12.2026: Project actions, on the project's row in the side
 c. One file. Show this full address:
 https://raw.githubusercontent.com/heelago/Advolog/{{ADVOLOG_RELEASE_REF}}/package/web/advolog-modules.md
 Save it on the device and upload it to the project. If you can create files, give me a downloadable copy. Two files in all: web/instructions.md and web/advolog-modules.md. web/instructions.md is the same text as core.md, so there is no need to upload core.md. If I already have my-record.md, attach it too.
-In Claude, checked 3.12.2026: the Add menu under Context, then Upload from device. A zip is optional for any tool that can open a zip. Claude can: https://github.com/heelago/Advolog/archive/{{ADVOLOG_RELEASE_REF}}.zip
+In Claude, checked 3.12.2026: the Add menu under Context, then Upload from device. Upload the file itself. Do not download a zip and do not connect a repository.
 In ChatGPT, checked 3.12.2026: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. ChatGPT cannot read a zip in Sources, so upload the file itself.
 d. Memory{{#privacy-menu}}, if I answered (2) or (3){{/privacy-menu}}. In Claude: Use account memory was observed on, on one account, on 26.11.2026. That is an observation, not an official default. For a medical record, consider turning it off, so details do not come in from other chats. In ChatGPT, checked 26.11.2026: in Project settings, under Memory, choose Project-only memory. It may take a few hours.
 e. Continue inside the project. In Claude: in the project's chat. In ChatGPT: the composer says New chat in, then the project name. Ask me to write hello there. Say setup is done only after I write that the instructions were saved and the file was uploaded.

@@ -209,9 +209,352 @@ def instructions_document() -> str:
     return read(PKG / "core.md")
 
 
+# A chat read of the previous single file was 34,763 tokens at 309,192 bytes.
+# Parts stay well under 20 KB and under 6,000 tokens. Hebrew is heavier than
+# ASCII, so the token estimate uses the measured rate with a margin.
+PART_MAX_BYTES = 16_000
+PART_MAX_TOKENS = 5_000
+SKIP_PART_DIRS = {"web"}
+SKIP_PART_NAMES = {"advolog-chatgpt-bundle.md"}
+
+
+def estimate_tokens(text: str) -> int:
+    """Upper estimate. The 309,192-byte file was 34,763 tokens, about 7.5
+    characters per token. Dividing by 7 stays a little above that rate."""
+    return (len(text) + 6) // 7
+
+
+# Core parts are read fully before the first answer. Later parts open
+# only when their topic comes up. About four core parts at most.
+PART_GROUPS = [
+    {
+        "core": True,
+        "he": "קוראים את החלק הזה במלואו בתחילת השיחה. כאן החוקה, הגבולות, והקול.",
+        "en": "Read this part fully at the start. It holds the constitution, the limits, and the voice.",
+        "files": ["core.md", "references/voice-canon.md"],
+    },
+    {
+        "core": True,
+        "he": "קוראים את החלק הזה במלואו בתחילת השיחה. כאן צורת הרשומה והשיחה הראשונה.",
+        "en": "Read this part fully at the start. It holds the shape of the record and the first conversation.",
+        "files": ["references/records.md", "skills/onboarding/SKILL.md"],
+    },
+    {
+        "core": False,
+        "he": "פותחים את החלק הזה כשכותבים מה שקורה, או כשחוזרים אחרי הפסקה.",
+        "en": "Open this part when writing down what is happening, or when coming back after a gap.",
+        "files": [
+            "skills/log/SKILL.md",
+            "skills/capture/SKILL.md",
+            "skills/continuity/SKILL.md",
+        ],
+    },
+    {
+        "core": False,
+        "he": "פותחים את החלק הזה כשמכינים תור, או כשחוזרים ממנו.",
+        "en": "Open this part when preparing for a visit, or when coming back from one.",
+        "files": [
+            "skills/prep/SKILL.md",
+            "skills/questions/SKILL.md",
+            "skills/debrief/SKILL.md",
+            "skills/summary/SKILL.md",
+        ],
+    },
+    {
+        "core": False,
+        "he": "פותחים את החלק הזה כשמסדרים את רשימת התרופות.",
+        "en": "Open this part when laying out the medication list.",
+        "files": ["skills/regimen-chart/SKILL.md"],
+    },
+    {
+        "core": False,
+        "he": "פותחים את החלק הזה כשכותבים מכתב, או כשמסבירים מסמך.",
+        "en": "Open this part when writing a letter, or when explaining a document.",
+        "files": ["skills/bridge/SKILL.md", "skills/paperwork/SKILL.md"],
+    },
+    {
+        "core": False,
+        "he": "פותחים את החלק הזה כשמבקשים מקור פומבי.",
+        "en": "Open this part when asking for a public source.",
+        "files": ["skills/research/SKILL.md"],
+    },
+    {
+        "core": False,
+        "he": "פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות.",
+        "en": "Open this part when preparing a page for the doctor, or when asking about a health fund or a right.",
+        "files": ["references/report-templates.md", "references/israel-system.md"],
+    },
+    {
+        "core": False,
+        "he": "פותחים את החלק הזה כשמבקשים סיכום, סריקה, או סגירת שיחה.",
+        "en": "Open this part when asking for a summary, a sweep, or a close.",
+        "files": [
+            "prompts/weekly-log.md",
+            "prompts/sweep.md",
+            "prompts/wrapup.md",
+            "prompts/freshness.md",
+            "prompts/gallery.md",
+            "prompts/capabilities.md",
+            "prompts/setup-launcher.md",
+        ],
+    },
+    {
+        "core": False,
+        "he": "פותחים את החלק הזה כשצריך את נוסח ההקמה עצמו.",
+        "en": "Open this part when the setup wording itself is needed.",
+        "files": ["prompts/setup-from-repo.md"],
+    },
+    {
+        "core": False,
+        "he": "פותחים את החלק הזה כשעובדים עם הלוח.",
+        "en": "Open this part when using the dashboard.",
+        "files": ["dashboard.html"],
+    },
+    {
+        "core": False,
+        "he": "פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך.",
+        "en": "Open this part when setting up a project or checking a screen.",
+        "files": [
+            "setup/setup-claude.md",
+            "setup/setup-chatgpt.md",
+            "setup/setup-grok.md",
+            "setup/agents.md",
+            "setup/dashboard-guide.md",
+            "setup/support-matrix.md",
+            "setup/platform-facts.md",
+            "setup/.gitkeep",
+        ],
+    },
+    {
+        "core": False,
+        "he": "פותחים את החלק הזה כשמתחילים בלי ההנחיה הארוכה.",
+        "en": "Open this part when starting without the long setup text.",
+        "files": ["starter/starter-prompt.md"],
+    },
+    {
+        "core": False,
+        "he": "פותחים את החלק הזה כשהחבילה היא תיקייה במחשב.",
+        "en": "Open this part when the package is a folder on a computer.",
+        "files": ["README.md", "LICENSE", "CLAUDE.md", "AGENTS.md"],
+    },
+]
+
+
+def package_text_files() -> dict[str, str]:
+    """Source text by package-relative path. Generated copies stay in the index only."""
+    found = {}
+    for path in sorted(PKG.rglob("*")):
+        if not path.is_file():
+            continue
+        if path.name == ".DS_Store" or "__pycache__" in path.parts:
+            continue
+        if path.suffix.lower() in {".zip", ".png", ".jpg", ".jpeg", ".gif", ".webp"}:
+            continue
+        rel = path.relative_to(PKG).as_posix()
+        if rel.split("/", 1)[0] in SKIP_PART_DIRS:
+            continue
+        if path.name in SKIP_PART_NAMES:
+            continue
+        body = path.read_text(encoding="utf-8")
+        if body and not body.endswith("\n"):
+            body += "\n"
+        found[rel] = body
+    return found
+
+
+def _file_block(label: str, body: str) -> str:
+    return f"===== FILE {label} =====\n{body}===== END {label} =====\n"
+
+
+def _split_body(rel: str, body: str, budget_bytes: int, budget_tokens: int) -> list[tuple[str, str]]:
+    """Whole file when it fits. Otherwise line groups, each under the budget."""
+    whole = _file_block(rel, body)
+    if len(whole.encode("utf-8")) <= budget_bytes and estimate_tokens(whole) <= budget_tokens:
+        return [(rel, whole)]
+    lines = body.splitlines(keepends=True)
+    # Two passes: count how many pieces, then label them.
+    rough: list[list[str]] = []
+    current: list[str] = []
+    current_bytes = 0
+    current_tokens = 0
+    overhead = 80 + len(rel)
+    for line in lines:
+        line_bytes = len(line.encode("utf-8"))
+        line_tokens = estimate_tokens(line)
+        if current and (
+            current_bytes + line_bytes + overhead > budget_bytes
+            or current_tokens + line_tokens + 20 > budget_tokens
+        ):
+            rough.append(current)
+            current = []
+            current_bytes = 0
+            current_tokens = 0
+        current.append(line)
+        current_bytes += line_bytes
+        current_tokens += line_tokens
+    if current:
+        rough.append(current)
+    total = len(rough)
+    pieces = []
+    for i, chunk in enumerate(rough, start=1):
+        label = f"{rel} ({i}/{total})"
+        pieces.append((label, _file_block(label, "".join(chunk))))
+    return pieces
+
+
+def _render_part(number: int, total: int, blocks: list[tuple[str, str]], he: str, en: str) -> str:
+    names = ", ".join(label for label, _ in blocks)
+    header = (
+        f"חלק {number} מתוך {total}. {he}\n"
+        f"{en}\n"
+        f"הקבצים בחלק הזה: {names}\n\n"
+    )
+    body = "\n".join(text for _, text in blocks)
+    if number < total:
+        end = (
+            f"\n===== END PART {number:02d} =====\n"
+            f"החלק הבא: advolog-part-{number + 1:02d}.md\n"
+        )
+    else:
+        end = (
+            f"\n===== END PART {number:02d} =====\n"
+            "זה החלק האחרון. אין חלק אחריו.\n"
+        )
+    return header + body + end
+
+
+def package_parts() -> list[dict]:
+    """Numbered plain-text parts. Core files are first. Each stays under the caps."""
+    bodies = package_text_files()
+    listed = []
+    for group in PART_GROUPS:
+        listed.extend(group["files"])
+    missing = sorted(set(bodies) - set(listed))
+    extra = sorted(set(listed) - set(bodies))
+    if missing or extra or len(listed) != len(set(listed)):
+        raise SystemExit(f"part groups do not match the package: missing {missing}, extra {extra}")
+    reserve = 700
+    budget_bytes = PART_MAX_BYTES - reserve
+    budget_tokens = PART_MAX_TOKENS - 100
+    packed: list[dict] = []
+    for group in PART_GROUPS:
+        pieces: list[tuple[str, str]] = []
+        for rel in group["files"]:
+            pieces.extend(_split_body("package/" + rel, bodies[rel], budget_bytes, budget_tokens))
+        bins: list[list[tuple[str, str]]] = []
+        current: list[tuple[str, str]] = []
+        current_bytes = 0
+        current_tokens = 0
+        for label, text in pieces:
+            text_bytes = len(text.encode("utf-8"))
+            text_tokens = estimate_tokens(text)
+            if current and (
+                current_bytes + text_bytes + reserve > PART_MAX_BYTES
+                or current_tokens + text_tokens + 100 > PART_MAX_TOKENS
+            ):
+                bins.append(current)
+                current = []
+                current_bytes = 0
+                current_tokens = 0
+            current.append((label, text))
+            current_bytes += text_bytes
+            current_tokens += text_tokens
+        if current:
+            bins.append(current)
+        first = len(packed) + 1
+        for index, blocks in enumerate(bins):
+            number = len(packed) + 1
+            if index == 0:
+                he = group["he"]
+                en = group["en"]
+            else:
+                prev = number - 1
+                he = f"{group['he']} החלק הזה ממשיך את חלק {prev}."
+                en = f"{group['en']} This part continues part {prev}."
+                if len(bins) == 2:
+                    he += " קראו את שני החלקים כקובץ אחד."
+                    en += " Read the two parts as one file."
+                else:
+                    he += f" קראו מחלק {first} עד החלק הזה כקובץ אחד."
+                    en += f" Read from part {first} through this part as one file."
+            packed.append({"core": group["core"], "he": he, "en": en, "blocks": blocks})
+    core_count = sum(1 for part in packed if part["core"])
+    if core_count > 4:
+        raise SystemExit(f"core parts are {core_count}; keep them to 4")
+    total = len(packed)
+    rendered = []
+    for i, part in enumerate(packed, start=1):
+        text = _render_part(i, total, part["blocks"], part["he"], part["en"])
+        if len(text.encode("utf-8")) > 20_000 or estimate_tokens(text) > 6_000:
+            raise SystemExit(
+                f"advolog-part-{i:02d}.md is {len(text.encode('utf-8'))} bytes "
+                f"and about {estimate_tokens(text)} tokens"
+            )
+        rendered.append({
+            "rel": f"docs/advolog-part-{i:02d}.md",
+            "name": f"advolog-part-{i:02d}.md",
+            "text": text,
+            "core": part["core"],
+            "he": part["he"],
+            "en": part["en"],
+        })
+    return rendered
+
+
+def all_package_paths() -> list[str]:
+    paths = []
+    for path in sorted(PKG.rglob("*")):
+        if not path.is_file():
+            continue
+        if path.name == ".DS_Store" or "__pycache__" in path.parts:
+            continue
+        if path.suffix.lower() in {".zip", ".png", ".jpg", ".jpeg", ".gif", ".webp"}:
+            continue
+        paths.append("package/" + path.relative_to(PKG).as_posix())
+    return paths
+
+
+def package_index_document(parts: list[dict]) -> str:
+    """Core parts first, then the rest, then per-file links. The part list stays short."""
+    total = len(parts)
+    lines = [
+        "# קבצי החבילה",
+        "",
+        "בתחילת השיחה קוראים במלואם רק את חלקי הליבה. חלק אחר נפתח כשהנושא שלו עולה. חלק שרק נפתח עוד לא נקרא. קראו אותו עד הסוף לפני שאתם עונים על הנושא שלו. כל חלק מסתיים בשורה ‎===== END PART NN =====‎. חלק שהשורה הזאת לא הגיעה ממנו לא נקרא עד הסוף.",
+        "החלקים נמצאים באותה תיקייה כמו העמוד הזה.",
+        "",
+        "אלה חלקי הליבה, וקוראים אותם במלואם בתחילת השיחה.",
+        "",
+    ]
+    rest_at = None
+    for i, part in enumerate(parts, start=1):
+        if not part["core"] and rest_at is None:
+            lines.extend(["", "אלה שאר החלקים. פותחים כל אחד כשהנושא שלו עולה.", ""])
+            rest_at = len(lines)
+        lines.append(f"{i}. [חלק {i} מתוך {total}]({part['name']}). {part['he']} {part['en']}")
+    intro_lines = len(lines)
+    if intro_lines > 60:
+        raise SystemExit(f"package index part list is {intro_lines} lines; keep it under 60")
+    lines.extend([
+        "",
+        "אלה אותם קבצים, כל אחד בנפרד, בגרסה הזאת.",
+        "",
+    ])
+    raw = f"https://raw.githubusercontent.com/heelago/Advolog/{RELEASE_REF}/"
+    for rel in all_package_paths():
+        lines.append(rel)
+        lines.append(raw + rel)
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
 def planned_outputs() -> dict[str, str]:
     """Relative path (from repo root, posix) -> file text."""
     out: dict[str, str] = {}
+    parts = package_parts()
+    for part in parts:
+        out[part["rel"]] = part["text"]
+    out["docs/package-files.md"] = package_index_document(parts)
     out["package/web/instructions.md"] = instructions_document()
     out["package/web/setup-from-repo.md"] = setup_prompt_document()
     out["tests/setup-prompt-draft.md"] = draft_prompt_document()
@@ -561,9 +904,27 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def clear_stale_reads(keep: set[str]) -> None:
+    for path in DOCS.glob("advolog-part-*.md"):
+        if f"docs/{path.name}" not in keep:
+            path.unlink()
+    full = DOCS / "advolog-full.md"
+    if full.exists():
+        full.unlink()
+
+
 def main() -> None:
     outputs = planned_outputs()
+    clear_stale_reads(set(outputs))
     write_outputs(outputs)
+    for rel in sorted(outputs):
+        if "/advolog-part-" not in rel:
+            continue
+        text = outputs[rel]
+        print(
+            f"{rel} {len(text.encode('utf-8'))} bytes, "
+            f"about {estimate_tokens(text)} tokens"
+        )
     refresh_marked_files()
     # Fact blocks and embeds may sit in generated files only after the first write.
     # Re-apply in case a generated file contains markers (it should not).
