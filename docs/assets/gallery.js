@@ -139,10 +139,21 @@
     tt.appendChild(bi("span", { he: c.title_he, en: c.title_en }, make("h3")));
     top.appendChild(tt); top.appendChild(art(s.illustration, "g-art")); a.appendChild(top);
     a.appendChild(bi("span", { he: c.when_he, en: c.when_en }, make("p", "g-when")));
-    var ul = make("ul", "g-prompts");
-    c.prompts_he.forEach(function(he, n){ ul.appendChild(copyRow({ he: he, en: c.prompts_en[n] }, "li")); });
+    var note = bi("span", { he: c.limit_he, en: c.limit_en }, make("p", "g-note"));
+    var ul = make("ul", c.boundary ? "g-examples" : "g-prompts");
+    if (c.boundary){
+      a.appendChild(note);
+      var label = bi("span", UI.exampleRequests, make("h4", "g-examples-title"));
+      label.id = c.id + "-examples";
+      ul.setAttribute("aria-labelledby", label.id);
+      a.appendChild(label);
+    }
+    c.prompts_he.forEach(function(he, n){
+      var pair = { he: he, en: c.prompts_en[n] };
+      ul.appendChild(c.boundary ? bi("span", pair, make("li")) : copyRow(pair, "li"));
+    });
     a.appendChild(ul);
-    a.appendChild(bi("span", { he: c.limit_he, en: c.limit_en }, make("p", "g-note")));
+    if (!c.boundary) a.appendChild(note);
     var heT = turns(c.exchange_he), enT = turns(c.exchange_en);
     if (heT.length && heT.length === enT.length){
       var d = make("details", "g-ex"), sm = make("summary");
@@ -202,35 +213,63 @@
   }
   function showChip(){
     var c = chips[state.sit], row = c && c.closest("ul");
-    if (row && row.scrollWidth > row.clientWidth) c.scrollIntoView({ block: "nearest", inline: "center" });
+    if (!row || row.scrollWidth <= row.clientWidth) return;
+    // Scroll the chip strip only. scrollIntoView also moves the document on phones.
+    var chipRect = c.getBoundingClientRect(), rowRect = row.getBoundingClientRect();
+    row.scrollLeft += chipRect.left - rowRect.left + (chipRect.width - rowRect.width) / 2;
   }
-  addEventListener("load", showChip);
-  function jump(){
+  function jump(direct){
     var lib = document.getElementById("library");
-    lib.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    var instant = direct || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    lib.scrollIntoView({ behavior: instant ? "instant" : "smooth", block: "start" });
     var h = state.sit !== "all" && document.getElementById("gh-" + state.sit);
-    if (h) setTimeout(function(){ h.focus({ preventScroll: true }); }, 350);
+    if (h && !h.closest("[hidden]")) h.focus({ preventScroll: true });
   }
 
   var qi = document.getElementById("g-q");
   qi.addEventListener("input", function(){ state.q = qi.value; apply(); });
   function syncLang(){
     qi.placeholder = isHe() ? "חיפוש, למשל תרופות" : "Search, for example medicines";
-    document.getElementById("chips").setAttribute("aria-label", isHe() ? "סינון לפי מצב" : "Filter by situation");
+    cl.setAttribute("aria-label", isHe() ? "סינון לפי מצב" : "Filter by situation");
+    measureBars();
+    showChip();
   }
   new MutationObserver(syncLang).observe(doc, { attributes: true, attributeFilter: ["data-lang"] });
 
-  var hdr = document.querySelector(".topbar");
-  function setHdr(){ if (hdr) doc.style.setProperty("--g-hdr", hdr.offsetHeight + "px"); }
-  addEventListener("resize", setHdr);
+  var hdr = document.querySelector(".topbar"), bar = cl.closest(".g-bar");
+  function measureBars(){
+    doc.style.setProperty("--g-hdr", hdr.offsetHeight + "px");
+    doc.style.setProperty("--g-bar", bar.offsetHeight + "px");
+  }
+  // Labels, fonts and text scaling can change the sticky heights without a window resize.
+  if (window.ResizeObserver){
+    var observer = new ResizeObserver(measureBars);
+    observer.observe(hdr);
+    observer.observe(bar);
+  }
+  addEventListener("resize", measureBars);
 
   function fromHash(){
-    var h = decodeURIComponent(location.hash.slice(1));
-    if (SIT[h]){ setSit(h, false); jump(); return; }
-    var card = h && document.getElementById(h);
-    if (card && card.classList.contains("g-card")){ setSit("all", false); card.scrollIntoView({ block: "center" }); var ex = card.querySelector("details"); if (ex) ex.open = true; }
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e){ return; }
+    var target = document.getElementById(id);
+    if (!target) return;
+    var group = target.classList.contains("g-group");
+    if (!group && !target.classList.contains("g-card")) return;
+    // A specific link supersedes any search left over from the previous view.
+    qi.value = state.q = "";
+    setSit(group ? id : "all", false);
+    measureBars();
+    if (group){ jump(true); return; }
+    var ex = target.querySelector("details");
+    if (ex) ex.open = true;
+    target.scrollIntoView({ block: "start", behavior: "instant" });
   }
-  addEventListener("hashchange", fromHash);
-  addEventListener("DOMContentLoaded", function(){ setHdr(); syncLang(); });
-  apply(); setHdr(); syncLang(); if (location.hash) fromHash();
+  // Align after native fragment navigation, including links followed on this page.
+  function alignLink(){
+    if (location.hash) requestAnimationFrame(fromHash);
+  }
+  addEventListener("hashchange", alignLink);
+  addEventListener("load", alignLink);
+  apply(); syncLang();
 })();

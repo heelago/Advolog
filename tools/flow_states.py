@@ -5,8 +5,8 @@
 
 Each state runs in a temporary copy of the repository, so this tree is never
 edited. A state passes when the build succeeds and check.py prints
-"check.py: ok". The last state is expected to fail: Start buttons are
-refused while RELEASE_REF is a tag older than the launcher.
+"check.py: ok". The final two scenarios must reject releases that lack the
+parts index or launcher support for the expected reason.
 """
 
 from __future__ import annotations
@@ -40,8 +40,9 @@ STATES = [
         False,
         True,
     ),
-    ("start buttons on, RELEASE_REF v1.3.1", {"START_BUTTONS": '("claude", "chatgpt")'}, "v1.3.1", False, True),
-    ("start buttons on, RELEASE_REF v1.3.0 (refused)", {"START_BUTTONS": '("claude", "chatgpt")'}, None, False, False),
+    ("start buttons on, candidate", {"START_BUTTONS": '("claude", "chatgpt")'}, None, False, True),
+    ("v1.3.1 lacks the versioned parts index (refused)", {}, "v1.3.1", False, False),
+    ("start buttons on, RELEASE_REF v1.3.0 (refused)", {"START_BUTTONS": '("claude", "chatgpt")'}, "v1.3.0", False, False),
 ]
 
 
@@ -62,6 +63,11 @@ def run_state(name: str, overrides: dict, ref: str | None, media: bool) -> tuple
             set_assignment(work / "tools" / "setup_flow.py", key, value)
         if ref:
             set_assignment(work / "tools" / "build.py", "RELEASE_REF", f'"{ref}"')
+            # Keep both Grok sources aligned so only the intended gate can fail.
+            for rel in ("grok-template/getting-started/SKILL.md", "package/setup/setup-grok.md"):
+                path = work / rel
+                path.write_text(re.sub(r"v\d+\.\d+\.\d+", ref, path.read_text(encoding="utf-8")),
+                                encoding="utf-8")
         if media:
             (work / "docs" / "media").mkdir(parents=True, exist_ok=True)
             for product in ("claude", "chatgpt"):
@@ -82,10 +88,15 @@ def main() -> int:
     wrong = 0
     for name, overrides, ref, media, expected in STATES:
         ok, detail = run_state(name, overrides, ref, media)
-        verdict = "as expected" if ok == expected else "UNEXPECTED"
-        if ok != expected:
+        passed = ok == expected
+        if not expected:
+            reason = ("predates the new setup prompt" if overrides.get("START_BUTTONS")
+                      else "has no versioned parts index")
+            passed = passed and reason in detail
+        verdict = "as expected" if passed else "UNEXPECTED"
+        if not passed:
             wrong += 1
-        print(f"{'PASS' if ok else 'FAIL'}  {name}: {detail} ({verdict})")
+        print(f"{'PASS' if passed else 'FAIL'}  {name}: {detail} ({verdict})")
     print("flow_states: ok" if not wrong else f"flow_states: {wrong} unexpected result(s)")
     return 1 if wrong else 0
 

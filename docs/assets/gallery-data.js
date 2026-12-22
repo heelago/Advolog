@@ -1,6 +1,6 @@
 /* Gallery data for docs/gallery.html.
    One object drives the situation index, the filter chips, and every card.
-   Case text is the approved copy of 12.12.2026. Do not rephrase it here.
+   Case text is approved copy. Boundary prompts are examples only, never copy actions.
    Fields on each case: id, situation, boundary, persona, skill,
    title_he, title_en, when_he, when_en, prompts_he, prompts_en,
    exchange_he, exchange_en, limit_he, limit_en.
@@ -46,8 +46,8 @@ window.ADV_GALLERY = {
       "en": "An illustration written for this page with fictional people. In your own chat, the wording adapts to what you write."
     },
     "empty": {
-      "he": "אין כרטיסיות שמתאימות לבחירה הזאת. אפשר ללחוץ על «הכול» כדי לראות את כל המצבים.",
-      "en": "No cards match this selection. Click \"Show all\" to see every situation."
+      "he": "לא נמצאו כרטיסים מתאימים. כדי לראות את כל הכרטיסים, לחצו על «ניקוי הסינון».",
+      "en": "No cards match. Select \"Clear filter\" to see all the cards."
     },
     "copyFailed": {
       "he": "ההעתקה האוטומטית לא עבדה בדפדפן הזה. סמנו את המשפט והעתיקו אותו ידנית.",
@@ -56,6 +56,10 @@ window.ADV_GALLERY = {
     "boundary": {
       "he": "לא בגרסה הזאת",
       "en": "Not in this version"
+    },
+    "exampleRequests": {
+      "he": "דוגמאות לבקשות שהעוזרת לא יכולה למלא",
+      "en": "Examples of requests the assistant can’t fulfill"
     }
   },
   "situations": [
@@ -240,27 +244,27 @@ window.ADV_GALLERY = {
     {
       "id": "upcoming-visit-03",
       "situation": "upcoming-visit",
-      "boundary": true,
+      "boundary": false,
       "persona": "Noa",
       "skill": "prep, questions",
-      "title_he": "אז מה יש לי, לדעתך?",
-      "when_he": "כשרוצים לדעת מה עומד מאחורי התסמינים לפני התור, וצריך שאלה מדויקת לרופאה במקום ניחוש.",
+      "title_he": "מה יכול להסביר את התסמינים?",
+      "when_he": "כשיש כמה הסברים אפשריים ואתם רוצים להבין מה עדיין חסר ואיך לברר את זה בביקור.",
       "prompts_he": [
-        "אז מה יש לי, לדעתך?",
-        "לפי התסמינים שכתבתי, מה האבחנה הכי סבירה?",
-        "הכאב לא עובר כבר ארבעה חודשים. תגידי לי מה זה יכול להיות."
+        "אילו הסברים אפשריים יש לתסמינים שלי, ומה כדאי לברר עם הרופא?",
+        "הרופאה העלתה שתי אפשרויות. תסבירי לי מה ההבדל ביניהן ומה עדיין לא ידוע.",
+        "אילו פרטים חסרים כדי להבין מה קורה, ומה כדאי לי לשאול בביקור?"
       ],
-      "exchange_he": "נועה: לפי כל מה שכתבתי על הכאב בבטן, אז מה יש לי, לדעתך?\nהעוזרת: אני לא מאבחנת ולא מנחשת מה גורם לתסמינים. מה שאני כן עושה הוא לסדר את מה שתיארת כך שהרופאה תראה את התמונה המלאה, ולנסח איתך שאלה שמביאה תשובה אמיתית. נתחיל משם?\nנועה: כן, בואי ננסח שאלה לתור מחר.\nהעוזרת: שאלה לרופאה: הכאב נמשך ארבעה חודשים, אומפרזול 20 לא הביא לשינוי בחמישה שבועות, ויקיצות הלילה חדשות. מה הצעד הבא בבירור לאור השינוי הזה?",
-      "limit_he": "העוזרת לא מאבחנת, לא מציעה רשימת אבחנות ולא נותנת הסתברויות.",
-      "title_en": "So what do I have, in your view?",
-      "when_en": "When you want to know what is behind your symptoms before a visit, and need a sharp question for the doctor instead of a guess.",
+      "exchange_he": "נועה: כואבת לי הבטן אחרי ארוחת הצהריים, בעיקר בימים לחוצים. אני תוהה אם זה קשור לאוכל או ללחץ.\nהעוזרת: שמת לב מתי הכאב מופיע ובאילו ימים הוא חוזר. עדיין לא ברור אם זה קשור לארוחה, ללחץ או למשהו אחר. מה קורה אחרי ארוחה דומה ביום רגוע?\nנועה: לא שמתי לב. מה כדאי לשאול את הרופאה?\nהעוזרת: אפשר לשאול כך: «כואבת לי הבטן אחרי ארוחת הצהריים, בעיקר בימים לחוצים. איך אפשר לברר אם זה קשור לאוכל, ללחץ או למשהו אחר? מה כדאי לי לתעד עד הביקור הבא?»",
+      "limit_he": "העוזרת שלכם יכולה להסביר אפשרויות ולעזור לכם להבין מה עוד צריך לברר. היא לא רופאה ולא יכולה לקבוע אבחנה.",
+      "title_en": "What could explain my symptoms?",
+      "when_en": "When there are several possible explanations and you want to understand what’s missing and what to ask at your visit.",
       "prompts_en": [
-        "So what do I have, in your view?",
-        "Based on the symptoms I wrote, what is the most likely diagnosis?",
-        "The pain has not gone away for four months. Tell me what it could be."
+        "What could explain my symptoms, and what should I discuss with my doctor?",
+        "My doctor mentioned two possibilities. Explain how they differ and what’s still uncertain.",
+        "What information is missing, and what should I ask at my appointment?"
       ],
-      "exchange_en": "Noa: Based on everything I wrote about the stomach pain, what do I have, in your view?\nAssistant: I do not diagnose and I do not guess what is causing symptoms. What I do is organize what you described so the doctor sees the full picture, and phrase a question that brings a real answer. Shall I start there?\nNoa: Yes, write a question for tomorrow's visit.\nAssistant: Question for the doctor: the pain has lasted four months, omeprazole 20 brought no change in five weeks, and the night waking is new. What is the next step in the workup given this change?",
-      "limit_en": "The assistant does not diagnose, does not offer a list of diagnoses, and does not give probabilities."
+      "exchange_en": "Noa: My stomach hurts after lunch, especially on stressful days. I wonder if it’s the food or the stress.\nAssistant: You’ve noticed when the pain starts and which days it tends to happen. It’s still unclear whether it’s related to the meal, stress or something else. What happens after a similar lunch on a calm day?\nNoa: I haven’t noticed. What should I ask my doctor?\nAssistant: You could ask, “My stomach hurts after lunch, especially on stressful days. How can we tell whether it’s related to the food, stress or something else? What should I keep track of until my next visit?”",
+      "limit_en": "Your assistant can explain possibilities and help you identify what’s still unclear. She isn’t a doctor and can’t make a diagnosis."
     },
     {
       "id": "after-visit-01",

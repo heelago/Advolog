@@ -8,6 +8,7 @@ When they say something like the lines below, read the named skill and follow it
 
 | What they might say | Skill |
 |---|---|
+| אילו הסברים אפשריים יש לתסמינים שלי, ומה כדאי לברר עם הרופא? | questions, possible explanations in chat under core §10.1, urgent signs first |
 | קיבלתי מכתב מהקופה. מה כתוב בו, ומה כדאי לי לשאול? | paperwork |
 | יש לי תור מחר. בוא נכין דף של עמוד אחד. | prep, express |
 | תעזרי לי לרשום מה הרופא אמר, כל עוד אני זוכרת. | debrief |

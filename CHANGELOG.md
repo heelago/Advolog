@@ -4,15 +4,23 @@
 
 ---
 
-## Unreleased
+## 2.0.0 · Advolog 2.0 (Unreleased)
 
 ### עברית
 
-עמוד «איך משתמשים» נבנה מחדש סביב 14 מצבים ו־33 מקרים, עם משפטים להעתקה ודוגמה מקופלת בכל כרטיס. עמוד «מתחילים» עודכן באותו נוסח, כולל כרטיס Grok Bot. לסמלי המצבים נוספו איורים קטנים, וכפתור ההעתקה מראה סימון קצר. תפריט הכותרת נשאר מסודר במסך צר.
+אם תשאלו מה יכול להסביר את התסמינים, העוזרת שלכם יכולה להציע גם אפשרויות חדשות. לכל הסבר חדש היא מצרפת מקור רשמי או מדעי שבדקה, מסבירה מה עדיין חסר ועוזרת לכם לנסח שאלה לרופא. היא לא קובעת אבחנה ולא ממליצה על טיפול.
+
+הוראות ההקמה והקבצים להורדה מפנים לאותה גרסה. אם כבר התקנתם את הערכה, היא לא תתעדכן מעצמה. התבנית של Grok Bot מתעדכנת בנפרד.
+
+עמוד «איך משתמשים» נבנה מחדש סביב 14 מצבים ו־33 מקרים, עם דוגמה מקופלת בכל כרטיס. בשלושת הכרטיסים שמציגים בקשות שאינן נתמכות, הדוגמאות מופיעות בלי כפתור העתקה. עמוד «מתחילים» עודכן באותו נוסח, כולל כרטיס Grok Bot. לסמלי המצבים נוספו איורים קטנים, וכפתור ההעתקה מראה סימון קצר. תפריט הכותרת נשאר מסודר במסך צר.
 
 ### English
 
-The How to use page is rebuilt around 14 situations and 33 cases, with lines to copy and a folded example on every card. The Getting started page uses the same copy, including a Grok Bot card. Situation chips have small icons, and the copy button shows a short confirmation. The header menu stays tidy on a narrow screen.
+When asked, the assistant can discuss new possible explanations, cite a verified official or scientific source for each, identify gaps and help you ask your doctor a question. She cannot diagnose or recommend treatment.
+
+The setup instructions and downloads use the same version. Existing installations do not update automatically. The Grok Bot template updates separately.
+
+The How to use page is rebuilt around 14 situations and 33 cases, with a folded example on every card. The three cards showing unsupported requests display examples without copy buttons. The Getting started page uses the same copy, including a Grok Bot card. Situation chips have small icons, and the copy button shows a short confirmation. The header menu stays tidy on a narrow screen.
 
 ---
 

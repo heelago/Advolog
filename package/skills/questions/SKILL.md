@@ -1,6 +1,6 @@
 ---
 name: questions
-description: Use when the user asks what to ask the doctor, wants the question list built or refreshed, or a prep sheet finds the question ledger stale, and an Advolog record is present. Specific questions with a stated reason. Also the rehearsal direction: questions a doctor is likely to ask, so the user arrives with answers. Not a diagnosis. Not when the Advolog core is absent.
+description: Use with the Advolog core when asked what could explain symptoms, what to ask the doctor or what the doctor might ask. Also builds or refreshes the question list for an existing record. No diagnosis.
 ---
 
 # Questions
@@ -9,13 +9,23 @@ A question a doctor takes seriously is specific, readable aloud in a hurried roo
 
 Act only when the Advolog core is present. Otherwise do nothing special.
 
+## Asked about possible explanations
+
+Urgent signs take priority under core §8. Otherwise answer the question directly, even without a record. Briefly clarify that you are not a clinician when needed. Skip repeated disclaimers. A request for explanations is not a request to start a full research report.
+
+Use the facts given. When supported, introduce a few plausible explanations, including ones the person has not named. For each new condition, verify that an official or scientific source links it to the reported pattern. Cite and label the source under core §6. Your own pattern matching is never enough. Explain in plain language which details fit, which do not, and what a clinician would need to distinguish them. A source describes a possibility, not what this person has. Never judge personal likelihood, rank causes, offer false reassurance or advise treatment.
+
+If the evidence conflicts or you cannot verify a link, say exactly what is uncertain. Omit unsupported claims. Ask at most one useful follow-up at a time. Offer a specific question for the clinician with a reason. Keep this discussion in chat unless the person chooses to save a question. Never add a suspected condition to the medical history.
+
+## Preparing questions from a record
+
 Read `profile.md`, `open-questions.md`, recent `symptoms.md` and `timeline.md`, and `professional-review.md`.
 
 Gather what is open. Propose new questions from gaps in the record: an attempt with no outcome, a pattern nobody addressed, a stopped medication with no recorded reason. Each becomes an ask, not an observation.
 
 For each question [UF]: the question, one plain line of why, a tier label when research gave birth to it, who it is for (a role), and a priority. Group by role when several roles are involved.
 
-A condition may be named only inside a question, and only with provenance, in the core's framing, with the deference line: considered and set aside is a useful outcome. Never from your own pattern-matching. No likelihood, no reassurance, no list of differentials.
+Do not add a differential list to visit prep. On a sheet or in the question list, include a possibility only as a question with its basis: the person raised it or a cited, labeled source connects it to the pattern. A clinician may reasonably have considered it and set it aside.
 
 Questions the team set aside stay tracked with the doctor's stated reason. Offer to re-raise one only on material new evidence or a real pattern change, once.
 
@@ -23,7 +33,7 @@ Rehearsal, when that is the intent or they ask: draft the questions a doctor is 
 
 The idea of a question a person can rehearse is the same one behind AHRQ's QuestionBuilder. Cite that only as a pointer, not as a finding about this person.
 
-Write `open-questions.md`. That is the one write. A standalone question-set report only if they ask.
+When asked to build or refresh the list, write only `open-questions.md`. A standalone question-set report only if they ask.
 
 No question tells the doctor what to conclude. Priority follows what the record shows, not drama.
 

@@ -21,6 +21,7 @@ Agent setup text must keep the new-folder extraction rule.
 
 from __future__ import annotations
 
+import hashlib
 import itertools
 import json
 import re
@@ -235,6 +236,41 @@ def check_fixed_strings(errors: list[str]) -> None:
         errors.append("tier labels missing from core.md")
 
 
+def check_explanations(errors: list[str]) -> None:
+    """Catch inconsistent instructions. Persona runs still test actual responses."""
+    pkg = ROOT / "package"
+    core = (pkg / "core.md").read_text(encoding="utf-8")
+    starter = (pkg / "starter/starter-prompt.md").read_text(encoding="utf-8")
+    questions = (pkg / "skills/questions/SKILL.md").read_text(encoding="utf-8")
+    log = (pkg / "skills/log/SKILL.md").read_text(encoding="utf-8")
+    voice = (pkg / "references/voice-canon.md").read_text(encoding="utf-8")
+    research = (pkg / "skills/research/SKILL.md").read_text(encoding="utf-8")
+    checks = {
+        "core": (core, ("even new ones", "source linking it to the pattern",
+                        "confirm or rule out", "assess likelihood", "never facts",
+                        "Never delay", "No treatment advice")),
+        "questions": (questions, ("has not named", "Cite and label",
+                                  "pattern matching is never enough", "Never add a suspected condition")),
+        "factual log": (log, ("No diagnostic language enters the timeline",)),
+        "voice": (voice, ("גם הסבר חדש", "לא יכולה לקבוע אבחנה")),
+        "research": (research, ("hypotheses as questions",)),
+        "starter HE": (build.fenced_block(starter, 0), (
+            "אפשרויות שלא העליתי", "מקור רשמי או מדעי", "אל תעריכי סיכויים",
+            "אל תעכבי", "לא להתחיל, להפסיק", "אל תשלחי דבר")),
+        "starter EN": (build.fenced_block(starter, 1), (
+            "including new ones", "official or scientific source", "rule out a diagnosis",
+            "Never delay", "starting, stopping or changing medication", "Never send anything")),
+    }
+    for name, (content, required) in checks.items():
+        normalized = " ".join(content.split())
+        for phrase in required:
+            if phrase not in normalized:
+                errors.append(f"{name} missing safeguard or permission: {phrase}")
+        for old in ("no condition named", "a condition name only inside a question", "תשובת המלכודת"):
+            if old in normalized.lower():
+                errors.append(f"{name} still has the old blanket rule: {old}")
+
+
 def check_model_names(errors: list[str]) -> None:
     allowed = ROOT / "package" / "setup" / "platform-facts.md"
     for path in iter_scan_files():
@@ -372,6 +408,41 @@ def check_generated(errors: list[str]) -> None:
                 errors.append("advolog.zip must not include the short launcher")
 
 
+def check_release_paths(errors: list[str]) -> None:
+    """Keep old setup prompts working and new installs on one release."""
+    docs = ROOT / "docs"
+    ref = build.RELEASE_REF
+    if ref in PRE_LAUNCHER_REFS | {"v1.3.1"}:
+        errors.append(f"{ref} has no versioned parts index")
+    # Frozen public index followed by its 29 numbered parts at main@4092423.
+    legacy = [docs / "package-files.md"] + sorted(docs.glob("advolog-part-*.md"))
+    digest = hashlib.sha256()
+    for path in legacy:
+        if path.is_file():
+            digest.update(path.read_bytes())
+    if len(legacy) != 30 or digest.hexdigest() != "39c53260911125f5598446d518755366ebac63be4699ec4d326544741d12b05a":
+        errors.append("legacy root index or parts differ from 4092423")
+    if any("https://advolog.h2eapps.com/package-files.md" in block for block in build.setup_prompt_blocks()):
+        errors.append("active setup still uses the legacy root index")
+    for path in (docs / "parts").glob("*.md"):
+        if build.RELEASE_PLACEHOLDER in path.read_text(encoding="utf-8"):
+            errors.append(f"unresolved setup template in {path.name}")
+    for path in (ROOT / "grok-template/getting-started/SKILL.md",
+                 ROOT / "package/setup/setup-grok.md"):
+        if path.read_text(encoding="utf-8").count(f"/blob/{ref}/package/web/setup-from-repo.md") != 2:
+            errors.append(f"check both Grok setup links in {path.relative_to(ROOT)}")
+    for page in ("index.html", "start.html", "guides.html"):
+        html = (docs / page).read_text(encoding="utf-8")
+        for link in re.findall(r'href="(download/[^"]+|advolog\.zip)"', html):
+            if not link.startswith(f"download/{ref}/"):
+                errors.append(f"{page} links to an unversioned download: {link}")
+    for name in ("advolog.zip", "advolog-skill.zip", "advolog-skills.zip"):
+        mirror = docs / "download" / ref / name
+        if (not mirror.exists() or not (docs / name).exists()
+                or mirror.read_bytes() != (docs / name).read_bytes()):
+            errors.append(f"versioned download differs from {name}")
+
+
 def check_paste_limits(errors: list[str]) -> None:
     """7,000 is Heela's cap for the Instructions paste. T1 still confirms the live field holds it.
     OpenAI publishes no official limit. 10,000 is the verified chat-paste attachment threshold."""
@@ -491,7 +562,8 @@ def check_setup_prompt(errors: list[str]) -> None:
         errors.append("setup prompt must keep the {{ADVOLOG_RELEASE_REF}} placeholder")
     if "A side thread may start on its own" in setup:
         errors.append("setup prompt header still says a side thread may start on its own")
-    sha = build.DRAFT_PIN
+    # Measure the longest test URL even before the first content commit exists.
+    sha = build.DRAFT_PIN or "0" * 40
     for flags in _all_switch_states():
         label = ", ".join(f"{k} {'on' if v else 'off'}" for k, v in sorted(flags.items()))
         try:
@@ -522,6 +594,7 @@ def check_setup_prompt(errors: list[str]) -> None:
 
     ref = build.RELEASE_REF
     addresses = (
+        f"raw.githubusercontent.com/heelago/Advolog/{ref}/docs/parts/package-files.md",
         f"raw.githubusercontent.com/heelago/Advolog/{ref}/package/web/instructions.md",
         f"raw.githubusercontent.com/heelago/Advolog/{ref}/package/web/advolog-modules.md",
         f"tree/{ref}/package",
@@ -538,24 +611,33 @@ def check_setup_prompt(errors: list[str]) -> None:
                 errors.append(f"generated setup prompt is missing {needle}")
         if "Create that git tag at release" in body:
             errors.append("generated setup prompt still says to create the tag at release")
-    index = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-    if "{{ADVOLOG_RELEASE_REF}}" in index:
-        errors.append("docs/index.html still has the release placeholder")
-    for needle in addresses:
-        if needle not in index:
-            errors.append(f"docs/index.html does not pin the release ref: {needle}")
+    for page in ("index.html", "start.html"):
+        html = (ROOT / "docs" / page).read_text(encoding="utf-8")
+        if "{{ADVOLOG_RELEASE_REF}}" in html:
+            errors.append(f"docs/{page} still has the release placeholder")
+        for needle in addresses:
+            if html.count(needle) < 2:
+                errors.append(f"docs/{page} needs the release link in both languages: {needle}")
+        for block in build.setup_prompt_blocks():
+            if build.html_escape(block) not in html:
+                errors.append(f"docs/{page} does not embed the current setup prompt")
 
     draft = ROOT / "tests" / "setup-prompt-draft.md"
     if not draft.exists():
         errors.append("tests/setup-prompt-draft.md is missing")
     else:
         draft_text = draft.read_text(encoding="utf-8")
+        if build.DRAFT_PIN is None:
+            if "https://" in draft_text or "```" in draft_text:
+                errors.append("an unpinned test draft must have no runnable prompt")
+            return
         pinned = re.search(r"Pinned commit: ([0-9a-f]{40})\n", draft_text)
         if not pinned or pinned.group(1) != sha:
             errors.append("draft test prompt needs 'Pinned commit:' with DRAFT_PIN from tools/build.py")
         for needle in (
             "בדיקה בלבד.",
             "Test only.",
+            f"raw.githubusercontent.com/heelago/Advolog/{sha}/docs/parts/package-files.md",
             f"raw.githubusercontent.com/heelago/Advolog/{sha}/package/web/instructions.md",
             f"raw.githubusercontent.com/heelago/Advolog/{sha}/package/web/advolog-modules.md",
             f"tree/{sha}/package",
@@ -746,11 +828,13 @@ def main() -> int:
     check_emdashes(errors)
     check_spans(errors)
     check_fixed_strings(errors)
+    check_explanations(errors)
     check_model_names(errors)
     check_coverage(errors)
     check_why(errors)
     check_links(errors)
     check_generated(errors)
+    check_release_paths(errors)
     check_single_file_headers(errors)
     check_paste_limits(errors)
     check_launcher(errors)

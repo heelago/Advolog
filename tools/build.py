@@ -214,6 +214,7 @@ def instructions_document() -> str:
 # ASCII, so the token estimate uses the measured rate with a margin.
 PART_MAX_BYTES = 16_000
 PART_MAX_TOKENS = 5_000
+SETUP_TEMPLATES = {"prompts/setup-launcher.md", "prompts/setup-from-repo.md"}
 SKIP_PART_DIRS = {"web"}
 SKIP_PART_NAMES = {"advolog-chatgpt-bundle.md"}
 
@@ -251,8 +252,8 @@ PART_GROUPS = [
     },
     {
         "core": False,
-        "he": "פותחים את החלק הזה כשמכינים תור, או כשחוזרים ממנו.",
-        "en": "Open this part when preparing for a visit, or when coming back from one.",
+        "he": "פותחים את החלק הזה כששואלים מה יכול להסביר תסמינים, כשמתכוננים לתור או כשחוזרים ממנו.",
+        "en": "Open this part for possible explanations of symptoms or for help before or after a visit.",
         "files": [
             "skills/prep/SKILL.md",
             "skills/questions/SKILL.md",
@@ -295,14 +296,13 @@ PART_GROUPS = [
             "prompts/freshness.md",
             "prompts/gallery.md",
             "prompts/capabilities.md",
-            "prompts/setup-launcher.md",
         ],
     },
     {
         "core": False,
         "he": "פותחים את החלק הזה כשצריך את נוסח ההקמה עצמו.",
         "en": "Open this part when the setup wording itself is needed.",
-        "files": ["prompts/setup-from-repo.md"],
+        "files": ["web/setup-from-repo.md"],
     },
     {
         "core": False,
@@ -341,8 +341,8 @@ PART_GROUPS = [
 
 
 def package_text_files() -> dict[str, str]:
-    """Source text by package-relative path. Generated copies stay in the index only."""
-    found = {}
+    """Offer the resolved setup once, without the two build templates."""
+    found = {"web/setup-from-repo.md": setup_prompt_document()}
     for path in sorted(PKG.rglob("*")):
         if not path.is_file():
             continue
@@ -351,7 +351,7 @@ def package_text_files() -> dict[str, str]:
         if path.suffix.lower() in {".zip", ".png", ".jpg", ".jpeg", ".gif", ".webp"}:
             continue
         rel = path.relative_to(PKG).as_posix()
-        if rel.split("/", 1)[0] in SKIP_PART_DIRS:
+        if rel in SETUP_TEMPLATES or rel.split("/", 1)[0] in SKIP_PART_DIRS:
             continue
         if path.name in SKIP_PART_NAMES:
             continue
@@ -491,7 +491,7 @@ def package_parts() -> list[dict]:
                 f"and about {estimate_tokens(text)} tokens"
             )
         rendered.append({
-            "rel": f"docs/advolog-part-{i:02d}.md",
+            "rel": f"docs/parts/advolog-part-{i:02d}.md",
             "name": f"advolog-part-{i:02d}.md",
             "text": text,
             "core": part["core"],
@@ -510,7 +510,9 @@ def all_package_paths() -> list[str]:
             continue
         if path.suffix.lower() in {".zip", ".png", ".jpg", ".jpeg", ".gif", ".webp"}:
             continue
-        paths.append("package/" + path.relative_to(PKG).as_posix())
+        rel = path.relative_to(PKG).as_posix()
+        if rel not in SETUP_TEMPLATES:
+            paths.append("package/" + rel)
     return paths
 
 
@@ -518,7 +520,7 @@ def package_index_document(parts: list[dict]) -> str:
     """Core parts first, then the rest, then per-file links. The part list stays short."""
     total = len(parts)
     lines = [
-        "# קבצי החבילה",
+        f"# קבצי החבילה · {RELEASE_REF}",
         "",
         "בתחילת השיחה קוראים במלואם רק את חלקי הליבה. חלק אחר נפתח כשהנושא שלו עולה. חלק שרק נפתח עוד לא נקרא. קראו אותו עד הסוף לפני שאתם עונים על הנושא שלו. כל חלק מסתיים בשורה ‎===== END PART NN =====‎. חלק שהשורה הזאת לא הגיעה ממנו לא נקרא עד הסוף.",
         "החלקים נמצאים באותה תיקייה כמו העמוד הזה.",
@@ -554,7 +556,8 @@ def planned_outputs() -> dict[str, str]:
     parts = package_parts()
     for part in parts:
         out[part["rel"]] = part["text"]
-    out["docs/package-files.md"] = package_index_document(parts)
+    # Keep the original root-level index and parts intact for earlier setup prompts.
+    out["docs/parts/package-files.md"] = package_index_document(parts)
     out["package/web/instructions.md"] = instructions_document()
     out["package/web/setup-from-repo.md"] = setup_prompt_document()
     out["tests/setup-prompt-draft.md"] = draft_prompt_document()
@@ -571,6 +574,7 @@ def planned_outputs() -> dict[str, str]:
         name = Path(rel).name
         if rel.startswith("package/web/") or rel.endswith("advolog-chatgpt-bundle.md"):
             out[f"docs/download/{name}"] = text
+            out[f"docs/download/{RELEASE_REF}/{name}"] = text
     return out
 
 
@@ -586,15 +590,15 @@ def apply_fact_blocks(text: str) -> str:
     return text
 
 
-# RELEASE_REF is the tag this build points at. Moved to v1.3.1 on 11.12.2026,
-# on Heela's word (tests/setup-flow.md, "At tag time").
-RELEASE_REF = "v1.3.1"
+# Candidate target. Creating the tag is a separate release action.
+RELEASE_REF = "v2.0.0"
 RELEASE_PLACEHOLDER = "{{ADVOLOG_RELEASE_REF}}"
 
 # Test draft only (tests/setup-prompt-draft.md). The content commit the draft
 # points at. A pin commit changes only this line and the regenerated draft,
 # and never points at itself.
-DRAFT_PIN = "75c4a66a44e9757468a0bb0ca83d64bf2a3d8da0"
+# A candidate without a content commit has no runnable remote test prompt.
+DRAFT_PIN: str | None = None
 
 
 def resolve_release(text: str, ref: str = RELEASE_REF, version: str | None = None) -> str:
@@ -683,6 +687,13 @@ def switch_summary() -> str:
 
 
 def draft_prompt_document() -> str:
+    if DRAFT_PIN is None:
+        return (
+            "# בדיקה בלבד · Test only\n\n"
+            "הנחיית הבדיקה תיווצר אחרי שייבחר קומיט התוכן של הגרסה הזאת.\n\n"
+            "No test prompt is pinned yet. Set DRAFT_PIN to the reviewed content "
+            "commit in tools/build.py and rebuild before a remote test.\n"
+        )
     he, en = setup_prompt_blocks(ref=DRAFT_PIN, version=DRAFT_PIN[:7])
     return (
         "<!-- GENERATED by tools/build.py from package/prompts/setup-from-repo.md. "
@@ -783,6 +794,12 @@ def marked_files() -> list[Path]:
 
 
 def refresh_text(text: str) -> str:
+    # Serve same-origin downloads from a version-specific path, including offline setup.
+    text = re.sub(
+        r'href="download/(?:v[0-9.]+/)?([^"/]+)"',
+        lambda m: f'href="download/{RELEASE_REF}/{m.group(1)}"',
+        text,
+    )
     return apply_embeds(apply_fact_blocks(apply_switch_blocks(text)))
 
 
@@ -898,6 +915,10 @@ def build_zips() -> None:
     zip_dir(DOCS / "advolog.zip", package_zip_members())
     zip_dir(DOCS / "advolog-skills.zip", skill_zip_members())
     zip_dir(DOCS / "advolog-skill.zip", one_skill_zip_members())
+    version_dir = DOWNLOAD / RELEASE_REF
+    version_dir.mkdir(parents=True, exist_ok=True)
+    for name in ("advolog.zip", "advolog-skill.zip", "advolog-skills.zip"):
+        shutil.copyfile(DOCS / name, version_dir / name)
 
 
 def sha256(path: Path) -> str:
@@ -905,8 +926,8 @@ def sha256(path: Path) -> str:
 
 
 def clear_stale_reads(keep: set[str]) -> None:
-    for path in DOCS.glob("advolog-part-*.md"):
-        if f"docs/{path.name}" not in keep:
+    for path in (DOCS / "parts").glob("advolog-part-*.md"):
+        if f"docs/parts/{path.name}" not in keep:
             path.unlink()
     full = DOCS / "advolog-full.md"
     if full.exists():
@@ -914,6 +935,8 @@ def clear_stale_reads(keep: set[str]) -> None:
 
 
 def main() -> None:
+    # The numbered parts must include the same setup text as the folder and ZIP.
+    refresh_marked_files()
     outputs = planned_outputs()
     clear_stale_reads(set(outputs))
     write_outputs(outputs)
@@ -925,9 +948,6 @@ def main() -> None:
             f"{rel} {len(text.encode('utf-8'))} bytes, "
             f"about {estimate_tokens(text)} tokens"
         )
-    refresh_marked_files()
-    # Fact blocks and embeds may sit in generated files only after the first write.
-    # Re-apply in case a generated file contains markers (it should not).
     build_zips()
     print(f"wrote {len(outputs)} files")
     print(f"zip package {sha256(DOCS / 'advolog.zip')[:12]}")
