@@ -71,7 +71,7 @@ package/prompts/gallery.md
 https://raw.githubusercontent.com/heelago/Advolog/v1.3.1/package/prompts/gallery.md
 
 package/prompts/setup-from-repo.md
-https://raw.githubusercontent.com/heelago/Advolog/v1.3.1/package/prompts/setup-from-repo.md
+https://advolog.h2eapps.com/legacy/v1.3.1-privacy.1/package/prompts/setup-from-repo.md
 
 package/prompts/setup-launcher.md
 https://raw.githubusercontent.com/heelago/Advolog/v1.3.1/package/prompts/setup-launcher.md
@@ -101,19 +101,19 @@ package/setup/.gitkeep
 https://raw.githubusercontent.com/heelago/Advolog/v1.3.1/package/setup/.gitkeep
 
 package/setup/agents.md
-https://raw.githubusercontent.com/heelago/Advolog/v1.3.1/package/setup/agents.md
+https://advolog.h2eapps.com/legacy/v1.3.1-privacy.1/package/setup/agents.md
 
 package/setup/dashboard-guide.md
 https://raw.githubusercontent.com/heelago/Advolog/v1.3.1/package/setup/dashboard-guide.md
 
 package/setup/platform-facts.md
-https://raw.githubusercontent.com/heelago/Advolog/v1.3.1/package/setup/platform-facts.md
+https://advolog.h2eapps.com/legacy/v1.3.1-privacy.1/package/setup/platform-facts.md
 
 package/setup/setup-chatgpt.md
 https://raw.githubusercontent.com/heelago/Advolog/v1.3.1/package/setup/setup-chatgpt.md
 
 package/setup/setup-claude.md
-https://raw.githubusercontent.com/heelago/Advolog/v1.3.1/package/setup/setup-claude.md
+https://advolog.h2eapps.com/legacy/v1.3.1-privacy.1/package/setup/setup-claude.md
 
 package/setup/setup-grok.md
 https://raw.githubusercontent.com/heelago/Advolog/v1.3.1/package/setup/setup-grok.md
@@ -179,4 +179,4 @@ package/web/modules-4-deeper.md
 https://raw.githubusercontent.com/heelago/Advolog/v1.3.1/package/web/modules-4-deeper.md
 
 package/web/setup-from-repo.md
-https://raw.githubusercontent.com/heelago/Advolog/v1.3.1/package/web/setup-from-repo.md
+https://advolog.h2eapps.com/legacy/v1.3.1-privacy.1/package/web/setup-from-repo.md
