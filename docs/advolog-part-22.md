@@ -9,7 +9,7 @@ Project-only memory, checked 26.11.2026: Project actions, next to Share, Project
 
 OpenAI writes, on the Health in ChatGPT page read on 26.11.2026: for someone else's information, use a separate account or a separate project with project-only memory and uploaded files. For health chats, a separate project with that same memory. That matches this setup, and the path for keeping a record for someone close, only with consent. https://help.openai.com/en/articles/20001036-health-in-chatgpt
 
-Health itself is available in the United States, not in Israel. When memory is on, conversations that use Health can create memories for later chats. Heela, 19.11.2026. Do not put health details into memory.
+Health itself is available in the United States, not in Israel. When memory is on, conversations that use Health can create memories for later chats. Do not put health details into memory.
 
 Privacy: Settings, Data controls, turn off Improve the model for everyone. On a personal account it is on by default. Checked 26.11.2026.
 

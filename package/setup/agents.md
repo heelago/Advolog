@@ -25,7 +25,7 @@ Advolog נשענת על מה שכל AI כבר יודע לעשות, ונותנת 
 
 ההנחיות, נבדק 3.12.2026: על דף הפרויקט, בחלונית הימנית Instructions, ואז Add, שנפתח ישר ל־Set project instructions, ואז Save instructions. אחר כך השורה מראה Edit. אם המסך עדיין מראה הוספה ואז עריכה והשדה הנחיות הפרויקט, זה הנתיב מ־26.11.2026. אם המסך עדיין מראה את הנתיב מ־23.11.2026, זה גיבוי ישן יותר: גלגל השיניים, הגדרות הפרויקט, לשונית הזיכרון, אותו שדה. קבצים: תפריט Add תחת Context. נבדק 3.12.2026: Upload from device (Files או Folder), Add text content, GitHub, Drive. מחיקת פרויקט: החץ ליד שם הפרויקט בכותרת, ואז Delete.
 
-זיכרון: לכל פרויקט זיכרון משלו. `Use account memory` נצפה דלוק ב־26.11.2026 בחשבון אחד. זו תצפית, לא ניסוח רשמי של ברירת המחדל. לרשומה רפואית כדאי לשקול לכבות, כדי שפרטים לא יבואו משיחות אחרות. נושאי בריאות לא נשמרים בזיכרון כברירת מחדל, אלא אם הדליקו Include sensitive topics in memory. משאירים כבוי. קובץ זיכרון שהעוזרת כותבת, למשל `MEMORY.md`, אומר רק שההקמה נעשתה ושהרשומה ב־`my-record.md`.
+זיכרון: לכל פרויקט זיכרון משלו. `Use account memory` עשוי להיות פעיל. לרשומה רפואית כדאי לשקול לכבות, כדי שפרטים לא יבואו משיחות אחרות. נושאי בריאות לא נשמרים בזיכרון כברירת מחדל, אלא אם הדליקו Include sensitive topics in memory. משאירים כבוי. קובץ זיכרון שהעוזרת כותבת, למשל `MEMORY.md`, אומר רק שההקמה נעשתה ושהרשומה ב־`my-record.md`.
 
 סיכום חודשי, Reflect: כשהזיכרון דלוק, Claude מסכם את נושאי השיחות. הסיכומים השמורים נשארים עד שמוחקים אותם עם Delete stored reflections בעמוד Reflect. שיחות בסתר, ושיחות שמשתמשות בחיבור בריאות, לא נכנסות לסיכום. נקרא 26.11.2026: https://support.claude.com/en/articles/15672559-see-your-monthly-recap
 
@@ -41,7 +41,7 @@ Advolog נשענת על מה שכל AI כבר יודע לעשות, ונותנת 
 
 OpenAI כותבת, בדף Health in ChatGPT שנקרא ב־26.11.2026: למידע של מישהו אחר, חשבון נפרד או פרויקט נפרד עם זיכרון של הפרויקט בלבד וקבצים שהועלו. ולשיחות הבריאות, פרויקט נפרד עם אותו זיכרון. זה מתאים להקמה כאן, ולמסלול של מי שמתעדת עבור מישהו קרוב, רק בהסכמה. https://help.openai.com/en/articles/20001036-health-in-chatgpt
 
-Health עצמו זמין בארצות הברית, לא בישראל. כשהזיכרון דלוק, שיחות שמשתמשות ב־Health יכולות ליצור זיכרונות לשיחות הבאות. הילה, 19.11.2026. לא מכניסים פרטי בריאות לזיכרון.
+Health עצמו זמין בארצות הברית, לא בישראל. כשהזיכרון דלוק, שיחות שמשתמשות ב־Health יכולות ליצור זיכרונות לשיחות הבאות. לא מכניסים פרטי בריאות לזיכרון.
 
 פרטיות: Settings, Data controls, מכבים את Improve the model for everyone. בחשבון אישי הוא דלוק כברירת מחדל. נבדק 26.11.2026.
 
@@ -94,7 +94,7 @@ When creating the project, checked 3.12.2026: `Project coordinator` is off by de
 
 Instructions, checked 3.12.2026: on the project page, the right panel Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. If the screen still shows Add, then Edit, then the Project instructions field, that is the 26.11.2026 path. If the screen still shows the 23.11.2026 path, that is the older fallback: the gear, Project settings, the Memory tab, the same field. Files: the Context Add menu. Checked 3.12.2026: Upload from device (Files or Folder), Add text content, GitHub, and Drive. To delete a project: the chevron next to the project name in the header, then Delete.
 
-Memory: each project has its own. `Use account memory` was observed on, on one account, on 26.11.2026. That is an observation, not an official statement of the default. For a medical record, consider turning it off, so details do not come in from other chats. Health topics are not saved to memory by default, unless Include sensitive topics in memory is on. Leave that off. A memory file the assistant writes, such as `MEMORY.md`, may say only that setup is done and the record lives in `my-record.md`.
+Memory: each project has its own. `Use account memory` may be on. For a medical record, consider turning it off, so details do not come in from other chats. Health topics are not saved to memory by default, unless Include sensitive topics in memory is on. Leave that off. A memory file the assistant writes, such as `MEMORY.md`, may say only that setup is done and the record lives in `my-record.md`.
 
 Monthly recap, Reflect: when memory is on, Claude summarizes chat topics. Stored reflections stay until they are deleted with Delete stored reflections on the Reflect page. Incognito chats, and chats that use a health integration, are left out of the recap. Read 26.11.2026: https://support.claude.com/en/articles/15672559-see-your-monthly-recap
 
@@ -110,7 +110,7 @@ Project-only memory, checked 26.11.2026: Project actions, next to Share, Project
 
 OpenAI writes, on the Health in ChatGPT page read on 26.11.2026: for someone else's information, use a separate account or a separate project with project-only memory and uploaded files. For health chats, a separate project with that same memory. That matches this setup, and the path for keeping a record for someone close, only with consent. https://help.openai.com/en/articles/20001036-health-in-chatgpt
 
-Health itself is available in the United States, not in Israel. When memory is on, conversations that use Health can create memories for later chats. Heela, 19.11.2026. Do not put health details into memory.
+Health itself is available in the United States, not in Israel. When memory is on, conversations that use Health can create memories for later chats. Do not put health details into memory.
 
 Privacy: Settings, Data controls, turn off Improve the model for everyone. On a personal account it is on by default. Checked 26.11.2026.
 

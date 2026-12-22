@@ -119,8 +119,8 @@ FACT_BLOCKS = {
     "memory-claude": (
         "המתג: Settings, ואז Your Claude (במסך הישן Memory). "
         "נושאי בריאות לא נשמרים כברירת מחדל. משאירים כבוי את Include sensitive topics in memory. "
-        "בפרויקט, Use account memory נצפה דלוק ב־26.11.2026 בחשבון אחד. "
-        "זו תצפית, לא ניסוח רשמי של ברירת המחדל. לרשומה רפואית כדאי לשקול לכבות. המסך קובע."
+        "בפרויקט, Use account memory עשוי להיות פעיל. "
+        "לרשומה רפואית כדאי לשקול לכבות. המסך קובע."
     ),
     "memory-chatgpt": (
         "ההמלצה: זיכרון של הפרויקט בלבד (Project-only memory), "
@@ -556,7 +556,7 @@ def planned_outputs() -> dict[str, str]:
     parts = package_parts()
     for part in parts:
         out[part["rel"]] = part["text"]
-    # Keep the original root-level index and parts intact for earlier setup prompts.
+    # Leave the privacy-reviewed root index and parts in place for earlier setup prompts.
     out["docs/parts/package-files.md"] = package_index_document(parts)
     out["package/web/instructions.md"] = instructions_document()
     out["package/web/setup-from-repo.md"] = setup_prompt_document()

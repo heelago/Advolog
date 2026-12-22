@@ -416,14 +416,14 @@ def check_release_paths(errors: list[str]) -> None:
     ref = build.RELEASE_REF
     if ref in PRE_LAUNCHER_REFS | {"v1.3.1"}:
         errors.append(f"{ref} has no versioned parts index")
-    # Frozen public index followed by its 29 numbered parts at main@4092423.
+    # Freeze the privacy-reviewed legacy snapshot. Keep the original index, 29 part URLs and v1.3.1 version.
     legacy = [docs / "package-files.md"] + sorted(docs.glob("advolog-part-*.md"))
     digest = hashlib.sha256()
     for path in legacy:
         if path.is_file():
             digest.update(path.read_bytes())
-    if len(legacy) != 30 or digest.hexdigest() != "39c53260911125f5598446d518755366ebac63be4699ec4d326544741d12b05a":
-        errors.append("legacy root index or parts differ from 4092423")
+    if len(legacy) != 30 or digest.hexdigest() != "b3b569a307a129edcce06f8d91302bb9a67e7f668782dfaac43b44d46b6e712b":
+        errors.append("legacy root index or parts differ from the privacy-reviewed snapshot")
     if any("https://advolog.h2eapps.com/package-files.md" in block for block in build.setup_prompt_blocks()):
         errors.append("active setup still uses the legacy root index")
     for path in (docs / "parts").glob("*.md"):

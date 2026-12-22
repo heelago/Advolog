@@ -19,7 +19,7 @@ Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: ש�
 
 `Project coordinator`
 
-גם מתג זיכרון החשבון נצפה דלוק ב־26.11.2026 בחשבון אחד. זו תצפית, לא ניסוח רשמי של ברירת המחדל. במילים פשוטות, הוא נותן לפרויקט להשתמש בזיכרון של החשבון, שיכול להביא פרטים משיחות אחרות. לרשומה רפואית כדאי לשקול לכבות. בדקו את המסך. השם שנראה:
+בדקו גם אם מתג זיכרון החשבון פעיל. במילים פשוטות, הוא נותן לפרויקט להשתמש בזיכרון של החשבון, שיכול להביא פרטים משיחות אחרות. לרשומה רפואית כדאי לשקול לכבות. בדקו את המסך. השם שנראה:
 
 `Use account memory`
 
@@ -74,7 +74,7 @@ Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: ש�
 בריאות לא שייכת לזיכרון ארוך הטווח. הרשומה היא הקבצים.
 
 <!-- facts:memory-claude -->
-המתג: Settings, ואז Your Claude (במסך הישן Memory). נושאי בריאות לא נשמרים כברירת מחדל. משאירים כבוי את Include sensitive topics in memory. בפרויקט, Use account memory נצפה דלוק ב־26.11.2026 בחשבון אחד. זו תצפית, לא ניסוח רשמי של ברירת המחדל. לרשומה רפואית כדאי לשקול לכבות. המסך קובע.
+המתג: Settings, ואז Your Claude (במסך הישן Memory). נושאי בריאות לא נשמרים כברירת מחדל. משאירים כבוי את Include sensitive topics in memory. בפרויקט, Use account memory עשוי להיות פעיל. לרשומה רפואית כדאי לשקול לכבות. המסך קובע.
 <!-- /facts:memory-claude -->
 
 ## פרטיות החשבון, שתי דקות
@@ -97,7 +97,7 @@ There is no need to check settings before you paste. Copy the English block from
 
 On the new-project form, checked 3.12.2026: Project coordinator is off by default. Leave it off. On opens a Claude Code style project. Off gives a normal project. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. If your screen looks different, your screen wins. The label seen was `Project coordinator`.
 
-`Use account memory` was also on. That was observed on one account on 26.11.2026, not an official statement of the default. In plain words, it lets this project use the account's saved memory, which can bring details in from other chats. For a medical project, consider turning it off. Check the screen.
+`Use account memory` may be on. In plain words, it lets this project use the account's saved memory, which can bring details in from other chats. For a medical project, consider turning it off. Check the screen.
 
 The last step, before onboarding, on the web route and on the fallback: open the raw address of `web/instructions.md` in the browser, select all, copy, and paste. The chat does not retype or summarize the file. The text starts with # Advolog constitution.
 

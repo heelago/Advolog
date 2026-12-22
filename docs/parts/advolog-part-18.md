@@ -41,7 +41,7 @@ After a log, or after two or three tasks, a handoff note may be offered once. On
 
 ## Memory
 
-Health details do not belong in long-term memory. The files are the record. The switch: Settings, then Your Claude (Memory on the older screen). Health topics are not saved by default. Leave Include sensitive topics in memory off. In a project, Use account memory was observed on, on one account, on 26.11.2026. That is an observation, not an official statement of the default. For a medical record, consider turning it off. Your screen wins.
+Health details do not belong in long-term memory. The files are the record. The switch: Settings, then Your Claude (Memory on the older screen). Health topics are not saved by default. Leave Include sensitive topics in memory off. In a project, Use account memory may be on. For a medical record, consider turning it off. Your screen wins.
 
 ## Account privacy
 
