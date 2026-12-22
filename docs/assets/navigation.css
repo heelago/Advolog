@@ -1,0 +1,69 @@
+/* Page links stay in the same order in both languages and on small screens. */
+.topbar {background:#fffaf2; border-block-end:1px solid #deceb9; z-index:50}
+.topbar .inner {position:relative; display:grid; grid-template-columns:auto 1fr auto; gap:16px; padding:14px 28px; max-width:1200px}
+.topbar .brand {display:inline-flex; align-items:center; gap:5px; padding:0; min-height:36px; font-size:24px; letter-spacing:-.04em; line-height:1; color:#321e13}
+.topbar .brand img {width:34px; height:34px}
+.topbar .topnav,.nav-tools {display:flex; align-items:center; gap:6px; flex-wrap:nowrap; margin:0}
+.topbar .topnav {width:auto; justify-self:center; gap:0}
+.topbar .topnav a,.topbar summary,.topbar .nav-tools .tbtn {
+  display:inline-flex; align-items:center; justify-content:center; position:relative; inset:auto;
+  background:none; border:0; color:#40271b; border-radius:8px!important;
+  text-decoration:none; font:600 16px/1.2 var(--plex); white-space:nowrap;
+  min-height:42px; padding:7px clamp(12px,1.42vw,21px); gap:7px;
+}
+.topnav a+a::before {content:""; position:absolute; inset-inline-start:0; width:1px; height:18px; background:#d5beaa}
+.topbar .topnav a[aria-current]::before,.topnav a[aria-current]+a::before {display:none}
+.topbar .nav-tools #langBtn,.topbar .nav-tools #scaleBtn {position:static; inset:auto}
+.nav-tools .nav-more {padding:0; margin:0; border:0}
+.nav-tools summary::-webkit-details-marker {display:none}
+.topbar .nav-more summary::before {content:none}
+.nav-tools summary::after {content:""; width:6px; height:6px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg)}
+.nav-tools details[open] summary::after {transform:translateY(2px) rotate(-135deg)}
+.topbar .nav-tools .tbtn,.topbar summary {min-height:38px; font-size:15px; padding:6px 10px}
+.topbar .nav-tools .tbtn {border:1px solid #b99d83}
+.topbar :is(.tbtn,summary,.topnav a,.nav-more a):hover,.nav-more[open] summary {background:#f0e1ce; color:#321e13}
+.topbar :is(a[aria-current],.topnav a[aria-current],.nav-more:has([aria-current]) summary,.tbtn[aria-pressed=true]) {
+  color:#fffaf0; background:#49291c; font-weight:700;
+  box-shadow:inset 0 -4px #df8353;
+}
+.topbar :is(a,summary,button):focus-visible {outline:3px solid #983916; outline-offset:2px; z-index:1}
+.nav-more nav {
+  position:absolute; z-index:1; inset-inline-end:24px; top:calc(100% - 5px);
+  max-height:calc(100dvh - 125px); overflow-y:auto; overscroll-behavior:contain;
+  background:#fffaf2; border:1px solid #cdb69b; border-radius:12px!important;
+  width:min(290px,92vw); padding:9px; box-shadow:0 16px 32px #38190422;
+}
+.nav-more nav a,.nav-more strong {display:block; padding:10px 14px; font-size:16px; line-height:1.35; text-decoration:none; color:#372014; border-radius:6px!important}
+.nav-more nav strong {border-block-start:1px solid #d5beaa; margin-top:7px; padding-bottom:3px; color:#934121; font-size:14px}
+@media(max-width:960px) {
+  .topbar .inner {padding:9px 15px; gap:10px}
+  .topbar .topnav a {font-size:15px; padding-inline:10px}
+  .topbar .brand {font-size:22px}
+  .topbar .nav-tools :is(summary,.tbtn) {padding-inline:8px}
+}
+@media(max-width:840px) {
+  html:not(:has(.gl)) {scroll-padding-block-start:112px}
+  .topbar .inner {grid-template-columns:auto 1fr; padding:8px 14px 6px; gap:5px}
+  .nav-tools {grid-row:1; grid-column:2; justify-self:end; gap:6px}
+  .topbar .topnav {grid-column:1/-1; width:min(100%,540px)}
+  .topbar .topnav a {flex:auto; min-height:40px; padding:6px 4px}
+  .topbar .brand {font-size:21px; gap:3px}
+  .topbar .brand img {width:29px; height:29px}
+  .topbar .nav-tools :is(summary,.tbtn) {font-size:14px; min-height:36px}
+  .nav-more nav {inset-inline-end:10px}
+}
+@media(max-width:380px) {
+  .topbar .inner {padding-inline:8px}
+  .topbar .topnav a {font-size:14px}
+  .topbar .nav-tools :is(summary,.tbtn) {padding-inline:6px}
+  .topbar .brand {font-size:19px}
+  .nav-tools {gap:4px}
+}
+@media(max-width:345px) {
+  .topbar .brand img {width:23px; height:23px}
+  .topbar .brand {font-size:18px}
+  .topbar .nav-tools :is(summary,.tbtn) {padding-inline:4px}
+}
+@media(forced-colors:active) {
+  .topbar a[aria-current],.nav-more:has([aria-current]) summary {outline:2px solid; text-decoration:underline}
+}
