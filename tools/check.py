@@ -416,14 +416,18 @@ def check_release_paths(errors: list[str]) -> None:
     ref = build.RELEASE_REF
     if ref in PRE_LAUNCHER_REFS | {"v1.3.1"}:
         errors.append(f"{ref} has no versioned parts index")
-    # Freeze the privacy-reviewed legacy snapshot. Keep the original index, 29 part URLs and v1.3.1 version.
+    # Freeze the legacy index, its 29 numbered parts and the five v1.3.1 privacy mirrors.
     legacy = [docs / "package-files.md"] + sorted(docs.glob("advolog-part-*.md"))
+    revision = docs / "legacy" / "v1.3.1-privacy.1"
+    mirrors = sorted(path for path in revision.rglob("*") if path.is_file())
     digest = hashlib.sha256()
-    for path in legacy:
+    for path in legacy + mirrors:
         if path.is_file():
-            digest.update(path.read_bytes())
-    if len(legacy) != 30 or digest.hexdigest() != "b3b569a307a129edcce06f8d91302bb9a67e7f668782dfaac43b44d46b6e712b":
-        errors.append("legacy root index or parts differ from the privacy-reviewed snapshot")
+            digest.update(path.relative_to(docs).as_posix().encode("utf-8") + b"\0")
+            digest.update(hashlib.sha256(path.read_bytes()).digest())
+    if (len(legacy) != 30 or len(mirrors) != 5
+            or digest.hexdigest() != "85c0811c2fcdba8ad26b2d6652c28cae0392b2c9ffc3d076e676c6fd7f995f03"):
+        errors.append("legacy index, parts or mirrors differ from the privacy-reviewed snapshot")
     if any("https://advolog.h2eapps.com/package-files.md" in block for block in build.setup_prompt_blocks()):
         errors.append("active setup still uses the legacy root index")
     for path in (docs / "parts").glob("*.md"):
