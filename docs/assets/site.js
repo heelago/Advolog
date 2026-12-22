@@ -46,6 +46,8 @@
     var t = document.querySelector("title");
     if (t && t.getAttribute("data-he") && t.getAttribute("data-en"))
       t.textContent = l === "he" ? t.getAttribute("data-he") : t.getAttribute("data-en");
+    var description = document.querySelector('meta[name="description"][data-he][data-en]');
+    if (description) description.content = description.getAttribute("data-" + l);
   }
 
   window.addEventListener("DOMContentLoaded", function(){
