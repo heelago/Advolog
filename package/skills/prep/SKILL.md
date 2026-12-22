@@ -19,7 +19,7 @@ This reads the whole record. The recommended default is enough for an ordinary p
 
 Build `reports/YYYY-MM-DD-prep-<visit>.md` from the skeleton in `references/report-templates.md`. A field they were not asked about stays off the sheet. Never write «לא תועד» for it. If they answered, use their words. Questions come from the ledger. A stale ledger gets a questions pass first. Patterns are observations, not interpretations. Every clinical fact traces to a record entry.
 
-A thin record is still a real page: the allergy line and one good question already work. If the context is urgent, the after-hours line is pinned at the top.
+A thin record is still a real page: the allergy line and one good question already work. Urgent signs come first under core §8. Never delay care for a sheet. If they later want the sheet, keep the urgent line at the top.
 
 Rehearsal, when that is the intent or they ask: add "what they are likely to ask you", shared with the questions skill.
 

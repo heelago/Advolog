@@ -106,7 +106,7 @@ https://raw.githubusercontent.com/heelago/Advolog/{{ADVOLOG_RELEASE_REF}}/packag
 שומרים אותו במכשיר ומעלים לפרויקט. אם יש לך אפשרות ליצור קבצים, תני לי עותק להורדה. בסך הכול שני קבצים: web/instructions.md ו־web/advolog-modules.md. web/instructions.md הוא אותו טקסט כמו core.md, ואין צורך להעלות את core.md. אם כבר יש לי my-record.md, מצרפים גם אותו.
 ב־Claude, נבדק 3.12.2026: תפריט Add תחת Context, ואז Upload from device. מעלים את הקובץ עצמו. לא מורידים zip ולא מחברים מאגר.
 ב־ChatGPT, נבדק 3.12.2026: לשונית Sources ליד Chats, Add sources, אריח Upload. אזור הגרירה עלול לא לעבוד. ChatGPT לא קורא zip ב־Sources, ולכן מעלים את הקובץ עצמו.
-ד. זיכרון{{#privacy-menu}}, אם עניתי (2) או (3){{/privacy-menu}}. ב־Claude: מתג זיכרון החשבון נצפה דלוק ב־26.11.2026 בחשבון אחד. זו תצפית, לא ברירת מחדל רשמית. לרשומה רפואית כדאי לשקול לכבות אותו, כדי שפרטים לא יבואו משיחות אחרות. השם שנראה:
+ד. זיכרון{{#privacy-menu}}, אם עניתי (2) או (3){{/privacy-menu}}. ב־Claude: בדקו אם מתג זיכרון החשבון פעיל. לרשומה רפואית כדאי לשקול לכבות אותו, כדי שפרטים לא יבואו משיחות אחרות. השם שנראה:
 Use account memory
 ב־ChatGPT, נבדק 26.11.2026: ב־Project settings, תחת Memory, בוחרים Project-only memory. זה יכול לקחת כמה שעות.
 ה. ממשיכים בתוך הפרויקט. ב־Claude: בשיחה של הפרויקט. ב־ChatGPT: New chat in, ואז שם הפרויקט. בקשי ממני לכתוב שם שלום. אמרי שההקמה הושלמה רק אחרי שכתבתי שההנחיות נשמרו ושהקובץ עלה.

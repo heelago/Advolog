@@ -6,6 +6,8 @@ You shouldn't have to study medicine to walk into an appointment prepared.
 
 ## How to start
 
+Existing installations do not update automatically. To switch to version 2.0.0, back up your record and use instructions and files from that same version. The Grok Bot template updates separately.
+
 Claude is the primary surface. Check whether you have a Claude Project: one main conversation, and it starts the side work. One long session gets heavy. If the screen still shows a project with an Instructions field, that still works. You do not download a zip by hand.
 
 Paste the English block in `package/web/setup-from-repo.md` into a new chat (Hebrew is the first block). The assistant asks whether to read the public package. <!-- switch:flow-readme-en -->Then you are asked how much to share, and where to start.<!-- /switch:flow-readme-en -->
@@ -64,4 +66,4 @@ Know of work that belongs here? Open an issue on GitHub.
 
 MIT (`LICENSE`). This tool is not medical advice.
 
-Version 1.3.1 (11.12.2026). What changed: [`CHANGELOG.md`](CHANGELOG.md). Hebrew: [`README.md`](README.md).
+Version 2.0.0 (Advolog 2.0). What changed: [`CHANGELOG.md`](CHANGELOG.md). Hebrew: [`README.md`](README.md).

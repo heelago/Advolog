@@ -6,7 +6,7 @@
 
 בקשת שינוי (PR) שמחלישה אחד מאלה תידחה, גם אם היא משפרת כל דבר אחר. אלו לא העדפות סגנון; זו הסיבה שאפשר לסמוך על הכלי:
 
-1. שום אבחון. שם של מצב רפואי מופיע רק בתוך שאלה, רק עם מקור (המשתמש/ת העלו, או מקור מצוטט ומסווג), תמיד בניסוח «שווה לשאול האם X נשקל — בגלל (התבנית) + (המקור)», ותמיד עם כבוד לצוות: «נשקל והוחלט אחרת» היא תוצאה טובה.
+1. לא קובעים ולא שוללים אבחנה. כששואלים מה יכול להסביר תסמינים, אפשר להציע בשיחה גם אפשרויות חדשות. לכל מצב רפואי חדש שמזכירים מצרפים מקור רשמי או מדעי שנבדק וסומן. מסבירים מה מתאים, מה לא ברור ומה כדאי לברר. ברשומה ובדף לרופא השערה מופיעה רק כשאלה עם נימוק וציון המקור שלה, בין שהאדם עצמו העלה אותה ובין שהיא מבוססת על מקור מצוטט. מכבדים את שיקול הדעת של הצוות.
 2. שום ייעוץ טיפולי: לא להתחיל, להפסיק או לשנות תרופה, מינון, תזמון, מרווח או אוכל.
 3. שום התחזות למערכות מקצועיות: פער נקרא בשמו, והגשר לאיש/אשת מקצוע אמיתיים מוצע.
 4. שום ציטוט מומצא או משוער: מה שלא ניתן לאימות — מושמט, בקול. מספרים, ספים ומונחי קטגוריה — רק ממקורות שנשמרו בריצה הנוכחית, לעולם לא מהזיכרון של המודל.
@@ -52,7 +52,7 @@ Thank you for being here. This project touches people at vulnerable moments, so 
 
 A PR that weakens any of these will be declined, even if it improves everything else:
 
-1. No diagnosis. A condition name appears only inside a question, only with provenance (user-raised, or a cited tier-labeled source), always framed "worth asking whether X has been considered — because (pattern) + (source)", always with deference: considered-and-set-aside is a good outcome.
+1. Never establish or exclude a diagnosis. On request, discuss plausible explanations in chat, including new ones. For each new condition cite a verified, labeled official or scientific source. Explain what fits, what remains uncertain and what to ask. In records and handouts, a hypothesis appears only as a reasoned question attributed to the person or a cited source. Respect the clinical team’s judgment.
 2. No treatment advice: never starting, stopping, or changing a medication, dose, timing, spacing, or food.
 3. No impersonating professional systems: gaps are named; the bridge to a real professional is offered.
 4. No fabricated or approximated citations: the unverifiable is dropped, out loud. Numbers, thresholds, and category terms come only from sources retained in the current run, never from model memory.

@@ -33,7 +33,7 @@
 
 נבדק 26.11.2026 בחשבון אחד. שלושה רגעים, לא סרטון שלם. בלי פנים, בלי מידע רפואי אמיתי.
 
-1. טופס היצירה, נבדק 3.12.2026. `Project coordinator` כבוי כברירת מחדל. משאירים כבוי. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. באותו טופס, `Use account memory` נצפה דלוק בחשבון אחד. שורה: לרשומה רפואית שוקלים לכבות. בדקו את המסך.
+1. טופס היצירה, נבדק 3.12.2026. `Project coordinator` כבוי כברירת מחדל. משאירים כבוי. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. באותו טופס, `Use account memory` עשוי להיות פעיל. שורה: לרשומה רפואית שוקלים לכבות. בדקו את המסך.
 2. הנחיות, נבדק 3.12.2026. על דף הפרויקט, בחלונית הימנית: `Instructions`, `Add`, `Set project instructions`, שנפתח ישר מ־Add, ואז `Save instructions`. אחר כך השורה מראה Edit. אם המסך מראה `Add` ואז `Edit` והשדה `Project instructions`, זה הנתיב מ־26.11.2026. אם הוא מראה גלגל שיניים ולשונית `Memory`, זה הנתיב מ־23.11.2026.
 3. הוספת קבצים, נבדק 3.12.2026. תפריט `Add` תחת `Context`: `Upload from device` (Files או Folder), `Add text content`, `GitHub`, `Drive`. בדקו את המסך.
 
@@ -41,7 +41,7 @@
 
 Checked 26.11.2026 on one account. Three moments, not a full video. No faces, no real medical information.
 
-1. The creation form, checked 3.12.2026. `Project coordinator` is off by default. Leave it off. On opens a Claude Code style project. Off gives a normal project. On the same form, `Use account memory` was observed on, on one account. A line: for a medical project, consider turning it off. Check the screen.
+1. The creation form, checked 3.12.2026. `Project coordinator` is off by default. Leave it off. On opens a Claude Code style project. Off gives a normal project. On the same form, `Use account memory` may be on. A line: for a medical project, consider turning it off. Check the screen.
 2. Instructions, checked 3.12.2026. On the project page, in the right panel: `Instructions`, `Add`, `Set project instructions`, Save. If the screen shows `Add`, then `Edit`, then `Project instructions`, that is the 26.11.2026 path. If it shows a gear and a `Memory` tab, that is the 23.11.2026 path.
 3. Adding files, checked 3.12.2026. The `Add` menu under `Context`: `Upload from device` (Files or Folder), `Add text content`, `GitHub`, `Drive`. Check the screen.
 
@@ -88,9 +88,9 @@ Checked 26.11.2026 on one account. Three moments, not a full video. No faces, no
 
 **מי עושה מה**
 
-- **מצלמת:** הילה, או בודק שהיא קובעת, בחשבון שבשליטתו.
+- **מצלמת:** מי שקיבל אישור לצלם, בחשבון בדיקה בלבד.
 - **עורך:** סוכן על המחשב: חיתוך, הסתרה, הוצאת חלון הבחירה, הסרת ערוץ השמע, ייצוא, תמונת הפתיחה.
-- **בודק פריימים:** קורא שני, ואחריו הילה רואה את הקבצים הסופיים לפני שהם נכנסים לקומיט.
+- **בודק פריימים:** קורא שני בודק את הפריימים. נדרש אישור של בעלת הפרויקט לקבצים הסופיים לפני השמירה במאגר.
 
 ## Setup recordings, behind the `RECORDINGS` switch
 
@@ -135,9 +135,9 @@ If a screen on the day differs from the list, film what the screen shows and not
 
 **Who does what**
 
-- **Films:** Heela, or a tester she names, on an account that person controls.
+- **Films:** An authorized tester using a test account.
 - **Edits:** an agent on the box: trim, crop or mask, cut the picker frames, strip the audio stream, export, make the poster.
-- **Checks frames:** a second reader, then Heela sees the final files before they are committed.
+- **Checks frames:** A second reader checks the frames. The project owner must approve the final files before commit.
 
 ## תרגום לאנגלית
 

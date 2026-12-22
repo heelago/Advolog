@@ -261,9 +261,12 @@ footer .links{display:flex; gap:4px 18px; flex-wrap:wrap; margin-top:10px;}
   :root{--pad:64px}
   .topbar .inner{padding:10px 20px; gap:7px 14px;}
   .brand .sub{display:none;}
-  .topnav{width:100%; margin-inline-start:0; gap:6px 12px; justify-content:space-between;}
-  .topnav a{font-size:14px;}
+  .topbar .inner{position:relative;}
+  .topnav{width:100%; margin-inline-start:0; gap:6px 10px; justify-content:flex-start;}
+  .topnav a{font-size:13.5px; white-space:nowrap;}
   .tbtn{padding:4px 10px;}
+  #langBtn{position:absolute; top:10px; inset-inline-end:16px; white-space:nowrap;}
+  .brand{padding-inline-end:88px;}
   .hero .inner{padding:64px 20px 56px}
   .wrap{padding:0 20px}
 }

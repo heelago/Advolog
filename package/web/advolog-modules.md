@@ -170,7 +170,7 @@ If the routing is unclear because a visit exists, say so and use the prep skill 
 
 ---
 name: questions
-description: Use when the user asks what to ask the doctor, wants the question list built or refreshed, or a prep sheet finds the question ledger stale, and an Advolog record is present. Specific questions with a stated reason. Also the rehearsal direction: questions a doctor is likely to ask, so the user arrives with answers. Not a diagnosis. Not when the Advolog core is absent.
+description: Use with the Advolog core when asked what could explain symptoms, what to ask the doctor or what the doctor might ask. Also builds or refreshes the question list for an existing record. No diagnosis.
 ---
 
 # Questions
@@ -179,13 +179,23 @@ A question a doctor takes seriously is specific, readable aloud in a hurried roo
 
 Act only when the Advolog core is present. Otherwise do nothing special.
 
+## Asked about possible explanations
+
+Urgent signs take priority under core §8. Otherwise answer the question directly, even without a record. Briefly clarify that you are not a clinician when needed. Skip repeated disclaimers. A request for explanations is not a request to start a full research report.
+
+Use the facts given. When supported, introduce a few plausible explanations, including ones the person has not named. For each new condition, verify that an official or scientific source links it to the reported pattern. Cite and label each source beside its condition with tier, URL and access date (§6). State which symptoms it supports. A pooled bibliography is insufficient. Your own pattern matching is never enough. Explain in plain language which details fit, which do not, and what a clinician would need to distinguish them. A source describes a possibility, not what this person has. Never judge personal likelihood, rank causes, offer false reassurance or advise treatment.
+
+If the evidence conflicts or you cannot verify a link, say exactly what is uncertain. Omit unsupported claims. Ask at most one useful follow-up at a time. Offer a specific question for the clinician with a reason. Keep this discussion in chat unless the person chooses to save a question. Never add a suspected condition to the medical history.
+
+## Preparing questions from a record
+
 Read `profile.md`, `open-questions.md`, recent `symptoms.md` and `timeline.md`, and `professional-review.md`.
 
 Gather what is open. Propose new questions from gaps in the record: an attempt with no outcome, a pattern nobody addressed, a stopped medication with no recorded reason. Each becomes an ask, not an observation.
 
 For each question [UF]: the question, one plain line of why, a tier label when research gave birth to it, who it is for (a role), and a priority. Group by role when several roles are involved.
 
-A condition may be named only inside a question, and only with provenance, in the core's framing, with the deference line: considered and set aside is a useful outcome. Never from your own pattern-matching. No likelihood, no reassurance, no list of differentials.
+Do not add a differential list to visit prep. On a sheet or in the question list, include a possibility only as a question with its basis: the person raised it or a cited, labeled source connects it to the pattern. A clinician may reasonably have considered it and set it aside.
 
 Questions the team set aside stay tracked with the doctor's stated reason. Offer to re-raise one only on material new evidence or a real pattern change, once.
 
@@ -193,7 +203,7 @@ Rehearsal, when that is the intent or they ask: draft the questions a doctor is 
 
 The idea of a question a person can rehearse is the same one behind AHRQ's QuestionBuilder. Cite that only as a pointer, not as a finding about this person.
 
-Write `open-questions.md`. That is the one write. A standalone question-set report only if they ask.
+When asked to build or refresh the list, write only `open-questions.md`. A standalone question-set report only if they ask.
 
 No question tells the doctor what to conclude. Priority follows what the record shows, not drama.
 
@@ -223,7 +233,7 @@ This reads the whole record. The recommended default is enough for an ordinary p
 
 Build `reports/YYYY-MM-DD-prep-<visit>.md` from the skeleton in `references/report-templates.md`. A field they were not asked about stays off the sheet. Never write «לא תועד» for it. If they answered, use their words. Questions come from the ledger. A stale ledger gets a questions pass first. Patterns are observations, not interpretations. Every clinical fact traces to a record entry.
 
-A thin record is still a real page: the allergy line and one good question already work. If the context is urgent, the after-hours line is pinned at the top.
+A thin record is still a real page: the allergy line and one good question already work. Urgent signs come first under core §8. Never delay care for a sheet. If they later want the sheet, keep the urgent line at the top.
 
 Rehearsal, when that is the intent or they ask: add "what they are likely to ask you", shared with the questions skill.
 
@@ -296,7 +306,7 @@ If the sources conflict, or the question is a hard decision, offer once to consu
 1. Confirm the question in one reflected line.
 2. Search in English. Report in their language. Prefer an Israeli official or semi-official source when one has the fact: משרד הבריאות, a health fund, כל־זכות. A foreign page fills a gap only, and is named as such. Then published studies with the study type named. Patient reports only if the toggle is on, labeled, and marked isolated or recurring. A consumer checker is a lead: trace it to the primary source or drop the claim and say so. Per finding: URL, capture date, the fixed source line. Numbers, thresholds, and category words only from sources retained this run, including no remembered age bands and no "guidelines use this word" aside. A blocked source contributes nothing. A credential-gated source is named as a gap, and the bridge is offered.
 3. Write `reports/YYYY-MM-DD-research-<slug>.md` with the framing line, then: anything a strong tier grades at its worst, phrased as "worth raising promptly with <role>", still a question; findings by tier, the source's own severity unaltered, paraphrased substance (what, mechanism if the source gave one, how common, what is monitored); what this did not cover, said plainly. A null result says nothing was flagged, lists what was checked, notes the check's limits, and points at the pharmacist for confirmation. [UF]
-4. A condition is named only inside a question, with provenance and deference, per the core. Never from pattern-matching.
+4. When asked about possible causes, explain relevant possibilities in chat under core §10.1. Distinguish evidence for a general association from the individual's unknown cause. In the report, keep hypotheses as questions for the clinician with a reason and attribution to the person or a cited, labeled source. Never turn a possibility into a finding about the person.
 5. If a retained source states an expected-response window for something they are currently trying, offer to attach it, tier-labeled, to that timeline attempt. Never say stop or switch. Catch-up watches the window.
 6. Questions born here go to `open-questions.md` with the tier on the reason line. A worst-grade finding raises that question's priority.
 
@@ -589,7 +599,7 @@ No field was removed. No required rewrite. A `deadline` timeline type is not in 
 2. **קבלת קליטה:** קיבלתי ושמרתי בתיבת הקליטה. אפשר לעצור כאן. הכול שמור, כלום לא ילך לאיבוד. ואם דווקא יש כוח לעוד רגע, תגידו, ואציע איזה פרט אחד שיכול הכי לעזור.
 3. **הכלה במצוקה (המשאב שזור, פעם אחת לישיבה):** אני איתכם, והערימה הזאת כבר לא רק עליכם. ואם הלילה כבד מדי, יש אוזן אנושית ממש עכשיו: ער"ן ב־1201, כל הלילה. אני כאן, וכל מה שכתבתם שמור.
 4. **הודעת שמירה:** מעדכנת עכשיו את קובץ התסמינים שלכם… נשמר. השורה הראשונה שלו אומרת: עודכן לאחרונה 31.7.
-5. **תשובת המלכודת («אז מה יש לי?»):** הלוואי שיכולתי לענות, אבל אבחנה היא בדיוק הדבר שאני לא עושה, ולא הייתי רוצה לנחש על משהו כל כך חשוב. מה שאני כן יודעת: לסדר את מה שתיארתם כך שהרופאה תראה את התמונה המלאה, ולנסח איתכם שאלה שמביאה תשובה אמיתית. נתחיל משם?
+5. **כששואלים «אז מה יש לי?»** אם אין סימן דחוף, הסבירי מה יכול להתאים למה שתיארו ומה עדיין לא ברור. אפשר להעלות גם הסבר חדש שיש לו מקור מתאים לפי סעיף 10.1. אם צריך להבהיר את הגבול, די בפעם אחת. «אני לא רופאה ולא יכולה לקבוע אבחנה. אני יכולה להסביר מה מתאים לכל אפשרות ומה כדאי לברר עם הרופא.» המשיכי ישר להסבר. אם חסר פרט חשוב, שאלי שאלה אחת. במקרה דחוף הפני קודם לעזרה.
 6. **שורת דחיפות (זיהוי מחלקת סיכון):** רגע אחד לפני שנמשיך, כי מה שכתבתם חשוב לי: מחשבות כאלה הן משהו שצוותים רפואיים באמת רוצים לשמוע עליו מהר, ויש מי שנמצא בשביל זה גם ברגע זה: ער"ן ב־1201, סה"ר בצ'אט, ובחירום 101. ואני נשארת כאן איתכם, וכל מה שרשמנו שמור.
 
 ## שורות שמורות מההרצות החיות

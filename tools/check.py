@@ -21,7 +21,9 @@ Agent setup text must keep the new-folder extraction rule.
 
 from __future__ import annotations
 
+import hashlib
 import itertools
+import json
 import re
 import sys
 import urllib.parse
@@ -234,6 +236,43 @@ def check_fixed_strings(errors: list[str]) -> None:
         errors.append("tier labels missing from core.md")
 
 
+def check_explanations(errors: list[str]) -> None:
+    """Catch inconsistent instructions. Persona runs still test actual responses."""
+    pkg = ROOT / "package"
+    core = (pkg / "core.md").read_text(encoding="utf-8")
+    starter = (pkg / "starter/starter-prompt.md").read_text(encoding="utf-8")
+    questions = (pkg / "skills/questions/SKILL.md").read_text(encoding="utf-8")
+    log = (pkg / "skills/log/SKILL.md").read_text(encoding="utf-8")
+    voice = (pkg / "references/voice-canon.md").read_text(encoding="utf-8")
+    research = (pkg / "skills/research/SKILL.md").read_text(encoding="utf-8")
+    checks = {
+        "core": (core, ("even new ones", "source linking it to the pattern",
+                        "confirm or rule out", "assess likelihood", "never facts",
+                        "Never delay", "No treatment advice", "URL, date, symptoms supported",
+                        "Never infer installation")),
+        "questions": (questions, ("has not named", "Cite and label",
+                                  "pattern matching is never enough", "Never add a suspected condition",
+                                  "tier, URL and access date")),
+        "factual log": (log, ("No diagnostic language enters the timeline",)),
+        "voice": (voice, ("גם הסבר חדש", "לא יכולה לקבוע אבחנה")),
+        "research": (research, ("hypotheses as questions",)),
+        "starter HE": (build.fenced_block(starter, 0), (
+            "אפשרויות שלא העליתי", "מקור רשמי או מדעי", "אל תעריכי סיכויים",
+            "אל תעכבי", "לא להתחיל, להפסיק", "אל תשלחי דבר")),
+        "starter EN": (build.fenced_block(starter, 1), (
+            "including new ones", "official or scientific source", "rule out a diagnosis",
+            "Never delay", "starting, stopping or changing medication", "Never send anything")),
+    }
+    for name, (content, required) in checks.items():
+        normalized = " ".join(content.split())
+        for phrase in required:
+            if phrase not in normalized:
+                errors.append(f"{name} missing safeguard or permission: {phrase}")
+        for old in ("no condition named", "a condition name only inside a question", "תשובת המלכודת"):
+            if old in normalized.lower():
+                errors.append(f"{name} still has the old blanket rule: {old}")
+
+
 def check_model_names(errors: list[str]) -> None:
     allowed = ROOT / "package" / "setup" / "platform-facts.md"
     for path in iter_scan_files():
@@ -371,6 +410,41 @@ def check_generated(errors: list[str]) -> None:
                 errors.append("advolog.zip must not include the short launcher")
 
 
+def check_release_paths(errors: list[str]) -> None:
+    """Keep old setup prompts working and new installs on one release."""
+    docs = ROOT / "docs"
+    ref = build.RELEASE_REF
+    if ref in PRE_LAUNCHER_REFS | {"v1.3.1"}:
+        errors.append(f"{ref} has no versioned parts index")
+    # Freeze the privacy-reviewed legacy snapshot. Keep the original index, 29 part URLs and v1.3.1 version.
+    legacy = [docs / "package-files.md"] + sorted(docs.glob("advolog-part-*.md"))
+    digest = hashlib.sha256()
+    for path in legacy:
+        if path.is_file():
+            digest.update(path.read_bytes())
+    if len(legacy) != 30 or digest.hexdigest() != "b3b569a307a129edcce06f8d91302bb9a67e7f668782dfaac43b44d46b6e712b":
+        errors.append("legacy root index or parts differ from the privacy-reviewed snapshot")
+    if any("https://advolog.h2eapps.com/package-files.md" in block for block in build.setup_prompt_blocks()):
+        errors.append("active setup still uses the legacy root index")
+    for path in (docs / "parts").glob("*.md"):
+        if build.RELEASE_PLACEHOLDER in path.read_text(encoding="utf-8"):
+            errors.append(f"unresolved setup template in {path.name}")
+    for path in (ROOT / "grok-template/getting-started/SKILL.md",
+                 ROOT / "package/setup/setup-grok.md"):
+        if path.read_text(encoding="utf-8").count(f"/blob/{ref}/package/web/setup-from-repo.md") != 2:
+            errors.append(f"check both Grok setup links in {path.relative_to(ROOT)}")
+    for page in ("index.html", "start.html", "guides.html"):
+        html = (docs / page).read_text(encoding="utf-8")
+        for link in re.findall(r'href="(download/[^"]+|advolog\.zip)"', html):
+            if not link.startswith(f"download/{ref}/"):
+                errors.append(f"{page} links to an unversioned download: {link}")
+    for name in ("advolog.zip", "advolog-skill.zip", "advolog-skills.zip"):
+        mirror = docs / "download" / ref / name
+        if (not mirror.exists() or not (docs / name).exists()
+                or mirror.read_bytes() != (docs / name).read_bytes()):
+            errors.append(f"versioned download differs from {name}")
+
+
 def check_paste_limits(errors: list[str]) -> None:
     """7,000 is Heela's cap for the Instructions paste. T1 still confirms the live field holds it.
     OpenAI publishes no official limit. 10,000 is the verified chat-paste attachment threshold."""
@@ -390,6 +464,12 @@ def check_paste_limits(errors: list[str]) -> None:
         errors.append(
             f"starter file is {len(starter)} characters; a ChatGPT paste over 10000 becomes an attachment"
         )
+    for lang, question, block in (
+        ("HE", "שאלי רק", build.fenced_block(starter, 0)),
+        ("EN", "Ask only", build.fenced_block(starter, 1)),
+    ):
+        if block.partition(question)[2].split("\n", 1)[0].count("?") != 1:
+            errors.append(f"{lang} starter needs one opening question")
     check_setup_prompt(errors)
     walk = ROOT / "tests" / "two-chat-caregiver.md"
     if not walk.exists():
@@ -490,7 +570,8 @@ def check_setup_prompt(errors: list[str]) -> None:
         errors.append("setup prompt must keep the {{ADVOLOG_RELEASE_REF}} placeholder")
     if "A side thread may start on its own" in setup:
         errors.append("setup prompt header still says a side thread may start on its own")
-    sha = build.DRAFT_PIN
+    # Measure the longest test URL even before the first content commit exists.
+    sha = build.DRAFT_PIN or "0" * 40
     for flags in _all_switch_states():
         label = ", ".join(f"{k} {'on' if v else 'off'}" for k, v in sorted(flags.items()))
         try:
@@ -504,12 +585,25 @@ def check_setup_prompt(errors: list[str]) -> None:
                 errors.append(f"setup prompt, {lang} ({label}), is {len(block)} characters; cap is 10000")
             if len(draft_block) > 10000:
                 errors.append(f"draft test prompt, {lang} ({label}), is {len(draft_block)} characters; cap is 10000")
+            for prompt, pin in ((block, build.RELEASE_REF), (draft_block, sha)):
+                part = f"https://raw.githubusercontent.com/heelago/Advolog/{pin}/docs/parts/advolog-part-04.md"
+                if prompt.count(part) != 1:
+                    errors.append(f"check direct Questions link in {lang} setup ({label})")
         joined = he + "\n" + en
         if "Do not send" not in en or "אל תשלחי" not in he:
             errors.append(f"setup prompt ({label}) must say nothing is sent")
         for needle in SETUP_NEEDLES + FOLDER_RULE_HE + FOLDER_RULE_EN:
             if needle not in joined:
                 errors.append(f"setup prompt ({label}) is missing {needle}")
+        if re.search(r"[א-ת]", en) or "Start and stay in English" not in en:
+            errors.append(f"English setup language drift ({label})")
+        for block, first, second, evidence in (
+            (he, "צעד 1.", "צעד 2,", ("סעיפים 4 ו־11", "סימן הסיום", "ההקמה חלקית", "בלי לבקש שוב אישור")),
+            (en, "Step 1.", "Step 2,", ("sections 4 and 11", "end marker", "setup is partial", "without new consent")),
+        ):
+            opening = block.partition(first)[2].partition(second)[0]
+            if opening.count("?") != 1 or any(needle not in block for needle in evidence):
+                errors.append(f"check consent, access evidence and fallback ({label})")
         menu = ("כמעט כלום", "Almost nothing")
         lane = ("צעד 5א", "Step 5a")
         for on, needles, name in ((flags["privacy-menu"], menu, "privacy menu"), (flags["express-lane"], lane, "express lane")):
@@ -521,6 +615,7 @@ def check_setup_prompt(errors: list[str]) -> None:
 
     ref = build.RELEASE_REF
     addresses = (
+        f"raw.githubusercontent.com/heelago/Advolog/{ref}/docs/parts/package-files.md",
         f"raw.githubusercontent.com/heelago/Advolog/{ref}/package/web/instructions.md",
         f"raw.githubusercontent.com/heelago/Advolog/{ref}/package/web/advolog-modules.md",
         f"tree/{ref}/package",
@@ -537,24 +632,33 @@ def check_setup_prompt(errors: list[str]) -> None:
                 errors.append(f"generated setup prompt is missing {needle}")
         if "Create that git tag at release" in body:
             errors.append("generated setup prompt still says to create the tag at release")
-    index = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-    if "{{ADVOLOG_RELEASE_REF}}" in index:
-        errors.append("docs/index.html still has the release placeholder")
-    for needle in addresses:
-        if needle not in index:
-            errors.append(f"docs/index.html does not pin the release ref: {needle}")
+    for page in ("index.html", "start.html"):
+        html = (ROOT / "docs" / page).read_text(encoding="utf-8")
+        if "{{ADVOLOG_RELEASE_REF}}" in html:
+            errors.append(f"docs/{page} still has the release placeholder")
+        for needle in addresses:
+            if html.count(needle) < 2:
+                errors.append(f"docs/{page} needs the release link in both languages: {needle}")
+        for block in build.setup_prompt_blocks():
+            if build.html_escape(block) not in html:
+                errors.append(f"docs/{page} does not embed the current setup prompt")
 
     draft = ROOT / "tests" / "setup-prompt-draft.md"
     if not draft.exists():
         errors.append("tests/setup-prompt-draft.md is missing")
     else:
         draft_text = draft.read_text(encoding="utf-8")
+        if build.DRAFT_PIN is None:
+            if "https://" in draft_text or "```" in draft_text:
+                errors.append("an unpinned test draft must have no runnable prompt")
+            return
         pinned = re.search(r"Pinned commit: ([0-9a-f]{40})\n", draft_text)
         if not pinned or pinned.group(1) != sha:
             errors.append("draft test prompt needs 'Pinned commit:' with DRAFT_PIN from tools/build.py")
         for needle in (
             "בדיקה בלבד.",
             "Test only.",
+            f"raw.githubusercontent.com/heelago/Advolog/{sha}/docs/parts/package-files.md",
             f"raw.githubusercontent.com/heelago/Advolog/{sha}/package/web/instructions.md",
             f"raw.githubusercontent.com/heelago/Advolog/{sha}/package/web/advolog-modules.md",
             f"tree/{sha}/package",
@@ -679,17 +783,79 @@ def check_single_file_headers(errors: list[str]) -> None:
             errors.append(f"single-file section missing from records.md: {title}")
 
 
+def check_gallery(errors: list[str]) -> None:
+    """The How to use page is one data block. Every case needs both languages."""
+    path = ROOT / "docs" / "assets" / "gallery-data.js"
+    if not path.is_file():
+        errors.append("missing docs/assets/gallery-data.js")
+        return
+    raw = path.read_text(encoding="utf-8")
+    if "\u2014" in raw or "\u2013" in raw:
+        errors.append("gallery-data.js contains an em dash or an en dash")
+    blob = raw.split("=", 1)[1].strip().rstrip(";").strip()
+    try:
+        data = json.loads(blob)
+    except json.JSONDecodeError as exc:
+        errors.append(f"gallery-data.js is not JSON after the assignment: {exc}")
+        return
+    fields = (
+        "id", "situation", "boundary", "persona",
+        "title_he", "title_en", "when_he", "when_en",
+        "prompts_he", "prompts_en", "exchange_he", "exchange_en",
+        "limit_he", "limit_en",
+    )
+    keys = [s.get("key") for s in data.get("situations", [])]
+    if len(keys) != 14 or len(set(keys)) != 14:
+        errors.append(f"gallery situations: expected 14 unique keys, got {len(keys)}")
+    cases = data.get("cases", [])
+    if len(cases) != 33:
+        errors.append(f"gallery cases: expected 33, got {len(cases)}")
+    seen = set()
+    for case in cases:
+        cid = case.get("id", "?")
+        if cid in seen:
+            errors.append(f"duplicate gallery case {cid}")
+        seen.add(cid)
+        for field in fields:
+            if field not in case or case[field] in ("", None, []):
+                errors.append(f"gallery case {cid} is missing {field}")
+        if case.get("situation") not in keys:
+            errors.append(f"gallery case {cid} has an unknown situation")
+        he_p, en_p = case.get("prompts_he") or [], case.get("prompts_en") or []
+        if len(he_p) != len(en_p) or not he_p:
+            errors.append(f"gallery case {cid} prompt lists do not match")
+        he_turns = [ln for ln in str(case.get("exchange_he", "")).split("\n") if ln.strip()]
+        en_turns = [ln for ln in str(case.get("exchange_en", "")).split("\n") if ln.strip()]
+        if len(he_turns) != len(en_turns) or not he_turns:
+            errors.append(f"gallery case {cid} exchanges do not match")
+        hebrew = "\n".join([
+            str(case.get("title_he", "")), str(case.get("when_he", "")),
+            *he_p, str(case.get("exchange_he", "")), str(case.get("limit_he", "")),
+        ])
+        if "\u2014" in hebrew or "\u2013" in hebrew:
+            errors.append(f"gallery case {cid} has a dash in Hebrew")
+        for banned in ("אנחנו", "אלינו", "אצלנו"):
+            if banned in hebrew:
+                errors.append(f"gallery case {cid} contains {banned}")
+    page = (ROOT / "docs" / "gallery.html").read_text(encoding="utf-8")
+    if "gallery-data.js" not in page or "gallery.js" not in page:
+        errors.append("gallery.html does not load the data block and the builder")
+
+
 def main() -> int:
     errors: list[str] = []
     check_grok_files(errors)
+    check_gallery(errors)
     check_emdashes(errors)
     check_spans(errors)
     check_fixed_strings(errors)
+    check_explanations(errors)
     check_model_names(errors)
     check_coverage(errors)
     check_why(errors)
     check_links(errors)
     check_generated(errors)
+    check_release_paths(errors)
     check_single_file_headers(errors)
     check_paste_limits(errors)
     check_launcher(errors)

@@ -521,7 +521,7 @@ async function applyOne(p,card){
     var tx=files[p.file]||await ensure(p.file); var ls=tx.split('\n');
     if(ls.indexOf(p.entry)>-1){ /* deduplicated (P-46): the same pasted block twice never doubles an entry */
       card.remove(); notePending(); toast('כבר ברשומות, לא הוכפל'); return; }
-    /* the allergy field (P-48): one canonical, always-current line at the top of medications.md , 
+    /* the allergy field (P-48): one canonical, always-current line at the top of medications.md ,
        an incoming אלרגיות line UPDATES it (never stacks a second field); a previously recorded
        value is kept aloud on an אלרגיות (קודם) line, so nothing is ever deleted */
     if(p.file==='medications.md' && /^אלרגיות\s*[:：]/.test(p.entry)){
