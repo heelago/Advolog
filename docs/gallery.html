@@ -28,20 +28,38 @@
 <link rel="stylesheet" href="assets/gallery.css">
 <script src="assets/site.js"></script>
 <link rel="stylesheet" href="assets/field-guide.css">
+<link rel="stylesheet" href="assets/navigation.css">
+<script defer src="assets/navigation.js"></script>
 </head>
 <body>
 <a class="skip" href="#main"><span class="he">דילוג לתוכן</span><span class="en">Skip to content</span></a>
 <header class="topbar">
   <div class="inner">
-    <a class="brand" href="index.html">Advolog<span class="sub"><span class="he">חינמי · פתוח · שלכם</span><span class="en">free · open · yours</span></span></a>
-    <nav class="topnav">
-      <a href="index.html"><span class="he">דף הבית</span><span class="en">Home</span></a>
-      <a href="start.html"><span class="he">מתחילים</span><span class="en">Getting started</span></a>
-      <a href="gallery.html" aria-current="page"><span class="he">איך משתמשים</span><span class="en">How to use</span></a>
+    <a class="brand" href="index.html" dir="ltr"><img src="assets/brand/mark.svg" alt="" width="33" height="33">Advolog</a>
+    <nav class="topnav" aria-label="ניווט ראשי" data-aria-he="ניווט ראשי" data-aria-en="Main navigation">
+      <a href="index.html"><span class="he">בית</span><span class="en">Home</span></a>
+      <a href="start.html"><span class="he">מתחילים</span><span class="en">Start</span></a>
+      <a href="gallery.html" aria-current="page"><span class="he">דוגמאות</span><span class="en">Examples</span></a>
       <a href="why.html"><span class="he">למה</span><span class="en">Why</span></a>
       <a href="privacy.html"><span class="he">פרטיות</span><span class="en">Privacy</span></a>
-      <button id="langBtn" class="tbtn" type="button">English</button>
     </nav>
+    <div class="nav-tools">
+      <details class="nav-more">
+        <summary><span class="he">עוד</span><span class="en">More</span></summary>
+        <nav aria-label="עמודים נוספים" data-aria-he="עמודים נוספים" data-aria-en="More pages">
+          <a href="guides.html"><span class="he">מדריכי התקנה</span><span class="en">Setup guides</span></a>
+          <a href="agents.html"><span class="he">עוזר אישי</span><span class="en">Personal agent</span></a>
+          <a href="form.html"><span class="he">טופס פתיחה</span><span class="en">Onboarding form</span></a>
+          <a href="censor.html"><span class="he">צנזור מסמכים</span><span class="en">Redact documents</span></a>
+          <a href="doctors.html"><span class="he">לרופאות ולרופאים</span><span class="en">For doctors</span></a>
+          <strong><span class="he">בעמוד הבית</span><span class="en">On the homepage</span></strong>
+          <a href="index.html#does"><span class="he">איך זה עוזר</span><span class="en">How it helps</span></a>
+          <a href="index.html#demo"><span class="he">דוגמה מתוך שיחה</span><span class="en">Sample conversation</span></a>
+          <a href="index.html#starter"><span class="he">הנחיה להעתקה</span><span class="en">Copy the prompt</span></a>
+        </nav>
+      </details>
+      <button id="langBtn" class="tbtn" type="button">English</button>
+    </div>
   </div>
 </header>
 

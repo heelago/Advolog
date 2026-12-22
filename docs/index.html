@@ -52,138 +52,119 @@
 <meta name="twitter:image:alt" content="Advolog. מה חשוב לכם לשאול את הרופא? ערכה חינמית ופתוחה להכנה לתור. אתם בוחרים מה לשתף. advolog.h2eapps.com">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/field-guide.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/navigation.css">
+<script defer src="assets/navigation.js"></script>
 </head>
 <body>
 <a class="skip" href="#main"><span class="he">דילוג לתוכן</span><span class="en">Skip to content</span></a>
 
 <header class="topbar">
   <div class="inner">
-    <a class="brand" href="index.html">Advolog<span class="sub"><span class="he">חינמי · פתוח · שלכם</span><span class="en">free · open · yours</span></span></a>
+    <a class="brand" href="index.html" dir="ltr"><img src="assets/brand/mark.svg" alt="" width="33" height="33">Advolog</a>
     <nav class="topnav" aria-label="ניווט ראשי" data-aria-he="ניווט ראשי" data-aria-en="Main navigation">
-      <a href="#does"><span class="he">איך זה עוזר</span><span class="en">How it helps</span></a>
-      <a href="#demo"><span class="he">דוגמה</span><span class="en">See it</span></a>
-      <a href="start.html"><span class="he">מתחילים</span><span class="en">Getting started</span></a>
-      <a href="gallery.html"><span class="he">איך משתמשים</span><span class="en">How to use</span></a>
+      <a href="index.html" aria-current="page"><span class="he">בית</span><span class="en">Home</span></a>
+      <a href="start.html"><span class="he">מתחילים</span><span class="en">Start</span></a>
+      <a href="gallery.html"><span class="he">דוגמאות</span><span class="en">Examples</span></a>
       <a href="why.html"><span class="he">למה</span><span class="en">Why</span></a>
-      <a href="#starter"><span class="he">להתחיל</span><span class="en">Start</span></a>
       <a href="privacy.html"><span class="he">פרטיות</span><span class="en">Privacy</span></a>
+    </nav>
+    <div class="nav-tools">
+      <details class="nav-more">
+        <summary><span class="he">עוד</span><span class="en">More</span></summary>
+        <nav aria-label="עמודים נוספים" data-aria-he="עמודים נוספים" data-aria-en="More pages">
+          <a href="guides.html"><span class="he">מדריכי התקנה</span><span class="en">Setup guides</span></a>
+          <a href="agents.html"><span class="he">עוזר אישי</span><span class="en">Personal agent</span></a>
+          <a href="form.html"><span class="he">טופס פתיחה</span><span class="en">Onboarding form</span></a>
+          <a href="censor.html"><span class="he">צנזור מסמכים</span><span class="en">Redact documents</span></a>
+          <a href="doctors.html"><span class="he">לרופאות ולרופאים</span><span class="en">For doctors</span></a>
+          <strong><span class="he">בעמוד הבית</span><span class="en">On the homepage</span></strong>
+          <a href="#does"><span class="he">איך זה עוזר</span><span class="en">How it helps</span></a>
+          <a href="#demo"><span class="he">דוגמה מתוך שיחה</span><span class="en">Sample conversation</span></a>
+          <a href="#starter"><span class="he">הנחיה להעתקה</span><span class="en">Copy the prompt</span></a>
+        </nav>
+      </details>
       <button id="langBtn" class="tbtn" type="button">English</button>
       <button id="scaleBtn" class="tbtn" type="button" aria-pressed="false" aria-label="טקסט גדול יותר" data-aria-he="טקסט גדול יותר" data-aria-en="Larger text">Aa</button>
-    </nav>
+    </div>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- ═══ HERO (dark, locked) ═══ -->
-  <div class="dark hero">
-    <div class="heroart"><svg viewBox="0 0 1440 760" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<rect width="1440" height="760" fill="#16140F"/>
-<path d="M -40 47.4 L -16 40.3 L 8 28.9 L 32 14.6 L 56 -0.6 L 80 -14.8 L 104 -26.4 L 128 -34.7 L 152 -40.0 L 176 -43.1 L 200 -45.4 L 224 -47.9 L 248 -51.4 L 272 -55.6 L 296 -59.7 L 320 -62.6 L 344 -62.8 L 368 -59.7 L 392 -53.3 L 416 -44.6 L 440 -35.0 L 464 -26.6 L 488 -21.1 L 512 -19.4 L 536 -21.7 L 560 -27.1 L 584 -33.9 L 608 -40.3 L 632 -44.4 L 656 -45.3 L 680 -42.8 L 704 -37.7 L 728 -31.1 L 752 -24.4 L 776 -18.8 L 800 -14.4 L 824 -10.9 L 848 -7.3 L 872 -2.4 L 896 4.8 L 920 14.7 L 944 26.8 L 968 39.6 L 992 51.4 L 1016 60.1 L 1040 64.3 L 1064 63.4 L 1088 57.8 L 1112 48.7 L 1136 38.0 L 1160 27.6 L 1184 18.9 L 1208 12.8 L 1232 9.1 L 1256 6.7 L 1280 4.5 L 1304 1.4 L 1328 -3.3 L 1352 -9.3 L 1376 -15.8 L 1400 -21.4 L 1424 -24.9 L 1448 -25.5 L 1472 -22.9" stroke="#C9A24B" stroke-opacity="0.35" stroke-width="1.1" fill="none"/>
-<path d="M -40 31.4 L -16 35.7 L 8 40.5 L 32 44.7 L 56 47.0 L 80 46.6 L 104 42.9 L 128 36.2 L 152 27.0 L 176 16.6 L 200 6.2 L 224 -3.1 L 248 -10.7 L 272 -16.2 L 296 -20.0 L 320 -22.7 L 344 -25.4 L 368 -28.7 L 392 -33.3 L 416 -39.0 L 440 -45.5 L 464 -51.7 L 488 -56.7 L 512 -59.3 L 536 -58.8 L 560 -55.0 L 584 -48.3 L 608 -39.5 L 632 -30.0 L 656 -21.1 L 680 -13.7 L 704 -8.7 L 728 -6.0 L 752 -5.3 L 776 -5.6 L 800 -6.1 L 824 -5.7 L 848 -3.9 L 872 -0.6 L 896 3.7 L 920 8.3 L 944 12.2 L 968 14.5 L 992 14.6 L 1016 12.5 L 1040 8.6 L 1064 4.0 L 1088 -0.1 L 1112 -2.5 L 1136 -2.3 L 1160 0.8 L 1184 6.8 L 1208 14.9 L 1232 24.1 L 1256 33.0 L 1280 40.6 L 1304 46.3 L 1328 49.9 L 1352 51.7 L 1376 52.5 L 1400 53.2 L 1424 54.6 L 1448 57.1 L 1472 60.9" stroke="#F1EDE2" stroke-opacity="0.32" stroke-width="0.8" fill="none"/>
-<path d="M -40 8.1 L -16 10.1 L 8 11.7 L 32 11.8 L 56 10.4 L 80 8.0 L 104 5.4 L 128 3.5 L 152 2.6 L 176 2.5 L 200 2.4 L 224 1.3 L 248 -1.7 L 272 -7.0 L 296 -14.2 L 320 -22.0 L 344 -28.6 L 368 -32.0 L 392 -30.6 L 416 -24.0 L 440 -12.4 L 464 2.5 L 488 18.6 L 512 33.4 L 536 45.0 L 560 52.3 L 584 55.3 L 608 54.8 L 632 52.5 L 656 49.9 L 680 48.2 L 704 48.0 L 728 49.1 L 752 50.9 L 776 52.3 L 800 52.9 L 824 52.4 L 848 51.4 L 872 50.7 L 896 51.4 L 920 54.2 L 944 59.2 L 968 65.5 L 992 71.5 L 1016 75.5 L 1040 75.5 L 1064 70.6 L 1088 60.5 L 1112 46.4 L 1136 30.2 L 1160 14.2 L 1184 0.7 L 1208 -8.7 L 1232 -13.4 L 1256 -13.9 L 1280 -11.5 L 1304 -7.9 L 1328 -4.6 L 1352 -2.5 L 1376 -1.9 L 1400 -2.4 L 1424 -3.1 L 1448 -3.2 L 1472 -2.2" stroke="#F1EDE2" stroke-opacity="0.29" stroke-width="0.8" fill="none"/>
-<path d="M -40 67.6 L -16 67.9 L 8 69.4 L 32 71.9 L 56 74.7 L 80 76.8 L 104 76.8 L 128 73.7 L 152 66.8 L 176 56.3 L 200 42.9 L 224 28.1 L 248 13.7 L 272 1.8 L 296 -6.2 L 320 -9.5 L 344 -8.0 L 368 -2.6 L 392 5.2 L 416 13.7 L 440 21.0 L 464 26.0 L 488 28.1 L 512 27.4 L 536 24.8 L 560 21.2 L 584 18.0 L 608 15.9 L 632 15.6 L 656 17.0 L 680 19.8 L 704 23.5 L 728 27.6 L 752 31.9 L 776 36.3 L 800 41.2 L 824 47.2 L 848 54.5 L 872 63.3 L 896 73.1 L 920 83.2 L 944 92.1 L 968 98.6 L 992 101.5 L 1016 100.1 L 1040 94.5 L 1064 85.5 L 1088 74.6 L 1112 63.6 L 1136 54.5 L 1160 48.5 L 1184 46.5 L 1208 48.2 L 1232 52.8 L 1256 58.6 L 1280 63.9 L 1304 67.2 L 1328 67.4 L 1352 63.9 L 1376 57.3 L 1400 48.3 L 1424 38.3 L 1448 28.3 L 1472 19.5" stroke="#C9A24B" stroke-opacity="0.26" stroke-width="1.1" fill="none"/>
-<path d="M -40 63.4 L -16 62.7 L 8 62.8 L 32 62.3 L 56 59.6 L 80 53.5 L 104 43.8 L 128 31.9 L 152 19.7 L 176 9.8 L 200 4.1 L 224 3.6 L 248 7.7 L 272 15.1 L 296 23.7 L 320 31.6 L 344 37.9 L 368 42.8 L 392 47.0 L 416 52.0 L 440 58.5 L 464 66.5 L 488 75.2 L 512 82.8 L 536 87.6 L 560 88.5 L 584 85.4 L 608 79.7 L 632 73.3 L 656 68.7 L 680 67.6 L 704 70.6 L 728 76.9 L 752 84.8 L 776 92.3 L 800 97.6 L 824 100.1 L 848 99.8 L 872 98.1 L 896 96.2 L 920 95.1 L 944 94.8 L 968 94.4 L 992 92.3 L 1016 87.1 L 1040 78.0 L 1064 65.3 L 1088 50.8 L 1112 36.7 L 1136 25.4 L 1160 18.6 L 1184 16.8 L 1208 19.1 L 1232 23.7 L 1256 28.6 L 1280 32.2 L 1304 33.9 L 1328 34.2 L 1352 34.2 L 1376 35.3 L 1400 38.3 L 1424 43.0 L 1448 48.3 L 1472 52.6" stroke="#F1EDE2" stroke-opacity="0.23" stroke-width="0.8" fill="none"/>
-<path d="M -40 129.2 L -16 128.2 L 8 124.1 L 32 116.9 L 56 107.5 L 80 97.2 L 104 87.7 L 128 80.2 L 152 75.4 L 176 73.5 L 200 73.6 L 224 74.8 L 248 75.8 L 272 75.8 L 296 74.5 L 320 72.1 L 344 69.4 L 368 67.5 L 392 67.1 L 416 68.6 L 440 71.5 L 464 74.9 L 488 77.6 L 512 78.3 L 536 76.1 L 560 70.9 L 584 63.2 L 608 54.2 L 632 45.4 L 656 38.2 L 680 33.6 L 704 31.8 L 728 32.5 L 752 34.6 L 776 37.1 L 800 39.1 L 824 40.2 L 848 40.7 L 872 41.3 L 896 42.9 L 920 46.4 L 944 52.4 L 968 60.5 L 992 69.9 L 1016 79.2 L 1040 86.9 L 1064 92.0 L 1088 93.8 L 1112 92.5 L 1136 89.1 L 1160 85.0 L 1184 81.4 L 1208 79.5 L 1232 79.6 L 1256 81.6 L 1280 84.6 L 1304 87.7 L 1328 89.9 L 1352 90.9 L 1376 90.7 L 1400 90.2 L 1424 90.4 L 1448 92.3 L 1472 96.6" stroke="#F1EDE2" stroke-opacity="0.21" stroke-width="0.8" fill="none"/>
-<path d="M -40 52.5 L -16 54.3 L 8 59.6 L 32 68.2 L 56 79.2 L 80 91.5 L 104 103.7 L 128 114.2 L 152 122.1 L 176 126.6 L 200 127.7 L 224 126.0 L 248 122.2 L 272 117.7 L 296 113.5 L 320 110.6 L 344 109.6 L 368 110.6 L 392 113.3 L 416 117.0 L 440 120.9 L 464 124.3 L 488 126.5 L 512 127.3 L 536 126.6 L 560 124.5 L 584 121.4 L 608 117.6 L 632 113.3 L 656 108.6 L 680 103.5 L 704 97.9 L 728 91.5 L 752 84.4 L 776 76.9 L 800 69.4 L 824 62.5 L 848 57.2 L 872 54.0 L 896 53.7 L 920 56.2 L 944 61.5 L 968 68.7 L 992 76.8 L 1016 84.5 L 1040 90.8 L 1064 94.7 L 1088 95.7 L 1112 94.1 L 1136 90.5 L 1160 86.0 L 1184 81.8 L 1208 79.2 L 1232 79.3 L 1256 82.4 L 1280 88.6 L 1304 97.2 L 1328 107.3 L 1352 117.7 L 1376 127.1 L 1400 134.6 L 1424 139.5 L 1448 141.6 L 1472 141.2" stroke="#C9A24B" stroke-opacity="0.18" stroke-width="1.1" fill="none"/>
-<path d="M -40 120.4 L -16 119.9 L 8 116.5 L 32 109.9 L 56 101.0 L 80 91.4 L 104 82.9 L 128 77.0 L 152 74.3 L 176 74.8 L 200 77.6 L 224 81.3 L 248 85.0 L 272 88.2 L 296 91.1 L 320 94.6 L 344 99.5 L 368 106.6 L 392 115.8 L 416 126.3 L 440 136.4 L 464 144.6 L 488 149.5 L 512 150.5 L 536 148.0 L 560 143.2 L 584 137.8 L 608 133.4 L 632 131.0 L 656 130.5 L 680 131.4 L 704 132.6 L 728 132.8 L 752 131.5 L 776 128.9 L 800 125.6 L 824 122.8 L 848 121.4 L 872 121.9 L 896 123.8 L 920 125.9 L 944 126.9 L 968 125.2 L 992 120.2 L 1016 112.2 L 1040 102.2 L 1064 92.0 L 1088 83.3 L 1112 77.4 L 1136 74.8 L 1160 75.0 L 1184 77.1 L 1208 79.9 L 1232 82.4 L 1256 84.6 L 1280 86.8 L 1304 90.0 L 1328 95.1 L 1352 102.6 L 1376 112.2 L 1400 122.7 L 1424 132.6 L 1448 140.2 L 1472 144.3" stroke="#F1EDE2" stroke-opacity="0.16" stroke-width="0.8" fill="none"/>
-<path d="M -40 151.4 L -16 154.2 L 8 157.9 L 32 162.2 L 56 166.4 L 80 169.7 L 104 171.0 L 128 170.0 L 152 166.1 L 176 159.6 L 200 151.1 L 224 141.6 L 248 132.1 L 272 123.6 L 296 116.9 L 320 112.3 L 344 109.8 L 368 108.9 L 392 109.0 L 416 109.4 L 440 109.8 L 464 109.7 L 488 109.4 L 512 109.1 L 536 109.2 L 560 110.3 L 584 112.4 L 608 115.5 L 632 119.3 L 656 123.0 L 680 126.1 L 704 127.9 L 728 128.0 L 752 126.5 L 776 123.8 L 800 120.6 L 824 117.9 L 848 116.7 L 872 117.5 L 896 120.8 L 920 126.4 L 944 133.7 L 968 141.8 L 992 149.8 L 1016 156.8 L 1040 162.2 L 1064 165.7 L 1088 167.4 L 1112 167.7 L 1136 167.2 L 1160 166.3 L 1184 165.3 L 1208 164.3 L 1232 163.0 L 1256 161.0 L 1280 157.8 L 1304 153.2 L 1328 147.0 L 1352 139.7 L 1376 131.8 L 1400 124.2 L 1424 117.9 L 1448 113.5 L 1472 111.5" stroke="#F1EDE2" stroke-opacity="0.14" stroke-width="0.8" fill="none"/>
-<path d="M -40 128.7 L -16 126.9 L 8 124.5 L 32 121.5 L 56 118.3 L 80 115.9 L 104 115.1 L 128 116.8 L 152 121.2 L 176 127.9 L 200 136.1 L 224 144.4 L 248 151.4 L 272 156.0 L 296 157.9 L 320 157.2 L 344 154.9 L 368 152.1 L 392 149.8 L 416 148.9 L 440 149.6 L 464 151.6 L 488 154.2 L 512 156.8 L 536 158.9 L 560 160.3 L 584 161.5 L 608 163.1 L 632 165.7 L 656 169.7 L 680 175.0 L 704 180.9 L 728 186.3 L 752 190.0 L 776 190.9 L 800 188.8 L 824 183.7 L 848 176.5 L 872 168.6 L 896 161.4 L 920 155.8 L 944 152.5 L 968 151.4 L 992 151.7 L 1016 152.6 L 1040 153.2 L 1064 153.0 L 1088 152.0 L 1112 150.4 L 1136 148.8 L 1160 147.9 L 1184 147.9 L 1208 148.5 L 1232 149.1 L 1256 148.9 L 1280 146.9 L 1304 142.7 L 1328 136.5 L 1352 129.1 L 1376 121.5 L 1400 115.3 L 1424 111.6 L 1448 110.9 L 1472 113.4" stroke="#C9A24B" stroke-opacity="0.12" stroke-width="1.1" fill="none"/>
-<path d="M -40 158.1 L -16 158.6 L 8 160.1 L 32 162.1 L 56 164.4 L 80 166.7 L 104 168.8 L 128 171.1 L 152 173.8 L 176 177.2 L 200 181.5 L 224 186.7 L 248 192.2 L 272 197.4 L 296 201.4 L 320 203.4 L 344 202.9 L 368 199.7 L 392 194.2 L 416 187.4 L 440 180.4 L 464 174.3 L 488 170.1 L 512 168.2 L 536 168.7 L 560 170.9 L 584 173.9 L 608 176.8 L 632 178.6 L 656 178.6 L 680 176.8 L 704 173.3 L 728 168.7 L 752 163.7 L 776 158.9 L 800 154.7 L 824 151.3 L 848 148.5 L 872 146.2 L 896 144.0 L 920 142.1 L 944 140.4 L 968 139.4 L 992 139.6 L 1016 141.4 L 1040 144.9 L 1064 150.1 L 1088 156.4 L 1112 162.9 L 1136 168.7 L 1160 172.8 L 1184 174.8 L 1208 174.3 L 1232 171.9 L 1256 168.5 L 1280 165.0 L 1304 162.7 L 1328 162.3 L 1352 164.4 L 1376 168.7 L 1400 174.8 L 1424 181.6 L 1448 188.1 L 1472 193.5" stroke="#F1EDE2" stroke-opacity="0.10" stroke-width="0.8" fill="none"/>
-<path d="M -40 180.0 L -16 178.4 L 8 176.5 L 32 175.2 L 56 175.2 L 80 176.7 L 104 179.1 L 128 181.7 L 152 183.6 L 176 184.2 L 200 183.4 L 224 181.6 L 248 179.9 L 272 179.3 L 296 180.4 L 320 183.5 L 344 187.9 L 368 192.9 L 392 197.3 L 416 200.5 L 440 202.1 L 464 202.6 L 488 202.7 L 512 203.2 L 536 204.8 L 560 207.5 L 584 210.8 L 608 213.7 L 632 215.1 L 656 214.5 L 680 211.6 L 704 206.9 L 728 201.3 L 752 195.9 L 776 191.5 L 800 188.3 L 824 186.1 L 848 184.1 L 872 181.5 L 896 177.7 L 920 172.8 L 944 167.1 L 968 161.8 L 992 157.9 L 1016 156.0 L 1040 156.6 L 1064 159.0 L 1088 162.4 L 1112 165.9 L 1136 168.5 L 1160 170.0 L 1184 170.8 L 1208 171.5 L 1232 173.1 L 1256 176.0 L 1280 180.5 L 1304 186.0 L 1328 191.5 L 1352 196.0 L 1376 198.7 L 1400 199.3 L 1424 198.4 L 1448 196.7 L 1472 195.3" stroke="#F1EDE2" stroke-opacity="0.09" stroke-width="0.8" fill="none"/>
-<path d="M -40 211.7 L -16 210.7 L 8 210.0 L 32 209.7 L 56 209.6 L 80 209.4 L 104 208.8 L 128 207.4 L 152 204.8 L 176 201.0 L 200 196.2 L 224 190.8 L 248 185.3 L 272 180.6 L 296 177.3 L 320 176.0 L 344 176.9 L 368 180.0 L 392 184.8 L 416 190.6 L 440 196.8 L 464 202.4 L 488 206.9 L 512 209.8 L 536 211.3 L 560 211.4 L 584 210.6 L 608 209.5 L 632 208.6 L 656 208.4 L 680 208.9 L 704 210.3 L 728 212.2 L 752 214.4 L 776 216.5 L 800 218.3 L 824 219.7 L 848 220.5 L 872 221.0 L 896 221.2 L 920 221.2 L 944 221.1 L 968 220.6 L 992 219.7 L 1016 217.9 L 1040 215.2 L 1064 211.2 L 1088 206.2 L 1112 200.4 L 1136 194.4 L 1160 188.7 L 1184 184.1 L 1208 181.1 L 1232 180.2 L 1256 181.2 L 1280 184.0 L 1304 188.0 L 1328 192.4 L 1352 196.6 L 1376 199.7 L 1400 201.5 L 1424 201.7 L 1448 200.6 L 1472 198.8" stroke="#C9A24B" stroke-opacity="0.07" stroke-width="1.1" fill="none"/>
-<path d="M -40 208.6 L -16 207.0 L 8 204.9 L 32 202.6 L 56 200.7 L 80 199.8 L 104 200.6 L 128 203.2 L 152 207.2 L 176 211.9 L 200 216.3 L 224 219.8 L 248 221.8 L 272 222.5 L 296 222.4 L 320 222.0 L 344 222.2 L 368 223.1 L 392 224.8 L 416 226.6 L 440 228.1 L 464 228.7 L 488 228.2 L 512 226.9 L 536 225.4 L 560 224.5 L 584 224.9 L 608 226.8 L 632 230.1 L 656 234.1 L 680 237.8 L 704 240.6 L 728 242.0 L 752 241.8 L 776 240.6 L 800 238.9 L 824 237.4 L 848 236.3 L 872 235.6 L 896 234.8 L 920 233.4 L 944 230.7 L 968 226.6 L 992 221.5 L 1016 215.8 L 1040 210.7 L 1064 206.8 L 1088 204.7 L 1112 204.4 L 1136 205.4 L 1160 207.0 L 1184 208.5 L 1208 209.3 L 1232 209.5 L 1256 209.3 L 1280 209.3 L 1304 210.0 L 1328 211.8 L 1352 214.4 L 1376 217.4 L 1400 220.0 L 1424 221.5 L 1448 221.5 L 1472 220.2" stroke="#F1EDE2" stroke-opacity="0.06" stroke-width="0.8" fill="none"/>
-<path d="M -40 249.5 L -16 249.5 L 8 250.4 L 32 252.2 L 56 254.9 L 80 257.6 L 104 259.7 L 128 260.4 L 152 259.5 L 176 257.2 L 200 254.2 L 224 251.3 L 248 248.9 L 272 247.5 L 296 246.7 L 320 245.9 L 344 244.5 L 368 242.3 L 392 239.2 L 416 235.9 L 440 233.1 L 464 231.4 L 488 231.3 L 512 232.6 L 536 234.6 L 560 236.5 L 584 237.7 L 608 237.8 L 632 236.9 L 656 235.6 L 680 234.6 L 704 234.2 L 728 234.6 L 752 235.4 L 776 236.1 L 800 235.8 L 824 234.3 L 848 231.6 L 872 228.2 L 896 224.9 L 920 222.7 L 944 221.8 L 968 222.3 L 992 223.7 L 1016 225.4 L 1040 226.6 L 1064 227.2 L 1088 227.3 L 1112 227.5 L 1136 228.4 L 1160 230.5 L 1184 233.8 L 1208 237.8 L 1232 241.8 L 1256 244.9 L 1280 246.6 L 1304 246.9 L 1328 246.1 L 1352 245.0 L 1376 244.3 L 1400 244.3 L 1424 245.1 L 1448 246.3 L 1472 247.2" stroke="#F1EDE2" stroke-opacity="0.05" stroke-width="0.8" fill="none"/>
-<path d="M -40 256.5 L -16 258.5 L 8 259.5 L 32 259.7 L 56 259.7 L 80 259.7 L 104 260.3 L 128 261.4 L 152 262.9 L 176 264.4 L 200 265.3 L 224 265.4 L 248 264.6 L 272 263.2 L 296 261.6 L 320 260.4 L 344 259.9 L 368 260.5 L 392 261.8 L 416 263.5 L 440 265.1 L 464 266.2 L 488 266.6 L 512 266.4 L 536 266.0 L 560 265.9 L 584 266.3 L 608 267.4 L 632 269.1 L 656 270.7 L 680 271.9 L 704 272.2 L 728 271.3 L 752 269.4 L 776 266.9 L 800 264.3 L 824 262.1 L 848 260.5 L 872 259.5 L 896 258.7 L 920 257.7 L 944 256.3 L 968 254.1 L 992 251.4 L 1016 248.5 L 1040 246.1 L 1064 244.6 L 1088 244.2 L 1112 244.8 L 1136 246.2 L 1160 247.7 L 1184 249.0 L 1208 249.6 L 1232 249.7 L 1256 249.4 L 1280 249.2 L 1304 249.6 L 1328 250.6 L 1352 252.3 L 1376 254.4 L 1400 256.2 L 1424 257.3 L 1448 257.5 L 1472 256.7" stroke="#C9A24B" stroke-opacity="0.05" stroke-width="1.1" fill="none"/>
-<path d="M -40 512.3 L -16 514.2 L 8 515.8 L 32 517.1 L 56 517.7 L 80 517.6 L 104 516.7 L 128 515.0 L 152 512.9 L 176 510.3 L 200 507.7 L 224 505.2 L 248 503.0 L 272 501.2 L 296 499.7 L 320 498.5 L 344 497.4 L 368 496.3 L 392 495.1 L 416 493.7 L 440 492.2 L 464 490.6 L 488 489.1 L 512 487.8 L 536 487.1 L 560 487.0 L 584 487.6 L 608 488.9 L 632 490.7 L 656 492.8 L 680 495.0 L 704 497.0 L 728 498.7 L 752 499.9 L 776 500.6 L 800 500.8 L 824 500.8 L 848 500.6 L 872 500.5 L 896 500.6 L 920 501.1 L 944 501.8 L 968 502.8 L 992 503.9 L 1016 505.0 L 1040 505.7 L 1064 506.2 L 1088 506.2 L 1112 505.9 L 1136 505.4 L 1160 504.9 L 1184 504.5 L 1208 504.5 L 1232 504.9 L 1256 505.8 L 1280 507.2 L 1304 508.9 L 1328 510.6 L 1352 512.2 L 1376 513.4 L 1400 514.0 L 1424 513.9 L 1448 513.2 L 1472 512.0" stroke="#C9A24B" stroke-opacity="0.05" stroke-width="1.1" fill="none"/>
-<path d="M -40 533.8 L -16 532.1 L 8 531.3 L 32 531.3 L 56 531.7 L 80 532.0 L 104 531.8 L 128 531.0 L 152 529.6 L 176 528.3 L 200 527.6 L 224 527.9 L 248 529.5 L 272 531.9 L 296 534.8 L 320 537.2 L 344 538.5 L 368 538.3 L 392 536.7 L 416 534.0 L 440 531.0 L 464 528.2 L 488 525.9 L 512 524.4 L 536 523.1 L 560 521.8 L 584 520.0 L 608 517.4 L 632 514.3 L 656 511.1 L 680 508.6 L 704 507.2 L 728 507.3 L 752 508.9 L 776 511.3 L 800 514.0 L 824 516.1 L 848 517.2 L 872 517.1 L 896 516.0 L 920 514.6 L 944 513.4 L 968 512.7 L 992 512.7 L 1016 513.0 L 1040 513.2 L 1064 512.8 L 1088 511.6 L 1112 509.5 L 1136 507.1 L 1160 505.1 L 1184 504.1 L 1208 504.6 L 1232 506.7 L 1256 510.1 L 1280 514.0 L 1304 517.8 L 1328 520.9 L 1352 523.0 L 1376 524.2 L 1400 525.0 L 1424 525.9 L 1448 527.2 L 1472 529.0" stroke="#F1EDE2" stroke-opacity="0.05" stroke-width="0.8" fill="none"/>
-<path d="M -40 537.6 L -16 538.0 L 8 539.3 L 32 541.0 L 56 542.1 L 80 542.1 L 104 540.6 L 128 537.9 L 152 534.9 L 176 532.1 L 200 530.5 L 224 530.1 L 248 530.7 L 272 531.7 L 296 532.3 L 320 532.1 L 344 530.8 L 368 528.9 L 392 527.0 L 416 526.1 L 440 526.6 L 464 528.9 L 488 532.5 L 512 536.7 L 536 540.8 L 560 543.9 L 584 546.0 L 608 547.3 L 632 548.4 L 656 550.0 L 680 552.5 L 704 556.1 L 728 560.4 L 752 564.4 L 776 567.3 L 800 568.5 L 824 567.9 L 848 565.9 L 872 563.0 L 896 560.2 L 920 558.1 L 944 556.7 L 968 555.9 L 992 554.9 L 1016 553.0 L 1040 549.9 L 1064 545.4 L 1088 540.2 L 1112 535.0 L 1136 530.7 L 1160 527.9 L 1184 526.8 L 1208 527.0 L 1232 527.7 L 1256 528.2 L 1280 528.1 L 1304 527.1 L 1328 525.7 L 1352 524.6 L 1376 524.6 L 1400 525.9 L 1424 528.8 L 1448 532.5 L 1472 536.3" stroke="#F1EDE2" stroke-opacity="0.07" stroke-width="0.8" fill="none"/>
-<path d="M -40 555.4 L -16 559.7 L 8 562.8 L 32 564.4 L 56 564.5 L 80 563.1 L 104 560.7 L 128 557.9 L 152 555.3 L 176 553.6 L 200 553.2 L 224 554.6 L 248 557.7 L 272 562.2 L 296 567.8 L 320 573.8 L 344 579.6 L 368 584.5 L 392 588.0 L 416 590.0 L 440 590.3 L 464 589.2 L 488 586.9 L 512 584.0 L 536 580.9 L 560 577.9 L 584 575.4 L 608 573.5 L 632 572.2 L 656 571.4 L 680 570.9 L 704 570.6 L 728 570.3 L 752 569.8 L 776 569.3 L 800 568.6 L 824 567.9 L 848 567.1 L 872 566.2 L 896 565.2 L 920 564.0 L 944 562.4 L 968 560.3 L 992 557.5 L 1016 554.0 L 1040 550.1 L 1064 546.0 L 1088 542.0 L 1112 538.7 L 1136 536.4 L 1160 535.6 L 1184 536.3 L 1208 538.7 L 1232 542.5 L 1256 547.1 L 1280 552.2 L 1304 556.9 L 1328 560.7 L 1352 563.2 L 1376 564.1 L 1400 563.5 L 1424 561.5 L 1448 558.8 L 1472 556.0" stroke="#C9A24B" stroke-opacity="0.08" stroke-width="1.1" fill="none"/>
-<path d="M -40 600.1 L -16 600.6 L 8 599.9 L 32 599.0 L 56 598.9 L 80 599.7 L 104 601.2 L 128 602.4 L 152 602.6 L 176 601.1 L 200 598.1 L 224 594.4 L 248 591.2 L 272 589.8 L 296 590.7 L 320 594.0 L 344 598.8 L 368 603.9 L 392 607.9 L 416 610.0 L 440 610.0 L 464 608.7 L 488 606.8 L 512 605.3 L 536 604.6 L 560 604.6 L 584 604.4 L 608 603.0 L 632 599.6 L 656 594.2 L 680 587.2 L 704 579.8 L 728 573.4 L 752 569.2 L 776 567.6 L 800 568.3 L 824 570.2 L 848 572.3 L 872 573.4 L 896 573.3 L 920 572.2 L 944 570.9 L 968 570.3 L 992 571.1 L 1016 573.0 L 1040 575.5 L 1064 577.4 L 1088 577.5 L 1112 575.4 L 1136 571.1 L 1160 565.6 L 1184 560.1 L 1208 556.0 L 1232 554.2 L 1256 554.7 L 1280 557.0 L 1304 560.0 L 1328 562.7 L 1352 564.6 L 1376 565.7 L 1400 566.8 L 1424 568.8 L 1448 572.3 L 1472 577.6" stroke="#F1EDE2" stroke-opacity="0.10" stroke-width="0.8" fill="none"/>
-<path d="M -40 579.5 L -16 580.5 L 8 581.8 L 32 583.6 L 56 585.9 L 80 588.9 L 104 592.4 L 128 596.3 L 152 600.1 L 176 603.5 L 200 606.0 L 224 607.4 L 248 607.6 L 272 606.7 L 296 605.0 L 320 603.2 L 344 601.7 L 368 601.2 L 392 602.3 L 416 605.1 L 440 609.6 L 464 615.5 L 488 622.2 L 512 629.0 L 536 635.1 L 560 639.7 L 584 642.3 L 608 642.6 L 632 640.7 L 656 636.8 L 680 631.5 L 704 625.4 L 728 619.2 L 752 613.2 L 776 608.1 L 800 603.8 L 824 600.4 L 848 597.7 L 872 595.5 L 896 593.5 L 920 591.6 L 944 589.8 L 968 588.0 L 992 586.6 L 1016 585.8 L 1040 585.6 L 1064 586.2 L 1088 587.6 L 1112 589.5 L 1136 591.6 L 1160 593.4 L 1184 594.4 L 1208 594.5 L 1232 593.3 L 1256 591.1 L 1280 588.2 L 1304 585.1 L 1328 582.5 L 1352 581.0 L 1376 581.3 L 1400 583.7 L 1424 588.2 L 1448 594.6 L 1472 602.4" stroke="#F1EDE2" stroke-opacity="0.12" stroke-width="0.8" fill="none"/>
-<path d="M -40 620.0 L -16 621.8 L 8 624.4 L 32 627.5 L 56 630.5 L 80 633.0 L 104 634.4 L 128 634.6 L 152 633.7 L 176 632.1 L 200 630.5 L 224 629.7 L 248 630.4 L 272 632.8 L 296 637.0 L 320 642.7 L 344 649.0 L 368 654.9 L 392 659.6 L 416 662.3 L 440 662.7 L 464 660.6 L 488 656.6 L 512 651.4 L 536 645.5 L 560 639.8 L 584 634.7 L 608 630.1 L 632 626.0 L 656 622.1 L 680 617.8 L 704 612.9 L 728 607.4 L 752 601.5 L 776 595.8 L 800 591.1 L 824 588.0 L 848 587.1 L 872 588.7 L 896 592.6 L 920 598.2 L 944 604.7 L 968 611.0 L 992 616.3 L 1016 620.0 L 1040 621.8 L 1064 622.0 L 1088 621.0 L 1112 619.6 L 1136 618.4 L 1160 618.2 L 1184 619.1 L 1208 621.2 L 1232 623.9 L 1256 626.9 L 1280 629.6 L 1304 631.6 L 1328 632.9 L 1352 633.5 L 1376 634.1 L 1400 635.0 L 1424 637.0 L 1448 640.3 L 1472 644.9" stroke="#C9A24B" stroke-opacity="0.14" stroke-width="1.1" fill="none"/>
-<path d="M -40 660.9 L -16 666.9 L 8 673.6 L 32 680.2 L 56 685.9 L 80 689.6 L 104 690.3 L 128 687.8 L 152 682.1 L 176 674.2 L 200 665.2 L 224 656.9 L 248 650.5 L 272 647.1 L 296 646.8 L 320 649.3 L 344 653.5 L 368 657.9 L 392 661.3 L 416 662.4 L 440 660.8 L 464 656.7 L 488 650.6 L 512 643.5 L 536 636.3 L 560 629.9 L 584 624.6 L 608 620.4 L 632 617.1 L 656 614.3 L 680 611.8 L 704 609.5 L 728 607.8 L 752 607.3 L 776 608.6 L 800 612.1 L 824 617.9 L 848 625.4 L 872 633.8 L 896 641.7 L 920 647.9 L 944 651.4 L 968 651.8 L 992 649.4 L 1016 645.1 L 1040 640.3 L 1064 636.6 L 1088 635.3 L 1112 637.0 L 1136 642.0 L 1160 649.5 L 1184 658.4 L 1208 667.5 L 1232 675.3 L 1256 681.1 L 1280 684.4 L 1304 685.4 L 1328 684.6 L 1352 682.7 L 1376 680.3 L 1400 677.8 L 1424 675.0 L 1448 671.9 L 1472 668.0" stroke="#F1EDE2" stroke-opacity="0.16" stroke-width="0.8" fill="none"/>
-<path d="M -40 665.8 L -16 659.8 L 8 656.2 L 32 654.9 L 56 655.5 L 80 657.4 L 104 659.8 L 128 661.8 L 152 662.7 L 176 662.2 L 200 660.1 L 224 656.6 L 248 652.2 L 272 647.5 L 296 643.0 L 320 639.5 L 344 637.1 L 368 636.1 L 392 636.4 L 416 637.8 L 440 639.9 L 464 642.5 L 488 645.2 L 512 648.2 L 536 651.5 L 560 655.4 L 584 660.1 L 608 666.0 L 632 673.1 L 656 681.3 L 680 690.2 L 704 699.0 L 728 707.1 L 752 713.6 L 776 717.5 L 800 718.5 L 824 716.1 L 848 710.7 L 872 702.8 L 896 693.1 L 920 682.7 L 944 672.8 L 968 664.1 L 992 657.4 L 1016 653.0 L 1040 650.9 L 1064 650.5 L 1088 651.5 L 1112 652.9 L 1136 654.1 L 1160 654.7 L 1184 654.3 L 1208 652.9 L 1232 650.8 L 1256 648.3 L 1280 646.0 L 1304 644.1 L 1328 643.2 L 1352 643.1 L 1376 643.8 L 1400 645.1 L 1424 646.6 L 1448 648.1 L 1472 649.4" stroke="#F1EDE2" stroke-opacity="0.19" stroke-width="0.8" fill="none"/>
-<path d="M -40 713.2 L -16 713.7 L 8 711.6 L 32 706.1 L 56 697.1 L 80 686.0 L 104 674.5 L 128 664.5 L 152 657.2 L 176 653.1 L 200 651.4 L 224 650.7 L 248 649.7 L 272 647.3 L 296 643.8 L 320 639.9 L 344 637.5 L 368 638.0 L 392 642.5 L 416 650.9 L 440 662.3 L 464 674.7 L 488 686.2 L 512 695.4 L 536 701.9 L 560 706.1 L 584 709.4 L 608 713.1 L 632 718.2 L 656 724.8 L 680 731.8 L 704 737.7 L 728 740.9 L 752 740.1 L 776 735.2 L 800 727.2 L 824 717.6 L 848 708.5 L 872 701.3 L 896 696.4 L 920 693.6 L 944 691.4 L 968 688.5 L 992 683.7 L 1016 676.9 L 1040 668.9 L 1064 661.2 L 1088 655.5 L 1112 653.0 L 1136 654.2 L 1160 658.3 L 1184 663.7 L 1208 668.5 L 1232 671.5 L 1256 671.9 L 1280 670.3 L 1304 668.0 L 1328 666.5 L 1352 667.2 L 1376 670.5 L 1400 675.8 L 1424 681.7 L 1448 686.6 L 1472 689.1" stroke="#C9A24B" stroke-opacity="0.22" stroke-width="1.1" fill="none"/>
-<path d="M -40 740.6 L -16 735.3 L 8 729.2 L 32 723.6 L 56 719.5 L 80 717.8 L 104 718.5 L 128 721.4 L 152 725.7 L 176 730.5 L 200 734.9 L 224 738.4 L 248 740.7 L 272 742.0 L 296 742.8 L 320 743.7 L 344 745.3 L 368 747.7 L 392 750.7 L 416 753.9 L 440 756.2 L 464 756.8 L 488 754.8 L 512 749.8 L 536 741.9 L 560 731.6 L 584 720.1 L 608 708.7 L 632 698.7 L 656 691.2 L 680 686.8 L 704 685.6 L 728 686.9 L 752 689.8 L 776 693.3 L 800 696.3 L 824 698.0 L 848 698.1 L 872 696.9 L 896 694.8 L 920 692.4 L 944 690.4 L 968 689.3 L 992 688.9 L 1016 688.9 L 1040 688.6 L 1064 687.5 L 1088 684.7 L 1112 680.0 L 1136 673.6 L 1160 666.2 L 1184 658.8 L 1208 652.7 L 1232 649.1 L 1256 648.7 L 1280 651.9 L 1304 658.4 L 1328 667.3 L 1352 677.6 L 1376 687.8 L 1400 696.8 L 1424 703.8 L 1448 708.5 L 1472 710.9" stroke="#F1EDE2" stroke-opacity="0.25" stroke-width="0.8" fill="none"/>
-<path d="M -40 707.6 L -16 721.2 L 8 733.7 L 32 743.1 L 56 747.8 L 80 747.5 L 104 743.3 L 128 737.2 L 152 731.5 L 176 728.5 L 200 729.4 L 224 734.3 L 248 742.2 L 272 751.4 L 296 760.1 L 320 766.9 L 344 771.1 L 368 772.9 L 392 773.2 L 416 773.0 L 440 772.8 L 464 772.6 L 488 771.4 L 512 768.1 L 536 761.6 L 560 751.3 L 584 737.6 L 608 722.1 L 632 707.0 L 656 694.7 L 680 687.0 L 704 685.0 L 728 688.0 L 752 694.4 L 776 702.1 L 800 708.6 L 824 712.3 L 848 712.4 L 872 709.5 L 896 704.9 L 920 700.2 L 944 696.9 L 968 695.6 L 992 696.3 L 1016 698.2 L 1040 700.4 L 1064 702.1 L 1088 703.2 L 1112 704.4 L 1136 707.1 L 1160 712.5 L 1184 721.5 L 1208 734.1 L 1232 749.1 L 1256 764.5 L 1280 777.8 L 1304 786.7 L 1328 789.9 L 1352 787.2 L 1376 779.9 L 1400 770.0 L 1424 759.8 L 1448 751.5 L 1472 746.2" stroke="#F1EDE2" stroke-opacity="0.28" stroke-width="0.8" fill="none"/>
-<path d="M -40 738.4 L -16 729.1 L 8 723.6 L 32 722.6 L 56 725.4 L 80 730.3 L 104 734.7 L 128 736.7 L 152 735.4 L 176 731.5 L 200 726.7 L 224 723.1 L 248 722.3 L 272 724.7 L 296 729.4 L 320 734.1 L 344 736.8 L 368 735.7 L 392 730.6 L 416 722.6 L 440 714.1 L 464 707.4 L 488 704.2 L 512 704.9 L 536 708.5 L 560 713.0 L 584 716.5 L 608 717.5 L 632 716.2 L 656 714.0 L 680 712.9 L 704 715.3 L 728 722.1 L 752 733.1 L 776 746.6 L 800 760.3 L 824 771.7 L 848 779.5 L 872 783.7 L 896 785.6 L 920 787.2 L 944 790.5 L 968 796.1 L 992 803.5 L 1016 811.0 L 1040 816.3 L 1064 817.3 L 1088 813.5 L 1112 805.4 L 1136 795.1 L 1160 785.0 L 1184 777.2 L 1208 772.8 L 1232 771.0 L 1256 770.3 L 1280 768.6 L 1304 764.3 L 1328 757.1 L 1352 747.8 L 1376 738.6 L 1400 731.8 L 1424 729.0 L 1448 730.5 L 1472 735.1" stroke="#C9A24B" stroke-opacity="0.31" stroke-width="1.1" fill="none"/>
-<path d="M -40 768.3 L -16 750.9 L 8 736.2 L 32 725.6 L 56 719.8 L 80 718.4 L 104 720.3 L 128 724.2 L 152 728.5 L 176 732.1 L 200 734.5 L 224 735.9 L 248 736.7 L 272 737.9 L 296 740.0 L 320 743.3 L 344 747.5 L 368 751.8 L 392 755.3 L 416 757.0 L 440 756.6 L 464 754.2 L 488 750.7 L 512 747.7 L 536 746.9 L 560 749.6 L 584 756.7 L 608 768.2 L 632 783.1 L 656 799.7 L 680 815.6 L 704 828.8 L 728 837.6 L 752 841.1 L 776 839.4 L 800 833.5 L 824 825.1 L 848 815.6 L 872 806.7 L 896 799.1 L 920 793.1 L 944 788.3 L 968 783.9 L 992 779.3 L 1016 774.0 L 1040 768.0 L 1064 762.0 L 1088 756.7 L 1112 753.2 L 1136 752.1 L 1160 753.4 L 1184 756.5 L 1208 760.1 L 1232 762.7 L 1256 762.7 L 1280 759.0 L 1304 751.5 L 1328 740.7 L 1352 728.2 L 1376 716.0 L 1400 706.3 L 1424 700.8 L 1448 700.7 L 1472 706.0" stroke="#F1EDE2" stroke-opacity="0.35" stroke-width="0.8" fill="none"/>
-</svg></div>
-    <div class="inner">
-      <div class="content">
-        <h1>
-          <span class="he">אתם חיים עם זה חודשים. לרופא יש כמה דקות.</span>
-          <span class="en">Months of living with it. A few minutes to explain it.</span>
-        </h1>
-        <p class="sub">
-          <span class="he">Advolog היא ערכה של קבצים והנחיות לצ׳ט שאתם כבר עובדים איתו.</span>
-          <span class="en">Advolog is a toolkit of files and instructions for the chat you already work in.</span>
-        </p>
-        <p class="sub"><span class="he">לא צריך ללמוד רפואה כדי להגיע לרופא מוכנים.</span><span class="en">You shouldn't have to study medicine to walk into an appointment prepared.</span></p>
-        <div class="ctas">
-          <a class="btn brass" href="start.html"><span class="he">מתחילים</span><span class="en">Getting started</span></a>
-          <a class="btn line" href="#package"><span class="he">הורדת הערכה</span><span class="en">Download</span></a>
+  <section class="intro">
+    <div class="wrap">
+      <div class="pitch">
+        <p class="byline"><span class="he">Advolog · ערכת AI חינמית בקוד פתוח</span><span class="en">Advolog · Free, open-source toolkit</span></p>
+        <h1><span class="he">מה חשוב לכם<br><em>לשאול את הרופא?</em></span><span class="en">What do you want<br><em>to ask your doctor?</em></span></h1>
+        <p class="lede"><span class="he">מוסיפים את ההנחיות של Advolog לצ׳אט שאתם כבר משתמשים בו. העוזרת שלכם שואלת שאלה אחת בכל פעם ומכינה איתכם דף אחד לתור.</span><span class="en">Add Advolog’s instructions to the AI chat you already use. Your assistant asks one question at a time and helps you prepare one page for your visit.</span></p>
+        <div class="begin">
+          <a href="start.html" class="go"><span class="he">מתחילים ב־3 צעדים</span><span class="en">Get started</span><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="gallery.html" class="browse"><span class="he">לדוגמאות</span><span class="en">Explore examples</span></a>
         </div>
-        <p class="under muted">
-          <span class="he">מתחילים <a href="start.html">בשלושה צעדים</a>. מה שהכלי לא עושה נמצא <a href="#wont">למטה</a>.</span>
-          <span class="en">You start <a href="start.html">in three steps</a>. What the tool does not do is <a href="#wont">below</a>.</span>
-        </p>
+        <div class="essentials">
+          <a href="#package"><span class="he">להורדת הערכה</span><span class="en">Download the kit</span></a>
+          <a href="#wont"><span class="he">מה העוזרת לא עושה</span><span class="en">What the assistant won’t do</span></a>
+        </div>
       </div>
-    </div>
-  </div>
-
-  <!-- ═══ The honest paragraph ═══ -->
-  <section>
-    <div class="wrap split">
-      <div class="numlabel mono"><span class="he">מה זה בעצם</span><span class="en">What this is</span></div>
-      <p style="font-size:clamp(18px,2.2vw,22px); line-height:1.7; max-width:34em; margin:0;">
-        <span class="he">פותחים ב־Claude, או מעלים קובץ אחד ל־ChatGPT. העוזרת שלכם שואלת שאלה אחת בכל פעם ומכינה דף לתור.</span>
-        <span class="en">You open it in Claude, or upload one file to ChatGPT. Your assistant asks one question at a time and prepares a page for the visit.</span>
-      </p>
+      <div class="desk"><svg viewBox="0 0 590 376" aria-hidden="true" focusable="false"><use href="assets/home-art.svg#desk"/></svg></div>
     </div>
   </section>
 
-  <!-- ═══ 01 · Why this exists ═══ -->
-  <section class="onwhite">
+  <section class="visit">
     <div class="wrap">
-      <div class="shead"><span class="numlabel">01 , </span><h2><span class="he">למה זה קיים</span><span class="en">Why this exists</span></h2></div>
-      <div class="split"><div></div><div style="max-width:66ch">
-        <p><span class="he">רופאים מזהים דפוסים במהירות, ויש להם כמה דקות למטופל. לכם יש ימים, שבועות, לפעמים שנים של ניסיון ישיר, ובדרך כלל אין דרך טובה להעביר אותו הלאה. אז פרטים הולכים לאיבוד בין מערכות שלא מדברות זו עם זו. היסטוריות נופלות בין הכיסאות בדיוק בתקופות שבהן הכי קשה לשמור על סדר. ו״זה כנראה הדבר הרגיל״ מנצח כברירת מחדל, ביקור אחרי ביקור.</span>
-        <span class="en">Doctors are trained pattern-matchers with a few minutes per patient. You have days, weeks, sometimes years of direct experience, and usually no good way to hand it over. So details get lost between systems that don't talk to each other. Histories fall through the cracks during the exact periods when you're least able to keep things organized. And "it's probably the usual thing" wins by default, visit after visit.</span></p>
-        <p><span class="he">מה שממלא את החלל הזה בדרך כלל הוא תדפיסים מפורומים, שרופאים, בצדק, מבטלים. Advolog הולכת בדרך אחרת: הניסיון שלכם, מאורגן בפורמט שרופאים באמת עובדים איתו. היסטוריה תמציתית. ציר זמן ברור. שאלות ממוקדות עם נימוק גלוי, וכל מקור מסומן לפי מה שהוא. לא כדי להתווכח עם הרופא שלכם, אלא כדי לתת לו כמה דקות טובות יותר.</span>
-        <span class="en">What usually fills that gap is a printout of internet threads, which doctors, reasonably, dismiss. Advolog takes a different route: your experience, organized into the format clinicians actually work with. A concise history. A clear timeline. Specific questions with the reasoning stated, and every source labeled for what it is. Not to argue with your doctor, but to give them a better few minutes.</span></p>
-      </div></div>
+      <div class="topic">
+        <h2><span class="he">מה נכנס לדף אחד?</span><span class="en">What fits on one page?</span></h2>
+        <a href="#demo" class="turn"><span class="he">כך זה נראה בדוגמה</span><span class="en">From conversation to visit notes</span><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <ul>
+        <li><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-calendar"/></svg><div><h3><span class="he">מה השתנה?</span><span class="en">What changed?</span></h3><p><span class="he">מתי זה התחיל, מה השתפר ומה עדיין מפריע לכם.</span><span class="en">When it began, what improved and what still bothers you.</span></p></div></li>
+        <li><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-notes"/></svg><div><h3><span class="he">מה כבר ניסיתם?</span><span class="en">What have you tried?</span></h3><p><span class="he">מה עזר לכם, מה פחות ואיך הרגשתם אחר כך.</span><span class="en">What helped, what didn’t and how you felt afterwards.</span></p></div></li>
+        <li><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-questions"/></svg><div><h3><span class="he">מה תרצו לשאול?</span><span class="en">What do you want to ask?</span></h3><p><span class="he">שאלה שחשוב לכם להספיק לשאול, גם אם התור קצר.</span><span class="en">The question you want to make time for, even in a short visit.</span></p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="family">
+    <div class="wrap">
+      <div class="coffee"><svg viewBox="0 0 460 240" aria-hidden="true" focusable="false"><use href="assets/home-art.svg#coffee"/></svg></div>
+      <div>
+        <p class="byline"><span class="he">כשמלווים הורה</span><span class="en">Caring for a parent</span></p>
+        <h2><span class="he">בין התורים של אמא,<br><em>מתגעגעים לקפה איתה.</em></span><span class="en">Between Mom’s appointments,<br><em>you miss having coffee with her.</em></span></h2>
+        <p><span class="he">בהסכמתה של אמא, מצרפים את הרשומה שלה. העוזרת שלכם מרכזת מה כל רופא אמר, אילו תרופות אמא לוקחת ומה היא רוצה לשאול בתור הבא.</span><span class="en">With her consent, attach her record. Your assistant brings together what each doctor said, the medicines she takes and the questions she wants to ask at her next visit.</span></p>
+        <a href="gallery.html#caregiving-02" class="turn"><span class="he">לדוגמה של הכנה משותפת</span><span class="en">See how to prepare together</span><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
     </div>
   </section>
 
   <!-- ═══ 02 · What it's meant to do ═══ -->
   <section id="does">
     <div class="wrap">
-      <div class="shead"><span class="numlabel">02 , </span><h2><span class="he">איך Advolog עוזרת</span><span class="en">How Advolog helps</span></h2></div>
+      <div class="shead"><h2><span class="he">איך Advolog עוזרת</span><span class="en">How Advolog helps</span></h2></div>
       <p><span class="he">שישה דברים קונקרטיים שהערכה עוזרת לסדר לפני הביקור, אחריו וביניהם.</span><span class="en">Six concrete things the toolkit helps organize before a visit, after it, and in between.</span></p>
       <div class="rows">
-        <div class="row"><div class="ric"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--brass-text)"><path d="M3 6h6l2 2h10v11H3z"/><path d="M3 6v13"/></svg></div>
+        <div class="row"><div class="ric"><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-page"/></svg></div>
           <h3><span class="he">ההיסטוריה שלכם נשארת שלכם.</span><span class="en">Keep your history yours.</span></h3>
           <p class="muted"><span class="he">בגרסה המלאה התיעוד נשמר כקבצים פשוטים במחשב שלכם: ציר זמן, תרופות ותגובות, תורים ושאלות פתוחות. אפשר לפתוח אותם לבד ולעבור איתם בין פלטפורמות.</span>
           <span class="en">In the full version, your record is kept as plain files on your computer: a timeline, medications and reactions, appointments, and open questions. You can open them yourself and move them between platforms.</span></p></div>
-        <div class="row"><div class="ric"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--brass-text)"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v4h4"/><path d="M9 12h7M9 16h7"/></svg></div>
+        <div class="row"><div class="ric"><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-calendar"/></svg></div>
           <h3><span class="he">הכנה לתורים.</span><span class="en">Prepare you for appointments.</span></h3>
           <p class="muted"><span class="he">דף הכנה של עמוד אחד מתוך מה שנאסף: מה השתנה מאז הביקור הקודם, אילו תרופות נלקחות ומה חשוב לכם שייענה. אפשר להכין אותו גם סמוך לתור.</span>
           <span class="en">A one-page prep sheet from whatever you have collected: what changed since the last visit, which medications are being taken, and what you need answered. You can prepare it even shortly before a visit.</span></p></div>
-        <div class="row"><div class="ric"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--brass-text)"><path d="M12 18v.01"/><path d="M12 14c0-3 4-3 4-6a4 4 0 0 0-8 0"/></svg></div>
+        <div class="row"><div class="ric"><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-questions"/></svg></div>
           <h3><span class="he">שאלות חדות יותר.</span><span class="en">Help you ask better questions.</span></h3>
           <p class="muted"><span class="he">רשימה קצרה של שאלות ממוקדות, עם הסבר ליד כל שאלה. כשנוסף מידע ממקור חיצוני, סוג המקור מופיע לידו כדי שהרופא יוכל לשקול אותו במהירות.</span>
           <span class="en">A short list of focused questions, with a reason beside each one. When outside information is included, its source type appears beside it so your doctor can assess it quickly.</span></p></div>
-        <div class="row"><div class="ric"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--brass-text)"><path d="M4 14a6 6 0 0 1 11-3h2a4 4 0 0 1 0 7H7a4 4 0 0 1-3-4z"/><path d="M12 18l-2 4M16 18l-2 4"/></svg></div>
+        <div class="row"><div class="ric"><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-notes"/></svg></div>
           <h3><span class="he">גם כשאין כוח לסדר.</span><span class="en">Help when organizing is too much.</span></h3>
           <p class="muted"><span class="he">אפשר להשאיר שורה אחת, להדביק הודעה או לצלם מסמך. Advolog שומרת את החומר כמו שהוא, ואפשר לסדר אותו יחד אחר כך.</span>
           <span class="en">Leave one line, paste a message, or photograph a document. Advolog keeps the material as it is, and you can organize it together later.</span></p></div>
-        <div class="row"><div class="ric"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--brass-text)"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20a5 5 0 0 1 10 0M13.5 20a4 4 0 0 1 7.5-1.8"/></svg></div>
+        <div class="row"><div class="ric"><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-pair"/></svg></div>
           <h3><span class="he">תמיכה במי שמלווה.</span><span class="en">Support the people doing the advocating.</span></h3>
           <p class="muted"><span class="he">אפשר לתעד עבור אדם קרוב, עם שאלות פשוטות על הסכמה ועם זהירות מיוחדת במידע ששייך למישהו אחר.</span>
           <span class="en">You can keep a record for someone close to you, with simple consent questions and extra care around information that belongs to another person.</span></p></div>
-        <div class="row"><div class="ric"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--brass-text)"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></div>
+        <div class="row"><div class="ric"><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-rights-fund"/></svg></div>
           <h3><span class="he">להתמצא במערכת הבריאות בישראל.</span><span class="en">Navigate the Israeli health system.</span></h3>
           <p class="muted"><span class="he">הסברים מעשיים בעברית על קופות החולים, טופס 17, סל הבריאות, ועדות חריגים ואיך מבקשים עותק מהרשומה הרפואית.</span>
           <span class="en">Practical explanations in Hebrew about the health funds, Form 17, the health basket, exception committees, and how to request a copy of your medical record.</span></p></div>
@@ -208,8 +189,8 @@
 <path d="M -40 359.8 L -16 336.3 L 8 325.0 L 32 331.2 L 56 342.8 L 80 345.0 L 104 336.8 L 128 329.0 L 152 327.8 L 176 325.4 L 200 310.3 L 224 284.0 L 248 262.4 L 272 259.2 L 296 271.1 L 320 283.6 L 344 289.1 L 368 294.6 L 392 309.1 L 416 328.9 L 440 339.3 L 464 332.6 L 488 318.2 L 512 313.0 L 536 322.8 L 560 337.5 L 584 346.1 L 608 350.8 L 632 362.7 L 656 384.2 L 680 402.6 L 704 403.1 L 728 385.7" stroke="#C9A24B" stroke-opacity="0.35" stroke-width="1.1" fill="none"/>
 </svg></div>
     <div class="wrap" style="position:relative">
-      <div class="shead"><span class="numlabel">03 , </span><h2><span class="he">מה הכלי לא יעשה, ולמה</span><span class="en">What it won't do, and why</span></h2></div>
-      <div class="split"><div></div><p class="muted he" style="margin-top:-28px; max-width:60ch">אלה לא הסתייגויות משפטיות. אלה החלטות תכנון, ולהכיר אותן זה חלק משימוש נכון בכלי.</p></div>
+      <div class="shead"><h2><span class="he">מה הכלי לא יעשה, ולמה</span><span class="en">What it won't do, and why</span></h2></div>
+      <div class="split"><div></div><p class="muted he" style="max-width:60ch">אלה לא הסתייגויות משפטיות. אלה החלטות תכנון, ולהכיר אותן זה חלק משימוש נכון בכלי.</p></div>
 
       <!-- Hebrew rows, the Hebrew file's own order (crisis last) -->
       <div class="rows he">
@@ -240,7 +221,8 @@
   <!-- ═══ 04 · How it works ═══ -->
   <section class="onwhite" id="how">
     <div class="wrap">
-      <div class="shead"><span class="numlabel">04 , </span><h2><span class="he">איך זה עובד</span><span class="en">How it works</span></h2></div>
+      <details class="read-more">
+        <summary><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-start"/></svg><span class="he">איך זה עובד</span><span class="en">How it works</span></summary>
       <div class="rows">
         <div class="row"><span class="numlabel">1</span>
           <h3><span class="he">בוחרים איך להתחיל.</span><span class="en">Choose how to start.</span></h3>
@@ -362,13 +344,15 @@
         <img src="img/dashboard-board.png" alt="הלוח אחרי חיבור: פס האלרגיות למעלה, שאלות פתוחות, תרופות, ציר הזמן ותיבת הקליטה" width="1280" loading="lazy">
         <figcaption class="small"><span class="he">הלוח אחרי חיבור, הרשומות במקום אחד, האלרגיות תמיד למעלה · <a href="guides.html#dashboard">מדריך הלוח</a></span><span class="en">The dashboard after connecting, the records in one place, allergies always on top · <a href="guides.html#dashboard">the dashboard guide</a></span></figcaption>
       </figure>
+      </details>
     </div>
   </section>
 
   <!-- ═══ 05 · Five paths ═══ -->
   <section>
     <div class="wrap">
-      <div class="shead"><span class="numlabel">05 , </span><h2><span class="he">חמישה מצבים מוכרים</span><span class="en">Five familiar situations</span></h2></div>
+      <details class="read-more">
+        <summary><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-board"/></svg><span class="he">חמישה מצבים מוכרים</span><span class="en">Five familiar situations</span></summary>
       <p><span class="he">כמה רגעים מוכרים שבהם התיעוד והשאלות חוסכים שחזור מהזיכרון.</span><span class="en">A few familiar moments where a clear record and questions save you from rebuilding from memory.</span></p>
       <div class="paths">
         <div class="path">
@@ -402,13 +386,15 @@
           <span class="en">Prepare one useful page from whatever you already have, even if it is not much and even if you remembered at the last minute.</span></p>
         </div>
       </div>
+      </details>
     </div>
   </section>
 
   <!-- ═══ 06 · Demo ═══ -->
   <section class="onwhite" id="demo">
     <div class="wrap">
-      <div class="shead"><span class="numlabel">06 , </span><h2><span class="he">דוגמה</span><span class="en">See it</span></h2></div>
+      <details class="read-more">
+        <summary><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-reply"/></svg><span class="he">דוגמה לשיחה ולדף הכנה לתור</span><span class="en">A conversation and the visit notes it produced</span></summary>
 
       <div class="demo" style="margin-bottom:44px">
         <span class="tag"><span class="he">דוגמה · תמליל אמיתי</span><span class="en">Example · real transcript</span></span>
@@ -464,13 +450,15 @@
       </div>
       <p class="democap"><span class="he">בנוי לאיך שרופאים קוראים: עמוד אחד, החשוב קודם, שאלות ולא מסקנות.</span>
       <span class="en">Built for how doctors read, one page, most important first, questions rather than conclusions.</span></p>
+      </details>
     </div>
   </section>
 
   <!-- ═══ 07 · For doctors (built from the landing-notes spec, at Heela's direction) ═══ -->
   <section id="doctors">
     <div class="wrap">
-      <div class="shead"><span class="numlabel">07 , </span><h2><span class="he">לרופאות ולרופאים</span><span class="en">For doctors</span></h2></div>
+      <details class="read-more">
+        <summary><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-page"/></svg><span class="he">לרופאות ולרופאים</span><span class="en">For doctors</span></summary>
       <p><span class="he">אם מטופל הניח מולכם דף כזה, הנה מה שיש בו ומה שנשאר בחוץ בכוונה.</span><span class="en">If a patient handed you one of these sheets, here is what is in it and what is deliberately left out.</span></p>
       <div class="split">
         <div class="numlabel mono"><span class="he">אם מטופל הביא לכם מסמך כזה</span><span class="en">If a patient handed you one of these</span></div>
@@ -486,14 +474,15 @@
         <img class="en" src="img/prep-sheet-en.png" alt="A sample prep sheet, one page: an allergies line, a short summary of what changed, and three questions, each with its reasoning and room for an answer" width="440">
         <figcaption class="small"><span class="he">דף ההכנה מהדוגמה למעלה, כמו שהוא מודפס: עמוד אחד, החשוב קודם, מקום לתשובות.</span><span class="en">The prep sheet from the example above, as it prints: one page, most important first, room for answers.</span></figcaption>
       </figure>
+      </details>
     </div>
   </section>
 
   <!-- ═══ 08 · Start ═══ -->
   <section class="onwhite" id="get">
     <div class="wrap">
-      <div class="shead"><span class="numlabel">08 , </span><h2><span class="he">איך מתחילים</span><span class="en">How to start</span></h2></div>
-      <p style="margin:-28px 0 26px"><!-- switch:flow-get-intro --><span class="he">שיחה חדשה ב־Claude או ב־ChatGPT. עונים כן, והעוזרת קוראת את החבילה הציבורית. אחר כך שואלים כמה לשתף, ואיפה להתחיל.</span><span class="en">A new chat in Claude or ChatGPT. You answer yes, and the assistant reads the public package. Then you are asked how much to share, and where to start.</span><!-- /switch:flow-get-intro --></p>
+      <div class="shead"><h2><span class="he">איך מתחילים</span><span class="en">How to start</span></h2></div>
+      <p class="first-step"><!-- switch:flow-get-intro --><span class="he">שיחה חדשה ב־Claude או ב־ChatGPT. עונים כן, והעוזרת קוראת את החבילה הציבורית. אחר כך שואלים כמה לשתף, ואיפה להתחיל.</span><span class="en">A new chat in Claude or ChatGPT. You answer yes, and the assistant reads the public package. Then you are asked how much to share, and where to start.</span><!-- /switch:flow-get-intro --></p>
       <div class="ways">
         <div class="way" id="package">
           <h3><span class="he">שלושה צעדים</span><span class="en">Three steps</span></h3>
@@ -983,8 +972,8 @@ Begin now, by riding whatever my first message was.
   <!-- ═══ 09 · Privacy ═══ -->
   <section id="privacy">
     <div class="wrap">
-      <div class="shead"><span class="numlabel">09 , </span><h2><span class="he">פרטיות, פשוט</span><span class="en">Privacy, plainly</span></h2></div>
-      <div class="split"><div></div><div style="max-width:66ch">
+      <div class="shead"><h2><span class="he">פרטיות, פשוט</span><span class="en">Privacy, plainly</span></h2></div>
+      <div class="split"><div><svg viewBox="0 0 460 294" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#control"/></svg></div><div style="max-width:66ch">
         <p><span class="he"><b>פרטיות, ביושר.</b> ל־Advolog אין שרת ואין חשבונות, ושום דבר שאתם כותבים ל־AI לא מגיע אליה. האתר סופר כניסות לדפים במונה בלי עוגיות (Cloudflare Web Analytics). הוא רואה צפיות בדפים בלבד, לעולם לא מה שאתם כותבים ל־AI. השיחות שלכם נשמרות בחשבון ה־AI שכבר יש לכם, לפי הכללים של אותה חברה. זה נכון בין אם שואלים שאלה רפואית בצ'אט רגיל ובין אם משתמשים ב־Advolog: הערכה לא מוסיפה מקום חדש שהמידע שלכם מגיע אליו. מה שהיא כן מוסיפה הוא הרגלים טובים. לבטל שימוש בשיחות לאימון המודל היכן שהתוכנית מאפשרת. להשאיר פרטי בריאות מחוץ לזיכרון ארוך הטווח. לחתוך את מספר תעודת הזהות לפני כל העלאה. להשתמש בשם פרטי או בראשי תיבות בכל מה שמשתפים. ולעבור על כל דף לפני שהוא יוצא מהידיים שלכם. היא לעולם לא שולחת דבר בשבילכם.</span>
         <span class="en"><b>Privacy, honestly.</b> Advolog has no server and no accounts, and nothing you write to the AI reaches Advolog. The website counts page visits with a cookieless counter (Cloudflare Web Analytics). It sees page views only, never anything you write to the AI. Your conversations live in the AI account you already use, under that company's rules. That is the same whether you ask a health question in a plain chat or use Advolog: the toolkit adds no new place for your information to go. What it adds is good habits. Turn off training on your chats where your plan allows it. Keep health details out of long-term memory. Crop your ID number before anything is uploaded. Use a first name or initials on anything you share. Check every page before it leaves your hands. It never sends anything for you.</span></p>
         <p><span class="he">שתי אמיתות נוספות. הרשומה שלכם היא קבצים במחשב, ולכן גם אותם צריך לשמור: גיבוי, ולא במחשב משותף. ועוזר אישי שמחובר לדוא"ל או לדרייב רואה יותר ממה שמקלידים לו, ולכן יש לו <a href="agents.html">עמוד משלו</a>.</span>
@@ -1001,7 +990,7 @@ Begin now, by riding whatever my first message was.
   <!-- ═══ 10 · FAQ ═══ -->
   <section class="onwhite" id="faq">
     <div class="wrap">
-      <div class="shead"><span class="numlabel">10 , </span><h2><span class="he">שאלות ותשובות</span><span class="en">Questions and answers</span></h2></div>
+      <div class="shead"><h2><span class="he">שאלות ותשובות</span><span class="en">Questions and answers</span></h2></div>
       <div class="faqrows">
         <details><summary><span class="he">זה ייעוץ רפואי?</span><span class="en">Is this medical advice?</span></summary><div>
           <span class="he">לא. היא לא מאבחנת ולא ממליצה על טיפול. היא מארגנת את המידע שלכם והופכת אותו לשאלות ולהקשר בשביל הצוות המטפל. שיקול הדעת נשאר אצלם. זה התכנון, לא הסתייגות.</span>
