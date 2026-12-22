@@ -248,9 +248,11 @@ def check_explanations(errors: list[str]) -> None:
     checks = {
         "core": (core, ("even new ones", "source linking it to the pattern",
                         "confirm or rule out", "assess likelihood", "never facts",
-                        "Never delay", "No treatment advice")),
+                        "Never delay", "No treatment advice", "URL, date, symptoms supported",
+                        "Never infer installation")),
         "questions": (questions, ("has not named", "Cite and label",
-                                  "pattern matching is never enough", "Never add a suspected condition")),
+                                  "pattern matching is never enough", "Never add a suspected condition",
+                                  "tier, URL and access date")),
         "factual log": (log, ("No diagnostic language enters the timeline",)),
         "voice": (voice, ("גם הסבר חדש", "לא יכולה לקבוע אבחנה")),
         "research": (research, ("hypotheses as questions",)),
@@ -462,6 +464,12 @@ def check_paste_limits(errors: list[str]) -> None:
         errors.append(
             f"starter file is {len(starter)} characters; a ChatGPT paste over 10000 becomes an attachment"
         )
+    for lang, question, block in (
+        ("HE", "שאלי רק", build.fenced_block(starter, 0)),
+        ("EN", "Ask only", build.fenced_block(starter, 1)),
+    ):
+        if block.partition(question)[2].split("\n", 1)[0].count("?") != 1:
+            errors.append(f"{lang} starter needs one opening question")
     check_setup_prompt(errors)
     walk = ROOT / "tests" / "two-chat-caregiver.md"
     if not walk.exists():
@@ -583,6 +591,15 @@ def check_setup_prompt(errors: list[str]) -> None:
         for needle in SETUP_NEEDLES + FOLDER_RULE_HE + FOLDER_RULE_EN:
             if needle not in joined:
                 errors.append(f"setup prompt ({label}) is missing {needle}")
+        if re.search(r"[א-ת]", en) or "Start and stay in English" not in en:
+            errors.append(f"English setup language drift ({label})")
+        for block, first, second, evidence in (
+            (he, "צעד 1.", "צעד 2,", ("סעיפים 4 ו־11", "סימן הסיום", "ההקמה חלקית", "בלי לבקש שוב אישור")),
+            (en, "Step 1.", "Step 2,", ("sections 4 and 11", "end marker", "setup is partial", "without new consent")),
+        ):
+            opening = block.partition(first)[2].partition(second)[0]
+            if opening.count("?") != 1 or any(needle not in block for needle in evidence):
+                errors.append(f"check consent, access evidence and fallback ({label})")
         menu = ("כמעט כלום", "Almost nothing")
         lane = ("צעד 5א", "Step 5a")
         for on, needles, name in ((flags["privacy-menu"], menu, "privacy menu"), (flags["express-lane"], lane, "express lane")):
