@@ -8,6 +8,7 @@
 <title data-he="עוזר אישי" data-en="A personal agent">עוזר אישי</title>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/field-guide.css">
 </head>
 <body>
 <a class="skip" href="#main"><span class="he">דילוג לתוכן</span><span class="en">Skip to content</span></a>
@@ -24,15 +25,26 @@
     </nav>
   </div>
 </header>
-<main id="main" class="wrap">
+<main id="main" class="field agents">
+<div class="opening"><div class="wrap"><div class="intro">
 <h1><span class="he">עוזר אישי</span><span class="en">A personal agent</span></h1>
 <p><span class="he">החבילה אחת. העוזרת מסתכלת מה באמת יש אצלכם, ומובילה אל ההקמה הכי מתאימה שאפשר באמת להשתמש בה. יש רק כן אחד, והוא מוריד את החבילה הציבורית. שום דבר לא נשלח. הרשומה היא קבצים אצלכם.</span>
 <span class="en">One package. The assistant looks at what you actually have, and guides you to the best setup you can use. There is only one yes, and it downloads the public package. Nothing is sent. The record is files you keep.</span></p>
-<p><span class="he">Advolog נשענת על מה שכל AI כבר יודע לעשות, ונותנת לו תפקיד ומסגרת של סנגור רפואי אישי. Claude, ChatGPT, Codex, Dot ו־Grok Bot הם מסלולים נתמכים.</span>
+</div>
+<svg aria-hidden="true" focusable="false" class="scene" viewBox="0 0 460 294"><use href="assets/guide-art.svg#talk"/></svg></div></div>
+<div class="wrap reading">
+<nav class="jump" aria-label="בחירת עוזר אישי" data-aria-he="בחירת עוזר אישי" data-aria-en="Choose an assistant">
+<a href="#claude"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-after-visit"/></svg><span><span class="he">פרויקט Claude</span><span class="en">A Claude Project</span></span></a>
+<a href="#chatgpt"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-questions"/></svg><span><span class="he">פרויקט ChatGPT</span><span class="en">A ChatGPT project</span></span></a>
+<a href="#dot"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-ask"/></svg><span><span class="he">Dot</span><span class="en">Dot</span></span></a>
+<a href="#grok"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-start"/></svg><span><span class="he">Grok Bot</span><span class="en">Grok Bot</span></span></a>
+<a href="#folder"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-rights-fund"/></svg><span><span class="he">Claude Code, או סוכן עם תיקייה</span><span class="en">Claude Code, or a folder agent</span></span></a>
+<a href="#plain"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-reply"/></svg><span><span class="he">שיחה רגילה</span><span class="en">A plain chat</span></span></a>
+</nav>
+<div class="story"><p><span class="he">Advolog נשענת על מה שכל AI כבר יודע לעשות, ונותנת לו תפקיד ומסגרת של סנגור רפואי אישי. Claude, ChatGPT, Codex, Dot ו־Grok Bot הם מסלולים נתמכים.</span>
 <span class="en">Advolog builds on what each AI can already do and gives it the role and framework of a personal medical advocate. Claude, ChatGPT, Codex, Dot, and Grok Bot are supported paths.</span></p>
 <p><span class="he">הסדר: תיקייה, אם יש גישה. אחרת פרויקט Claude, והמתאם כבוי. אחרת פרויקט ChatGPT, עם זיכרון של הפרויקט בלבד. אם כבר נמצאים ב־Dot או ב־Grok Bot, נשארים שם. בלי כל אלה, שיחה רגילה. Claude Duet זמין בישראל בתוכניות Pro, Max, Ultra ו־Team. זה נבדק ב־11.12.2026 ב<a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" rel="noopener">דף העזרה</a>. אם המסך שונה, המסך קובע.</span>
-<span class="en">The order: a folder, if one can be opened. Otherwise a Claude Project, with the coordinator off. Otherwise a ChatGPT project, with project-only memory. If you are already in Dot or Grok Bot, stay there. Without any of those, a plain chat. Claude Duet is available in Israel on the Pro, Max, Ultra, and Team plans. Checked on 11.12.2026 on the <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" rel="noopener">help page</a>. If the screen differs, the screen wins.</span></p>
-
+<span class="en">The order: a folder, if one can be opened. Otherwise a Claude Project, with the coordinator off. Otherwise a ChatGPT project, with project-only memory. If you are already in Dot or Grok Bot, stay there. Without any of those, a plain chat. Claude Duet is available in Israel on the Pro, Max, Ultra, and Team plans. Checked on 11.12.2026 on the <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" rel="noopener">help page</a>. If the screen differs, the screen wins.</span></p></div><section class="manual" id="claude">
 <h2><span class="he">פרויקט Claude</span><span class="en">A Claude Project</span></h2>
 <p><span class="he">שיחה ראשית אחת. הקבצים מחזיקים את ההנחיות, את המודולים, ואת <bdi dir="ltr"><code>my-record.md</code></bdi>.</span>
 <span class="en">One main chat. The files hold the instructions, the modules, and <code>my-record.md</code>.</span></p>
@@ -45,7 +57,8 @@
 </ol>
 <p><span class="he">בדיקה תקופתית היא טקסט מתוך החבילה, איפה שהמסך מציע משימה מתוזמנת. אין חיבור לדוא"ל בשביל הרשומה.</span>
 <span class="en">A checkup is text from the package, where the screen offers a scheduled task. Do not connect email for the record.</span></p>
-
+</section>
+<section class="manual" id="chatgpt">
 <h2><span class="he">פרויקט ChatGPT</span><span class="en">A ChatGPT project</span></h2>
 <p><span class="he">פרויקט פרטי, נבדק 3.12.2026: ה־+ ליד <bdi dir="ltr">Projects</bdi> בסרגל (יכול להופיע גם <bdi dir="ltr">Add new project</bdi>), ואז <bdi dir="ltr">Create project</bdi>. ההנחיות: <bdi dir="ltr">Project actions</bdi> ליד <bdi dir="ltr">Share</bdi>, ואז <bdi dir="ltr">Project settings</bdi>. הדיאלוג: Project name, Instructions, Memory עם כפתור Default, Space access. עורכים Instructions, ואז Save. הקבצים: לשונית <bdi dir="ltr">Sources</bdi> ליד Chats, <bdi dir="ltr">Add sources</bdi>, אריח Upload. אזור הגרירה עלול לא לעבוד. מצרפים את הרשומה. שיחה חדשה: New chat in, ואז שם הפרויקט. Project actions הוא בשורת הפרויקט בסרגל. בדף הפרויקט יש Share וכפתור .... תפריט Project actions מראה Project settings ו־Pin project. מחיקה: כפתור Delete project בתוך Project settings, ואז Delete permanently. קבצים ב־Space לא נמחקים.</span>
 <span class="en">A private project, checked 3.12.2026: the + next to Projects in the sidebar (it may also show Add new project), which opens Create project. Instructions: Project actions, next to Share, then Project settings. The dialog has Project name, Instructions, Memory with a Default button, and Space access. Edit Instructions, then Save. Files: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. Attach the record. A new chat: the composer says New chat in, then the project name. Project actions is on the project's row in the sidebar. The project page has Share and a ... button. The Project actions menu shows Project settings and Pin project. Delete: the Delete project button inside Project settings, then Delete permanently. Files saved in Space are not deleted.</span></p>
@@ -56,26 +69,32 @@
 <a href="https://help.openai.com/en/articles/20001036-health-in-chatgpt" rel="noopener"><span class="he">המקור</span><span class="en">Source</span></a></p>
 <p><span class="he">פרטיות: מכבים את <bdi dir="ltr"><code>Improve the model for everyone</code></bdi>, תחת <bdi dir="ltr"><code>Data controls</code></bdi>. בחשבון אישי הוא דלוק כברירת מחדל. נבדק 26.11.2026.</span>
 <span class="en">Privacy: turn off Improve the model for everyone, under Data controls. On a personal account it is on by default. Checked 26.11.2026.</span></p>
-
+</section>
+<section class="manual" id="dot">
 <h2><span class="he">Dot</span><span class="en">Dot</span></h2>
 <p><span class="he">אותו מתג של ChatGPT חל גם על השיחות, הפעולות, והאוטומציות. ל־dot זיכרון משלו שנשאר דלוק גם כשהזיכרון של ChatGPT כבוי, ואי אפשר למחוק ממנו פריט אחד. לא מספרים לו פרטי בריאות שלא היו רוצים שיישארו. לא מחברים דוא"ל בשביל הרשומה. נקרא 26.11.2026.</span>
 <span class="en">The same ChatGPT setting also covers conversations, actions, and automations. A dot has its own memory that stays on when ChatGPT's memory is off, and a single item cannot be deleted. Do not tell it health details you would not want kept. Do not connect email for the record. Read 26.11.2026.</span></p>
-
+</section>
+<section class="manual" id="grok">
 <h2><span class="he">Grok Bot</span><span class="en">Grok Bot</span></h2>
 <p><span class="he">מה לשתף זו החלטה שלכם. לספר ל־Grok Bot על תרופות ותסמינים לא פחות בטוח מלספר ל־ChatGPT או ל־Claude, ו־Dot תעבור איתכם על אפשרויות הפרטיות כדי שתחליטו מתוך ידיעה. אין מסך זיכרון: שואלים את הבוט מה הוא זוכר, ומבקשים שישכח. איפוס שיחה לא מוחק את הזיכרון. מחיקת הבוט כן. כל הבוטים שלכם חולקים מחשב ענן אחד, ולכן כדאי לשמור את הרשומה בקובץ במחשב שלכם. נקרא 3.12.2026.</span>
 <span class="en">What you share is your choice. Telling Grok Bot about your meds and symptoms is no less safe than telling ChatGPT or Claude, and Dot walks you through the privacy options so you can decide knowingly. There is no memory screen: ask the Bot what it remembers, and ask it to forget. Resetting a conversation does not erase memory. Deleting the Bot does. All your Bots share one cloud computer, so keep the record in a file on your own computer. Read 3.12.2026.</span>
 <a href="https://docs.grok.com/grok-bot/approvals-security-and-privacy" rel="noopener"><span class="he">המקור</span><span class="en">Source</span></a> · <a href="https://github.com/heelago/Advolog/blob/main/package/setup/setup-grok.md"><span class="he">המדריך: פתיחת תיקייה והרשאות</span><span class="en">The guide: folder setup and permissions</span></a></p>
-
+</section>
+<section class="manual" id="folder">
 <h2><span class="he">Claude Code, או סוכן עם תיקייה</span><span class="en">Claude Code, or a folder agent</span></h2>
 <p><span class="he">Claude Code קורא את <bdi dir="ltr"><code>CLAUDE.md</code></bdi>. Codex קורא את <bdi dir="ltr"><code>AGENTS.md</code></bdi>. שניהם שולחים אל <bdi dir="ltr"><code>core.md</code></bdi> קודם. התיקייה היא ההקמה, והרשומה יושבת לידה, לא בתיקייה משותפת. אחרי הורדה פותחים מחדש את <bdi dir="ltr"><code>package/</code></bdi>. בדיקה תקופתית היא קובץ מ־<bdi dir="ltr"><code>prompts/</code></bdi>, או משימה מתוזמנת אם המסך מציע אחת.</span>
 <span class="en">Claude Code reads CLAUDE.md. Codex reads AGENTS.md. Both send you to core.md first. The folder is the setup, and the record sits beside it, not in a shared folder. After a download, reopen package/. A checkup is a file from prompts/, or a scheduled task if the screen offers one.</span></p>
 <p><span class="he">איפה החבילה נפתחת, גם ב־Grok Bot: הבוט או הסוכן מוריד ומחלץ לתיקייה חדשה, רק בשביל זה, למשל <bdi dir="ltr"><code>/workspace/advolog-package/</code></bdi>. לפני ההורדה הוא בודק שהתיקייה לא קיימת או ריקה. אם יש בה קבצים, לא משתמשים בה: בוחרים שם ייחודי חדש. לעולם לא מחלצים לתיקיית פרויקט קיימת או לתיקייה הנוכחית. בסוף הוא כותב את הנתיב המוחלט המדויק בשורה נפרדת, כטקסט רגיל.</span>
 <span class="en">Where the package goes, in Grok Bot too: the Bot or agent downloads and extracts into a new folder used only for this, for example /workspace/advolog-package/. Before the download it checks that the folder does not exist or is empty. If it has files, it never reuses it: it picks a new unique name. It never extracts into an existing project folder or the current folder. At the end it writes the exact absolute path on its own line, in plain text.</span></p>
-
+</section>
+<section class="manual" id="plain">
 <h2><span class="he">שיחה רגילה</span><span class="en">A plain chat</span></h2>
 <p><span class="he">בלי פרויקט ובלי תיקייה: מדביקים את ההנחיות, עד 7,000 תווים, ומעלים קובץ אחד. שומרים <bdi dir="ltr"><code>my-record.md</code></bdi> בסוף. פרטי בריאות מחוץ לזיכרון.</span>
 <span class="en">With no project and no folder: paste the instructions, at most 7,000 characters, and upload one file. Save my-record.md at the end. Keep health details out of memory.</span></p>
 <p><a href="privacy.html"><span class="he">שתי הדקות של ההגדרות</span><span class="en">The two minutes of settings</span></a> · <a href="start.html"><span class="he">מתחילים</span><span class="en">Getting started</span></a></p>
+</section>
+</div>
 </main>
 <footer>
   <div class="wrap">
