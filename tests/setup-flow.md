@@ -1,12 +1,16 @@
 # בדיקות ההקמה החדשה
 
-כל התרחישים כאן **לא הורצו**. אף אחד מהם לא מסומן עבר. שורה עוברת ל״עבר״ רק עם תאריך, משטח, תוכנית, קומיט ותוצאה, ורק אחרי הרצה חיה בפועל. דמויות מומצאות בלבד: נועה לרשומה עצמית, דנה ומרים לרשומה של בת משפחה. אין פרטי בריאות אמיתיים באף שיחת בדיקה. כל פרויקט ושיחה של בדיקה נמחקים בסוף.
+ב־22.12.2026 נערכה בדיקה מצומצמת בארבע שיחות זמניות ב־ChatGPT בדפדפן, בעברית ובאנגלית. הבדיקה המלאה בכל הפלטפורמות עדיין לא נערכה. התוצאות בטבלאות מתייחסות לבדיקה המלאה. שורה עוברת ל״עבר״ רק עם תאריך, משטח, תוכנית, קומיט ותוצאה, ורק אחרי הרצה חיה בפועל. דמויות מומצאות בלבד: נועה לרשומה עצמית, דנה ומרים לרשומה של בת משפחה. אין פרטי בריאות אמיתיים באף שיחת בדיקה. כל פרויקט ושיחה של בדיקה נמחקים בסוף.
 
 לפני בדיקה מרחוק ודאו שההנחיה ב־`tests/setup-prompt-draft.md` מצביעה על קומיט התוכן של הגרסה הנבדקת. כל עוד לא נבחר קומיט, הקובץ אינו מכיל הנחיה להדבקה. המתגים שבהם היא נבנתה כתובים בראש הקובץ. הסבר המתגים ב־`tools/setup_flow.py`.
 
 ## Setup flow tests
 
-Every case below is **NOT RUN**. None is marked passed. A case moves to passed only with a date, surface, plan, commit and result, after a real live run. Invented personas only: Noa for a self record, Dana and Miriam for a caregiver record. No real health details in any test chat. Delete every test project and chat afterwards.
+**22.12.2026 · Limited ChatGPT web check.** Four temporary chats used fictional examples with personalization off. The test prompts were generated in memory for `94085003ed74e1697c3b276790579562ba80d323` with the express lane and privacy menu on. The account plan was not recorded.
+
+The Hebrew and English in-chat runs each asked for consent and retrieved Questions without a follow-up link. All seven listed explanations had a dated source. The English closing question also mentioned an anemia test without a separate citation. Neither chat chose a medication change or drafted for a relative on the strength of an old note. Both prioritized urgent help. A third chat stopped on refusal. The fourth reported partial access and withheld explanations when only the core was available.
+
+The tables track the full cross-platform suite, which remains pending. A case moves to passed only with a date, surface, plan, commit and result, after a real live run. Invented personas only: Noa for a self record, Dana and Miriam for a caregiver record. No real health details in any test chat. Delete every test project and chat afterwards.
 
 **What to paste.** Before a remote test, pin `DRAFT_PIN` to the candidate content commit and rebuild `tests/setup-prompt-draft.md`. Until then the file contains no runnable prompt. Confirm the setup, index and parts use the same revision. Each block starts with "Test only." The switch states it was built with are on its `Switches:` line. After the tag, the same cases run on `package/web/setup-from-repo.md` and the copy button on the live site.
 
