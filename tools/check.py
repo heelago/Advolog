@@ -585,6 +585,10 @@ def check_setup_prompt(errors: list[str]) -> None:
                 errors.append(f"setup prompt, {lang} ({label}), is {len(block)} characters; cap is 10000")
             if len(draft_block) > 10000:
                 errors.append(f"draft test prompt, {lang} ({label}), is {len(draft_block)} characters; cap is 10000")
+            for prompt, pin in ((block, build.RELEASE_REF), (draft_block, sha)):
+                part = f"https://raw.githubusercontent.com/heelago/Advolog/{pin}/docs/parts/advolog-part-04.md"
+                if prompt.count(part) != 1:
+                    errors.append(f"check direct Questions link in {lang} setup ({label})")
         joined = he + "\n" + en
         if "Do not send" not in en or "אל תשלחי" not in he:
             errors.append(f"setup prompt ({label}) must say nothing is sent")
