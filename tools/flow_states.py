@@ -63,11 +63,14 @@ def run_state(name: str, overrides: dict, ref: str | None, media: bool) -> tuple
             set_assignment(work / "tools" / "setup_flow.py", key, value)
         if ref:
             set_assignment(work / "tools" / "build.py", "RELEASE_REF", f'"{ref}"')
-            # Keep both Grok sources aligned so only the intended gate can fail.
+            # Keep both Grok sources and the package README aligned so only the intended gate can fail.
             for rel in ("grok-template/getting-started/SKILL.md", "package/setup/setup-grok.md"):
                 path = work / rel
                 path.write_text(re.sub(r"v\d+\.\d+\.\d+", ref, path.read_text(encoding="utf-8")),
                                 encoding="utf-8")
+            readme = work / "package/README.md"
+            readme.write_text(re.sub(r"\d+\.\d+\.\d+", ref.lstrip("v"), readme.read_text(encoding="utf-8")),
+                              encoding="utf-8")
         if media:
             (work / "docs" / "media").mkdir(parents=True, exist_ok=True)
             for product in ("claude", "chatgpt"):

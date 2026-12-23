@@ -19,6 +19,8 @@ One encounter line on the timeline, with whom by role.
 
 Then, offered, never assumed: "did anything change with the medications? want me to update the file to match?" [UF] Only an explicit yes writes it.
 
+If the visit started, changed or proposed a medicine, the core's one offer about a new medicine comes next, in its own message: the research skill, "A new medicine". Several medicines from one visit get one offer. A no is final.
+
 Anything the doctor reported from a professional system is offered, in one line, for the bridge's inbound recording.
 
 When the arc is done, continuity may offer a new chat, once.

@@ -1,160 +1,177 @@
-חלק 14 מתוך 29. פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 13. קראו מחלק 13 עד החלק הזה כקובץ אחד.
-Open this part when using the dashboard. This part continues part 13. Read from part 13 through this part as one file.
-הקבצים בחלק הזה: package/dashboard.html (2/4)
+חלק 14 מתוך 30. פותחים את החלק הזה כשעובדים עם הלוח.
+Open this part when using the dashboard.
+הקבצים בחלק הזה: package/dashboard.html (1/4)
 
-===== FILE package/dashboard.html (2/4) =====
-          <div class="chk"><span>בדיקת יכולות ועדכוני הכלי</span><button class="ghost" data-chk="בבקשה הריצי בדיקת יכולות ועדכוני הכלי: מה חדש ורלוונטי, ממקורות רשמיים בלבד, מקושר ומתוארך, עד עשר שורות. «אין חדש» היא תשובה שלמה.">העתקה</button></div>
-          <div class="chk"><span>סיכום סשן / מסירה</span><button class="ghost" data-chk="בבקשה הכיני סיכום סשן / מסירה: מה עשינו, מה נשאר פתוח, ומה הצעד הבא, לקראת שיחה חדשה.">העתקה</button></div>
-        </div>
-      </div>
+===== FILE package/dashboard.html (1/4) =====
+<!doctype html>
+<!-- Advolog — הלוח (tier-B dashboard, v1 build)
+     One self-contained file. No network requests, ever (P-51). Reads/writes the same
+     record files as every tier via the File System Access API. Named anchors throughout
+     (@anchor comments + data-anchor) — build instructions reference these, never line numbers.
+     Structure: mockup direction א «הקלסר» per architecture §3.8 + Heela's theme/type directives. -->
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Defense-in-depth: this file never talks to the network. The CSP blocks any external
+     fetch/script/beacon, so even if crafted text slipped past the textContent rendering
+     it could not exfiltrate the record folder. Inline script/style are self-contained here;
+     data:/blob: images are the censor tool's own local pixels.
+     frame-ancestors is omitted: a meta CSP ignores it, and the console warns. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>Advolog · הלוח</title>
+<style>
+  :root{
+    --ground:#F5F7F8; --surface:#FFFFFF; --ink:#1C2A28; --muted:#44524F; --line:#C9D3D1;
+    --accent:#25675B; --accent-ink:#FFFFFF; --accent-soft:#DFEDEA;
+    --amber:#8F4D0D; --amber-bg:#F7EBDA; --alert:#8E3526; --alert-bg:#F6E7E3; --good:#2F6B3F;
+  }
+  :root[data-theme="dark"]{
+    --ground:#141B1A; --surface:#1C2624; --ink:#E6ECEA; --muted:#A8B5B1; --line:#2C3936;
+    --accent:#5FB4A3; --accent-ink:#0F1A18; --accent-soft:#24413C;
+    --amber:#D89A55; --amber-bg:#3A2E1D; --alert:#D07862; --alert-bg:#3C2723; --good:#7CB98A;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--ground); color:var(--ink); margin:0; font-size:16px; line-height:1.6;
+    font-family:"Segoe UI","Helvetica Neue","Arial Hebrew","Noto Sans Hebrew",Arial,sans-serif;}
+  .wrap{max-width:1100px; margin:0 auto; padding:18px 18px 60px;}
+  header{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:12px;}
+  header h1{font-size:20px; margin:0;}
+  .hbtns{display:flex; gap:8px; flex-wrap:wrap;}
+  .tabs{display:flex; gap:8px; margin:0 0 14px; flex-wrap:wrap;}
+  .tab{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px;
+    padding:8px 18px; font-size:15.5px; cursor:pointer; font-weight:600;}
+  .tab[aria-selected="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .view{display:none}.view.on{display:block}
+  .banner{border-radius:8px; padding:11px 15px; margin-bottom:14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+    border:1px solid var(--line); border-right:5px solid var(--amber); background:var(--amber-bg); font-size:15.5px;}
+  .banner.rec{border-right-color:var(--alert); background:var(--alert-bg);}
+  .banner .sp{flex:1}
+  .grid{display:grid; grid-template-columns:300px 1fr; gap:14px;}
+  @media (max-width:840px){ .grid{grid-template-columns:1fr} }
+  .col{display:flex; flex-direction:column; gap:14px;}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:14px;} @media (max-width:660px){.two{grid-template-columns:1fr}}
+  .panel{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px;}
+  .panel h3{margin:0 0 4px; font-size:16.5px;}
+  .panel .sub{color:var(--muted); font-size:15px; margin:0 0 10px;}
+  .item{padding:9px 0; border-top:1px solid var(--line); font-size:15.5px; overflow-wrap:anywhere;}
+  .item:first-of-type{border-top:none}
+  .empty{color:var(--muted); font-size:15px; padding:6px 0;}
+  .chip{display:inline-block; border-radius:7px; padding:1px 9px; font-size:12.5px; background:var(--accent-soft); color:var(--accent); font-weight:600; margin-inline-start:6px;}
+  .btn{background:var(--accent); color:var(--accent-ink); border:none; border-radius:8px; padding:8px 15px; font-size:15px; font-weight:600; cursor:pointer;}
+  .btn.sm{padding:5px 11px; font-size:13.5px;}
+  .ghost{border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:8px; padding:6px 13px; font-size:14px; cursor:pointer;}
+  .btn:disabled{opacity:.5; cursor:default}
+  textarea, input[type=text]{width:100%; background:var(--ground); color:var(--ink); border:1px solid var(--line);
+    border-radius:8px; padding:9px 11px; font-size:15px; font-family:inherit;}
+  textarea{min-height:110px; resize:vertical}
+  .pend{border:1px dashed var(--accent); border-radius:8px; padding:9px 11px; margin-top:8px; font-size:14.5px;
+    display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap;}
+  .pend.err{border-color:var(--alert); color:var(--alert)}
+  .note{color:var(--muted); font-size:14px; margin-top:8px;}
+  #cwrap{border:1px solid var(--line); border-radius:10px; background:var(--surface); padding:10px; touch-action:none;}
+  #cv{max-width:100%; display:block; margin:0 auto; cursor:crosshair; border-radius:6px;}
+  .gate{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:22px; max-width:640px; margin:30px auto; font-size:16px;}
+  .gate h2{margin:0 0 8px; font-size:18px;}
+  .gate p{margin:8px 0}
+  #toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--ground);
+    border:2px solid var(--accent); border-radius:12px; padding:16px 22px; font-size:18px; font-weight:600;
+    line-height:1.45; max-width:min(560px, calc(100% - 32px)); text-align:center;
+    box-shadow:0 10px 28px rgba(0,0,0,.35); opacity:0; transition:opacity .25s; pointer-events:none; z-index:20;}
+  .ph{border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:50%;
+    width:22px; height:22px; font-size:13px; cursor:pointer; line-height:1; padding:0; margin-inline-start:6px; font-weight:600;}
+  .phelp{display:none; color:var(--muted); font-size:14.5px; border-inline-start:3px solid var(--accent-soft); padding:4px 10px; margin:6px 0 8px;}
+  .phelp.on{display:block}
+  .chk{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 0;}
+  .chk + .chk{border-top:1px solid var(--line);}
+  .chk span{font-size:15px}
+  mark.mk{background:var(--amber-bg); color:inherit; border-bottom:2px solid var(--amber); border-radius:3px; padding:0 2px; cursor:pointer;}
+  mark.mk.off{background:transparent; border-bottom:2px dotted var(--line); opacity:.65; text-decoration:line-through;}
+  #scrubOut{background:var(--ground); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:15px;
+    line-height:1.8; white-space:pre-wrap; overflow-wrap:anywhere; margin-top:8px;}
+  .leg{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; font-size:13.5px; color:var(--muted);}
+  .leg span{border:1px solid var(--line); border-radius:7px; padding:1px 8px;}
+  .man{max-width:760px;} .man h4{margin:16px 0 4px; font-size:16px;} .man p,.man li{font-size:15px;} .man ul{padding-inline-start:20px;}
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header data-anchor="header">
+    <h1>Advolog · הלוח</h1>
+    <div class="hbtns">
+      <button class="ghost" id="themeBtn">מצב כהה</button>
+      <button class="ghost" id="exportBtn" disabled>גיבוי, הורדת הכול</button>
+    </div>
+  </header>
 
+  <div class="tabs" role="tablist" data-anchor="tabs">
+    <button class="tab" data-v="board" aria-selected="true">הלוח</button>
+    <button class="tab" data-v="censor" aria-selected="false">צנזור חזותי</button>
+    <button class="tab" data-v="scrub" aria-selected="false">ניקוי טקסט</button>
+    <button class="tab" data-v="help" aria-selected="false">עזרה</button>
+  </div>
+
+  <!-- @anchor: gate — connect / unsupported -->
+  <div id="gate" class="gate">
+    <h2>חיבור לתיקייה</h2>
+    <p>הלוח קורא וכותב ישירות בקובצי הרשומות שלך, באותה תיקייה שבה יושב הקובץ הזה. שום דבר לא נשלח לשום מקום: אין רשת, אין חשבון, אין שרת.</p>
+    <p>«הודעה לשיחה» צריכה תיקייה מחוברת. בלי החיבור, ממשיכים דרך השיחה עצמה.</p>
+    <p id="gateMsg"></p>
+    <button class="btn" id="connectBtn">בחירת התיקייה</button>
+    <p class="note" id="dropHint">אפשר גם פשוט לגרור את התיקייה לתוך החלון הזה, זה אותו חיבור.</p>
+    <p class="note">אם הדפדפן לא מציע גישה לתיקיות, ממשיכים במסלול המלא דרך השיחה או פותחים את הלוח בדפדפן מחשב שתומך בגישה לתיקיות. שני כלי הפרטיות עובדים גם בלי חיבור.</p>
+  </div>
+
+  <!-- ================= BOARD VIEW ================= -->
+  <section class="view" id="v-board" data-anchor="board">
+    <div class="banner" id="allergyBanner" data-anchor="allergy-banner">
+      <span id="allergyTx"><b>אלרגיות: לא תועד.</b> זה הפרט הבטיחותי הכי חשוב לרישום, אפשר להוסיף דרך השיחה בכל רגע.</span>
+      <span class="sp"></span>
+    </div>
+
+    <div class="grid">
       <div class="col">
-        <div class="panel" data-anchor="questions-panel">
-          <h3>שאלות פתוחות <span class="chip" id="c-q">0</span> <button class="ph" data-for="h-q" aria-label="הסבר">?</button></h3>
-          <div class="phelp" id="h-q">הרשימה שממתינה לצוות המטפל. כל שאלה נולדת בשיחה עם הנימוק שלה, למה שווה לשאול, ועם מי כדאי לדבר עליה. אחרי ביקור, השיחה מעדכנת מה נשאל ומה נענה.</div>
-          <p class="sub">מרכז הכובד: מה שממתין לצוות המטפל.</p>
-          <div id="p-q"></div>
+        <div class="panel" data-anchor="sync-panel">
+          <h3>הדבקה מהשיחה <button class="ph" data-for="h-sync" aria-label="הסבר">?</button></h3>
+          <div class="phelp" id="h-sync">בסוף שיחה (או כשמבקשים) השיחה נותנת «בלוק עדכון», טקסט אחד עם כל מה שחדש. מעתיקים, מדביקים כאן, ולוחצים «בדיקת הבלוק»: כל פריט מוצג לאישור. עד שלוחצים «החלה», שום דבר לא נכתב לקבצים.</div>
+          <p class="sub">בלוק אחד לשיחה. מודבק כאן, נבדק, מוחל, פריט־פריט או הכול. שום דבר לא נכנס לרשומות בלי החלה.</p>
+          <textarea id="syncIn" placeholder="◇ עדכון מהשיחה · 31.7.2026&#10;תסמינים + · 31.7 · ...&#10;ציר הזמן + · 31.7 · ...&#10;שאלות + · ק-05 · ..."></textarea>
+          <div style="margin-top:8px"><button class="btn" id="parseBtn">בדיקת הבלוק</button>
+            <button class="ghost" id="applyAllBtn" hidden>החלת הכול</button></div>
+          <div id="pends"></div>
+          <div class="note" id="syncNote"></div>
         </div>
-        <div class="two">
-          <div class="panel" data-anchor="meds-panel"><h3>תרופות <button class="ph" data-for="h-meds" aria-label="הסבר">?</button></h3>
-            <div class="phelp" id="h-meds">הקובץ נפתח באלרגיות, תמיד, כי זה הפרט שחשוב בכל מסמך. בהמשך: מה נלקח היום, ומה הופסק ולמה. דבר לא נמחק; גם תרופה שהופסקה היא מידע.</div>
-            <p class="sub">אלרגיות תמיד למעלה; דבר לא נמחק.</p><div id="p-meds"></div></div>
-          <div class="panel" data-anchor="symptoms-panel"><h3>יומן תסמינים <span class="chip" id="c-sy">0</span> <button class="ph" data-for="h-sy" aria-label="הסבר">?</button></h3>
-            <div class="phelp" id="h-sy">שורה ליום: מה הורגש, כמה חזק (קל · בינוני · קשה), ומה היה מסביב. ימים חסרים זה נורמלי לגמרי, רופאים מחפשים תבנית, לא יומן מושלם.</div>
-            <p class="sub">תבנית חשובה משלמות.</p><div id="p-sy"></div></div>
+        <div class="panel" data-anchor="context-panel">
+          <h3>הקשר חזרה לשיחה <button class="ph" data-for="h-ctx" aria-label="הסבר">?</button></h3>
+          <div class="phelp" id="h-ctx">התנועה ההפוכה: לוחצים, ומקבלים בלוק קצר להדבקה בהודעה הראשונה של שיחה חדשה, כך השיחה יודעת מיד איפה הדברים עומדים, בלי לספר הכול מחדש.</div>
+          <p class="sub">בלוק פתיחה לשיחה הבאה, מעודכן ממה שבאמת בקבצים.</p>
+          <button class="ghost" id="ctxBtn">העתקת בלוק ההקשר</button>
         </div>
-        <div class="two">
-          <div class="panel" data-anchor="timeline-panel"><h3>ציר הזמן <span class="chip" id="c-tl">0</span> <button class="ph" data-for="h-tl" aria-label="הסבר">?</button></h3>
-            <div class="phelp" id="h-tl">מה קרה ומתי, ביקור, ניסיון טיפול ומה יצא ממנו, שינוי, מסמך שהתקבל. שורה לאירוע, החדש למעלה. מכאן נבנים ציר הזמן שבדוחות ו«מה נוסה».</div>
-            <div id="p-tl"></div></div>
-          <div class="panel" data-anchor="reports-panel"><h3>דוחות <button class="ph" data-for="h-rep" aria-label="הסבר">?</button></h3>
-            <div class="phelp" id="h-rep">דפי הכנה, סיכומים ושאר מסמכים שהשיחה מכינה נשמרים בתיקיית reports ומופיעים כאן. פותחים אותם כמו כל קובץ; הדפסה, מתוך הקובץ.</div>
-            <div id="p-rep"></div></div>
+        <div class="panel" data-anchor="message-panel">
+          <h3>הודעה לשיחה</h3>
+          <p class="sub">כותבים כאן. ההעתקה היא הדרך. מדביקים בשיחה הראשית של הפרויקט. שום דבר לא יוצא מהמכשיר.</p>
+          <div class="chk"><span>רישום תסמין</span><button class="ghost" type="button" data-msg="אני רוצה לרשום תסמין. שאלי אותי שאלה אחת, ושמרי רק אחרי שאומר כן.">הכנסה</button></div>
+          <div class="chk"><span>הכנה לתור</span><button class="ghost" type="button" data-msg="יש לי תור. הכיני דף קצר: מה קרה, מה נוסה, ומה חשוב לשאול. בלי אבחנה ובלי שינוי תרופה.">הכנסה</button></div>
+          <div class="chk"><span>טיוטת בקשה</span><button class="ghost" type="button" data-msg="אני רוצה טיוטה לבקשה. אל תשלחי אותה. אם אין הסכמה קריאה בפרופיל, אל תכתבי טיוטה לאדם אחר, ותגידי למה.">הכנסה</button></div>
+          <textarea id="msgOut" placeholder="או כותבים כאן חופשי."></textarea>
+          <div style="margin-top:8px"><button class="btn" id="msgCopy" type="button">העתקה</button></div>
+          <p class="note">אחרי ההעתקה פותחים את השיחה הראשית של הפרויקט ומדביקים. הלוח לא שולח את ההודעה בעצמו.</p>
         </div>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- ================= SCRUB VIEW ================= -->
-  <section class="view" id="v-scrub" data-anchor="scrub">
-    <div class="panel man">
-      <h3>ניקוי טקסט לפני שיתוף</h3>
-      <p class="sub">מדביקים טקסט שעומד לצאת החוצה, סיכום לשיתוף, שאלה לפורום, ציטוט ממסמך. הכלי מסמן לבדיקה את המזהים של מי שהרשומה עליו: תעודת זהות (נבדקת בספרת ביקורת), שם, כתובת מדויקת, מספרי תיק, טלפון ודוא״ל. שום דבר לא נמחק לבד, לחיצה על סימון מבטלת אותו, וכפתור אחד מכין עותק נקי.</p>
-      <p class="sub"><b>נשארים בכוונה: שמות רופאים ומוסדות.</b> מקור הטיפול הוא לא זהות המטופל או המטופלת.</p>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px">
-        <label for="scrubNames" style="font-size:14.5px">שמות לסימון:</label>
-        <input type="text" id="scrubNames" style="max-width:340px" placeholder="שם פרטי ומשפחה, מופרדים בפסיק">
-      </div>
-      <p class="note" id="scrubWho"></p>
-      <textarea id="scrubIn" placeholder="הטקסט שעומד לצאת, מדביקים כאן."></textarea>
-      <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center">
-        <button class="btn" id="scrubBtn">סימון מזהים</button>
-        <button class="ghost" id="scrubCopyBtn" hidden>העתקת העותק הנקי</button>
-      </div>
-      <div class="leg" id="scrubLeg" hidden></div>
-      <div id="scrubOut" hidden></div>
-      <p class="note" id="scrubNote" hidden>רגע לפני: מה באמת יש בטקסט הזה, ולאן הוא הולך? סימון שנראה מיותר, לוחצים עליו והוא מבוטל. בעותק הנקי כל סימון פעיל מוחלף בסוגריים, למשל [שם] או [טלפון]. הבדיקה שלך היא הקובעת, הכלי עוזר לעיניים, לא מחליף אותן.</p>
-    </div>
-  </section>
-
-  <!-- ================= HELP VIEW ================= -->
-  <section class="view" id="v-help" data-anchor="manual">
-    <div class="panel man">
-      <h3>המדריך, איך הלוח עובד</h3>
-      <p class="sub">הכול כאן קורה אצלך במחשב. אין רשת, אין חשבון, אין שרת, אף פעם.</p>
-
-      <h4>מה זה הלוח</h4>
-      <p>הרשומות הרפואיות שלך הן קבצי טקסט פשוטים, בתיקייה שלך. השיחה עם העוזר היא המוח, שם מספרים, שואלים, מכינים דוחות. הלוח הזה הוא החלון והידיים: הוא מראה מה יש בקבצים, ומכניס לתוכם את מה שהשיחה הציעה, רק אחרי שאישרת. אפשר לפתוח כל קובץ גם בלי הלוח, בכל עורך טקסט; הכול שלך, קריא לבני אדם, ועובד גם בלי שום בינה מלאכותית.</p>
-
-      <h4>החיבור הראשון</h4>
-      <ul>
-        <li>שומרים את הקובץ הזה בתיקייה שתהיה תיקיית הרשומות (למשל תיקייה חדשה בשם «הרשומות שלי»).</li>
-        <li>פותחים אותו בדפדפן שתומך בגישה לתיקיות (כרום למשל), פשוט לחיצה כפולה על הקובץ.</li>
-        <li>לוחצים «בחירת התיקייה» ובוחרים את אותה תיקייה. הדפדפן יבקש אישור, זו הרשות היחידה שהלוח צריך.</li>
-        <li>שבעת קובצי הרשומות נוצרים אם אינם, ונקראים אם ישנם. זהו, מחוברים.</li>
-      </ul>
-
-      <h4>מעגל העבודה</h4>
-      <p>שיחה ← בלוק עדכון ← הדבקה בלוח ← החלה ← הקבצים מתעדכנים. ובחזרה: «הודעה לשיחה» מכינה טקסט, «העתקה» שמה אותו בלוח, ומדביקים אותו בשיחה הראשית של הפרויקט. «העתקת בלוק ההקשר» נותנת לשיחה הבאה את נקודת הפתיחה. שום דבר לא יוצא מהמכשיר.</p>
-
-      <h4>הודעה לשיחה</h4>
-      <p>כותבים בתיבה, או בוחרים רישום תסמין, הכנה לתור, או טיוטת בקשה. לוחצים «העתקה», ופותחים את השיחה הראשית של הפרויקט כדי להדביק. הלוח לא יכול להכניס הודעה לשיחה בעצמו, ולכן ההעתקה היא הדרך. שום דבר לא נשלח.</p>
-
-      <h4>הקבצים עצמם</h4>
-      <ul>
-        <li><b>profile.md</b>, מי כאן, והעדפות.</li>
-        <li><b>medications.md</b>, תרופות; אלרגיות תמיד בראש הקובץ.</li>
-        <li><b>timeline.md</b>, מה קרה ומתי, שורה לאירוע.</li>
-        <li><b>symptoms.md</b>, יומן תסמינים מהיר.</li>
-        <li><b>open-questions.md</b>, השאלות שממתינות לצוות המטפל.</li>
-        <li><b>professional-review.md</b>, רק מה שאנשי מקצוע אמיתיים אמרו, כלשונם.</li>
-        <li><b>inbox.md</b>, מה שעוד לא סודר.</li>
-        <li><b>my-record.md</b>, קובץ אחד עם אותם שבעה חלקים. אם הוא לבד בתיקייה, הלוח קורא אותו. אם יש גם שבעה קבצים, הם מוצגים, והקובץ האחד לא מתמזג לבד.</li>
-        <li><b>reports/</b>, הדוחות שהשיחה הכינה, מתוארכים.</li>
-      </ul>
-
-      <h4>גיבוי ושחזור</h4>
-      <p>«גיבוי, הורדת הכול» מוריד קובץ אחד מתוארך עם כל הרשומות; שומרים אותו במקום נוסף (ענן, דיסק, מייל לעצמך). שחזור: נותנים את קובץ הגיבוי לשיחה, והיא בונה את הקבצים מחדש. תמונות ודוחות מגובים בהעתקת התיקייה עצמה.</p>
-
-      <h4>שני כלי הפרטיות</h4>
-      <p><b>צנזור חזותי</b>, לתמונות של מסמכים, לפני שמעלים אותן לשיחה: משחירים, משנים שם, מורידים עותק נקי. <b>ניקוי טקסט</b>, לטקסט שיוצא החוצה: מסמן את המזהים לבדיקה ומכין עותק נקי. שניהם עובדים כולם אצלך במחשב, בכל דפדפן, גם בלי חיבור לתיקייה.</p>
-
-      <h4>שאלות נפוצות</h4>
-      <ul>
-        <li><b>הדפדפן לא תומך בגישה לתיקיות?</b> לא נורא: הכול ממשיך לעבוד דרך השיחה בלבד, היא מלווה שמירה של קובץ אחד בכל פעם. שני כלי הפרטיות עובדים כאן בכל מקרה.</li>
-        <li><b>החלה נכשלה?</b> הפריט נשאר ממתין ולא הולך לאיבוד. אפשר לנסות שוב, או לבקש מהשיחה בלוק חדש.</li>
-        <li><b>משהו נשלח לאינטרנט?</b> לא. שום דבר, אף פעם. הקובץ הזה לא ניגש לרשת בכלל.</li>
-        <li><b>אפשר לערוך קבצים ביד?</b> כן. הם שלך. הלוח יקרא את מה שכתבת בפעם הבאה שנפתח.</li>
-        <li><b>הלוח חובה?</b> לא. הוא נוחות. השיחה לבדה מספיקה תמיד.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ================= CENSOR VIEW ================= -->
-  <section class="view" id="v-censor" data-anchor="censor">
-    <div class="panel">
-      <h3>צנזור חזותי, לפני שמישהו רואה</h3>
-      <p class="sub">טוענים צילום של מסמך, משחירים את מה שלא צריך לצאת, משנים שם לקובץ, ומורידים עותק נקי. הכול קורה כאן, במחשב שלך; הקובץ המקורי לא משתנה, ושום דבר לא נשלח לשום מקום. את העותק הנקי מעלים לשיחה, לא את המקור.</p>
-      <p class="sub">עובד עם תמונות (צילום או צילום מסך). קובצי PDF, לא בגרסה הזאת: אפשר לצלם את העמוד או לעשות צילום מסך, וזה עובד מצוין.</p>
-      <input type="file" id="cfile" accept="image/*">
-      <div id="carea" hidden>
-        <p class="note">גוררים מלבן על כל אזור להשחרה. ההשחרה נצרבת בעותק, אי אפשר להסיר אותה מהקובץ שיורד.</p>
-        <div id="cwrap"><canvas id="cv"></canvas></div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center">
-          <button class="ghost" id="undoBtn">ביטול המלבן האחרון</button>
-          <input type="text" id="rename" style="max-width:260px" aria-label="שם הקובץ לשמירה">
-          <button class="btn" id="dlBtn">הורדת העותק הנקי</button>
+        <div class="panel" data-anchor="inbox-panel">
+          <h3>תיבת קליטה <span class="chip" id="c-inbox">0</span> <button class="ph" data-for="h-inbox" aria-label="הסבר">?</button></h3>
+          <div class="phelp" id="h-inbox">כל מה שנקלט ועוד לא סודר, קליטות מרגעים עמוסים, הצעות שמחכות להחלטה. המיון עצמו קורה בשיחה, כשנוח; שום דבר לא נכנס לרשומות בלי אישור.</div>
+          <p class="sub">מה שעוד לא סודר. הסידור עצמו נעשה בשיחה, בזמן מיון.</p>
+          <div id="p-inbox"></div>
         </div>
-      </div>
-    </div>
-  </section>
-</div>
-<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-
-<script>
-/* @anchor: state */
-var dir=null, files={}, RECORDS=['profile.md','medications.md','timeline.md','symptoms.md','open-questions.md','professional-review.md','inbox.md'];
-var TEMPLATES={
- 'profile.md':'# הפרופיל שלי\nמי כאן, והעדפות. הקובץ שלך, לספר לי, או לערוך בעצמך.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'medications.md':'# תרופות\nאלרגיות למעלה, תמיד. מה שנלקח היום, מה שהופסק ולמה, כלום לא נמחק.\nאלרגיות: לא תועד\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'timeline.md':'# ציר הזמן\nמה קרה ומתי, שורה לאירוע, החדש למעלה.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'symptoms.md':'# יומן תסמינים\nתבנית חשובה משלמות, ימים חסרים זה נורמלי.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'open-questions.md':'# שאלות פתוחות\nכל מה שמחכה לצוות המטפל, כולל מה שנשקל והונח בצד, עם הסיבה, במילים שלהם.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'professional-review.md':'# ממצאים מאנשי מקצוע\nרק מה שאנשי מקצוע אמיתיים אמרו, כלשונו. ריק כאן, מידע אמיתי, לא כישלון.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'inbox.md':'# תיבת קליטה\nכל מה שעוד לא סודר: קליטות, הצעות, דברים לאחר כך. שום דבר לא נכנס לרשומות בלי אישור.\nעודכן לאחרונה: (עדיין לא) · חדש\n'};
-function $(id){return document.getElementById(id)}
-var t; function toast(m){var e=$('toast'); e.textContent=m; e.style.opacity=1; clearTimeout(t); t=setTimeout(function(){e.style.opacity=0},4000);}
-var COPY_TOAST='הועתק. מדביקים בשיחה הראשית של הפרויקט.';
-function today(){var d=new Date(); return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();}
-
-/* @anchor: theme */
-$('themeBtn').onclick=function(){var r=document.documentElement, d=r.getAttribute('data-theme')==='dark';
-  r.setAttribute('data-theme', d?'light':'dark'); this.textContent=d?'מצב כהה':'מצב בהיר';};
-
-/* @anchor: tabs */
-document.querySelectorAll('.tab').forEach(function(b){ b.onclick=function(){
-===== END package/dashboard.html (2/4) =====
+        <div class="panel" data-anchor="checkups-panel">
+          <h3>בדיקות תקופתיות <button class="ph" data-for="h-chk" aria-label="הסבר">?</button></h3>
+          <div class="phelp" id="h-chk">בדיקות שאפשר להריץ מדי פעם. הלוח לא מריץ אותן בעצמו, אין לו רשת, אז לוחצים «העתקה», מדביקים בשיחה, והעוזרת מריצה. התוצאה תמיד נוחתת בתיבת הקליטה כהצעה, אף פעם לא ישר לרשומות.</div>
+          <p class="sub">להעתיק, להדביק בשיחה, והעוזרת מריצה. התוצאה לתיבת הקליטה.</p>
+          <div class="chk"><span>סריקת מחקר וקהילות</span><button class="ghost" data-chk="בבקשה הריצי את סריקת המחקר והקהילות: דיגסט קצר ועדכני למצב שלי, עם רובדי ראיות מסומנים. «אין חדש» היא תוצאה שלמה. להניח בתיבת הקליטה.">העתקה</button></div>
+          <div class="chk"><span>בדיקת טריות התיקייה</span><button class="ghost" data-chk="בבקשה בדקי אם יש בתיקייה קבצים או פתקים חדשים מאז הפעם שעברה, והציעי איך לשלב אותם, הכול לתיבת הקליטה.">העתקה</button></div>
+===== END package/dashboard.html (1/4) =====
 
 ===== END PART 14 =====
 החלק הבא: advolog-part-15.md

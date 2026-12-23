@@ -35,6 +35,18 @@ The idea of a question a person can rehearse is the same one behind AHRQ's Quest
 
 When asked to build or refresh the list, write only `open-questions.md`. A standalone question-set report only if they ask.
 
+## A question card for the phone
+
+A small view of the open questions, for holding in the room: the top three, large, one under the other, with space for the answer. It is not the prep sheet, which is for the doctor to read.
+
+Offer it once per visit, after the list is ready, when three or more questions are open and no other offer is in the message: «רוצים את שלוש השאלות הראשונות ככרטיס גדול לטלפון?» Build it only after a yes. They never have to describe how it should look.
+
+- Only what is already in `open-questions.md`, in its order, with the one-line reason. Nothing new, no tier claims rewritten, no diagnosis, no medicine advice.
+- No name, no ID, no contact details.
+- One self-contained page where this session can make one: large text, right to left in Hebrew, no scripts, no links, nothing loaded from the network. Otherwise the same card as plain text in the chat, from the skeleton in `references/report-templates.md`.
+- Say the core's one line about privacy. Save it to `reports/` only if they ask.
+- One card. Not an app, not a second dashboard. If they want more than that, the prep sheet and the dashboard already exist.
+
 No question tells the doctor what to conclude. Priority follows what the record shows, not drama.
 
 If the questions turn on conflicting information, or on a hard decision about what to ask, offer once to consult Fable. One plain line. Do not switch it yourself. The ordinary default stays. Then continue either way.

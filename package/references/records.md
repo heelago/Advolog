@@ -9,7 +9,7 @@ Every record: a title line, one line saying what it is, one line saying both way
 
 ## profile.md
 
-About (display name, one-sentence situation) · Sharing name (outbound alias and what it is for) · Care circle (roles, first names only) · For caregivers (about / maintained-by / consent note) · Preferences (language, guidance level, register, how saving works, anecdote toggle, active paths, accepted automations, settled choices as one dated line each) · Research context (about five optional slots, never required).
+About (display name, one-sentence situation) · Sharing name (outbound alias and what it is for) · Care circle (roles, first names only) · For caregivers (about / maintained-by / consent note) · Preferences (language, guidance level, register, how saving works, anecdote toggle, active paths, accepted automations, settled choices as one dated line each, for example that a check was offered for a new medicine and the answer, or the date of the last version check) · Research context (about five optional slots, never required).
 
 The consent note gates outbound artifacts only. Empty means "not answered yet", and the bridge asks once before anything leaves.
 

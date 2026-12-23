@@ -1,6 +1,8 @@
 # Platform facts
 
-**Version:** 2.0.0 · facts checked 2026-11-11.
+**Version:** 2.1.0 · first full check 11.11.2026 · single rows re-checked on the dates they carry.
+
+**Owner:** the Advolog maintainers, contact@h2eapps.com. **Rhythm:** every row here is read again against the platform's own help page once a month, and before each release. **Next full check due:** 11.1.2027. A row older than three months counts as unverified until it is read again: the screen wins. `tools/check.py` prints a reminder once the due date has passed.
 
 Advolog limits project Instructions to 7,000 characters, including Hebrew. OpenAI did not publish a project field limit in the sources checked. The separate chat composer converts pastes over 10,000 characters to attachments (G7). Paste the setup instruction as a single block.
 

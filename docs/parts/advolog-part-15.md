@@ -1,221 +1,160 @@
-חלק 15 מתוך 29. פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 14. קראו מחלק 13 עד החלק הזה כקובץ אחד.
-Open this part when using the dashboard. This part continues part 14. Read from part 13 through this part as one file.
-הקבצים בחלק הזה: package/dashboard.html (3/4)
+חלק 15 מתוך 30. פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 14. קראו מחלק 14 עד החלק הזה כקובץ אחד.
+Open this part when using the dashboard. This part continues part 14. Read from part 14 through this part as one file.
+הקבצים בחלק הזה: package/dashboard.html (2/4)
 
-===== FILE package/dashboard.html (3/4) =====
-  document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected', x===b)});
-  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});
-  $('v-'+b.dataset.v).classList.add('on');
-  if(b.dataset.v==='board' && !dir){ $('gate').hidden=false; $('v-board').classList.remove('on'); } /* unconnected: gate only, empty panels would mislead */
-  else $('gate').hidden=true;
-  if(b.dataset.v==='scrub') scrubWho();
-};});
+===== FILE package/dashboard.html (2/4) =====
+          <div class="chk"><span>בדיקת יכולות ועדכוני הכלי</span><button class="ghost" data-chk="בבקשה הריצי בדיקת יכולות ועדכוני הכלי: מה חדש ורלוונטי, ממקורות רשמיים בלבד, מקושר ומתוארך, עד עשר שורות. «אין חדש» היא תשובה שלמה.">העתקה</button></div>
+          <div class="chk"><span>סיכום סשן / מסירה</span><button class="ghost" data-chk="בבקשה הכיני סיכום סשן / מסירה: מה עשינו, מה נשאר פתוח, ומה הצעד הבא, לקראת שיחה חדשה.">העתקה</button></div>
+        </div>
+      </div>
 
-/* @anchor: panel-help, the ? buttons (P-47: help lives where the confusion happens) */
-document.querySelectorAll('.ph').forEach(function(b){ b.setAttribute('aria-expanded','false');
-  b.onclick=function(){ var t=$(b.dataset.for); var on=!t.classList.contains('on');
-    t.classList.toggle('on',on); b.setAttribute('aria-expanded',on); };});
+      <div class="col">
+        <div class="panel" data-anchor="questions-panel">
+          <h3>שאלות פתוחות <span class="chip" id="c-q">0</span> <button class="ph" data-for="h-q" aria-label="הסבר">?</button></h3>
+          <div class="phelp" id="h-q">הרשימה שממתינה לצוות המטפל. כל שאלה נולדת בשיחה עם הנימוק שלה, למה שווה לשאול, ועם מי כדאי לדבר עליה. אחרי ביקור, השיחה מעדכנת מה נשאל ומה נענה.</div>
+          <p class="sub">מרכז הכובד: מה שממתין לצוות המטפל.</p>
+          <div id="p-q"></div>
+        </div>
+        <div class="two">
+          <div class="panel" data-anchor="meds-panel"><h3>תרופות <button class="ph" data-for="h-meds" aria-label="הסבר">?</button></h3>
+            <div class="phelp" id="h-meds">הקובץ נפתח באלרגיות, תמיד, כי זה הפרט שחשוב בכל מסמך. בהמשך: מה נלקח היום, ומה הופסק ולמה. דבר לא נמחק; גם תרופה שהופסקה היא מידע.</div>
+            <p class="sub">אלרגיות תמיד למעלה; דבר לא נמחק.</p><div id="p-meds"></div></div>
+          <div class="panel" data-anchor="symptoms-panel"><h3>יומן תסמינים <span class="chip" id="c-sy">0</span> <button class="ph" data-for="h-sy" aria-label="הסבר">?</button></h3>
+            <div class="phelp" id="h-sy">שורה ליום: מה הורגש, כמה חזק (קל · בינוני · קשה), ומה היה מסביב. ימים חסרים זה נורמלי לגמרי, רופאים מחפשים תבנית, לא יומן מושלם.</div>
+            <p class="sub">תבנית חשובה משלמות.</p><div id="p-sy"></div></div>
+        </div>
+        <div class="two">
+          <div class="panel" data-anchor="timeline-panel"><h3>ציר הזמן <span class="chip" id="c-tl">0</span> <button class="ph" data-for="h-tl" aria-label="הסבר">?</button></h3>
+            <div class="phelp" id="h-tl">מה קרה ומתי, ביקור, ניסיון טיפול ומה יצא ממנו, שינוי, מסמך שהתקבל. שורה לאירוע, החדש למעלה. מכאן נבנים ציר הזמן שבדוחות ו«מה נוסה».</div>
+            <div id="p-tl"></div></div>
+          <div class="panel" data-anchor="reports-panel"><h3>דוחות <button class="ph" data-for="h-rep" aria-label="הסבר">?</button></h3>
+            <div class="phelp" id="h-rep">דפי הכנה, סיכומים ושאר מסמכים שהשיחה מכינה נשמרים בתיקיית reports ומופיעים כאן. פותחים אותם כמו כל קובץ; הדפסה, מתוך הקובץ.</div>
+            <div id="p-rep"></div></div>
+        </div>
+      </div>
+    </div>
 
-/* @anchor: checkups, copy a plain request to paste into chat; the dashboard has no network, the chat runs it, output lands in the inbox */
-document.querySelectorAll('[data-msg]').forEach(function(b){
-  b.onclick=function(){
-    var box=$('msgOut');
-    var typed=(box.value||'').replace(/\s+$/,'');
-    var phrase=b.getAttribute('data-msg');
-    if(!typed) box.value=phrase;
-    else if(typed.slice(-phrase.length)!==phrase) box.value=typed+'\n\n'+phrase;
-    box.focus();
-    if(box.setSelectionRange) box.setSelectionRange(box.value.length, box.value.length);
-  };
-});
-$('msgCopy').onclick=function(){
-  var text=($('msgOut').value||'').trim();
-  if(!text){ toast('קודם כותבים, או בוחרים ניסוח.'); return; }
-  navigator.clipboard.writeText(text).then(function(){toast(COPY_TOAST)},function(){prompt('העתקה ידנית:',text)});
-};
-document.querySelectorAll('[data-chk]').forEach(function(b){
-  b.onclick=function(){ var t=b.getAttribute('data-chk');
-    navigator.clipboard.writeText(t).then(function(){toast(COPY_TOAST)},function(){prompt('העתקה ידנית:',t)}); };
-});
+  </section>
 
-/* @anchor: connect, the guided first step */
-if(!window.showDirectoryPicker){
-  $('connectBtn').disabled=true;
-  $('gateMsg').innerHTML='<b>הדפדפן הזה לא תומך בגישה לתיקיות.</b> אפשר להמשיך לעבוד דרך השיחה בלבד, או לפתוח את הקובץ הזה בכרום או באדג׳.';
-}
-async function connectWith(handle){
-  dir=handle;
-  await loadAll(); $('gate').hidden=true; $('v-board').classList.add('on'); $('exportBtn').disabled=false;
-  toast('מחובר. הרשומות נקראו.');
-}
-$('connectBtn').onclick=async function(){
-  var h; try{ h=await window.showDirectoryPicker({mode:'readwrite'}); }
-  catch(e){
-    if(e && e.name==='AbortError') $('gateMsg').textContent='הבחירה בוטלה. אפשר לנסות שוב.';
-    else $('gateMsg').textContent='לא הצלחנו לחבר את התיקייה. נסו כרום או אדג׳ על מחשב. אפשר להמשיך לעבוד דרך השיחה בלבד.';
-    return;
-  }
-  await connectWith(h);
-};
-/* drop-to-connect: dropping the records folder is the same grant, one motion (§9.2 one-step care) */
-document.addEventListener('dragover',function(ev){ ev.preventDefault(); });
-document.addEventListener('drop',async function(ev){
-  ev.preventDefault();
-  if(dir || !ev.dataTransfer || !ev.dataTransfer.items || !ev.dataTransfer.items.length) return;
-  var it=null; for(var i=0;i<ev.dataTransfer.items.length;i++){ if(ev.dataTransfer.items[i].kind==='file'){ it=ev.dataTransfer.items[i]; break; } }
-  if(!it || !it.getAsFileSystemHandle) return;
-  var h=await it.getAsFileSystemHandle();
-  if(!h || h.kind!=='directory'){ toast('זו לא תיקייה, גוררים את תיקיית הרשומות עצמה.'); return; }
-  if(h.queryPermission && await h.queryPermission({mode:'readwrite'})!=='granted'
-     && h.requestPermission && await h.requestPermission({mode:'readwrite'})!=='granted'){
-    toast('אין הרשאת כתיבה לתיקייה, אפשר לנסות דרך «בחירת התיקייה».'); return; }
-  await connectWith(h);
-});
-async function ensure(name){ if(singleFile){ if(files[name]==null) files[name]=TEMPLATES[name]||('# '+name+'\n'); return files[name]; } var h=await dir.getFileHandle(name,{create:true});
-  var f=await h.getFile(); var tx=await f.text();
-  if(!tx.trim()){ tx=TEMPLATES[name]||('# '+name+'\n'); await write(name,tx,true); }
-  files[name]=tx; return tx; }
-var singleFile=false;
-var SECTION_TO_FILE={'הפרופיל שלי':'profile.md','הפרופיל':'profile.md','תרופות':'medications.md','ציר הזמן':'timeline.md','יומן תסמינים':'symptoms.md','שאלות פתוחות':'open-questions.md','ממצאים מאנשי מקצוע':'professional-review.md','ממצאים':'professional-review.md','תיבת קליטה':'inbox.md'};
-var FILE_TO_SECTION={'profile.md':'הפרופיל שלי','medications.md':'תרופות','timeline.md':'ציר הזמן','symptoms.md':'יומן תסמינים','open-questions.md':'שאלות פתוחות','professional-review.md':'ממצאים מאנשי מקצוע','inbox.md':'תיבת קליטה'};
-function parseSingle(text){
-  files={};
-  var lines=text.split('\n'), current=null, buf=[];
-  function flush(){ if(!current) return; var file=SECTION_TO_FILE[current]; if(file) files[file]=buf.join('\n').replace(/^\n+/,''); }
-  for(var i=0;i<lines.length;i++){
-    var m=lines[i].match(/^##\s+(.+?)\s*$/);
-    if(m && SECTION_TO_FILE[m[1].trim()]){ flush(); current=m[1].trim(); buf=[]; }
-    else if(current) buf.push(lines[i]);
-  }
-  flush();
-}
-async function flushSingle(){
-  var parts=['# הרשומה שלי','עודכן לאחרונה: '+today()+' · קובץ',''];
-  for(var i=0;i<RECORDS.length;i++){
-    var name=RECORDS[i];
-    if(files[name]==null) continue;
-    parts.push('## '+FILE_TO_SECTION[name]);
-    parts.push(String(files[name]).replace(/\s+$/,''));
-    parts.push('');
-  }
-  var h=await dir.getFileHandle('my-record.md',{create:true});
-  var w=await h.createWritable(); await w.write(parts.join('\n')); await w.close();
-}
-async function fileExists(name){ try{ await dir.getFileHandle(name); return true; }catch(e){ return false; } }
-async function write(name,text,silent){
-  files[name]=text;
-  if(singleFile){ await flushSingle(); if(!silent) toast('נשמר: my-record.md'); return; }
-  var h=await dir.getFileHandle(name,{create:true});
-  var w=await h.createWritable(); await w.write(text); await w.close();
-  if(!silent) toast('נשמר: '+name); }
-async function loadAll(){
-  singleFile=false;
-  var hasSingle=await fileExists('my-record.md');
-  var hasSeven=false;
-  for(var i=0;i<RECORDS.length;i++){ if(await fileExists(RECORDS[i])){ hasSeven=true; break; } }
-  if(hasSingle && !hasSeven){
-    singleFile=true;
-    var h=await dir.getFileHandle('my-record.md');
-    parseSingle(await (await h.getFile()).text());
-  } else {
-    if(hasSingle && hasSeven) toast('נמצאו גם שבעה קבצים וגם my-record.md. מוצגים שבעת הקבצים.');
-    for(var j=0;j<RECORDS.length;j++){ await ensure(RECORDS[j]); }
-  }
-  render(); }
+  <!-- ================= SCRUB VIEW ================= -->
+  <section class="view" id="v-scrub" data-anchor="scrub">
+    <div class="panel man">
+      <h3>ניקוי טקסט לפני שיתוף</h3>
+      <p class="sub">מדביקים טקסט שעומד לצאת החוצה, סיכום לשיתוף, שאלה לפורום, ציטוט ממסמך. הכלי מסמן לבדיקה את המזהים של מי שהרשומה עליו: תעודת זהות (נבדקת בספרת ביקורת), שם, כתובת מדויקת, מספרי תיק, טלפון ודוא״ל. שום דבר לא נמחק לבד, לחיצה על סימון מבטלת אותו, וכפתור אחד מכין עותק נקי.</p>
+      <p class="sub"><b>נשארים בכוונה: שמות רופאים ומוסדות.</b> מקור הטיפול הוא לא זהות המטופל או המטופלת.</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px">
+        <label for="scrubNames" style="font-size:14.5px">שמות לסימון:</label>
+        <input type="text" id="scrubNames" style="max-width:340px" placeholder="שם פרטי ומשפחה, מופרדים בפסיק">
+      </div>
+      <p class="note" id="scrubWho"></p>
+      <textarea id="scrubIn" placeholder="הטקסט שעומד לצאת, מדביקים כאן."></textarea>
+      <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+        <button class="btn" id="scrubBtn">סימון מזהים</button>
+        <button class="ghost" id="scrubCopyBtn" hidden>העתקת העותק הנקי</button>
+      </div>
+      <div class="leg" id="scrubLeg" hidden></div>
+      <div id="scrubOut" hidden></div>
+      <p class="note" id="scrubNote" hidden>רגע לפני: מה באמת יש בטקסט הזה, ולאן הוא הולך? סימון שנראה מיותר, לוחצים עליו והוא מבוטל. בעותק הנקי כל סימון פעיל מוחלף בסוגריים, למשל [שם] או [טלפון]. הבדיקה שלך היא הקובעת, הכלי עוזר לעיניים, לא מחליף אותן.</p>
+    </div>
+  </section>
 
-/* @anchor: render, simple honest views: entry-looking lines from each file */
-/* record files are plain text; each opens with the shared envelope (architecture §3.2):
-   title, one line saying what the file is, one line saying both ways to fill it, then the
-   `עודכן לאחרונה` line, entries follow. Key off that structure instead of matching the
-   inline template constant (which is abbreviated and drifts from the canonical envelope):
-   real entries are the lines AFTER `עודכן לאחרונה`. stripMd handles any **bold** the
-   canonical strings carry so nothing ever renders as literal asterisks. */
-function stripMd(s){ return s.replace(/\*\*(.+?)\*\*/g,'$1').replace(/\*(.+?)\*/g,'$1'); }
-function entryLines(name){ var lines=(files[name]||'').split('\n');
-  var u=lines.findIndex(function(l){ return /^עודכן לאחרונה/.test(l.trim()); });
-  var body = u>=0 ? lines.slice(u+1) : lines;
-  return body.filter(function(l){ l=l.trim();
-    if(!l||l[0]==='#') return false;              // blank lines and section headers
-    if(/^[-–—\s]*$/.test(l)) return false;        // emdash-keep: matches dash placeholders already in people's files
-    return true; }); }
-/* teaching empty states, each panel says what will appear here and how it arrives (P-47) */
-var EMPTIES={
- 'open-questions.md':'עדיין אין שאלות. הן ייוולדו בשיחה, כשמשהו שווה לשאול, הוא נכנס לכאן עם הנימוק שלו.',
- 'symptoms.md':'היומן ריק, וזה בסדר. רישום ראשון הוא משפט אחד בשיחה, «תרשמי שכאב לי הראש מהצהריים».',
- 'timeline.md':'ציר הזמן יתמלא מהשיחה, ביקור, ניסיון, מסמך. שורה לאירוע, החדש למעלה.',
- 'medications.md':'עוד לא תועדו תרופות. גם «לא לוקחת כלום» שווה שורה, והאלרגיות למעלה חשובות מכולן.',
- 'inbox.md':'ריק, הכול מסודר. מה שייקלט בדרך יחכה כאן עד המיון, ולא ילך לאיבוד.'};
-function fill(panelId, chipId, name, max){ var ls=entryLines(name), p=$(panelId); p.innerHTML='';
-  if(chipId) $(chipId).textContent=ls.length;
-  if(!ls.length){ var e=document.createElement('div'); e.className='empty';
-    e.textContent=EMPTIES[name]||'עדיין ריק, וזה בסדר גמור.'; p.appendChild(e); return; }
-  ls.slice(0,max||6).forEach(function(l){ var d=document.createElement('div'); d.className='item'; d.textContent=stripMd(l); p.appendChild(d); }); }
-async function render(){
-  fill('p-q','c-q','open-questions.md',5);
-  fill('p-sy','c-sy','symptoms.md',5);
-  fill('p-tl','c-tl','timeline.md',5);
-  fill('p-meds',null,'medications.md',6);
-  fill('p-inbox','c-inbox','inbox.md',5);
-  var al=(files['medications.md']||'').split('\n').find(function(l){return /^אלרגיות\s*[:：]/.test(l.trim())})||'אלרגיות: לא תועד';
-  al=al.trim();
-  /* three honest states: not recorded (nudge) · recorded none-known (calm) · recorded allergy (alert) */
-  var recorded=!/לא תועד/.test(al), noneKnown=recorded && /אין|לא ידוע/.test(al);
-  var b=$('allergyBanner'); b.classList.toggle('rec', recorded && !noneKnown);
-  var safe=document.createElement('span'); safe.textContent=al;
-  $('allergyTx').innerHTML= recorded? '<b>'+safe.innerHTML+'</b> · מוצג תמיד, בכל מסמך יוצא.' :
-    '<b>אלרגיות: לא תועד.</b> זה הפרט הבטיחותי הכי חשוב לרישום, אפשר להוסיף דרך השיחה בכל רגע.';
-  var rep=$('p-rep'); rep.innerHTML='';
-  try{ var rd=await dir.getDirectoryHandle('reports',{create:false}); var any=false;
-    for await (var e of rd.values()){ if(e.kind==='file'){ any=true; var d=document.createElement('div'); d.className='item'; d.textContent=e.name; rep.appendChild(d);} }
-    if(!any) rep.innerHTML='<div class="empty">אין עדיין דוחות. כשהשיחה תכין דף הכנה או סיכום, הוא יישמר בתיקיית reports ויופיע כאן.</div>';
-  }catch(e){ rep.innerHTML='<div class="empty">אין עדיין דוחות. כשהשיחה תכין דף הכנה או סיכום, הוא יישמר בתיקיית reports ויופיע כאן.</div>'; }
-}
+  <!-- ================= HELP VIEW ================= -->
+  <section class="view" id="v-help" data-anchor="manual">
+    <div class="panel man">
+      <h3>המדריך, איך הלוח עובד</h3>
+      <p class="sub">הכול כאן קורה אצלך במחשב. אין רשת, אין חשבון, אין שרת, אף פעם.</p>
 
-/* @anchor: sync-parse, the one friendly motion in */
-var TARGETS={'תסמינים':'symptoms.md','ציר הזמן':'timeline.md','תרופות':'medications.md','שאלות':'open-questions.md','תיבת קליטה':'inbox.md','פרופיל':'profile.md','ממצאים':'professional-review.md','ממצאים מאנשי מקצוע':'professional-review.md'};
-var pending=[];
-$('parseBtn').onclick=function(){
-  var lines=$('syncIn').value.split('\n'); pending=[]; var orphans=[]; $('pends').innerHTML='';
-  lines.forEach(function(l){ var m=l.match(/^\s*(\S[^+]*?)\s*\+\s*·\s*(.+)$/);
-    if(m && TARGETS[m[1].trim()]) pending.push({file:TARGETS[m[1].trim()], label:m[1].trim(), entry:m[2].trim()});
-    else if(m) orphans.push(l.trim()); });
-  if(!pending.length && !orphans.length){ $('syncNote').textContent='לא זוהו שורות עדכון בבלוק. הצורה: «תסמינים + · ...», אפשר גם לבקש מהשיחה בלוק חדש.'; return; }
-  $('syncNote').textContent= pending.length? 'שום דבר עוד לא נכתב, כל פריט מחכה להחלה.' : '';
-  $('applyAllBtn').hidden=!pending.length;
-  pending.forEach(function(p,i){ var d=document.createElement('div'); d.className='pend';
-    /* SECURITY: p.label/p.entry are AI-produced, user-pasted text, render as text, never
-       as markup (textContent, not innerHTML), so a crafted delta line cannot inject active
-       HTML into a page that holds read/write handles to the record folder. */
-    var sp=document.createElement('span'); sp.textContent=p.label+': '+p.entry; d.appendChild(sp);
-    d._pending=p;  /* bind the card to its own pending object so Apply-all never pairs by index */
-    var b=document.createElement('button');
-    b.className='btn sm'; b.textContent='החלה'; b.onclick=function(){ applyOne(p,d); }; d.appendChild(b); $('pends').appendChild(d); });
-  /* lossless, said aloud: delta-looking lines with an unrecognized target never vanish silently */
-  orphans.forEach(function(l){ var d=document.createElement('div'); d.className='pend err';
-    d.textContent='היעד לא זוהה, הפריט לא ייכנס לבד: «'+l+'», אפשר לבקש בלוק מתוקן, או להכניס דרך השיחה.'; $('pends').appendChild(d); });
-};
-/* @anchor: sync-apply, insert after the updated-line; lossless on failure */
-/* the note under the pending list must stay true after partial applies: count the cards
-   still carrying a pending object (same filter as Apply-all) and speak to what remains */
-function notePending(){
-  var left=[].slice.call(document.querySelectorAll('#pends .pend')).filter(function(c){return c._pending;}).length;
-  $('syncNote').textContent= left? 'נכתב רק מה שהוחל; מה שכאן עדיין ממתין להחלה.' : '';
-  $('applyAllBtn').hidden=!left;
-}
-async function applyOne(p,card){
-  try{
-    var tx=files[p.file]||await ensure(p.file); var ls=tx.split('\n');
-    if(ls.indexOf(p.entry)>-1){ /* deduplicated (P-46): the same pasted block twice never doubles an entry */
-      card.remove(); notePending(); toast('כבר ברשומות, לא הוכפל'); return; }
-    /* the allergy field (P-48): one canonical, always-current line at the top of medications.md ,
-       an incoming אלרגיות line UPDATES it (never stacks a second field); a previously recorded
-       value is kept aloud on an אלרגיות (קודם) line, so nothing is ever deleted */
-    if(p.file==='medications.md' && /^אלרגיות\s*[:：]/.test(p.entry)){
-      var ai=ls.findIndex(function(l){return /^אלרגיות\s*[:：]/.test(l.trim())});
-      if(ai>-1){
-        /* a value already in the field's history is a stale block riding again, never regress the field */
-        var val=function(l){return l.replace(/^אלרגיות(?:\s*\(קודם\))?\s*[:：]\s*/,'').trim()};
-===== END package/dashboard.html (3/4) =====
+      <h4>מה זה הלוח</h4>
+      <p>הרשומות הרפואיות שלך הן קבצי טקסט פשוטים, בתיקייה שלך. השיחה עם העוזר היא המוח, שם מספרים, שואלים, מכינים דוחות. הלוח הזה הוא החלון והידיים: הוא מראה מה יש בקבצים, ומכניס לתוכם את מה שהשיחה הציעה, רק אחרי שאישרת. אפשר לפתוח כל קובץ גם בלי הלוח, בכל עורך טקסט; הכול שלך, קריא לבני אדם, ועובד גם בלי שום בינה מלאכותית.</p>
+
+      <h4>החיבור הראשון</h4>
+      <ul>
+        <li>שומרים את הקובץ הזה בתיקייה שתהיה תיקיית הרשומות (למשל תיקייה חדשה בשם «הרשומות שלי»).</li>
+        <li>פותחים אותו בדפדפן שתומך בגישה לתיקיות (כרום למשל), פשוט לחיצה כפולה על הקובץ.</li>
+        <li>לוחצים «בחירת התיקייה» ובוחרים את אותה תיקייה. הדפדפן יבקש אישור, זו הרשות היחידה שהלוח צריך.</li>
+        <li>שבעת קובצי הרשומות נוצרים אם אינם, ונקראים אם ישנם. זהו, מחוברים.</li>
+      </ul>
+
+      <h4>מעגל העבודה</h4>
+      <p>שיחה ← בלוק עדכון ← הדבקה בלוח ← החלה ← הקבצים מתעדכנים. ובחזרה: «הודעה לשיחה» מכינה טקסט, «העתקה» שמה אותו בלוח, ומדביקים אותו בשיחה הראשית של הפרויקט. «העתקת בלוק ההקשר» נותנת לשיחה הבאה את נקודת הפתיחה. שום דבר לא יוצא מהמכשיר.</p>
+
+      <h4>הודעה לשיחה</h4>
+      <p>כותבים בתיבה, או בוחרים רישום תסמין, הכנה לתור, או טיוטת בקשה. לוחצים «העתקה», ופותחים את השיחה הראשית של הפרויקט כדי להדביק. הלוח לא יכול להכניס הודעה לשיחה בעצמו, ולכן ההעתקה היא הדרך. שום דבר לא נשלח.</p>
+
+      <h4>הקבצים עצמם</h4>
+      <ul>
+        <li><b>profile.md</b>, מי כאן, והעדפות.</li>
+        <li><b>medications.md</b>, תרופות; אלרגיות תמיד בראש הקובץ.</li>
+        <li><b>timeline.md</b>, מה קרה ומתי, שורה לאירוע.</li>
+        <li><b>symptoms.md</b>, יומן תסמינים מהיר.</li>
+        <li><b>open-questions.md</b>, השאלות שממתינות לצוות המטפל.</li>
+        <li><b>professional-review.md</b>, רק מה שאנשי מקצוע אמיתיים אמרו, כלשונם.</li>
+        <li><b>inbox.md</b>, מה שעוד לא סודר.</li>
+        <li><b>my-record.md</b>, קובץ אחד עם אותם שבעה חלקים. אם הוא לבד בתיקייה, הלוח קורא אותו. אם יש גם שבעה קבצים, הם מוצגים, והקובץ האחד לא מתמזג לבד.</li>
+        <li><b>reports/</b>, הדוחות שהשיחה הכינה, מתוארכים.</li>
+      </ul>
+
+      <h4>גיבוי ושחזור</h4>
+      <p>«גיבוי, הורדת הכול» מוריד קובץ אחד מתוארך עם כל הרשומות; שומרים אותו במקום נוסף (ענן, דיסק, מייל לעצמך). שחזור: נותנים את קובץ הגיבוי לשיחה, והיא בונה את הקבצים מחדש. תמונות ודוחות מגובים בהעתקת התיקייה עצמה.</p>
+
+      <h4>שני כלי הפרטיות</h4>
+      <p><b>צנזור חזותי</b>, לתמונות של מסמכים, לפני שמעלים אותן לשיחה: משחירים, משנים שם, מורידים עותק נקי. <b>ניקוי טקסט</b>, לטקסט שיוצא החוצה: מסמן את המזהים לבדיקה ומכין עותק נקי. שניהם עובדים כולם אצלך במחשב, בכל דפדפן, גם בלי חיבור לתיקייה.</p>
+
+      <h4>שאלות נפוצות</h4>
+      <ul>
+        <li><b>הדפדפן לא תומך בגישה לתיקיות?</b> לא נורא: הכול ממשיך לעבוד דרך השיחה בלבד, היא מלווה שמירה של קובץ אחד בכל פעם. שני כלי הפרטיות עובדים כאן בכל מקרה.</li>
+        <li><b>החלה נכשלה?</b> הפריט נשאר ממתין ולא הולך לאיבוד. אפשר לנסות שוב, או לבקש מהשיחה בלוק חדש.</li>
+        <li><b>משהו נשלח לאינטרנט?</b> לא. שום דבר, אף פעם. הקובץ הזה לא ניגש לרשת בכלל.</li>
+        <li><b>אפשר לערוך קבצים ביד?</b> כן. הם שלך. הלוח יקרא את מה שכתבת בפעם הבאה שנפתח.</li>
+        <li><b>הלוח חובה?</b> לא. הוא נוחות. השיחה לבדה מספיקה תמיד.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= CENSOR VIEW ================= -->
+  <section class="view" id="v-censor" data-anchor="censor">
+    <div class="panel">
+      <h3>צנזור חזותי, לפני שמישהו רואה</h3>
+      <p class="sub">טוענים צילום של מסמך, משחירים את מה שלא צריך לצאת, משנים שם לקובץ, ומורידים עותק נקי. הכול קורה כאן, במחשב שלך; הקובץ המקורי לא משתנה, ושום דבר לא נשלח לשום מקום. את העותק הנקי מעלים לשיחה, לא את המקור.</p>
+      <p class="sub">עובד עם תמונות (צילום או צילום מסך). קובצי PDF, לא בגרסה הזאת: אפשר לצלם את העמוד או לעשות צילום מסך, וזה עובד מצוין.</p>
+      <input type="file" id="cfile" accept="image/*">
+      <div id="carea" hidden>
+        <p class="note">גוררים מלבן על כל אזור להשחרה. ההשחרה נצרבת בעותק, אי אפשר להסיר אותה מהקובץ שיורד.</p>
+        <div id="cwrap"><canvas id="cv"></canvas></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center">
+          <button class="ghost" id="undoBtn">ביטול המלבן האחרון</button>
+          <input type="text" id="rename" style="max-width:260px" aria-label="שם הקובץ לשמירה">
+          <button class="btn" id="dlBtn">הורדת העותק הנקי</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+/* @anchor: state */
+var dir=null, files={}, RECORDS=['profile.md','medications.md','timeline.md','symptoms.md','open-questions.md','professional-review.md','inbox.md'];
+var TEMPLATES={
+ 'profile.md':'# הפרופיל שלי\nמי כאן, והעדפות. הקובץ שלך, לספר לי, או לערוך בעצמך.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
+ 'medications.md':'# תרופות\nאלרגיות למעלה, תמיד. מה שנלקח היום, מה שהופסק ולמה, כלום לא נמחק.\nאלרגיות: לא תועד\nעודכן לאחרונה: (עדיין לא) · חדש\n',
+ 'timeline.md':'# ציר הזמן\nמה קרה ומתי, שורה לאירוע, החדש למעלה.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
+ 'symptoms.md':'# יומן תסמינים\nתבנית חשובה משלמות, ימים חסרים זה נורמלי.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
+ 'open-questions.md':'# שאלות פתוחות\nכל מה שמחכה לצוות המטפל, כולל מה שנשקל והונח בצד, עם הסיבה, במילים שלהם.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
+ 'professional-review.md':'# ממצאים מאנשי מקצוע\nרק מה שאנשי מקצוע אמיתיים אמרו, כלשונו. ריק כאן, מידע אמיתי, לא כישלון.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
+ 'inbox.md':'# תיבת קליטה\nכל מה שעוד לא סודר: קליטות, הצעות, דברים לאחר כך. שום דבר לא נכנס לרשומות בלי אישור.\nעודכן לאחרונה: (עדיין לא) · חדש\n'};
+function $(id){return document.getElementById(id)}
+var t; function toast(m){var e=$('toast'); e.textContent=m; e.style.opacity=1; clearTimeout(t); t=setTimeout(function(){e.style.opacity=0},4000);}
+var COPY_TOAST='הועתק. מדביקים בשיחה הראשית של הפרויקט.';
+function today(){var d=new Date(); return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();}
+
+/* @anchor: theme */
+$('themeBtn').onclick=function(){var r=document.documentElement, d=r.getAttribute('data-theme')==='dark';
+  r.setAttribute('data-theme', d?'light':'dark'); this.textContent=d?'מצב כהה':'מצב בהיר';};
+
+/* @anchor: tabs */
+document.querySelectorAll('.tab').forEach(function(b){ b.onclick=function(){
+===== END package/dashboard.html (2/4) =====
 
 ===== END PART 15 =====
 החלק הבא: advolog-part-16.md

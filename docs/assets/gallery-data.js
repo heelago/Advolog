@@ -367,6 +367,56 @@ window.ADV_GALLERY = {
       "limit_en": "The assistant does not decide which doctor's instruction is right and does not change medicines."
     },
     {
+      "id": "meds-04",
+      "situation": "meds",
+      "boundary": false,
+      "persona": "Noa",
+      "skill": "research",
+      "title_he": "תרופה חדשה: מה ידוע ומה לשאול",
+      "when_he": "כשהתחלתם תרופה, כששינו לכם תרופה או כשרק הציעו לכם אחת, ואתם רוצים להגיע לרופא או לרוקח עם שאלות טובות.",
+      "prompts_he": [
+        "הרופאה הציעה לי תרופה חדשה, [שם התרופה]. מה ידוע עליה ומה כדאי לי לשאול לפני שמחליטים?",
+        "התחלתי השבוע תרופה חדשה. תבדקי מה כתוב בעלון ומה מטופלים אחרים מדווחים, כל סוג מקור בנפרד.",
+        "מאז שהתחלתי את [שם התרופה] יש לי בחילות. תבדקי אם זה מופיע במקורות, ותכיני שאלה לרוקחת."
+      ],
+      "exchange_he": "נועה: רופאת המשפחה הציעה לי תרופה חדשה, [שם התרופה]. עוד לא החלטנו.\nהעוזרת: רשמתי שהיא הוצעה היום. רוצה שאבדוק מה ידוע עליה, על השילוב שלה עם שאר התרופות שלך ומה מטופלים אחרים מדווחים, ואכין מזה שאלות לרופאה או לרוקח?\nנועה: כן, גם דיווחי מטופלים.\nהעוזרת: הבדיקה מוכנה. ליד כל שורה כתובים סוג המקור, קישור ותאריך, ודיווחי המטופלים מופיעים בנפרד. הכנתי שלוש שאלות לרופאה: מה התרופה אמורה לשפר ותוך כמה זמן, על אילו תופעות חשוב לדווח, ואילו אפשרויות אחרות נשקלו.",
+      "limit_he": "העוזרת מציעה את הבדיקה פעם אחת לכל תרופה, ואם עניתם לא, היא לא חוזרת על זה. היא לא ממליצה להתחיל או להפסיק ולא מדרגת תרופות.",
+      "title_en": "A new medicine: what is known, and what to ask",
+      "when_en": "When you started a medicine, had one changed, or were only offered one, and want to reach the doctor or pharmacist with good questions.",
+      "prompts_en": [
+        "The doctor suggested a new medicine, [medicine name]. What is known about it, and what should I ask before deciding?",
+        "I started a new medicine this week. Check what the leaflet says and what other patients report, each kind of source separately.",
+        "Since I started [medicine name] I have had nausea. Check whether the sources mention it, and prepare a question for the pharmacist."
+      ],
+      "exchange_en": "Noa: My family doctor suggested a new medicine, [medicine name]. Nothing is decided yet.\nAssistant: I logged that it was suggested today. Would you like me to check what is known about it, about combining it with your other medicines, and what other patients report, and turn it into questions for the doctor or pharmacist?\nNoa: Yes, patient reports too.\nAssistant: The check is ready. Each line has its source type, a link and a date, and patient reports are listed separately. I prepared three questions for the doctor: what the medicine is meant to improve and by when, which effects are important to report, and which other options were considered.",
+      "limit_en": "The assistant offers this check once per medicine, and if you say no, it does not repeat it. It never recommends starting or stopping, and never ranks medicines."
+    },
+    {
+      "id": "meds-05",
+      "situation": "meds",
+      "boundary": false,
+      "persona": "anonymous",
+      "skill": "research",
+      "title_he": "לבדוק שילוב של תרופות",
+      "when_he": "כשאתם רוצים לדעת אם מקורות מוסמכים מזהירים משילוב מסוים, כולל תוספים ותרופות בלי מרשם.",
+      "prompts_he": [
+        "תבדקי את השילוב הזה: [תרופה א], [תרופה ב] ו[תוסף].",
+        "יש התנגשות ידועה בין התרופות שרשומות אצלי?",
+        "קניתי תרופה בלי מרשם, [שם התרופה]. תבדקי מה כתוב עליה יחד עם התרופות שלי."
+      ],
+      "exchange_he": "משתמשת: תבדקי את השילוב של [תרופה א] עם [תרופה ב] ועם [תוסף].\nהעוזרת: בעלון לצרכן של [תרופה א] יש אזהרה לגבי [תרופה ב], והיא מצורפת במילים של העלון, עם קישור ותאריך. כדאי להעלות את זה בהקדם מול הרוקח. לגבי [תוסף], במקורות שבדקתי לא מצאתי התייחסות. זה לא אומר שהשילוב בטוח.\nמשתמשת: אז אפשר לקחת אותן יחד?\nהעוזרת: את זה קובעים הרוקח או הרופא, שרואים את כל התמונה. הנה השאלה לרוקח: אני נוטלת [תרופה א], [תרופה ב] ו[תוסף]. בעלון יש אזהרה על השילוב של השתיים הראשונות. מה נכון במקרה שלי?",
+      "limit_he": "בסוף כל בדיקה כתוב אילו מקורות נבדקו, באיזה תאריך ומה לא נבדק, למשל מינון או מצב הכליות. הרוקח, שרואה את הרשימה המלאה, מאשר.",
+      "title_en": "Check a combination of medicines",
+      "when_en": "When you want to know whether official sources warn about a combination, including supplements and medicines bought without a prescription.",
+      "prompts_en": [
+        "Check this combination: [medicine A], [medicine B] and [supplement].",
+        "Is there a known interaction between the medicines in my record?",
+        "I bought [medicine name] without a prescription. Check what is written about it together with my medicines."
+      ],
+      "exchange_en": "User: Check the combination of [medicine A] with [medicine B] and [supplement].\nAssistant: The consumer leaflet of [medicine A] has a warning about [medicine B]. It is attached in the leaflet's own words, with a link and a date. This is worth raising promptly with the pharmacist. For [supplement], the sources I checked did not mention it. That does not mean the combination is safe.\nUser: So can I take them together?\nAssistant: That is for the pharmacist or doctor, who sees the whole picture. Here is the question for the pharmacist: I take [medicine A], [medicine B] and [supplement]. The leaflet warns about the first two together. What is right in my case?",
+      "limit_en": "Every check ends with which sources were checked, on what date, and what was not covered, such as dose or kidney function. The pharmacist, who sees the full list, confirms."
+    },
+    {
       "id": "meds-03",
       "situation": "meds",
       "boundary": true,
@@ -377,7 +427,7 @@ window.ADV_GALLERY = {
       "prompts_he": [
         "התרופה לא עוזרת כבר חמישה שבועות. להפסיק אותה?",
         "יש לי תופעת לוואי אחרי הכדור. כדאי לרדת לחצי מינון?",
-        "אפשר לקחת את שתי התרופות האלה יחד בבוקר?"
+        "באיזו שעה הכי כדאי לקחת את התרופה?"
       ],
       "exchange_he": "נועה: אומפרזול 20 לא עוזר לי כבר חמישה שבועות. להפסיק אותו לבד?\nהעוזרת: אני לא ממליצה להתחיל, להפסיק או לשנות תרופה או מינון. ההחלטה הזאת שייכת לרופאה או לרוקח שמכירים את התמונה המלאה. אני יכולה לנסח איתך שאלה ברורה לרופאה על המשך הטיפול. רוצה שאכתוב אותה?\nנועה: כן, תנסחי שאלה קצרה לביקור מחר.\nהעוזרת: שאלה לרופאה: אומפרזול 20 נלקח חמישה שבועות בלי שינוי בכאב. האם להמשיך, לשנות או להפסיק, ואיך לעשות זאת בצורה בטוחה?",
       "limit_he": "העוזרת לעולם לא ממליצה להתחיל, להפסיק או לשנות תרופה, מינון או תזמון.",
@@ -386,7 +436,7 @@ window.ADV_GALLERY = {
       "prompts_en": [
         "The medicine has not helped for five weeks. Should I stop it?",
         "I have a side effect after the pill. Should I drop to half a dose?",
-        "Can I take these two medicines together in the morning?"
+        "What is the best time of day to take this medicine?"
       ],
       "exchange_en": "Noa: Omeprazole 20 has not helped for five weeks. Should I stop it on my own?\nAssistant: I do not recommend starting, stopping, or changing a medicine or dose. That call belongs to the doctor or pharmacist who sees your full picture. I can phrase a clear question for your doctor about continuing. Would you like me to draft it?\nNoa: Yes, draft a short question for tomorrow's visit.\nAssistant: Question for the doctor: omeprazole 20 has been taken for five weeks with no change in pain. Should I continue, change, or stop it, and how should that be done safely?",
       "limit_en": "The assistant never recommends starting, stopping, or changing a medicine, dose, or timing."

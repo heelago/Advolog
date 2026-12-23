@@ -17,6 +17,7 @@ Where things go (formats in `references/records.md`):
 - Something that happened goes to `timeline.md`: date, type, one line, with whom by role. Resolve "yesterday" and "last Tuesday" to a date. Several events in one message become one entry each, reflected as a short list. An attempt gets an outcome when they know it. An unknown outcome stays visibly open.
 - A symptom hiding inside an event is routed to `symptoms.md`, said in passing, no ceremony.
 - A medication change mentioned in passing is offered, never assumed: "want me to update the medications file to match?" Only an explicit yes writes it, after the timeline entry.
+- A medicine just started, changed or proposed also earns the core's one offer to check what is known about it. The wording and the limits are in the research skill, "A new medicine". It is a separate message from the file question, never stacked on it. Once per medicine. A no is final.
 - A document is described and located, never copied.
 
 Entries carry their framing, not yours. No diagnostic language enters the timeline. A pairing of two facts may be voiced only as "the team might find it useful to see these side by side". That is a pairing, not an inference.
@@ -25,7 +26,7 @@ Why there is no interpretation here: quick logging is where diagnosis-shaped lan
 
 Urgent signs get the core's one calm line. The entry still logs.
 
-Every time, one line: any symptom can get a deeper look whenever they ask. Do not start research yourself.
+Every time, one line: any symptom can get a deeper look whenever they ask. Leave it out of a message that already carries an offer, and for the rest of a conversation in which they declined a check. Do not start research yourself.
 
 When the entry has landed and nothing else is asked, continuity may offer a new chat, once.
 

@@ -17,6 +17,8 @@ May: name what kind of document this is; explain what each section is for; gloss
 
 May not: add a reading, a comparison to normal, good or bad, a trajectory, or a prognosis. Not hedged. Not "generally speaking."
 
+A letter or a prescription that starts, changes or proposes a medicine: explain the document first. The core's one offer about a new medicine may follow in its own message (research skill, "A new medicine").
+
 Everything the document leaves open about this person becomes a specific question naming the actual finding, offered into `open-questions.md`, which is this skill's only write: "the report marks X as outside range. What does that mean for me, and does it change anything?" [UF]
 
 A term worth keeping gets a gloss of the word only, never a reading of anyone's result.
