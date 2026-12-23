@@ -4,7 +4,7 @@
 
 Please report security issues **privately**, not in a public issue.
 
-**Email: advolog@h2eapps.com** — put "SECURITY" in the subject. Include what you found, where
+**Email: contact@h2eapps.com** — put "SECURITY" in the subject. Include what you found, where
 (file and, if it helps, a minimal reproduction), and the impact you see. We'll acknowledge and
 work with you on a fix and disclosure timing.
 

@@ -5,14 +5,12 @@
 (function(){
   // ---- Launch wiring (single place to flip at publish) ----
   // REPO_URL: the public GitHub repository URL, set at Phase 6 launch (null = pre-launch).
-  // CONTACT_EMAIL: the dedicated bug-report address (Heela's ruling addendum,
-  //   2026-08-02): a LIVE Zoho alias on the h2eapps.com contact mailbox; the
-  //   mailbox's forward is code-verified and enabled, Zoho keeps a copy.
-  //   LAUNCH GATE (narrowed): confirm the one end-to-end test mail landed
-  //   before Pages goes live — if delivery breaks, set back to null so the
-  //   honest placeholder tag returns.
+  // CONTACT_EMAIL: the shared h2eapps.com contact mailbox (Heela's choice,
+  //   2026-12-23: one address on all her sites). It replaces the
+  //   advolog@ alias of the same mailbox. If delivery breaks, set back to
+  //   null so the honest placeholder tag returns.
   // COFFEE_URL: quiet footer support link; null keeps the line hidden until confirmed.
-  window.ADV = { REPO_URL: "https://github.com/heelago/Advolog", CONTACT_EMAIL: "advolog@h2eapps.com", COFFEE_URL: "https://buymeacoffee.com/h2eapps" };
+  window.ADV = { REPO_URL: "https://github.com/heelago/Advolog", CONTACT_EMAIL: "contact@h2eapps.com", COFFEE_URL: "https://buymeacoffee.com/h2eapps" };
 
   var doc = document.documentElement;
 
