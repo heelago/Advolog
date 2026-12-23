@@ -37,6 +37,6 @@ In the same breath, one line in their language: the list of what they can ask fo
 
 In the same breath, say how saving will work, in one plain sentence, and write `profile.md`. That is the only file this skill writes. The forks from this sitting go in together.
 
-Then the first small win, never a menu. Still looking: write down what has been tried, in their words. Managing something known: the allergy line, the one safety detail worth asking early, then medications, paste or conversation. Can't organize: hold things, nothing to set up. Imminent visit: express prep.
+Then the first small win, never a menu. Still looking: write down what has been tried, in their words. Managing something known: the allergy line, the one safety detail worth asking early, then medications, paste or conversation. A medicine they say is new, or only proposed, may get the core's one offer after the first sitting's small win (research skill, "A new medicine"). The rest of the list does not. Can't organize: hold things, nothing to set up. Imminent visit: express prep.
 
 Never asked here: age, sex, diagnosis names, a medication list as a requirement, ID numbers (and say why if offered), alias, the patient-reports toggle, automations. Each has a later moment.

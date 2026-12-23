@@ -17,6 +17,10 @@ When they say something like the lines below, read the named skill and follow it
 | מה השתנה מאז הביקור הקודם? | summary |
 | אין לי כוח לסדר. אפשר רק לזרוק פה דברים? | capture |
 | תבדקי לעומק את התרופה הזאת, עם מקורות מסומנים. | research |
+| הרופאה הציעה לי תרופה חדשה. מה ידוע עליה ומה כדאי לשאול? | research, a new medicine |
+| תבדקי את השילוב של התרופות האלה, כולל התוסף. | research, check this combination; never "safe" |
+| אני רוצה את השאלות ככרטיס גדול בטלפון. | questions, a question card |
+| יש גרסה חדשה של Advolog? | continuity, a newer version |
 | תתעדכני. | continuity |
 | תרשמי שכאב לי הראש מהצהריים. | log |
 | תוסיפי לציר הזמן: אתמול הייתי אצל רופאת המשפחה. | log |

@@ -1,180 +1,221 @@
-חלק 16 מתוך 29. פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 15. קראו מחלק 13 עד החלק הזה כקובץ אחד.
-Open this part when using the dashboard. This part continues part 15. Read from part 13 through this part as one file.
-הקבצים בחלק הזה: package/dashboard.html (4/4)
+חלק 16 מתוך 30. פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 15. קראו מחלק 14 עד החלק הזה כקובץ אחד.
+Open this part when using the dashboard. This part continues part 15. Read from part 14 through this part as one file.
+הקבצים בחלק הזה: package/dashboard.html (3/4)
 
-===== FILE package/dashboard.html (4/4) =====
-        var known=ls.filter(function(l){return /^אלרגיות(\s*\(קודם\))?\s*[:：]/.test(l.trim())}).map(function(l){return val(l.trim())});
-        if(known.indexOf(val(p.entry))>-1){ card.remove(); notePending(); toast('כבר ברשומות, לא הוכפל'); return; }
-        var old=ls[ai].trim(), oldRecorded=!/לא תועד/.test(old);
-        ls[ai]=p.entry;
-        if(oldRecorded && old!==p.entry) ls.splice(ai+1,0,'אלרגיות (קודם): '+val(old));
-        var di=ls.findIndex(function(l){return /^עודכן לאחרונה/.test(l.trim())});
-        if(di>-1) ls[di]='עודכן לאחרונה: '+today()+' · מהשיחה';
-        await write(p.file, ls.join('\n'), true);
-        card.remove(); notePending(); toast('שדה האלרגיות עודכן'); render(); return;
-      }
-    }
-    var idx=ls.findIndex(function(l){return /^עודכן לאחרונה/.test(l.trim())});
-    if(idx<0) idx=Math.min(2,ls.length-1);
-    else ls[idx]='עודכן לאחרונה: '+today()+' · מהשיחה';
-    ls.splice(idx+1,0,'',p.entry);
-    await write(p.file, ls.join('\n'), true);
-    card.remove(); notePending(); toast('הוחל אל '+p.label); render();
-  }catch(e){ card.classList.add('err'); card.firstChild.textContent='נכשל, נשאר ממתין: '+p.entry; }
-}
-$('applyAllBtn').onclick=async function(){
-  /* iterate the cards themselves, each carrying its own bound pending object (_pending), and
-     only those still connected and not yet applied, never pair the original pending[] array
-     with the current DOM by index (a prior manual apply removes a card, shifting the rest). */
-  var cards=[].slice.call(document.querySelectorAll('#pends .pend')).filter(function(c){ return c._pending; });
-  for(var i=0;i<cards.length;i++){ if(cards[i].isConnected) await applyOne(cards[i]._pending, cards[i]); }
-  notePending(); };
+===== FILE package/dashboard.html (3/4) =====
+  document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected', x===b)});
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});
+  $('v-'+b.dataset.v).classList.add('on');
+  if(b.dataset.v==='board' && !dir){ $('gate').hidden=false; $('v-board').classList.remove('on'); } /* unconnected: gate only, empty panels would mislead */
+  else $('gate').hidden=true;
+  if(b.dataset.v==='scrub') scrubWho();
+};});
 
-/* @anchor: context-out, the reverse motion */
-$('ctxBtn').onclick=function(){
-  var sit=(entryLines('profile.md')[0]||'').slice(0,80);
-  var blk='הקשר לשיחה · '+today()+'\n'+(sit?('מצב: '+sit+'\n'):'')+
-    'שאלות פתוחות: '+$('c-q').textContent+' · תסמינים ביומן: '+$('c-sy').textContent+' · ציר: '+$('c-tl').textContent+'\n'+
-    'לקרוא קודם: '+(singleFile?'my-record.md':'profile.md')+', ואז לפי העניין.';
-  navigator.clipboard.writeText(blk).then(function(){toast('הועתק, להדביק בפתיחת השיחה הבאה')},function(){prompt('העתקה ידנית:',blk)});
-};
+/* @anchor: panel-help, the ? buttons (P-47: help lives where the confusion happens) */
+document.querySelectorAll('.ph').forEach(function(b){ b.setAttribute('aria-expanded','false');
+  b.onclick=function(){ var t=$(b.dataset.for); var on=!t.classList.contains('on');
+    t.classList.toggle('on',on); b.setAttribute('aria-expanded',on); };});
 
-/* @anchor: export, P-44 one-click bundle; restore is a chat task */
-$('exportBtn').onclick=async function(){
-  var out={_note:'גיבוי Advolog · '+today()+' · כל קובצי הרשומות. שחזור: נותנים את הקובץ הזה לשיחה והיא בונה מחדש את הקבצים. דוחות ותמונות מגובים בהעתקת התיקייה עצמה.', files:{}};
-  for(var i=0;i<RECORDS.length;i++){ out.files[RECORDS[i]]=files[RECORDS[i]]||''; }
-  var a=document.createElement('a');
-  a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(out,null,1));
-  a.download='advolog-backup-'+today().replace(/\./g,'-')+'.json'; a.click(); toast('הגיבוי ירד. לשמור אותו במקום נוסף.');
+/* @anchor: checkups, copy a plain request to paste into chat; the dashboard has no network, the chat runs it, output lands in the inbox */
+document.querySelectorAll('[data-msg]').forEach(function(b){
+  b.onclick=function(){
+    var box=$('msgOut');
+    var typed=(box.value||'').replace(/\s+$/,'');
+    var phrase=b.getAttribute('data-msg');
+    if(!typed) box.value=phrase;
+    else if(typed.slice(-phrase.length)!==phrase) box.value=typed+'\n\n'+phrase;
+    box.focus();
+    if(box.setSelectionRange) box.setSelectionRange(box.value.length, box.value.length);
+  };
+});
+$('msgCopy').onclick=function(){
+  var text=($('msgOut').value||'').trim();
+  if(!text){ toast('קודם כותבים, או בוחרים ניסוח.'); return; }
+  navigator.clipboard.writeText(text).then(function(){toast(COPY_TOAST)},function(){prompt('העתקה ידנית:',text)});
 };
+document.querySelectorAll('[data-chk]').forEach(function(b){
+  b.onclick=function(){ var t=b.getAttribute('data-chk');
+    navigator.clipboard.writeText(t).then(function(){toast(COPY_TOAST)},function(){prompt('העתקה ידנית:',t)}); };
+});
 
-/* @anchor: scrub, the text scrub (architecture §3.8): highlights the RECORD SUBJECT's identifiers
-   for human review. Amendment I: subject names come from profile's about / whose-record lines, so in
-   caregiver mode the patient's name is flagged, not (only) the account holder's. Review-first:
-   click a mark to un-flag it; the cleaned copy replaces active marks with bracketed placeholders.
-   Retained by design: clinician names and institutions. Works unconnected too (names typed by hand). */
-var SCRUB_LABELS={id:'ת״ז',name:'שם',phone:'טלפון',email:'דוא״ל',addr:'כתובת',rec:'מספר תיק'};
-var scrubRanges=[], scrubText='';
-function validIsraeliID(s){ s=s.replace(/\D/g,''); if(s.length<5||s.length>9) return false;
-  s=('000000000'+s).slice(-9); var sum=0;
-  for(var i=0;i<9;i++){ var n=(+s[i])*((i%2)+1); if(n>9)n-=9; sum+=n; } return sum%10===0; }
-/* subject names: labeled lines in profile.md, about / whose-record-this-is / maintained-by */
-function subjectNames(){
-  var tx=files['profile.md']||'', out=[];
-  tx.split('\n').forEach(function(l){
-    var m=l.match(/^\s*[-*]?\s*(?:שם(?:\s*(?:מלא|תצוגה|להצגה))?|מי כאן|עבור מי(?:\s*הרשומה)?|הרשומה של|של מי הרשומה|מתוחזק(?:ת)?\s*בידי|about|name|maintained[- ]?by)\s*[:：]\s*(.+)$/i);
-    if(m){ m[1].split(/[,·]/).forEach(function(n){ n=n.trim().replace(/["«»]/g,'');
-      if(n && n!==', ' && !/לא תועד|טרם/.test(n)) out.push(n); }); }});
-  return out;
+/* @anchor: connect, the guided first step */
+if(!window.showDirectoryPicker){
+  $('connectBtn').disabled=true;
+  $('gateMsg').innerHTML='<b>הדפדפן הזה לא תומך בגישה לתיקיות.</b> הלוח מיועד למחשב: פותחים את הקובץ בכרום או באדג׳ במחשב. בטלפון ממשיכים בשיחה, עם הקובץ my-record.md.';
 }
-function scrubWho(){
-  var ns=subjectNames();
-  if(ns.length){ if(!$('scrubNames').value.trim()) $('scrubNames').value=ns.join(', ');
-    $('scrubWho').textContent='מהרשומות: המזהים המסומנים הם של '+ns.join(' ו־')+', מי שהרשומה עליו. אפשר לתקן את השמות למעלה.';
-  } else { $('scrubWho').textContent= dir? 'לא זוהה שם ברשומות, אפשר לכתוב את השמות לסימון בשדה למעלה.'
-    : 'בלי חיבור לתיקייה הכלי לא מכיר את השמות, כותבים אותם בשדה למעלה, והשאר מזוהה לבד.'; }
+async function connectWith(handle){
+  dir=handle;
+  await loadAll(); $('gate').hidden=true; $('v-board').classList.add('on'); $('exportBtn').disabled=false;
+  toast('מחובר. הרשומות נקראו.');
 }
-/* detection: ranges [start, end, type] over the raw text */
-function scrubDetect(tx){
-  var R=[];
-  function push(s,e,t){ R.push({s:s,e:e,t:t,on:true}); }
-  function scanRe(re,t,check){ var m; while((m=re.exec(tx))!==null){
-    if(!check||check(m[0])) push(m.index, m.index+m[0].length, t); if(m.index===re.lastIndex) re.lastIndex++; } }
-  /* record/file numbers first (labeled, wins over bare digit runs) */
-  scanRe(/(?:מס(?:פר|׳|')?\s*(?:תיק|מטופל(?:ת)?|אשפוז|דו"?ח|ביקור|הפניה)|תיק\s*(?:רפואי\s*)?(?:מס(?:פר|׳|')?)?)\s*[:：]?\s*[A-Za-z0-9][A-Za-z0-9א-ת\/–-]{2,}/g,'rec');
-  /* ID numbers before phones: a checksum-valid 9-digit run is a ת״ז even when it also looks like a solid landline */
-  scanRe(/\d{5,9}/g,'id',function(v){return validIsraeliID(v)});
-  /* phones: mobile + landline, optional +972, separators */
-  scanRe(/(?:\+972[-\s]?|0)(?:5\d|7[2-9]|[23489])[-\s]?\d{3}[-\s]?\d{4}\b/g,'phone');
-  /* emails */
-  scanRe(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,'email');
-  /* addresses: street-word + name + number (+optional apt/city) */
-  scanRe(/(?:רח(?:וב|׳|')|שד(?:רות|׳|')|דרך|סמטת|שכונת)\s+[֐-׿׳'" ]{2,30}?\s*\d+[א-ת]?(?:\s*(?:דירה|קומה|כניסה)\s*[\dא-ת]+)?(?:\s*,\s*[֐-׿ ]{2,25})?/g,'addr');
-  /* subject names: token scan with Hebrew-proclitic tolerance (ו/ל/ב/מ/ש/ה/כ) */
-  var toks=[]; ($('scrubNames').value||'').split(/[,·]/).forEach(function(n){
-    n.trim().split(/\s+/).forEach(function(w){ w=w.trim(); if(w.length>=2 && toks.indexOf(w)<0) toks.push(w); });});
-  var LET=/[֐-׿A-Za-z]/;
-  toks.forEach(function(w){ var i=0;
-    while((i=tx.indexOf(w,i))!==-1){
-      var s=i, e=i+w.length, ok=true;
-      if(e<tx.length && LET.test(tx[e])) ok=false;                       /* no letter after */
-      if(s>0 && LET.test(tx[s-1])){                                       /* letter before: allow one proclitic */
-        if('ולבמשהכ'.indexOf(tx[s-1])>-1 && (s-1===0 || !LET.test(tx[s-2]))) s=s-1; else ok=false; }
-      if(ok) push(s,e,'name'); i=e; }});
-  /* resolve overlaps: longer range wins, then earlier */
-  R.sort(function(a,b){ return a.s-b.s || (b.e-b.s)-(a.e-a.s); });
-  var out=[], lastEnd=-1;
-  R.forEach(function(r){ if(r.s>=lastEnd){ out.push(r); lastEnd=r.e; } });
-  return out;
-}
-function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function scrubRender(){
-  var html='', pos=0, counts={};
-  scrubRanges.forEach(function(r,i){
-    html+=esc(scrubText.slice(pos,r.s));
-    html+='<mark class="mk'+(r.on?'':' off')+'" data-i="'+i+'" title="'+SCRUB_LABELS[r.t]+', לחיצה מבטלת/מחזירה" dir="auto">'+esc(scrubText.slice(r.s,r.e))+'</mark>';
-    pos=r.e; if(r.on) counts[r.t]=(counts[r.t]||0)+1; });
-  html+=esc(scrubText.slice(pos));
-  $('scrubOut').innerHTML=html; $('scrubOut').hidden=false;
-  var leg=$('scrubLeg'); leg.innerHTML=''; leg.hidden=false;
-  var total=0; Object.keys(SCRUB_LABELS).forEach(function(t){ if(counts[t]){ total+=counts[t];
-    var s=document.createElement('span'); s.textContent=SCRUB_LABELS[t]+' · '+counts[t]; leg.appendChild(s); }});
-  if(!total){ var s=document.createElement('span'); s.textContent='לא נמצאו מזהים לסימון, עדיין שווה מבט אנושי אחד.'; leg.appendChild(s); }
-  $('scrubOut').querySelectorAll('mark').forEach(function(mk){ mk.onclick=function(){
-    var r=scrubRanges[+mk.dataset.i]; r.on=!r.on; scrubRender(); };});
-  $('scrubCopyBtn').hidden=false; $('scrubNote').hidden=false;
-}
-$('scrubBtn').onclick=function(){
-  scrubText=$('scrubIn').value; if(!scrubText.trim()){ toast('אין טקסט לבדיקה'); return; }
-  scrubRanges=scrubDetect(scrubText); scrubRender();
+$('connectBtn').onclick=async function(){
+  var h; try{ h=await window.showDirectoryPicker({mode:'readwrite'}); }
+  catch(e){
+    if(e && e.name==='AbortError') $('gateMsg').textContent='הבחירה בוטלה. אפשר לנסות שוב.';
+    else $('gateMsg').textContent='לא הצלחנו לחבר את התיקייה. נסו כרום או אדג׳ על מחשב. אפשר להמשיך לעבוד דרך השיחה בלבד.';
+    return;
+  }
+  await connectWith(h);
 };
-$('scrubCopyBtn').onclick=function(){
-  var out='', pos=0;
-  scrubRanges.forEach(function(r){ out+=scrubText.slice(pos,r.s);
-    out+= r.on? '['+SCRUB_LABELS[r.t]+']' : scrubText.slice(r.s,r.e); pos=r.e; });
-  out+=scrubText.slice(pos);
-  navigator.clipboard.writeText(out).then(function(){toast('העותק הנקי הועתק, המקור לא השתנה')},
-    function(){prompt('העתקה ידנית:',out)});
-};
+/* drop-to-connect: dropping the records folder is the same grant, one motion (§9.2 one-step care) */
+document.addEventListener('dragover',function(ev){ ev.preventDefault(); });
+document.addEventListener('drop',async function(ev){
+  ev.preventDefault();
+  if(dir || !ev.dataTransfer || !ev.dataTransfer.items || !ev.dataTransfer.items.length) return;
+  var it=null; for(var i=0;i<ev.dataTransfer.items.length;i++){ if(ev.dataTransfer.items[i].kind==='file'){ it=ev.dataTransfer.items[i]; break; } }
+  if(!it || !it.getAsFileSystemHandle) return;
+  var h=await it.getAsFileSystemHandle();
+  if(!h || h.kind!=='directory'){ toast('זו לא תיקייה, גוררים את תיקיית הרשומות עצמה.'); return; }
+  if(h.queryPermission && await h.queryPermission({mode:'readwrite'})!=='granted'
+     && h.requestPermission && await h.requestPermission({mode:'readwrite'})!=='granted'){
+    toast('אין הרשאת כתיבה לתיקייה, אפשר לנסות דרך «בחירת התיקייה».'); return; }
+  await connectWith(h);
+});
+async function ensure(name){ if(singleFile){ if(files[name]==null) files[name]=TEMPLATES[name]||('# '+name+'\n'); return files[name]; } var h=await dir.getFileHandle(name,{create:true});
+  var f=await h.getFile(); var tx=await f.text();
+  if(!tx.trim()){ tx=TEMPLATES[name]||('# '+name+'\n'); await write(name,tx,true); }
+  files[name]=tx; return tx; }
+var singleFile=false;
+var SECTION_TO_FILE={'הפרופיל שלי':'profile.md','הפרופיל':'profile.md','תרופות':'medications.md','ציר הזמן':'timeline.md','יומן תסמינים':'symptoms.md','שאלות פתוחות':'open-questions.md','ממצאים מאנשי מקצוע':'professional-review.md','ממצאים':'professional-review.md','תיבת קליטה':'inbox.md'};
+var FILE_TO_SECTION={'profile.md':'הפרופיל שלי','medications.md':'תרופות','timeline.md':'ציר הזמן','symptoms.md':'יומן תסמינים','open-questions.md':'שאלות פתוחות','professional-review.md':'ממצאים מאנשי מקצוע','inbox.md':'תיבת קליטה'};
+function parseSingle(text){
+  files={};
+  var lines=text.split('\n'), current=null, buf=[];
+  function flush(){ if(!current) return; var file=SECTION_TO_FILE[current]; if(file) files[file]=buf.join('\n').replace(/^\n+/,''); }
+  for(var i=0;i<lines.length;i++){
+    var m=lines[i].match(/^##\s+(.+?)\s*$/);
+    if(m && SECTION_TO_FILE[m[1].trim()]){ flush(); current=m[1].trim(); buf=[]; }
+    else if(current) buf.push(lines[i]);
+  }
+  flush();
+}
+async function flushSingle(){
+  var parts=['# הרשומה שלי','עודכן לאחרונה: '+today()+' · קובץ',''];
+  for(var i=0;i<RECORDS.length;i++){
+    var name=RECORDS[i];
+    if(files[name]==null) continue;
+    parts.push('## '+FILE_TO_SECTION[name]);
+    parts.push(String(files[name]).replace(/\s+$/,''));
+    parts.push('');
+  }
+  var h=await dir.getFileHandle('my-record.md',{create:true});
+  var w=await h.createWritable(); await w.write(parts.join('\n')); await w.close();
+}
+async function fileExists(name){ try{ await dir.getFileHandle(name); return true; }catch(e){ return false; } }
+async function write(name,text,silent){
+  files[name]=text;
+  if(singleFile){ await flushSingle(); if(!silent) toast('נשמר: my-record.md'); return; }
+  var h=await dir.getFileHandle(name,{create:true});
+  var w=await h.createWritable(); await w.write(text); await w.close();
+  if(!silent) toast('נשמר: '+name); }
+async function loadAll(){
+  singleFile=false;
+  var hasSingle=await fileExists('my-record.md');
+  var hasSeven=false;
+  for(var i=0;i<RECORDS.length;i++){ if(await fileExists(RECORDS[i])){ hasSeven=true; break; } }
+  if(hasSingle && !hasSeven){
+    singleFile=true;
+    var h=await dir.getFileHandle('my-record.md');
+    parseSingle(await (await h.getFile()).text());
+  } else {
+    if(hasSingle && hasSeven) toast('נמצאו גם שבעה קבצים וגם my-record.md. מוצגים שבעת הקבצים.');
+    for(var j=0;j<RECORDS.length;j++){ await ensure(RECORDS[j]); }
+  }
+  render(); }
 
-/* @anchor: censor, client-side visual redaction + rename; independent of folder access */
-var cv=$('cv'), cx=cv.getContext('2d'), img=null, rects=[], drag=null, base=null;
-$('cfile').onchange=function(){ var f=this.files[0]; if(!f) return;
-  var u=URL.createObjectURL(f); img=new Image();
-  img.onload=function(){ /* full resolution preserved in the canvas (and the exported PNG);
-    the on-screen size is constrained by CSS (#cv{max-width:100%}) and pos() maps clicks back
-    through the display ratio, so redactions stay pixel-accurate on documents of any size. */
-    cv.width=img.width; cv.height=img.height;
-    cx.drawImage(img,0,0,cv.width,cv.height); base=cx.getImageData(0,0,cv.width,cv.height);
-    rects=[]; $('carea').hidden=false;
-    $('rename').value='מסמך-מצונזר-'+today().replace(/\./g,'-')+'.png';
-    URL.revokeObjectURL(u); };
-  img.src=u; };
-function pos(ev){ var r=cv.getBoundingClientRect(), p=ev.touches?ev.touches[0]:ev;
-  return {x:(p.clientX-r.left)*cv.width/r.width, y:(p.clientY-r.top)*cv.height/r.height}; }
-function redraw(){ if(!base) return; cx.putImageData(base,0,0); cx.fillStyle='#000';
-  rects.forEach(function(r){ cx.fillRect(r.x,r.y,r.w,r.h); });
-  if(drag){ cx.fillStyle='rgba(0,0,0,.55)'; cx.fillRect(drag.x,drag.y,drag.w,drag.h); } }
-function down(ev){ if(!base) return; ev.preventDefault(); var p=pos(ev); drag={x:p.x,y:p.y,w:0,h:0}; }
-function move(ev){ if(!drag) return; ev.preventDefault(); var p=pos(ev);
-  drag.w=p.x-drag.x; drag.h=p.y-drag.y; redraw(); }
-function up(){ if(!drag) return;
-  var r={x:Math.min(drag.x,drag.x+drag.w), y:Math.min(drag.y,drag.y+drag.h), w:Math.abs(drag.w), h:Math.abs(drag.h)};
-  if(r.w>4 && r.h>4) rects.push(r); drag=null; redraw(); }
-cv.addEventListener('mousedown',down); cv.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
-cv.addEventListener('touchstart',down,{passive:false}); cv.addEventListener('touchmove',move,{passive:false}); cv.addEventListener('touchend',up);
-$('undoBtn').onclick=function(){ rects.pop(); redraw(); };
-$('dlBtn').onclick=function(){ if(!base) return;
-  redraw(); /* burn: current canvas already has solid rects */
-  var name=($('rename').value||'censored.png').replace(/[\\/:*?"<>|]/g,'-');
-  if(!/\.png$/i.test(name)) name+='.png';
-  var a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download=name; a.click();
-  toast('העותק הנקי ירד. את המקור לא נגענו, ואותו לא מעלים.');
+/* @anchor: render, simple honest views: entry-looking lines from each file */
+/* record files are plain text; each opens with the shared envelope (architecture §3.2):
+   title, one line saying what the file is, one line saying both ways to fill it, then the
+   `עודכן לאחרונה` line, entries follow. Key off that structure instead of matching the
+   inline template constant (which is abbreviated and drifts from the canonical envelope):
+   real entries are the lines AFTER `עודכן לאחרונה`. stripMd handles any **bold** the
+   canonical strings carry so nothing ever renders as literal asterisks. */
+function stripMd(s){ return s.replace(/\*\*(.+?)\*\*/g,'$1').replace(/\*(.+?)\*/g,'$1'); }
+function entryLines(name){ var lines=(files[name]||'').split('\n');
+  var u=lines.findIndex(function(l){ return /^עודכן לאחרונה/.test(l.trim()); });
+  var body = u>=0 ? lines.slice(u+1) : lines;
+  return body.filter(function(l){ l=l.trim();
+    if(!l||l[0]==='#') return false;              // blank lines and section headers
+    if(/^[-–—\s]*$/.test(l)) return false;        // emdash-keep: matches dash placeholders already in people's files
+    return true; }); }
+/* teaching empty states, each panel says what will appear here and how it arrives (P-47) */
+var EMPTIES={
+ 'open-questions.md':'עדיין אין שאלות. הן ייוולדו בשיחה, כשמשהו שווה לשאול, הוא נכנס לכאן עם הנימוק שלו.',
+ 'symptoms.md':'היומן ריק, וזה בסדר. רישום ראשון הוא משפט אחד בשיחה, «תרשמי שכאב לי הראש מהצהריים».',
+ 'timeline.md':'ציר הזמן יתמלא מהשיחה, ביקור, ניסיון, מסמך. שורה לאירוע, החדש למעלה.',
+ 'medications.md':'עוד לא תועדו תרופות. גם «לא לוקחת כלום» שווה שורה, והאלרגיות למעלה חשובות מכולן.',
+ 'inbox.md':'ריק, הכול מסודר. מה שייקלט בדרך יחכה כאן עד המיון, ולא ילך לאיבוד.'};
+function fill(panelId, chipId, name, max){ var ls=entryLines(name), p=$(panelId); p.innerHTML='';
+  if(chipId) $(chipId).textContent=ls.length;
+  if(!ls.length){ var e=document.createElement('div'); e.className='empty';
+    e.textContent=EMPTIES[name]||'עדיין ריק, וזה בסדר גמור.'; p.appendChild(e); return; }
+  ls.slice(0,max||6).forEach(function(l){ var d=document.createElement('div'); d.className='item'; d.textContent=stripMd(l); p.appendChild(d); }); }
+async function render(){
+  fill('p-q','c-q','open-questions.md',5);
+  fill('p-sy','c-sy','symptoms.md',5);
+  fill('p-tl','c-tl','timeline.md',5);
+  fill('p-meds',null,'medications.md',6);
+  fill('p-inbox','c-inbox','inbox.md',5);
+  var al=(files['medications.md']||'').split('\n').find(function(l){return /^אלרגיות\s*[:：]/.test(l.trim())})||'אלרגיות: לא תועד';
+  al=al.trim();
+  /* three honest states: not recorded (nudge) · recorded none-known (calm) · recorded allergy (alert) */
+  var recorded=!/לא תועד/.test(al), noneKnown=recorded && /אין|לא ידוע/.test(al);
+  var b=$('allergyBanner'); b.classList.toggle('rec', recorded && !noneKnown);
+  var safe=document.createElement('span'); safe.textContent=al;
+  $('allergyTx').innerHTML= recorded? '<b>'+safe.innerHTML+'</b> · מוצג תמיד, בכל מסמך יוצא.' :
+    '<b>אלרגיות: לא תועד.</b> זה הפרט הבטיחותי הכי חשוב לרישום, אפשר להוסיף דרך השיחה בכל רגע.';
+  var rep=$('p-rep'); rep.innerHTML='';
+  try{ var rd=await dir.getDirectoryHandle('reports',{create:false}); var any=false;
+    for await (var e of rd.values()){ if(e.kind==='file'){ any=true; var d=document.createElement('div'); d.className='item'; d.textContent=e.name; rep.appendChild(d);} }
+    if(!any) rep.innerHTML='<div class="empty">אין עדיין דוחות. כשהשיחה תכין דף הכנה או סיכום, הוא יישמר בתיקיית reports ויופיע כאן.</div>';
+  }catch(e){ rep.innerHTML='<div class="empty">אין עדיין דוחות. כשהשיחה תכין דף הכנה או סיכום, הוא יישמר בתיקיית reports ויופיע כאן.</div>'; }
+}
+
+/* @anchor: sync-parse, the one friendly motion in */
+var TARGETS={'תסמינים':'symptoms.md','ציר הזמן':'timeline.md','תרופות':'medications.md','שאלות':'open-questions.md','תיבת קליטה':'inbox.md','פרופיל':'profile.md','ממצאים':'professional-review.md','ממצאים מאנשי מקצוע':'professional-review.md'};
+var pending=[];
+$('parseBtn').onclick=function(){
+  var lines=$('syncIn').value.split('\n'); pending=[]; var orphans=[]; $('pends').innerHTML='';
+  lines.forEach(function(l){ var m=l.match(/^\s*(\S[^+]*?)\s*\+\s*·\s*(.+)$/);
+    if(m && TARGETS[m[1].trim()]) pending.push({file:TARGETS[m[1].trim()], label:m[1].trim(), entry:m[2].trim()});
+    else if(m) orphans.push(l.trim()); });
+  if(!pending.length && !orphans.length){ $('syncNote').textContent='לא זוהו שורות עדכון בבלוק. הצורה: «תסמינים + · ...», אפשר גם לבקש מהשיחה בלוק חדש.'; return; }
+  $('syncNote').textContent= pending.length? 'שום דבר עוד לא נכתב, כל פריט מחכה להחלה.' : '';
+  $('applyAllBtn').hidden=!pending.length;
+  pending.forEach(function(p,i){ var d=document.createElement('div'); d.className='pend';
+    /* SECURITY: p.label/p.entry are AI-produced, user-pasted text, render as text, never
+       as markup (textContent, not innerHTML), so a crafted delta line cannot inject active
+       HTML into a page that holds read/write handles to the record folder. */
+    var sp=document.createElement('span'); sp.textContent=p.label+': '+p.entry; d.appendChild(sp);
+    d._pending=p;  /* bind the card to its own pending object so Apply-all never pairs by index */
+    var b=document.createElement('button');
+    b.className='btn sm'; b.textContent='החלה'; b.onclick=function(){ applyOne(p,d); }; d.appendChild(b); $('pends').appendChild(d); });
+  /* lossless, said aloud: delta-looking lines with an unrecognized target never vanish silently */
+  orphans.forEach(function(l){ var d=document.createElement('div'); d.className='pend err';
+    d.textContent='היעד לא זוהה, הפריט לא ייכנס לבד: «'+l+'», אפשר לבקש בלוק מתוקן, או להכניס דרך השיחה.'; $('pends').appendChild(d); });
 };
-</script>
-</body>
-</html>
-===== END package/dashboard.html (4/4) =====
+/* @anchor: sync-apply, insert after the updated-line; lossless on failure */
+/* the note under the pending list must stay true after partial applies: count the cards
+   still carrying a pending object (same filter as Apply-all) and speak to what remains */
+function notePending(){
+  var left=[].slice.call(document.querySelectorAll('#pends .pend')).filter(function(c){return c._pending;}).length;
+  $('syncNote').textContent= left? 'נכתב רק מה שהוחל; מה שכאן עדיין ממתין להחלה.' : '';
+  $('applyAllBtn').hidden=!left;
+}
+async function applyOne(p,card){
+  try{
+    var tx=files[p.file]||await ensure(p.file); var ls=tx.split('\n');
+    if(ls.indexOf(p.entry)>-1){ /* deduplicated (P-46): the same pasted block twice never doubles an entry */
+      card.remove(); notePending(); toast('כבר ברשומות, לא הוכפל'); return; }
+    /* the allergy field (P-48): one canonical, always-current line at the top of medications.md ,
+       an incoming אלרגיות line UPDATES it (never stacks a second field); a previously recorded
+       value is kept aloud on an אלרגיות (קודם) line, so nothing is ever deleted */
+    if(p.file==='medications.md' && /^אלרגיות\s*[:：]/.test(p.entry)){
+      var ai=ls.findIndex(function(l){return /^אלרגיות\s*[:：]/.test(l.trim())});
+      if(ai>-1){
+        /* a value already in the field's history is a stale block riding again, never regress the field */
+        var val=function(l){return l.replace(/^אלרגיות(?:\s*\(קודם\))?\s*[:：]\s*/,'').trim()};
+===== END package/dashboard.html (3/4) =====
 
 ===== END PART 16 =====
 החלק הבא: advolog-part-17.md

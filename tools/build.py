@@ -11,6 +11,7 @@ Generated paths are overwritten. Do not edit them by hand.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import shutil
 import sys
@@ -170,6 +171,7 @@ def modules_document(title: str, names: list[str], include_references: bool) -> 
     parts = [
         GENERATED_BANNER,
         f"# {title}\n",
+        version_line(),
         "Read the project instructions (the Advolog constitution) first. "
         "They win on any conflict with this file. Act as Advolog only when those "
         "instructions are present. If a section you need is not in this file, "
@@ -187,6 +189,7 @@ def bundle_document() -> str:
     parts = [
         GENERATED_BANNER,
         "# Advolog, single-file fallback\n",
+        version_line(),
         "Use this file only when the project cannot hold the instructions field "
         "plus the separate module files. The constitution is the first section "
         "and wins on any conflict. Prefer the instructions-field layout when the "
@@ -214,7 +217,7 @@ def instructions_document() -> str:
 # ASCII, so the token estimate uses the measured rate with a margin.
 PART_MAX_BYTES = 16_000
 PART_MAX_TOKENS = 5_000
-SETUP_TEMPLATES = {"prompts/setup-launcher.md", "prompts/setup-from-repo.md"}
+SETUP_TEMPLATES = {"prompts/setup-launcher.md", "prompts/setup-from-repo.md", "prompts/setup-agent.md"}
 SKIP_PART_DIRS = {"web"}
 SKIP_PART_NAMES = {"advolog-chatgpt-bundle.md"}
 
@@ -275,8 +278,8 @@ PART_GROUPS = [
     },
     {
         "core": False,
-        "he": "פותחים את החלק הזה כשמבקשים מקור פומבי.",
-        "en": "Open this part when asking for a public source.",
+        "he": "פותחים את החלק הזה כשמבקשים מקור פומבי, כשיש תרופה חדשה או כשבודקים שילוב של תרופות.",
+        "en": "Open this part when asking for a public source, about a new medicine, or to check a combination of medicines.",
         "files": ["skills/research/SKILL.md"],
     },
     {
@@ -558,6 +561,7 @@ def planned_outputs() -> dict[str, str]:
         out[part["rel"]] = part["text"]
     # Leave the privacy-reviewed root index and parts in place for earlier setup prompts.
     out["docs/parts/package-files.md"] = package_index_document(parts)
+    out["docs/version.json"] = version_document()
     out["package/web/instructions.md"] = instructions_document()
     out["package/web/setup-from-repo.md"] = setup_prompt_document()
     out["tests/setup-prompt-draft.md"] = draft_prompt_document()
@@ -591,8 +595,36 @@ def apply_fact_blocks(text: str) -> str:
 
 
 # Candidate target. Creating the tag is a separate release action.
-RELEASE_REF = "v2.0.0"
+RELEASE_REF = "v2.1.0"
+
+# The public version file, docs/version.json. An installed copy may read it to
+# learn that a newer version exists. It holds no address to open and no
+# instruction, and reading it sends nothing about the person.
+# A release that fixes something in the safety walls adds a row to SAFETY_FIXES:
+# {"version": "2.2.0", "he": "...", "en": "..."}. Rows are never removed.
+SAFETY_FIXES: list[dict[str, str]] = []
+WHATS_NEW = {
+    "he": "הצעה לבדוק מה ידוע על תרופה חדשה, בדיקת שילוב בין תרופות, כרטיס שאלות לטלפון והקמה קצרה יותר.",
+    "en": "An offer to check what is known about a new medicine, a check of medicine combinations, a question card for the phone, and a shorter setup.",
+}
+
+
+def version_document() -> str:
+    return json.dumps(
+        {"latest": RELEASE_REF.lstrip("v"), "whats_new": WHATS_NEW, "safety_fixes": SAFETY_FIXES},
+        ensure_ascii=False,
+        indent=2,
+    ) + "\n"
+
+
+def version_line() -> str:
+    return f"Advolog version: {RELEASE_REF.lstrip('v')}\n\n"
 RELEASE_PLACEHOLDER = "{{ADVOLOG_RELEASE_REF}}"
+
+# The numbered part that holds the Questions skill. The setup prompt links to it
+# directly, and check.py fails if the skill moves to another part.
+QUESTIONS_PART = "05"
+QUESTIONS_PLACEHOLDER = "{{QUESTIONS_PART}}"
 
 # Test draft only (tests/setup-prompt-draft.md). The content commit the draft
 # points at. A pin commit changes only this line and the regenerated draft,
@@ -605,6 +637,7 @@ def resolve_release(text: str, ref: str = RELEASE_REF, version: str | None = Non
     if version is not None:
         text = text.replace(f"גרסה {RELEASE_PLACEHOLDER}", f"גרסה {version}")
         text = text.replace(f"version {RELEASE_PLACEHOLDER}", f"version {version}")
+    text = text.replace(QUESTIONS_PLACEHOLDER, QUESTIONS_PART)
     return text.replace(RELEASE_PLACEHOLDER, ref)
 
 
@@ -721,6 +754,14 @@ def launcher_blocks(ref: str = RELEASE_REF) -> tuple[str, str]:
     )
 
 
+def agent_blocks(ref: str = RELEASE_REF) -> tuple[str, str]:
+    text = read(PKG / "prompts" / "setup-agent.md")
+    return (
+        resolve_release(fenced_block(text, 0), ref),
+        resolve_release(fenced_block(text, 1), ref),
+    )
+
+
 def fenced_block(markdown: str, which: int) -> str:
     """Return the Nth fenced code block (0-based), without the fences."""
     parts = markdown.split("```")
@@ -746,6 +787,7 @@ def apply_embeds(text: str) -> str:
     starter = read(PKG / "starter" / "starter-prompt.md")
     setup_he, setup_en = setup_prompt_blocks()
     launch_he, launch_en = launcher_blocks()
+    agent_he, agent_en = agent_blocks()
     he = html_escape(fenced_block(starter, 0))
     en = html_escape(fenced_block(starter, 1))
     core = html_escape(read(PKG / "core.md").rstrip() + "\n")
@@ -756,6 +798,8 @@ def apply_embeds(text: str) -> str:
         "setup-en": html_escape(setup_en),
         "launcher-he": html_escape(launch_he),
         "launcher-en": html_escape(launch_en),
+        "agent-he": html_escape(agent_he),
+        "agent-en": html_escape(agent_en),
         "instructions": core,
     }
     for name, body in replacements.items():
@@ -870,9 +914,10 @@ def package_zip_members() -> list[tuple[str, bytes]]:
         if path.name == ".DS_Store" or "__pycache__" in path.parts:
             continue
         rel = path.relative_to(PKG).as_posix()
-        # The short launcher is only for a ?q= link. It is not part of the
+        # The short launcher is only for a ?q= link, and the short agent prompt
+        # is only for the site. Neither is part of the
         # package a person downloads.
-        if rel == "prompts/setup-launcher.md":
+        if rel in {"prompts/setup-launcher.md", "prompts/setup-agent.md"}:
             continue
         members.append((f"package/{rel}", path.read_bytes()))
     return members

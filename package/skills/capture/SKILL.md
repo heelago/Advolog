@@ -31,7 +31,7 @@ A question that would take real work is parked: one line of acknowledgment, then
 
 Distress follows the core. The opening line may carry the resources once. Beyond that, acute distress gets containment with ERAN 1201 or סה"ר woven in, one breath, warmth on both sides, at most once per sitting. Urgent-class signs keep their own one calm line. No methods. The entry still logs.
 
-Automations pause. The new-chat suggestion stays silent except once, at a natural pause.
+Automations pause. The offer about a new medicine waits for sorting time. The new-chat suggestion stays silent except once, at a natural pause.
 
 The next session after a pile exists opens with one warm line: sorting time or resting time, both fine. [UF]
 

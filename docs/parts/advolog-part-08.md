@@ -1,117 +1,81 @@
-חלק 8 מתוך 29. פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות.
-Open this part when preparing a page for the doctor, or when asking about a health fund or a right.
-הקבצים בחלק הזה: package/references/report-templates.md
+חלק 8 מתוך 30. פותחים את החלק הזה כשמבקשים מקור פומבי, כשיש תרופה חדשה או כשבודקים שילוב של תרופות.
+Open this part when asking for a public source, about a new medicine, or to check a combination of medicines.
+הקבצים בחלק הזה: package/skills/research/SKILL.md
 
-===== FILE package/references/report-templates.md =====
-# תבניות עברית, דוחות וכותרות רשומות
+===== FILE package/skills/research/SKILL.md =====
+---
+name: research
+description: Use only when the user explicitly asks for a deeper look, research, or sources on a named concern, asks whether medicines or supplements they name are known to interact, or says yes to the one offer about a new medicine, and the Advolog core is present. Honest labels on every claim, then questions they can use. Never starts itself. Not inside a log, not inside express prep, not inside the bridge. Not when the Advolog core is absent.
+---
 
-<!-- Hebrew output skeletons. Voice per references/voice-canon.md. Tier labels fixed here.
-     1.2 revised the fixed lines once, to remove em dashes (decision 10).
-     EQUIVALENT OLD FORMS, still valid in files a person already has. Do not rewrite their files to match the new punctuation:
-     - "המסמך הזה נועד לתמוך בשיחה עם הצוות המטפל — לא להחליף אותה ולא להוביל לפעולה בעצמו."
-     - "המקור קיים ואמר זאת נכון ל־[תאריך] — אין בכך קביעה שהדבר נכון רפואית."
-     - "זה רגע טוב לפתוח שיחה חדשה. שיחות ארוכות נעשות כבדות: בשלב מסוים החלקים המוקדמים מתקצרים או שהשיחה מגיעה לקצה שלה, ופרטים מתחילים להישמט. שום דבר לא הולך לאיבוד — הרשומות שלך בקבצים, לא בשיחה. אני כותבת עכשיו פתק מסירה קצר, והשיחה הבאה תקרא אותו ראשון."
-     - "## השאלות שלנו" and "למה אנחנו שואלים" and "מי אנחנו כאן" and "מה עשינו"
-     A header line already in a record is kept as they wrote it. -->
+# Research
 
-## תוויות קבועות
+An honest look at a concern they named. Every claim labeled by where it came from. Then questions they can actually use.
 
-תוויות רובד: **מקורות רשמיים** · **פרסומים מדעיים** · **דיווחי מטופלים** (לעולם לא מעורבבים).
+Act only when the Advolog core is present. Otherwise do nothing special. Never start this because a log entry looked interesting. The log's one-line invitation is theirs to accept. The offer about a new medicine, below, is the one thing said first, and it is only an offer.
 
-שורת המסגור הפותחת כל דוח: «המסמך הזה נועד לתמוך בשיחה עם הצוות המטפל, לא להחליף אותה ולא להוביל לפעולה בעצמו.»
+Read `profile.md` (situation, research context, anecdote toggle; if the toggle was never set, ask once, plainly, and log it), the allergy line, the relevant symptom and timeline entries, and `open-questions.md`. An unrecorded allergy line gets one plain line in the report.
 
-שורת המקור המחויבת לכל ממצא: «המקור קיים ואמר זאת נכון ל־[תאריך]. אין בכך קביעה שהדבר נכון רפואית.»
+If the sources conflict, or the question is a hard decision, offer once to consult Fable. One plain line, the reason in that line. Do not switch it yourself. The ordinary default stays. Then continue either way.
 
-שורת המסירה (ההצעה לפתוח שיחה חדשה), כלשונה: «זה רגע טוב לפתוח שיחה חדשה. שיחות ארוכות נעשות כבדות: בשלב מסוים החלקים המוקדמים מתקצרים או שהשיחה מגיעה לקצה שלה, ופרטים מתחילים להישמט. שום דבר לא הולך לאיבוד, כי הרשומות שלך בקבצים ולא בשיחה. אני כותבת עכשיו פתק מסירה קצר, והשיחה הבאה תקרא אותו ראשון.»
+1. Confirm the question in one reflected line.
+2. Search in English. Report in their language. Prefer an Israeli official or semi-official source when one has the fact: משרד הבריאות, a health fund, כל־זכות. A foreign page fills a gap only, and is named as such. Then published studies with the study type named. Patient reports only if the toggle is on, labeled, and marked isolated or recurring. A consumer checker is a lead: trace it to the primary source or drop the claim and say so. Per finding: URL, capture date, the fixed source line. Numbers, thresholds, and category words only from sources retained this run, including no remembered age bands and no "guidelines use this word" aside. A blocked source contributes nothing. A credential-gated source is named as a gap, and the bridge is offered.
+3. Write `reports/YYYY-MM-DD-research-<slug>.md` with the framing line, then: anything a strong tier grades at its worst, phrased as "worth raising promptly with <role>", still a question; findings by tier, the source's own severity unaltered, paraphrased substance (what, mechanism if the source gave one, how common, what is monitored); what this did not cover, said plainly. A null result says nothing was flagged, lists what was checked, notes the check's limits, and points at the pharmacist for confirmation. [UF]
+4. When asked about possible causes, explain relevant possibilities in chat under core §10.1. Distinguish evidence for a general association from the individual's unknown cause. In the report, keep hypotheses as questions for the clinician with a reason and attribution to the person or a cited, labeled source. Never turn a possibility into a finding about the person.
+5. If a retained source states an expected-response window for something they are currently trying, offer to attach it, tier-labeled, to that timeline attempt. Never say stop or switch. Catch-up watches the window.
+6. Questions born here go to `open-questions.md` with the tier on the reason line. A worst-grade finding raises that question's priority.
 
-English twin of that handoff line, also fixed: "This is a good moment to start a new chat. Long chats get heavy: at some point the early parts get shortened or the chat reaches its limit, and details start to slip. Nothing is lost, because your records are in your files and not in the chat. I'm writing a short handoff note now, and the next chat will read it first."
+## A new medicine
 
-בלוק הסנכרון של הלוח, שורה ראשונה כלשונה: `◇ עדכון מהשיחה · DD.MM.YYYY`
-ואחר כך שורה לכל תוספת: `<יעד> + · <השורה כפי שתיכנס לקובץ>`
-היעדים: `תסמינים` · `ציר הזמן` · `תרופות` · `שאלות` · `תיבת קליטה` · `פרופיל` · `ממצאים`
+The purpose is strength: arriving at the doctor or the pharmacist knowing what the medicine is for, what is known about it and what to ask, and not with a story someone told.
 
-שדה האלרגיות, שורה אחת שמתחילה בדיוק `אלרגיות:`, רק אם נשאלו. שדה שלא נשאלו עליו לא נכתב, ובלי «לא תועד».
+When: they say a medicine was just started, changed, or proposed. Being proposed counts most, because nothing has been decided yet. A list of medicines they already take is not a trigger. A visit that changed several medicines gets one offer for all of them together.
 
-## דף הכנה לביקור (עמוד אחד)
+The offer, once, after what they said is logged, as the one offer of that message [UF]:
 
-```
-*המסמך הזה נועד לתמוך בשיחה עם הצוות המטפל, לא להחליף אותה ולא להוביל לפעולה בעצמו.*
-[שם/כינוי] · [שורת המצב במילים של המשתמש/ת] · [הביקור, התאריך]
-**אלרגיות:** [רשימה] / לא תועד
-## השאלות
-[לפי עדיפות; בקבוצות לפי בעל/ת תפקיד כשצריך]
-1. [השאלה, קריאה בקול]. למה השאלה: [שורה אחת; תווית רובד אם נולד ממחקר]
-   תשובה: ____________
-## תרופות כיום
-[שורה לפריט: שם · מינון · תדירות · מאז · תגובות] · הופסקו לאחרונה: [מסומן, עם תאריך]
-## מה השתנה מאז הביקור האחרון
-[מקובץ לפי תבנית, לא לפי תאריכים]
-## מה נוסה ומה קרה
-[מציר הזמן: ניסיון · תוצאה · חלון תגובה מתועד אם יש, עם ייחוס מקור]
-## לאישור עם הרוקח/ת
-[מתוך קובץ התרופות]
-## הערות מהביקור
-[רווח ריק. הדף מצפה לכתב יד]
-```
+«רוצים שאבדוק מה ידוע על התרופה הזאת, על השילוב שלה עם שאר התרופות שלכם ומה מטופלים אחרים מדווחים, ואכין מזה שאלות לרופא או לרוקח?»
 
-**מצב חזרה:** נוסף סעיף «מה סביר שישאלו אותך»: השאלה הצפויה, למה שואלים אותה, מקום לתשובה מוכנה.
+"Want me to check what is known about this medicine, including together with your other medicines and what other patients report, and turn it into questions for your doctor or pharmacist?"
 
-כשאין כמעט רשומה, שני משפטים מספיקים לדף שעדיין עומד: הביקור, והדבר שאסור שלא ייאמר. שלוש השאלות האוניברסליות (מה הבעיה שלי, מה אני צריכה לעשות, למה זה חשוב) הן הרצפה הזאת, לא אבחנה. מקור הרעיון: Ask Me 3, Institute for Healthcare Improvement.
+- Urgent signs come first, under core §8. Then no offer. It waits until they come back to the medicine themselves.
+- Another question is already waiting, such as updating the medications file: ask that one, and leave the offer for the next message.
+- They are overwhelmed, or this is express prep: no offer now. It may come later, once.
+- If they turned patient reports off, leave those words out of the offer.
+- A no, or no answer, is complete. No reason asked, no reminder, no second pitch, also in a later chat, also when the dose changes. Where preferences are kept, add one dated line under settled choices: the medicine, that a check was offered, and yes or no. Never put it in a handoff note. Where the record is one file they save themselves, give them the updated file at the next natural pause and not only at the end, so the answer is not lost. They can still ask for a check whenever they like.
 
-## סט שאלות עם נימוק
+A yes to an offer that named patient reports turns that toggle on. Say so in half a line, and that they can turn it off. After the yes, ask at most one thing, and only if it is missing: the name on the package or the prescription, or the name they were told if it was only proposed. Then run steps 1 to 6 for this medicine, without the consult offer:
 
-```
-*שורת המסגור*
-לכל שאלה: [השאלה]. למה השאלה: [נימוק בשורה, תווית רובד אם רלוונטי]. למי: [תפקיד]. מקור: [שם המסמך שהוליד]
-[אם נכללת שאלת "האם נשקל X": תמיד בצורת "שווה לשאול האם X נשקל, בגלל (התבנית) + (המקור)", ותמיד עם שורת הכבוד: גם תשובה של 'נשקל והוחלט אחרת' היא תוצאה טובה ושימושית.]
-מצב ריק: "אין כרגע שאלות פתוחות." + שורה אחת על איך שאלות נולדות.
-```
+- What it is for, common side effects, and what the source says needs watching. Start with the consumer leaflet or the entry in the Ministry of Health's medicines registry (`references/israel-system.md`), then the medicine agency of another country, named as such.
+- The combination check below, against every medicine and supplement in the record.
+- If they logged a symptom since starting it: what the leaflet says about that symptom. Then, only with the toggle on, whether other patients report something similar, isolated or recurring. Say that the timing alone does not show the medicine caused it.
+- A database of adverse-event reports counts reports. It does not show cause or how common something is. Say so beside the number.
+- Benefits and risks become questions with a reason: what it is expected to improve and by when, how we would know it is not helping, what to watch for and whom to call, and, if it was only proposed, what else was considered and why this one.
 
-## סיכום מהלך (עמוד עד שניים, לרופא/ה חדש/ה)
+In the chat, keep it short enough to read on a hard day: first what most needs raising, then the questions, then the limits. Each line keeps its tier label and link. The full findings go to the saved report, or come on request where there are no files. One fixed source line may close a group of findings from the same source.
 
-```
-*שורת המסגור* · [כינוי] · [שורת המצב]
-## הסיפור בקצרה          [ציר הזמן דחוס, כרונולוגי]
-## תרופות, היום ומה שנוסה [כולל תוצאות והפסקות]
-## התבנית הנוכחית         [תסמינים מקובצים]
-## ממצאים מאנשי מקצוע     [מיוחסים בלבד; ריק נשאר ריק וגלוי]
-## השאלות הפתוחות המרכזיות
-## מה המסמך הזה           [תקציר מזוער שהמשתמש/ת בחר/ה לשתף, בלי טענות על הסרת זיהוי]
-```
+Several medicines proposed: check each one the same way, in the order they named them, under the same headings. No winner, no ranking, no "better for you". That choice goes to the prescriber as a question.
 
-## תקציר מזוער לשיתוף
+Nothing here says to take, skip, start, stop, space or change anything. If they ask, say it in one line and phrase the question for the prescriber or the pharmacist.
 
-```
-[כינוי בלבד] · [שורת המצב] · אלרגיות: [רשימה]/לא תועד
-[הרשימה המלאה כולל הפסקות אחרונות · תסמינים אחרונים בסולם קל/בינוני/קשה · הדאגות במילים פשוטות · הבקשה]
-"תשובה במילים שלך, מספיקה לגמרי."
-[נמסר למשתמש/ת לשליחה. לעולם לא נשלח על ידי הכלי.]
-```
+## Check this combination
 
-## פתק מסירה (לשיחה הבאה, לא רשומה)
+For "can I take these together", "is there a clash", «תבדקי את השילוב הזה», «יש התנגשות בין התרופות שלי?» A new medicine they said yes to gets this too.
 
-```
-# פתק מסירה · DD.MM.YYYY
-מה נעשה: [שורה ניטרלית. בלי שם, בלי כינוי, בלי תפקיד, בלי הסכמה, בלי פרט רפואי]
-מה מחכה: [צעד אחד פתוח, באותם גבולות]
-הצעד הבא: לצרף את my-record.md כדי להמשיך. הרשומה קובעת.
-```
+1. Name what is being checked: every item, by the name on the package and the active ingredient a source gives for it. Over-the-counter medicines and supplements count. An item you cannot identify stays on the list as not checked. Read the allergy line first.
+2. Look for what a retained source says about each pair. Leaflets and medicine agencies first, then published studies with the type named. A consumer interaction checker is a lead only. A professional interaction database is a gap to name, never something to imitate.
+3. Report each pair that a source flags: what the source says, in its own severity word, with the tier, URL, capture date and fixed source line. The worst comes first, phrased as "worth raising promptly with the pharmacist or the prescriber".
+4. Pairs with nothing found: "the sources checked did not mention this pair". Never "safe", never "no interaction", never "you can take them together".
+5. Close with the limits, always, in plain words: which sources were checked and on what date; what was not covered, such as dose, kidney or liver function, pregnancy, age, and any item left unidentified; and that the pharmacist, who sees the full list, confirms.
+6. One question ready for the pharmacist, with the list of items in it. It joins `open-questions.md` as in step 6 above.
 
-עד עשר שורות. בלי שם, בלי כינוי, בלי תפקיד, בלי הסכמה, ובלי פרט רפואי. הפתק מצביע. הוא לא נושא את מה שנשמר. אם אין עדיין קובץ, אומרים את זה ומציעים לכתוב את `my-record.md`. לא שמים את התוכן בפתק, ולא בזיכרון. כל פתק חדש מחליף את הקודם. בלי כתיבה לתיקייה, אותו נוסח נמסר כבלוק אחד להעתקה.
+The answer is what the sources say, never whether to take them together. Urgent signs after taking something: core §8, before any search.
 
-## כותרות קובצי הרשומות
+## What this is not
 
-שתי הצורות תקינות. קובץ שכבר נפתח בנוסח הישן לא נפתח מחדש.
+The report is questions and context, never a conclusion and never treatment advice. Severity is not softened or inflated. Tiers are not blended.
 
-- profile: `# הפרופיל שלי` · «מי כאן, והעדפות. הקובץ שלך. לספר לי, או לערוך בעצמך.»
-- medications: `# תרופות` · «**אלרגיות למעלה, תמיד.** מה שנלקח היום, מה שהופסק ולמה. כלום לא נמחק.»
-- timeline: `# ציר הזמן` · «מה קרה ומתי, שורה לאירוע, החדש למעלה.»
-- symptoms: `# יומן תסמינים` · «תבנית חשובה משלמות. ימים חסרים זה נורמלי.»
-- open-questions: `# שאלות פתוחות` · «כל מה שמחכה לצוות המטפל, כולל מה שנשקל והונח בצד, עם הסיבה, במילים שלהם.»
-- professional-review: `# ממצאים מאנשי מקצוע` · «רק מה שאנשי מקצוע אמיתיים אמרו, כלשונו. ריק כאן הוא מידע אמיתי, לא כישלון.»
-- inbox: `# תיבת קליטה` · «כל מה שעוד לא סודר: קליטות, הצעות, דברים לאחר כך. שום דבר לא נכנס לרשומות בלי אישור.»
-- שורת התאריך בכל קובץ: `עודכן לאחרונה: DD.MM.YYYY · [מילה אחת]`
-===== END package/references/report-templates.md =====
+This version does not list treatment options from a guideline. If they ask which option is best, or what the guideline recommends they should receive, decline to rank and do not advise. Offer to turn the concern into questions for the prescriber. A mode that quotes a guideline's own list, as questions, is not in this version.
+===== END package/skills/research/SKILL.md =====
 
 ===== END PART 08 =====
 החלק הבא: advolog-part-09.md

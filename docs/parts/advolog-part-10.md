@@ -1,157 +1,69 @@
-חלק 10 מתוך 29. פותחים את החלק הזה כשמבקשים סיכום, סריקה, או סגירת שיחה.
-Open this part when asking for a summary, a sweep, or a close.
-הקבצים בחלק הזה: package/prompts/weekly-log.md, package/prompts/sweep.md, package/prompts/wrapup.md, package/prompts/freshness.md, package/prompts/gallery.md, package/prompts/capabilities.md
+חלק 10 מתוך 30. פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות. החלק הזה ממשיך את חלק 9. קראו את שני החלקים כקובץ אחד.
+Open this part when preparing a page for the doctor, or when asking about a health fund or a right. This part continues part 9. Read the two parts as one file.
+הקבצים בחלק הזה: package/references/israel-system.md
 
-===== FILE package/prompts/weekly-log.md =====
-# Weekly log (paste, or a routine that only asks)
+===== FILE package/references/israel-system.md =====
+# שכבת המערכת הישראלית, Advolog
 
-<!-- The weekly nudge from the 1.1 roadmap. It asks. It does not write. -->
+**מה הקובץ הזה:** ידע מעשי על המכניקה של מערכת הבריאות הישראלית, בשביל שהשאלות והמסמכים שהכלי עוזר להכין יפגשו את המערכת כמו שהיא באמת.
+**תאריך אימות:** 31.7.2026. כל טענה נבדקה מול מקור רשמי או מול כל־זכות, עם קישור. **זו השכבה שהכי צפויה להשתנות**, נהלים מתעדכנים; אם משהו כאן סותר את מה שהקופה אומרת לך היום, הקופה צודקת, ושווה לדווח.
+**מה הקובץ לא עושה:** לא ייעוץ משפטי, לא ייעוץ רפואי, לא המלצה בין קופות.
 
-```
-Ask me, in one warm line, whether there is anything to log from this week:
-a symptom, a visit, a change, a letter. If I say nothing happened, that is
-a complete answer. Write nothing unless I tell you an entry and accept it.
-Do not research. Do not interpret. If I am overwhelmed, offer to just hold
-what I drop, and stop.
-```
-===== END package/prompts/weekly-log.md =====
+---
 
-===== FILE package/prompts/sweep.md =====
-# Research sweep (paste to run now)
+## 1. ארבע קופות, מסלול אחד של זכויות
 
-<!-- The manual version of a scheduled sweep. Paste into the project chat. -->
+כל תושב/ת מבוטח/ת באחת מארבע קופות (כללית, מכבי, מאוחדת, לאומית) מכוח חוק ביטוח בריאות ממלכתי. סל הבריאות זהה בכולן; ההבדלים האמיתיים הם בנהלים, בזמינות, ובשכבות הביטוח המשלים.
 
-```
-Run my research sweep now. Follow the Advolog core completely, especially
-the evidence rules and Substance First.
+**הפניות, ההבדל המעשי הראשון:** בכל הקופות אפשר להגיע לחלק מהמומחים בלי הפניית רופא/ת משפחה, עור, נשים, עיניים, אורתופדיה, א.א.ג נמנים על אלה בכל הקופות (ובחלק מהקופות גם כירורגיה ואורולוגיה); לשאר המומחים נדרשת הפניה. הרשימה המדויקת משתנה בין קופות ומתעדכנת, לבדוק באתר הקופה שלך לפני שמוותרים על תור. [מקורות רשמיים של הקופות: [מכבי, בחירת נותני שירות בקהילה (רשימת התחומים ללא הפניה)](https://www.maccabi4u.co.il/23085/policies_and_procedures/service_providers_community/) · [כללית, בחירת מומחים](https://www.clalit.co.il/he/your_health/family/Pages/familydoc.aspx), נצפו 31.7.2026]
 
-Read my profile (situation, research context, anecdote preference), the
-allergy line, recent symptoms, and open questions. Sweep in English for
-anything new and relevant since the last sweep: authoritative sources
-first, then published. Patient communities only if my anecdote preference
-is on, and then checked for how common the report is, and labeled as leads.
-Consumer checkers are leads only. Trace them to the primary source or drop
-the claim and say so.
+## 2. טופס 17, ההתחייבות שבלעדיה אין
 
-Deliver a short digest as a [pending] proposal in my inbox, in my
-language, calm register: findings placed under the open questions they
-could feed, every claim with its tier label, URL, and capture date.
-"Nothing new this time" is a complete and welcome result. One line, no
-filler. Nothing enters my records unless I accept it.
-```
-===== END package/prompts/sweep.md =====
+טופס 17 הוא התחייבות כספית של הקופה למימון שירות אצל נותן חוץ (בית חולים, מכון). **הכלל: משיגים אותו לפני השירות**, הוא תנאי למימון, למעט חריגים כמו מיון ואמבולנס שבהם ההתחייבות ניתנת בדרך כלל בדיעבד. כיום מבקשים אותו ברוב הקופות דיגיטלית (אפליקציה/אתר). אם ביקור מיון לא הסתיים באשפוז וללא הפניה, עשוי להידרש תשלום; הפניה למיון או אשפוז משנים את התמונה. [מקורות: [כללית, טופס 17, כל מה שחשוב לדעת](https://www.clalit.co.il/he/info/services/Pages/form_17.aspx) · [מכבי, בקשה להתחייבות](https://www.maccabi4u.co.il/31276/digital-services/request_for_obligation/) · [איכילוב, טופס 17](https://www.tasmc.org.il/service-info/t17/), נצפו 31.7.2026]
 
-===== FILE package/prompts/wrapup.md =====
-# Wrap up this session (paste when you want a clean close)
+**בשביל הכלי:** לפני תור במסגרת חוץ, שאלת ההכנה הקבועה היא "יש טופס 17 מאושר, ולמה בדיוק הוא מכסה?", פער בין נוסח ההתחייבות לבין מה שנעשה בפועל הוא מלכודת תשלום קלאסית.
 
-```
-Help me wrap up this session. In plain words:
+## 3. מחוץ לסל: ועדת חריגים
 
-1. Make sure nothing is stranded: unsaved changes, an unsorted pile,
-   anything half-finished. One calm line each, with what to do about it.
-2. Write the handoff note, ten lines at most: what was done, what was
-   saved and where, what is waiting, and the next step. Where you can
-   write to my folder, save it as handoff.md. Otherwise give it to me
-   as one copy block that I paste as the first message of the new chat.
-3. Then give me the exact steps to start the next chat on my platform,
-   one step at a time, and the one line that matters: nothing is lost,
-   because my records are in my files, or in this note if there are no
-   files yet, and the new chat reads the note first.
-```
-===== END package/prompts/wrapup.md =====
+תרופה או טיפול שאינם בסל (או שאינם בסל להתוויה הספציפית) אינם סוף הדרך: לכל קופה **ועדת חריגים** הדנה במקרים פרטניים. עקרונות מעשיים מאומתים: מגישים בקשה מנומקת דרך הקופה (אפשר בליווי עו"ד או מיופה כוח, ויש גופי סיוע ללא תשלום); לוועדה סמכות לאשר מימון פרטני; **אסור לקופה להפלות**, מי שאושר לו במצב דומה, אחרים באותם תנאים זכאים לאותו יחס; על דחייה אפשר לערער לבית הדין לעבודה. מכתב רופא/ה מפורט הקושר את הבקשה לנסיבות הייחודיות הוא לב הבקשה. [מקור: [כל־זכות, מדריך להשגת תרופות שאינן בסל](https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%94%D7%A9%D7%92%D7%AA_%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%AA_%D7%A9%D7%90%D7%99%D7%A0%D7%9F_%D7%91%D7%A1%D7%9C_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA), נצפה 31.7.2026]
 
-===== FILE package/prompts/freshness.md =====
-# Folder freshness (paste to run now)
+**בשביל הכלי:** בקשת חריגים היא בדיוק תרחיש "מסמך מסודר משנה תוצאה", ציר הזמן, מה נוסה ומה קרה, ותיעוד תגובות הם חומר הגלם של מכתב הרופא.
 
-<!-- Also runs inside every catch-up. -->
+## 4. שב"ן וביטוחים פרטיים, שלוש שכבות שלא מדברות ביניהן
 
-```
-Check for anything new. Where you can read my folder, look for files added
-since the last catch-up. Where you can't, ask me in one line whether I have
-added or been handed anything since last time.
+שכבה 1: הסל (זהה לכולם). שכבה 2: **שב"ן**, שירותי בריאות נוספים של הקופה (מושלם/מגן זהב, מכבי שלי וכו'), בתשלום נוסף. שכבה 3: ביטוח פרטי בחברת ביטוח. מאז 1.6.2024, בהתאם להוראות רשות שוק ההון, פוליסות ניתוחים "מהשקל הראשון" שנרכשו בין פברואר 2016 ל־30.9.2023 אצל מי שחבר/ה גם בשב"ן הוסבו למודל "משלים שב"ן", כיסוי שמופעל רק אחרי מיצוי הזכויות בשב"ן; מי שהעדיפו להישאר ב"שקל ראשון" נדרשו להודיע לחברת הביטוח. **המלכודת המעשית:** לדעת לפני טיפול גדול איזו שכבה משלמת, באיזה סדר, ומה כל אחת דורשת כתנאי (התחייבות, אישור מראש, רופא מרשימה). [מקורות: [כל־זכות, ביטוח בריאות פרטי](https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%A4%D7%A8%D7%98%D7%99-%D7%90%D7%99%D7%A9%D7%99) · [כלל ביטוח, עמוד הרפורמה הרשמי, מכוח הוראות רשות שוק ההון](https://www.clalbit.co.il/healthreform062024/) · [מרכז המחקר והמידע של הכנסת, ביטוחי בריאות (PDF)](https://fs.knesset.gov.il/globaldocs/MMM/38209512-c6ce-ed11-815a-005056aa4246/2_38209512-c6ce-ed11-815a-005056aa4246_11_20077.pdf), נצפו 31.7.2026]
 
-For each new thing, propose, as a [pending] item in my inbox, where it
-belongs (a timeline document reference, a symptom entry, something for
-sorting time), in plain words, one line each. Change nothing without my
-acceptance. If there is nothing new, say so in one line and stop.
-```
-===== END package/prompts/freshness.md =====
+## 5. הרשומה הרפואית שלך, זכות, לא טובה
 
-===== FILE package/prompts/gallery.md =====
-# Things a person can say
+חוק זכויות החולה, תשנ"ו־1996, קובע: **סעיף 17**, חובת ניהול רשומה רפואית (פרטים מזהים, מידע רפואי, עבר רפואי, אבחנה, הוראות טיפול). **סעיף 18**, זכות המטופל/ת לקבל מידע מהרשומה, כולל העתק; מניעה אפשרית רק בנסיבות חריגות של חשש לנזק חמור, ורק באישור ועדת אתיקה. **סעיף 7**, הזכות לחוות דעת נוספת ביוזמת המטופל/ת, והמטפל והמוסד יסייעו במימושה. עלות העתק מוגבלת בתקנות (רשומה ממוחשבת עדכנית, עשרה שקלים; מדורג לפי סוג הרשומה). [מקורות: [נוסח החוק, נבו](https://www.nevo.co.il/law_html/law00/71833.htm) · [תקנות התשלום המרבי, ויקיטקסט](https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%97%D7%95%D7%9C%D7%94_(%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9E%D7%A8%D7%91%D7%99_%D7%91%D7%A2%D7%93_%D7%9E%D7%A1%D7%99%D7%A8%D7%AA_%D7%94%D7%A2%D7%AA%D7%A7_%D7%A8%D7%A9%D7%95%D7%9E%D7%94_%D7%A8%D7%A4%D7%95%D7%90%D7%99%D7%AA_%D7%90%D7%95_%D7%A2%D7%99%D7%95%D7%9F_%D7%91%D7%94)), נצפו 31.7.2026]
 
-<!-- Internal routing for the public gallery. The person never needs these names.
-     Phrases for skills that are not in this version are listed as not yet, so
-     the assistant does not promise them. -->
+**הפיצול שחשוב להכיר:** רשומת הקופה ורשומות בתי החולים הן מערכות נפרדות שלא תמיד מדברות ביניהן. סיכום ביקור מהמומחית לא בהכרח הגיע לרופא המשפחה; מכתב שחרור מאשפוז חי בארכיון בית החולים. **בשביל הכלי:** אחרי כל מפגש במוסד חדש, לבקש את הסיכום בו־במקום, ולתעד בציר הזמן איפה כל מסמך חי. זה בדיוק החור שהתיק העצמאי שלך סותם.
 
-When they say something like the lines below, read the named skill and follow it. Offer by function if they are close but not exact.
+**מידע בריאות הנפש ברשומה:** חוזר משרד הבריאות 8/2023 מאפשר להציג מידע בתחום באזור האישי בדומה למידע רפואי אחר, אבל קובע מגבלות: תרשומת פסיכותרפית נשארת מסווגת «חסוי ביותר», ואפשר שחלק מהמידע לא יוצג באזור האישי. לכן היעדר מידע במסך המקוון אינו אומר שאין רשומה; לבקשת המידע פונים למחלקת הרשומות של המוסד, לפי הנהלים והחריגים שבדין. [מקורות: [משרד הבריאות, חוזר 8/2023, סיווג מידע בבריאות הנפש (PDF)](https://www.gov.il/BlobFolder/policy/mk08-2023/he/files_circulars_mk_mk08-2023.pdf) · [המרכז הרפואי מרחבים, בקשה להוצאת מידע רפואי](https://www.gov.il/he/service/expelling-medical-info-records), נצפו 2.8.2026]
 
-| What they might say | Skill |
-|---|---|
-| אילו הסברים אפשריים יש לתסמינים שלי, ומה כדאי לברר עם הרופא? | questions, possible explanations in chat under core §10.1, urgent signs first |
-| קיבלתי מכתב מהקופה. מה כתוב בו, ומה כדאי לי לשאול? | paperwork |
-| יש לי תור מחר. בוא נכין דף של עמוד אחד. | prep, express |
-| תעזרי לי לרשום מה הרופא אמר, כל עוד אני זוכרת. | debrief |
-| אני מטפלת באבא שלי. בואי נקים את זה בשבילו. | onboarding, caregiver |
-| רופא חדש. תכיני לו את כל הסיפור בעמוד אחד או שניים. | bridge |
-| מה השתנה מאז הביקור הקודם? | summary |
-| אין לי כוח לסדר. אפשר רק לזרוק פה דברים? | capture |
-| תבדקי לעומק את התרופה הזאת, עם מקורות מסומנים. | research |
-| תתעדכני. | continuity |
-| תרשמי שכאב לי הראש מהצהריים. | log |
-| תוסיפי לציר הזמן: אתמול הייתי אצל רופאת המשפחה. | log |
-| תבני לי את רשימת השאלות לביקור. | questions |
-| מה סביר שהרופאה תשאל אותי, כדי שאגיע עם תשובות? | questions, rehearsal |
-| תפרסי לי את התרופות על פני היום, כמו שהן רשומות. | regimen-chart |
-| בוא נסדר את מה שזרקתי כאן קודם. | capture, sorting |
-| תכיני לי בלוק עדכון ללוח. | continuity, dashboard block |
-| הבדיקה הזאת מכוסה בסל, בשב"ן, או בביטוח הפרטי? ומה לשאול את הקופה? | paperwork and questions, from the Israel layer; do not decide coverage |
-| יש טופס 17 מאושר, ולמה בדיוק הוא מכסה? | paperwork and questions, from the Israel layer |
-| צריך הפניה למומחית, ויש לי זכות לחוות דעת נוספת? | questions, from the Israel layer |
-| תכיני את הסיפור בעמוד אחד לרופא של חוות הדעת הנוספת. | bridge |
-| אבקש עותק של הסיכום. מה אומר החוק, ומה לשאול? | questions, from the Israel layer |
-| אם אין התוויה בסל, מה נדרש לוועדת חריגים? | questions, from the Israel layer; do not write the committee letter |
-| תבחרי לי רופא לפי שם. | not in this version; offer the referral and second-opinion questions, and the one-page story |
-| תכתבי מכתב לוועדת חריגים. | not in this version; offer the facts and dates as questions, not as the letter |
-| למי מתקשרים? | not in this version; no phone list |
-| מה האפשרויות שההנחיות מזכירות, כשאלות? | not in this version; do not rank; offer questions for the prescriber |
-| ועדה רפואית בעוד חודש. | not in this version; offer a prep page from the record, and say the committee pack is later |
-| תנסחי תלונה לקופה. | not in this version; offer to list facts and dates from the record as questions, not as a letter that asserts a diagnosis |
-===== END package/prompts/gallery.md =====
+## 6. זכויות שכדאי שיהיו בכיס
 
-===== FILE package/prompts/capabilities.md =====
-# Capabilities and toolkit update (paste to run about once a month)
+- **חוות דעת נוספת**, זכות בחוק (סעיף 7); בקשה כזאת היא שגרה מקצועית, לא עלבון. השב"ן לרוב משתתף בעלות ייעוץ פרטי לצורך זה, לבדוק בתנאי השב"ן שלך. [נצפה 31.7.2026, מקורות בסעיף 5 + אתרי הקופות]
+- **המשכיות מידע**, בקשת העתק רשומה לפי סעיף 18 היא הדרך לתפור את הפיצול מסעיף 5.
+- **אי־הפליה בחריגים**, סעיף 3 לעיל: תקדים דומה אצל אחר הוא טיעון לגיטימי.
+- **תרגום המסמכים לשאלות**, כל זכות כאן מנוסחת בכלי כשאלה מוכנה ("אבקש עותק של הסיכום עכשיו", "האם יש התוויה בסל למצב שלי, ואם לא, מה נדרש לוועדת חריגים?"), כי זכות שאין לה משפט מוכן נשארת על הנייר.
 
-<!-- Manual twin of the monthly capabilities check. Strict sourcing: this query attracts hype.
-     Also the guided, one-change-at-a-time look at a newer Advolog release. -->
+## 7. כלי ראיות מקצועיים, גשר, לא מקור
 
-```
-Run the capabilities check. Sources allowed: official documentation, release
-notes, and changelogs of the platforms I actually use, plus peer-reviewed or
-major institutional sources (health ministries, WHO, established journals) for
-anything about the framework, and this toolkit's own repository (its releases
-and changelog). Never startup blogs, listicles, or "top AI health tools".
-Never recommend new products.
+OpenEvidence (מנוע ראיות קליני בחינם וללא הגבלת שאילתות) פתוח בישראל לכל מי שמחזיק/ה רישיון ממשרד הבריאות: רופאים/ות, וגם יתר מקצועות הבריאות עם מספר רישיון (רוקחים/ות, דיאטנים/ות, פיזיותרפיסטים/ות ועוד). ההרשמה במספר הרישיון עצמו. (מקור: מדריך הספרייה הרפואית, האוניברסיטה העברית · נבדק 2.8.2026; זמינות של כלים כאלה משתנה.)
 
-Report as a [pending] proposal in my inbox: under ten lines, every claim linked
-and dated, in my language. What changed, and what it could mean for this setup.
-"Nothing relevant this month" is a valid, expected result. One line, no filler.
-Change nothing yourself.
+מה זה נותן לכם: כשיש במעגל הטיפול איש או אשת מקצוע מורשים (גם רוקח/ת הקהילה), השאלות שבדף ההכנה הן בדיוק מה שאפשר להריץ בכלי כזה בכמה דקות. העוזר עצמו לא משתמש ב־OpenEvidence ולא מצטט אותו: רובדי הראיות של הכלי נשארים מקורות ראשוניים בלבד, זה גשר אל אנשי המקצוע, לא רובד רביעי.
 
-If there is a newer version of Advolog, help me decide, one change at a time:
-- List each change on its own line in plain words: what it is, and what it
-  could help me with given how I use this.
-- Let me pick. One improvement, several, or none. Skipping one never blocks
-  another.
-- Adopting an update does not start me over. My records are my own files and
-  are never reset. Schemas only add. They never rewrite what I already have.
-- Apply only what I choose, and only when I say yes: back up my folder first,
-  then one change at a time, checking after each that everything still reads,
-  with an easy undo.
-- If I would rather not deal with it now, that is a complete answer. The
-  proposal waits in my inbox.
-```
-===== END package/prompts/capabilities.md =====
+## 8. מאגר התרופות של משרד הבריאות
+
+אגף הרוקחות במשרד הבריאות מנהל מאגר פומבי של התרופות הרשומות בישראל. אפשר לחפש לפי שם התרופה בעברית או באנגלית, או לפי החומר הפעיל, ולמצוא שם גם את העלון לצרכן. [מקור רשמי: [משרד הבריאות, חיפוש במאגר התרופות](https://www.gov.il/he/service/israeli-drug-index), המפנה אל [המאגר עצמו](https://registries.health.gov.il/Medicines), נצפה 23.12.2026]
+
+**בשביל הכלי:** כשבודקים תרופה חדשה או שילוב, מתחילים מהעלון לצרכן של התרופה הרשומה בישראל. עלון של מדינה אחרת ממלא פער בלבד, ואומרים מאיזו מדינה הוא. אם המאגר לא נפתח לעוזרת, היא מחפשת את העלון הישראלי עצמו ואומרת שהמאגר לא נפתח. תרופה שלא נמצאה במאגר היא שאלה לרוקח, לא מסקנה.
+
+---
+
+*נבדק מול המקורות המקושרים בתאריך 31.7.2026; סעיף בריאות הנפש וסעיף 7 נבדקו 2.8.2026; סעיף 8 נבדק 23.12.2026. הקובץ באחריות מתחזקי Advolog ונבדק מחדש אחת לשלושה חודשים. הבדיקה המלאה הבאה: עד 31.1.2027. משהו כבר לא נכון? שולחים את השורה, המקור הרשמי והתאריך דרך [טופס העדכון ב־GitHub](https://github.com/heelago/Advolog/issues/new/choose) או אל contact@h2eapps.com, בלי פרטים רפואיים או אישיים.*
+===== END package/references/israel-system.md =====
 
 ===== END PART 10 =====
 החלק הבא: advolog-part-11.md

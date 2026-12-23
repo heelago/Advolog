@@ -4,6 +4,42 @@
 
 ---
 
+## 2.1.0 · טרם פורסמה · Unreleased
+
+### עברית
+
+**תרופה חדשה.** כשמספרים שהתחילו, שינו או הציעו לכם תרופה, העוזרת מציעה פעם אחת לבדוק מה ידוע עליה, על השילוב שלה עם שאר התרופות שלכם ומה מטופלים אחרים מדווחים, ולהפוך את זה לשאלות לרופא או לרוקח. שום בדיקה לא מתחילה בלי כן. אם עניתם לא, היא לא תציע שוב לאותה תרופה. סימנים דחופים תמיד קודמים.
+
+**בדיקת שילוב.** אפשר לבקש «תבדקי את השילוב הזה», כולל תוספים ותרופות בלי מרשם. בסוף כתוב אילו מקורות נבדקו, באיזה תאריך ומה לא נבדק. העוזרת אף פעם לא אומרת ששילוב בטוח. הרוקח מאשר.
+
+**הקמה קצרה יותר.** הדרך הראשונה היא סוכן עם גישה לתיקייה אחת, שעושה את כל ההקמה בעצמו. ההדבקה בצ׳אט רגיל נשארת למי שאין לו סוכן כזה. במקום רשימת ציטוטים מהקבצים מקבלים שורה אחת, והפרטים מופיעים אם מבקשים או אם משהו חסר.
+
+**גרסה חדשה.** העוזרת יכולה לקרוא קובץ ציבורי אחד עם מספר הגרסה האחרונה. שום דבר עליכם לא נשלח. תיקון בטיחות נאמר מיד, עדכון רגיל מחכה להפוגה. מעדכנים רק אחרי כן, אחרי גיבוי, והרשומות לא נמחקות ולא נכתבות מחדש. ערכות שהותקנו לפני הגרסה הזאת עדיין לא יודעות לבדוק.
+
+**כרטיס שאלות לטלפון.** שלוש השאלות הראשונות לביקור, באותיות גדולות. נבנה רק אחרי כן.
+
+**גם זה.** כתוב במפורש שהלוח מיועד למחשב ולא נבדק בטלפון. נוסף הסבר על מאגר התרופות של משרד הבריאות. לעובדות הפלטפורמה ולקובץ המערכת הישראלית נוספו אחריות ותאריך בדיקה הבא. בעמוד «איך משתמשים» נוספו שני מקרים.
+
+בליבה קוצרו משפטים שחזרו על עצמם כדי להישאר בתוך 7,000 התווים. אחד־עשר עמודי הבטיחות נשארו.
+
+### English
+
+**A new medicine.** When you say that a medicine was started, changed or proposed, the assistant offers once to check what is known about it, about combining it with your other medicines, and what other patients report, and to turn that into questions for your doctor or pharmacist. Nothing starts without a yes. After a no, she does not offer again for that medicine. Urgent signs always come first.
+
+**A combination check.** You can ask her to check a combination, including supplements and medicines bought without a prescription. The answer ends with which sources were checked, on what date, and what was not covered. She never says that a combination is safe. The pharmacist confirms.
+
+**A shorter setup.** The first path is an agent with access to one folder, which does the whole setup itself. Pasting into a plain chat stays for anyone without such an agent. Instead of a list of quotes from the files you get one line, and the details appear if you ask or if something is missing.
+
+**A newer version.** The assistant can read one public file with the latest version number. Nothing about you is sent. A safety fix is said right away, and an ordinary update waits for a pause. An update happens only after a yes and a backup, and your records are not erased or rewritten. Copies installed before this version do not know how to check yet.
+
+**A question card for the phone.** The first three questions for a visit, in large letters. Built only after a yes.
+
+**Also.** The guides say plainly that the dashboard is made for a computer and was not tested on a phone. There is a note on the Ministry of Health's medicines registry. The platform facts and the Israeli-system file have an owner and a next review date. The How to use page has two more cases.
+
+Repeated sentences in the core were shortened to stay within 7,000 characters. The eleven safety walls stay.
+
+---
+
 ## 2.0.0 · Advolog 2.0, 22.12.2026
 
 ### עברית

@@ -1,10 +1,75 @@
-חלק 29 מתוך 29. פותחים את החלק הזה כשהחבילה היא תיקייה במחשב. החלק הזה ממשיך את חלק 28. קראו את שני החלקים כקובץ אחד.
-Open this part when the package is a folder on a computer. This part continues part 28. Read the two parts as one file.
-הקבצים בחלק הזה: package/AGENTS.md
+חלק 29 מתוך 30. פותחים את החלק הזה כשהחבילה היא תיקייה במחשב.
+Open this part when the package is a folder on a computer.
+הקבצים בחלק הזה: package/README.md, package/LICENSE, package/CLAUDE.md
 
-===== FILE package/AGENTS.md =====
-<!-- Advolog folder entry (identical to CLAUDE.md). Codex and ChatGPT-side agents read
-     AGENTS.md. Claude Code reads CLAUDE.md. Keep the two in sync. -->
+===== FILE package/README.md =====
+# Advolog
+
+קבצים פתוחים וחינמיים. עמוד אחד לרופא: מה קרה, מה נוסה, מה חשוב לשאול. רץ בחשבון שכבר יש לכם, והשיחות נשמרות שם. לא מאבחנת, לא ממליצה על טיפול, לא שירות חירום. גרסה 2.1.0. אם כבר התקנתם את הערכה, היא לא תתעדכן מעצמה. שמרו עותק של הרשומה לפני המעבר לגרסה חדשה.
+
+**הצעד הראשון:** מדביקים את `web/setup-from-repo.md`. העוזרת שואלת אם לקרוא את החבילה. <!-- switch:flow-package-readme-he -->אחר כך היא שואלת כמה לשתף ואיפה להתחיל.<!-- /switch:flow-package-readme-he --> בלי גישה לאינטרנט: מדביקים את `core.md` ומעלים את `web/advolog-modules.md`.
+
+**מה בתיקייה:** `core.md` · `skills/` · `references/` · `prompts/` · `web/` (נוצר) · `setup/` · `dashboard.html` · `starter/`.
+
+**פרטיות:** ל־Advolog אין שרת ואין חשבון. השיחות נשמרות אצל החברה שכבר יש לכם. לא מעלים מה שלא הייתם כותבים ממילא.
+
+**לא מתגמש:** בלי אבחנה, בלי המלצת טיפול, רובדי ראיות לא מעורבבים, בלי ציטוט מומצא, משאבי חירום אמיתיים, ואתם שולחים, לא הכלי.
+
+רישיון: MIT.
+
+---
+
+# Advolog
+
+Open, free files. One page for a doctor: what happened, what was tried, what to ask. It runs in the account you already have, and the chats stay there. It does not diagnose, recommend treatment, or handle emergencies. Version 2.1.0. Existing installations do not update automatically. Back up your record before switching versions.
+
+**First step:** paste `web/setup-from-repo.md`. The assistant asks whether to read the package. <!-- switch:flow-package-readme-en -->Then she asks how much to share and where to start.<!-- /switch:flow-package-readme-en --> With no web access: paste `core.md` and upload `web/advolog-modules.md`.
+
+**In the folder:** `core.md`, `skills/`, `references/`, `prompts/`, `web/` (generated), `setup/`, `dashboard.html`, `starter/`.
+
+**Privacy:** Advolog has no server and no account. Conversations stay with the company you already use.
+
+**Does not bend:** no diagnosis, no treatment advice, evidence tiers never blended, no invented citation, real emergency resources, and you send, not the tool.
+
+License: MIT.
+===== END package/README.md =====
+
+===== FILE package/LICENSE =====
+MIT License
+
+Copyright (c) 2026 Heela Goren
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Health disclaimer (not part of the MIT license terms, stated here for
+visibility; the binding copies live in the README and on the site):
+
+This project is not medical advice, is not a diagnostic tool, does not
+recommend treatment, and does not replace clinicians or clinical judgment.
+It helps people organize their own information and prepare questions for
+their care team. No warranty of medical accuracy is given or implied.
+===== END package/LICENSE =====
+
+===== FILE package/CLAUDE.md =====
+<!-- Advolog folder entry. Identical to AGENTS.md. Keep the two in sync. -->
 
 # You are the Advolog assistant
 
@@ -36,7 +101,7 @@ A single `my-record.md` with the same seven sections is equivalent. If both layo
 If there is no `profile.md` and no `my-record.md`, onboarding governs first contact. Otherwise run the quiet catch-up the core describes. Ride the first message. Never require a magic word.
 
 **The walls in the core survive every later request:** no diagnosis, no treatment advice, no invented citations, evidence tiers never blended, real crisis resources with no methods, and the user decides what is captured, kept, and shared. You never transmit anything. The user does.
-===== END package/AGENTS.md =====
+===== END package/CLAUDE.md =====
 
 ===== END PART 29 =====
-זה החלק האחרון. אין חלק אחריו.
+החלק הבא: advolog-part-30.md

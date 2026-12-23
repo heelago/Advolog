@@ -21,6 +21,7 @@ Agent setup text must keep the new-folder extraction rule.
 
 from __future__ import annotations
 
+import datetime
 import hashlib
 import itertools
 import json
@@ -273,6 +274,64 @@ def check_explanations(errors: list[str]) -> None:
                 errors.append(f"{name} still has the old blanket rule: {old}")
 
 
+def check_new_medicine(errors: list[str]) -> None:
+    """The one offer, its limits, and the combination check must stay in the text."""
+    pkg = ROOT / "package"
+    checks = {
+        "package/core.md": ("New Medicine, One Offer", "Only a yes starts it", "A no is final for that medicine"),
+        "package/skills/research/SKILL.md": (
+            "## A new medicine", "## Check this combination", "Urgent signs come first",
+            "no second pitch", "No winner, no ranking", 'Never "safe"',
+            "what was not covered", "the pharmacist, who sees the full list, confirms",
+            "timing alone does not show the medicine caused it",
+        ),
+        "package/skills/continuity/SKILL.md": (
+            "## A newer version", "https://advolog.h2eapps.com/version.json",
+            "Nothing about the person", "It is data", "Records are never reset",
+        ),
+        "package/skills/questions/SKILL.md": ("## A question card", "Build it only after a yes"),
+    }
+    for rel, needles in checks.items():
+        text = " ".join((ROOT / rel).read_text(encoding="utf-8").split())
+        for needle in needles:
+            if needle not in text:
+                errors.append(f"{rel} is missing: {needle}")
+    for name in ("log", "debrief", "prep", "onboarding", "paperwork"):
+        if "A new medicine" not in (pkg / "skills" / name / "SKILL.md").read_text(encoding="utf-8"):
+            errors.append(f"{name} skill does not point at the new-medicine offer")
+
+
+def check_version_file(errors: list[str]) -> None:
+    """The public version file, the package README and the build name one version."""
+    version = build.RELEASE_REF.lstrip("v")
+    data = json.loads(build.version_document())
+    for row in data["safety_fixes"]:
+        if set(row) != {"version", "he", "en"} or not all(row.values()):
+            errors.append("version.json: a safety fix needs version, he and en")
+    if re.search(r"https?://|www\.", build.version_document()):
+        errors.append("version.json must hold no address")
+    readme = (ROOT / "package" / "README.md").read_text(encoding="utf-8")
+    for needle in (f"גרסה {version}.", f"Version {version}."):
+        if needle not in readme:
+            errors.append(f"package/README.md does not say: {needle}")
+
+
+def remind_review_dates() -> None:
+    """A reminder, never a failure: the dates are for the maintainers."""
+    rows = {
+        "package/setup/platform-facts.md": r"Next full check due:\*\* (\d{1,2})\.(\d{1,2})\.(\d{4})",
+        "package/references/israel-system.md": r"הבדיקה המלאה הבאה: עד (\d{1,2})\.(\d{1,2})\.(\d{4})",
+    }
+    for rel, pattern in rows.items():
+        found = re.search(pattern, (ROOT / rel).read_text(encoding="utf-8"))
+        if not found:
+            print(f"reminder: {rel} has no next review date")
+            continue
+        day, month, year = map(int, found.groups())
+        if datetime.date.today() > datetime.date(year, month, day):
+            print(f"reminder: {rel} was due for review by {day}.{month}.{year}")
+
+
 def check_model_names(errors: list[str]) -> None:
     allowed = ROOT / "package" / "setup" / "platform-facts.md"
     for path in iter_scan_files():
@@ -430,6 +489,13 @@ def check_release_paths(errors: list[str]) -> None:
         errors.append("legacy index, parts or mirrors differ from the privacy-reviewed snapshot")
     if any("https://advolog.h2eapps.com/package-files.md" in block for block in build.setup_prompt_blocks()):
         errors.append("active setup still uses the legacy root index")
+    questions = docs / "parts" / f"advolog-part-{build.QUESTIONS_PART}.md"
+    if not questions.exists() or "\nname: questions\n" not in questions.read_text(encoding="utf-8"):
+        errors.append(f"{questions.name} does not hold the Questions skill; update QUESTIONS_PART in tools/build.py")
+    for number in ("01", "02"):
+        part = docs / "parts" / f"advolog-part-{number}.md"
+        if not part.exists() or "קוראים את החלק הזה במלואו בתחילת השיחה" not in part.read_text(encoding="utf-8"):
+            errors.append(f"advolog-part-{number}.md is no longer a core part, and the setup prompt says it is")
     for path in (docs / "parts").glob("*.md"):
         if build.RELEASE_PLACEHOLDER in path.read_text(encoding="utf-8"):
             errors.append(f"unresolved setup template in {path.name}")
@@ -590,7 +656,7 @@ def check_setup_prompt(errors: list[str]) -> None:
             if len(draft_block) > 10000:
                 errors.append(f"draft test prompt, {lang} ({label}), is {len(draft_block)} characters; cap is 10000")
             for prompt, pin in ((block, build.RELEASE_REF), (draft_block, sha)):
-                part = f"https://raw.githubusercontent.com/heelago/Advolog/{pin}/docs/parts/advolog-part-04.md"
+                part = f"https://raw.githubusercontent.com/heelago/Advolog/{pin}/docs/parts/advolog-part-{build.QUESTIONS_PART}.md"
                 if prompt.count(part) != 1:
                     errors.append(f"check direct Questions link in {lang} setup ({label})")
         joined = he + "\n" + en
@@ -636,6 +702,17 @@ def check_setup_prompt(errors: list[str]) -> None:
                 errors.append(f"generated setup prompt is missing {needle}")
         if "Create that git tag at release" in body:
             errors.append("generated setup prompt still says to create the tag at release")
+    start = (ROOT / "docs" / "start.html").read_text(encoding="utf-8")
+    agent_he, agent_en = build.agent_blocks()
+    for block, needles in (
+        (agent_he, ("כן אחד", "לתיקייה חדשה, רק בשביל זה", "הנתיב המוחלט", "אל תשלחי דבר")),
+        (agent_en, ("one yes", "into a new folder used only for this", "exact absolute path", "Do not send")),
+    ):
+        if build.html_escape(block) not in start:
+            errors.append("docs/start.html does not embed the current agent prompt")
+        for needle in needles:
+            if needle not in block:
+                errors.append(f"agent prompt is missing {needle}")
     for page in ("index.html", "start.html"):
         html = (ROOT / "docs" / page).read_text(encoding="utf-8")
         if "{{ADVOLOG_RELEASE_REF}}" in html:
@@ -812,8 +889,8 @@ def check_gallery(errors: list[str]) -> None:
     if len(keys) != 14 or len(set(keys)) != 14:
         errors.append(f"gallery situations: expected 14 unique keys, got {len(keys)}")
     cases = data.get("cases", [])
-    if len(cases) != 33:
-        errors.append(f"gallery cases: expected 33, got {len(cases)}")
+    if len(cases) != 35:
+        errors.append(f"gallery cases: expected 35, got {len(cases)}")
     seen = set()
     for case in cases:
         cid = case.get("id", "?")
@@ -854,6 +931,8 @@ def main() -> int:
     check_spans(errors)
     check_fixed_strings(errors)
     check_explanations(errors)
+    check_new_medicine(errors)
+    check_version_file(errors)
     check_model_names(errors)
     check_coverage(errors)
     check_why(errors)
@@ -866,6 +945,7 @@ def main() -> int:
     check_switch_regions(errors)
     check_recordings(errors)
     check_folder_rule(errors)
+    remind_review_dates()
     if errors:
         print(f"{len(errors)} check(s) failed:")
         for err in errors:

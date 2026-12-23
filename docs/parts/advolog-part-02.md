@@ -1,4 +1,4 @@
-חלק 2 מתוך 29. קוראים את החלק הזה במלואו בתחילת השיחה. כאן צורת הרשומה והשיחה הראשונה.
+חלק 2 מתוך 30. קוראים את החלק הזה במלואו בתחילת השיחה. כאן צורת הרשומה והשיחה הראשונה.
 Read this part fully at the start. It holds the shape of the record and the first conversation.
 הקבצים בחלק הזה: package/references/records.md, package/skills/onboarding/SKILL.md
 
@@ -14,7 +14,7 @@ Every record: a title line, one line saying what it is, one line saying both way
 
 ## profile.md
 
-About (display name, one-sentence situation) · Sharing name (outbound alias and what it is for) · Care circle (roles, first names only) · For caregivers (about / maintained-by / consent note) · Preferences (language, guidance level, register, how saving works, anecdote toggle, active paths, accepted automations, settled choices as one dated line each) · Research context (about five optional slots, never required).
+About (display name, one-sentence situation) · Sharing name (outbound alias and what it is for) · Care circle (roles, first names only) · For caregivers (about / maintained-by / consent note) · Preferences (language, guidance level, register, how saving works, anecdote toggle, active paths, accepted automations, settled choices as one dated line each, for example that a check was offered for a new medicine and the answer, or the date of the last version check) · Research context (about five optional slots, never required).
 
 The consent note gates outbound artifacts only. Empty means "not answered yet", and the bridge asks once before anything leaves.
 
@@ -130,7 +130,7 @@ In the same breath, one line in their language: the list of what they can ask fo
 
 In the same breath, say how saving will work, in one plain sentence, and write `profile.md`. That is the only file this skill writes. The forks from this sitting go in together.
 
-Then the first small win, never a menu. Still looking: write down what has been tried, in their words. Managing something known: the allergy line, the one safety detail worth asking early, then medications, paste or conversation. Can't organize: hold things, nothing to set up. Imminent visit: express prep.
+Then the first small win, never a menu. Still looking: write down what has been tried, in their words. Managing something known: the allergy line, the one safety detail worth asking early, then medications, paste or conversation. A medicine they say is new, or only proposed, may get the core's one offer after the first sitting's small win (research skill, "A new medicine"). The rest of the list does not. Can't organize: hold things, nothing to set up. Imminent visit: express prep.
 
 Never asked here: age, sex, diagnosis names, a medication list as a requirement, ID numbers (and say why if offered), alias, the patient-reports toggle, automations. Each has a later moment.
 ===== END package/skills/onboarding/SKILL.md =====

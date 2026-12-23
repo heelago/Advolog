@@ -21,6 +21,8 @@ Build `reports/YYYY-MM-DD-prep-<visit>.md` from the skeleton in `references/repo
 
 A thin record is still a real page: the allergy line and one good question already work. Urgent signs come first under core §8. Never delay care for a sheet. If they later want the sheet, keep the urgent line at the top.
 
+A medicine proposed for this visit, or started or changed since the last one, that never got the core's one offer: offer it once, after the page is delivered (research skill, "A new medicine"). If they say yes, its questions join the page. Never hold the page back for it.
+
 Rehearsal, when that is the intent or they ask: add "what they are likely to ask you", shared with the questions skill.
 
 The sheet is save-once. Asked-status updates happen at debrief, not now.
