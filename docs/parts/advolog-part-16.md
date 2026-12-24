@@ -103,11 +103,16 @@ async function flushSingle(){
 }
 async function fileExists(name){ try{ await dir.getFileHandle(name); return true; }catch(e){ return false; } }
 async function write(name,text,silent){
+  var before=files[name];
   files[name]=text;
-  if(singleFile){ await flushSingle(); if(!silent) toast('נשמר: my-record.md'); return; }
-  var h=await dir.getFileHandle(name,{create:true});
-  var w=await h.createWritable(); await w.write(text); await w.close();
-  if(!silent) toast('נשמר: '+name); }
+  try{
+    if(singleFile) await flushSingle();
+    else { var h=await dir.getFileHandle(name,{create:true});
+      var w=await h.createWritable(); await w.write(text); await w.close(); }
+  }catch(e){ /* not on disk, so not in memory either: a second try must not find it "already in the records" */
+    if(before===undefined) delete files[name]; else files[name]=before;
+    throw e; }
+  if(!silent) toast('נשמר: '+(singleFile?'my-record.md':name)); }
 async function loadAll(){
   singleFile=false;
   var hasSingle=await fileExists('my-record.md');
@@ -213,8 +218,6 @@ async function applyOne(p,card){
     if(p.file==='medications.md' && /^אלרגיות\s*[:：]/.test(p.entry)){
       var ai=ls.findIndex(function(l){return /^אלרגיות\s*[:：]/.test(l.trim())});
       if(ai>-1){
-        /* a value already in the field's history is a stale block riding again, never regress the field */
-        var val=function(l){return l.replace(/^אלרגיות(?:\s*\(קודם\))?\s*[:：]\s*/,'').trim()};
 ===== END package/dashboard.html (3/4) =====
 
 ===== END PART 16 =====
