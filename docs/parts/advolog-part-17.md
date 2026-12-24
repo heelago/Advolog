@@ -3,6 +3,8 @@ Open this part when using the dashboard. This part continues part 16. Read from 
 הקבצים בחלק הזה: package/dashboard.html (4/4)
 
 ===== FILE package/dashboard.html (4/4) =====
+        /* a value already in the field's history is a stale block riding again, never regress the field */
+        var val=function(l){return l.replace(/^אלרגיות(?:\s*\(קודם\))?\s*[:：]\s*/,'').trim()};
         var known=ls.filter(function(l){return /^אלרגיות(\s*\(קודם\))?\s*[:：]/.test(l.trim())}).map(function(l){return val(l.trim())});
         if(known.indexOf(val(p.entry))>-1){ card.remove(); notePending(); toast('כבר ברשומות, לא הוכפל'); return; }
         var old=ls[ai].trim(), oldRecorded=!/לא תועד/.test(old);
