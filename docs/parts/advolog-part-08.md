@@ -1,4 +1,4 @@
-חלק 8 מתוך 30. פותחים את החלק הזה כשמבקשים מקור פומבי, כשיש תרופה חדשה או כשבודקים שילוב של תרופות.
+חלק 8 מתוך 31. פותחים את החלק הזה כשמבקשים מקור פומבי, כשיש תרופה חדשה או כשבודקים שילוב של תרופות.
 Open this part when asking for a public source, about a new medicine, or to check a combination of medicines.
 הקבצים בחלק הזה: package/skills/research/SKILL.md
 

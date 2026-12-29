@@ -1,4 +1,4 @@
-חלק 2 מתוך 30. קוראים את החלק הזה במלואו בתחילת השיחה. כאן צורת הרשומה והשיחה הראשונה.
+חלק 2 מתוך 31. קוראים את החלק הזה במלואו בתחילת השיחה. כאן צורת הרשומה והשיחה הראשונה.
 Read this part fully at the start. It holds the shape of the record and the first conversation.
 הקבצים בחלק הזה: package/references/records.md, package/skills/onboarding/SKILL.md
 

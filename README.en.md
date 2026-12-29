@@ -6,7 +6,7 @@ You shouldn't have to study medicine to walk into an appointment prepared.
 
 ## How to start
 
-Existing installations do not update automatically. To switch to version 2.1.0, back up your record and use instructions and files from that same version. The Grok Bot template updates separately.
+Existing installations do not update automatically. To switch to version 2.1.1, back up your record and use instructions and files from that same version. The Grok Bot template updates separately.
 
 **An agent with a folder, the first path.** Give an agent such as Claude Code, Codex, or Grok Bot access to one folder and permission to download into it. It downloads the package, unpacks it, and does the rest. The short text to copy: [`docs/start.html`](docs/start.html).
 
@@ -68,4 +68,4 @@ Know of work that belongs here? Open an issue on GitHub.
 
 MIT (`LICENSE`). This tool is not medical advice.
 
-Version 2.1.0. What changed: [`CHANGELOG.md`](CHANGELOG.md). Hebrew: [`README.md`](README.md).
+Version 2.1.1. What changed: [`CHANGELOG.md`](CHANGELOG.md). Hebrew: [`README.md`](README.md).

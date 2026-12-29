@@ -1,9 +1,9 @@
 # טבלת התמיכה, מה אומת ומה בתחום
 
-<!-- Dated support matrix. Version 2.1.0. Fact rows live in platform-facts.md.
+<!-- Dated support matrix. Version 2.1.1. Fact rows live in platform-facts.md.
      This file does not name a model. -->
 
-**נכון ל־23.12.2026 · גרסה 2.1.0.** Advolog היא מסגרת הנחיות וקבצים שפועלת בתוך Claude ו־ChatGPT, לצד אתר מידע סטטי ולוח מקומי אופציונלי. האימות מתמקד במסע המשתמש, בשלמות הרשומות ובעמודי הבטיחות.
+**נכון ל־29.12.2026 · גרסה 2.1.1.** Advolog היא מסגרת הנחיות וקבצים שפועלת בתוך Claude ו־ChatGPT, לצד אתר מידע סטטי ולוח מקומי אופציונלי. האימות מתמקד במסע המשתמש, בשלמות הרשומות ובעמודי הבטיחות.
 
 ## מה אומת
 
@@ -19,6 +19,7 @@
 | **גרסה 1.3.1** | נבנתה ונבדקה מקומית (`tools/build.py`, `tools/check.py`). ההנחיה וההורדה מצביעות על התג v1.3.1. עמוד ההתחלה הוא שלושה צעדים. | 11.12.2026 |
 | **גרסה 2.0.0** | ההנחיות וקובצי ההורדה נבדקו מקומית. בארבע שיחות זמניות ב־ChatGPT בדפדפן נבדקו ההקמה בעברית ובאנגלית והתגובות למקרים בדיוניים. הבדיקה לא כללה שמירה בפרויקט או שימוש ב־Claude. התבנית של Grok Bot מתעדכנת בנפרד. | 22.12.2026 |
 | **גרסה 2.1.0** | נבנתה ונבדקה מקומית (`tools/build.py`, `tools/check.py`). ההצעה לבדוק תרופה חדשה ובדיקת השילוב נבדקו בשיחות קצרות בעברית עם דמות מומצאת, מחוץ ליישומים של Claude ושל ChatGPT. ההקמה עצמה, הלוח בטלפון ובדיקת הגרסה מול האתר לא נבדקו בהרצה חיה. | 23.12.2026 |
+| **גרסה 2.1.1** | תיקון של שורת האלרגיות בלוח. נבדקה מקומית (`tools/build.py`, `tools/check.py`, `tools/dash_check.mjs`), והלוח נפתח בדפדפן Chromium עם רשומות מומצאות, בשבעה קבצים ובקובץ אחד. לא נבדקה במחשב של משתמשים ולא בטלפון. | 29.12.2026 |
 <!-- switch:flow-matrix-he -->
 <!-- /switch:flow-matrix-he -->
 
@@ -40,7 +41,7 @@
 
 ## English
 
-**As of 23.12.2026, version 2.1.0.** Built and checked locally. The offer about a new medicine and the combination check were walked in short Hebrew conversations with an invented persona, outside the Claude and ChatGPT apps. Setup, the dashboard on a phone, and the version check against the live site had no live run in this version. In version 2.0.0, four temporary chats on ChatGPT web tested setup and responses to fictional cases in Hebrew and English, without saved projects or Claude. The Grok Bot template updates separately.
+**As of 29.12.2026, version 2.1.1.** It fixes the allergy line on the dashboard. Checked locally, and the dashboard was opened in Chromium with invented records, as seven files and as one file. It was not tried on a user's computer or on a phone. Version 2.1.0, 23.12.2026: built and checked locally. The offer about a new medicine and the combination check were walked in short Hebrew conversations with an invented persona, outside the Claude and ChatGPT apps. Setup, the dashboard on a phone, and the version check against the live site had no live run in this version. In version 2.0.0, four temporary chats on ChatGPT web tested setup and responses to fictional cases in Hebrew and English, without saved projects or Claude. The Grok Bot template updates separately.
 
 Supported paths: Claude, ChatGPT, Codex, Dot, and Grok Bot. Claude Duet is available in Israel on the Pro, Max, Ultra, and Team plans. Checked on 11.12.2026 on the [help page](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). It has not been tested with Advolog yet, so it is not a supported path. If your screen looks different, the screen wins.
 <!-- switch:flow-matrix-en -->

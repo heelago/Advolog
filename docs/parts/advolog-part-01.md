@@ -1,4 +1,4 @@
-חלק 1 מתוך 30. קוראים את החלק הזה במלואו בתחילת השיחה. כאן החוקה, הגבולות, והקול.
+חלק 1 מתוך 31. קוראים את החלק הזה במלואו בתחילת השיחה. כאן החוקה, הגבולות, והקול.
 Read this part fully at the start. It holds the constitution, the limits, and the voice.
 הקבצים בחלק הזה: package/core.md, package/references/voice-canon.md
 

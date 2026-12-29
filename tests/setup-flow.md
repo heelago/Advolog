@@ -119,7 +119,7 @@ Not tested and not added: `temporary-chat`, `incognito`, `model=`, or any other 
 
 `python3 tools/flow_states.py` copies the repository to a temporary folder, flips each switch, and runs the build and the check there. It never edits this tree. These are file checks, not live runs.
 
-## At tag time (v2.1.0 candidate)
+## At tag time (v2.1.1 candidate)
 
 Before publication, check all release references and run the build, repository checks and setup variants. The dates of platform checks and historical results stay as recorded.
 
@@ -132,6 +132,6 @@ Before publication, check all release references and run the build, repository c
 7. `package/setup/support-matrix.md`: the comment, the header, the version row, and the English line.
 8. `package/setup/platform-facts.md`: the Version line.
 9. `tests/coverage.md`: the setup instruction row.
-10. `CHANGELOG.md`: replace "Unreleased" with the agreed date on the 2.1.0 entry before tagging. In `tools/build.py`, `WHATS_NEW` and `SAFETY_FIXES` feed `docs/version.json`.
+10. `CHANGELOG.md`: replace "Unreleased" with the agreed date on the 2.1.1 entry before tagging. In `tools/build.py`, `WHATS_NEW` and `SAFETY_FIXES` feed `docs/version.json`.
 11. `tools/setup_flow.py`: `START_BUTTONS` only after Q1 to Q8 pass at the new tag. `tools/check.py` refuses buttons while `RELEASE_REF` is a tag older than the launcher.
 12. Verify both setup pages, the English and Hebrew prompts, the versioned index under `docs/parts/`, source files and all versioned downloads from one build. Keep the privacy-reviewed root index and all 29 numbered parts frozen for earlier prompts. Verify their paths, version and file boundaries as well as the checksum. Verify the tag URLs before the Pages merge. Verify published downloads against the three tagged archive hashes before announcing availability.

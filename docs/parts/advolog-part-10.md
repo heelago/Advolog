@@ -1,4 +1,4 @@
-חלק 10 מתוך 30. פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות. החלק הזה ממשיך את חלק 9. קראו את שני החלקים כקובץ אחד.
+חלק 10 מתוך 31. פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות. החלק הזה ממשיך את חלק 9. קראו את שני החלקים כקובץ אחד.
 Open this part when preparing a page for the doctor, or when asking about a health fund or a right. This part continues part 9. Read the two parts as one file.
 הקבצים בחלק הזה: package/references/israel-system.md
 

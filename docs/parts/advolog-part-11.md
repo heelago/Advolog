@@ -1,4 +1,4 @@
-חלק 11 מתוך 30. פותחים את החלק הזה כשמבקשים סיכום, סריקה, או סגירת שיחה.
+חלק 11 מתוך 31. פותחים את החלק הזה כשמבקשים סיכום, סריקה, או סגירת שיחה.
 Open this part when asking for a summary, a sweep, or a close.
 הקבצים בחלק הזה: package/prompts/weekly-log.md, package/prompts/sweep.md, package/prompts/wrapup.md, package/prompts/freshness.md, package/prompts/gallery.md, package/prompts/capabilities.md
 

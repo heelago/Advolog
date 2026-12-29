@@ -1,8 +1,8 @@
-חלק 14 מתוך 30. פותחים את החלק הזה כשעובדים עם הלוח.
+חלק 14 מתוך 31. פותחים את החלק הזה כשעובדים עם הלוח.
 Open this part when using the dashboard.
-הקבצים בחלק הזה: package/dashboard.html (1/4)
+הקבצים בחלק הזה: package/dashboard.html (1/5)
 
-===== FILE package/dashboard.html (1/4) =====
+===== FILE package/dashboard.html (1/5) =====
 <!doctype html>
 <!-- Advolog — הלוח (tier-B dashboard, v1 build)
      One self-contained file. No network requests, ever (P-51). Reads/writes the same
@@ -171,7 +171,7 @@ Open this part when using the dashboard.
           <p class="sub">להעתיק, להדביק בשיחה, והעוזרת מריצה. התוצאה לתיבת הקליטה.</p>
           <div class="chk"><span>סריקת מחקר וקהילות</span><button class="ghost" data-chk="בבקשה הריצי את סריקת המחקר והקהילות: דיגסט קצר ועדכני למצב שלי, עם רובדי ראיות מסומנים. «אין חדש» היא תוצאה שלמה. להניח בתיבת הקליטה.">העתקה</button></div>
           <div class="chk"><span>בדיקת טריות התיקייה</span><button class="ghost" data-chk="בבקשה בדקי אם יש בתיקייה קבצים או פתקים חדשים מאז הפעם שעברה, והציעי איך לשלב אותם, הכול לתיבת הקליטה.">העתקה</button></div>
-===== END package/dashboard.html (1/4) =====
+===== END package/dashboard.html (1/5) =====
 
 ===== END PART 14 =====
 החלק הבא: advolog-part-15.md

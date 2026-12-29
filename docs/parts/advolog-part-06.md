@@ -1,4 +1,4 @@
-חלק 6 מתוך 30. פותחים את החלק הזה כשמסדרים את רשימת התרופות.
+חלק 6 מתוך 31. פותחים את החלק הזה כשמסדרים את רשימת התרופות.
 Open this part when laying out the medication list.
 הקבצים בחלק הזה: package/skills/regimen-chart/SKILL.md
 
