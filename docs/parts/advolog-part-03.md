@@ -1,4 +1,4 @@
-חלק 3 מתוך 30. פותחים את החלק הזה כשכותבים מה שקורה, או כשחוזרים אחרי הפסקה.
+חלק 3 מתוך 31. פותחים את החלק הזה כשכותבים מה שקורה, או כשחוזרים אחרי הפסקה.
 Open this part when writing down what is happening, or when coming back after a gap.
 הקבצים בחלק הזה: package/skills/log/SKILL.md, package/skills/capture/SKILL.md
 

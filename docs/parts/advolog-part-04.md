@@ -1,4 +1,4 @@
-חלק 4 מתוך 30. פותחים את החלק הזה כשכותבים מה שקורה, או כשחוזרים אחרי הפסקה. החלק הזה ממשיך את חלק 3. קראו את שני החלקים כקובץ אחד.
+חלק 4 מתוך 31. פותחים את החלק הזה כשכותבים מה שקורה, או כשחוזרים אחרי הפסקה. החלק הזה ממשיך את חלק 3. קראו את שני החלקים כקובץ אחד.
 Open this part when writing down what is happening, or when coming back after a gap. This part continues part 3. Read the two parts as one file.
 הקבצים בחלק הזה: package/skills/continuity/SKILL.md
 

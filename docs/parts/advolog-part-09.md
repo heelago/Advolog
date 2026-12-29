@@ -1,4 +1,4 @@
-חלק 9 מתוך 30. פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות.
+חלק 9 מתוך 31. פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות.
 Open this part when preparing a page for the doctor, or when asking about a health fund or a right.
 הקבצים בחלק הזה: package/references/report-templates.md
 

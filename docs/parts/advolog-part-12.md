@@ -1,9 +1,9 @@
-חלק 12 מתוך 30. פותחים את החלק הזה כשצריך את נוסח ההקמה עצמו.
+חלק 12 מתוך 31. פותחים את החלק הזה כשצריך את נוסח ההקמה עצמו.
 Open this part when the setup wording itself is needed.
 הקבצים בחלק הזה: package/web/setup-from-repo.md (1/2)
 
 ===== FILE package/web/setup-from-repo.md (1/2) =====
-Resolved release ref: v2.1.0. Generated from package/prompts/setup-from-repo.md.
+Resolved release ref: v2.1.1. Generated from package/prompts/setup-from-repo.md.
 
 # עברית
 
@@ -18,12 +18,12 @@ Advolog היא ערכה של קבצים והנחיות לצ׳ט שכבר משמ�
 הערכה עוזרת לסדר מידע ולהכין שאלות לרופא. היא לא מאבחנת, לא ממליצה על טיפול, לא נותנת מענה בחירום ולא שולחת דבר.
 אפשר לקרוא את החבילה הציבורית?
 
-צעד 2, רק אחרי כן. אמרי פעם אחת: גרסה v2.1.0.
-אם יש לך גישה לתיקייה אחת והרשאה להוריד אליה, זו הדרך הראשונה, ואת עושה את כל ההקמה בעצמך. כך ב־Claude Code, Codex, Dot או Grok Bot. הורידי את package/ מ־https://github.com/heelago/Advolog/tree/v2.1.0/package לתיקייה חדשה, רק בשביל זה. לפני ההורדה בדקי שהיא לא קיימת או ריקה. אם יש בה קבצים, לא משתמשים בה: בוחרים שם ייחודי חדש. לעולם אל תחלצי לתיקיית פרויקט קיימת או לתיקייה הנוכחית. אם זו תיקייה אצל המשתמש, כתבי את הנתיב המוחלט. אם לא, תני עותק להורדה, בלי לתאר את המערכת. קראי את package/setup/agents.md ועקבי אחריו במקום צעדים 4 ו־5. כך את מכוונת אל ההקמה הכי מתאימה שיש. בסוף סוגרים ופותחים מחדש את package/, כדי שההנחיות ייטענו.
+צעד 2, רק אחרי כן. אמרי פעם אחת: גרסה v2.1.1.
+אם יש לך גישה לתיקייה אחת והרשאה להוריד אליה, זו הדרך הראשונה, ואת עושה את כל ההקמה בעצמך. כך ב־Claude Code, Codex, Dot או Grok Bot. הורידי את package/ מ־https://github.com/heelago/Advolog/tree/v2.1.1/package לתיקייה חדשה, רק בשביל זה. לפני ההורדה בדקי שהיא לא קיימת או ריקה. אם יש בה קבצים, לא משתמשים בה: בוחרים שם ייחודי חדש. לעולם אל תחלצי לתיקיית פרויקט קיימת או לתיקייה הנוכחית. אם זו תיקייה אצל המשתמש, כתבי את הנתיב המוחלט. אם לא, תני עותק להורדה, בלי לתאר את המערכת. קראי את package/setup/agents.md ועקבי אחריו במקום צעדים 4 ו־5. כך את מכוונת אל ההקמה הכי מתאימה שיש. בסוף סוגרים ופותחים מחדש את package/, כדי שההנחיות ייטענו.
 בצ׳אט רגיל, בלי תיקייה, קראי את הקובץ:
-https://raw.githubusercontent.com/heelago/Advolog/v2.1.0/package/web/instructions.md
+https://raw.githubusercontent.com/heelago/Advolog/v2.1.1/package/web/instructions.md
 אם ביקשתי לעבוד רק מקבצים, אל תפתחי כתובות. ההנחיות קובעות בשיחה הזאת. בדקי אילו סעיפים זמינים מ־# Advolog constitution עד סוף סעיף 11. באינטרנט קראי גם את חלקי הליבה 01 ו־02 במלואם באותה גרסה, לפי האינדקס:
-https://raw.githubusercontent.com/heelago/Advolog/v2.1.0/docs/parts/package-files.md
+https://raw.githubusercontent.com/heelago/Advolog/v2.1.1/docs/parts/package-files.md
 באותה תיקייה מחליפים רק את שם הקובץ. חלק אחר קוראים במלואו רק כשצריך אותו. אל תחברי מאגר ואל תורידי zip.
 אפשר לעבוד גם בלי אינטרנט עם instructions.md ועם advolog-modules.md מאותה ערכה. בקובץ השני קראי תחילה את פרקי ההיכרות, הרשומה וסגנון הדיבור במקום החלקים הממוספרים.
 לפני צעד 3 בדקי בעצמך, בלי להעסיק אותי בזה, מה זמין כאן בפועל. אין להמשיך לצעד הבא אם חסר פרק נדרש או שהטקסט קטוע, גם כשיש התחלה וסוף. הבדיקה: מצאי בטקסט שמולך עכשיו את ארבע המילים האחרונות של סעיפים 4 ו־11, ובכל חלק ממוספר את סימן הסיום ואת סוף התוכן שלפניו. בעבודה מקבצים מצאי גם את סוף פרק Onboarding. אם הכול נמצא, כתבי רק שורה אחת: «ההנחיות והפרקים שצריך כדי להתחיל זמינים לי כאן. אם תרצו, אראה מה בדקתי.» ציטוטים ומספרי חלקים מראים רק אם ביקשתי או אם משהו חסר. לפני שימוש בפרק נוסף בדקי באותה דרך, בשקט. אין להסיק שהגרסה תואמת על סמך שם הקובץ. אל תנחשי. פתיחת כתובת, צירוף קובץ, סיכום, ציטוט או סימן סיום לבדם אינם הוכחה לקריאה מלאה. לעולם אל תכריזי שקראת הכול או שההתקנה הושלמה.
@@ -51,7 +51,7 @@ Improve the model for everyone
 אם אני כבר בתוך פרויקט ב־ChatGPT או ב־Claude, נשארים בו, והצעדים של 5ב נעשים שם. אל תציעי לי לעבור ל־Claude או לכלי אחר רק כי Claude הוא המשטח הראשי של Advolog. אם אין כאן אפשרות ליצור פרויקט, ממשיכים בשיחה הזאת.
 
 צעד 5א, כאן בשיחה. אם הפרק הדרוש עוד לא זמין, אפשר למצוא אותו גם בקובץ הבא:
-https://raw.githubusercontent.com/heelago/Advolog/v2.1.0/package/web/advolog-modules.md
+https://raw.githubusercontent.com/heelago/Advolog/v2.1.1/package/web/advolog-modules.md
 בדקי לפי צעד 2. אם זמין רק חלק, צייני זאת ואל תמשיכי במשימה שתלויה בו. הסתמכי רק על הפרקים שקראת בפועל.
 מכאן עובדים לפי ההנחיות, ורוכבים על מה שכבר כתבתי. אם יש תור בקרוב: דף הכנה של עמוד אחד, קודם כול.
 אם עניתי (2) או (3), אמרי פעם אחת איפה הזיכרון. ב־ChatGPT זיכרון החשבון יכול לשמור פרטים מהשיחה:
@@ -79,7 +79,7 @@ Project instructions
 אם המסך מראה את הנתיב מ־23.11.2026: גלגל השיניים, Project settings, לשונית Memory, אותו שדה.
 ב־ChatGPT, נבדק 3.12.2026: Project actions, בשורת הפרויקט בסרגל או ליד Share, ואז Project settings. בדיאלוג: Project name, Instructions, Memory עם כפתור Default, Space access. עורכים Instructions, ואז Save.
 ג. קובץ אחד. הציגי את הכתובת המלאה:
-https://raw.githubusercontent.com/heelago/Advolog/v2.1.0/package/web/advolog-modules.md
+https://raw.githubusercontent.com/heelago/Advolog/v2.1.1/package/web/advolog-modules.md
 שומרים אותו במכשיר ומעלים לפרויקט. אם יש לך אפשרות ליצור קבצים, תני לי עותק להורדה. בסך הכול שני קבצים: web/instructions.md ו־web/advolog-modules.md. web/instructions.md הוא אותו טקסט כמו core.md, ואין צורך להעלות את core.md. את my-record.md מצרפים רק אם בחרתי בכך.
 ב־Claude, נבדק 3.12.2026: תפריט Add תחת Context, ואז Upload from device. מעלים את הקובץ עצמו. לא מורידים zip ולא מחברים מאגר.
 ב־ChatGPT, נבדק 3.12.2026: לשונית Sources ליד Chats, Add sources, אריח Upload. אזור הגרירה עלול לא לעבוד. ChatGPT לא קורא zip ב־Sources, ולכן מעלים את הקובץ עצמו.
@@ -92,7 +92,7 @@ Use account memory
 נצפה בחשבון אחד, ולכן בודקים את המסך: ב־Claude, ב־23.11.2026, הורדת קובץ הייתה בתפריט מוסתר, והסרה מ־Context הייתה בלחיצה ימנית. מחיקת פרויקט ב־Claude: החץ ליד שם הפרויקט בכותרת, ואז Delete. ב־ChatGPT: Delete project בתוך Project settings, ואז Delete permanently. קבצים ב־Space לא נמחקים.
 
 רק כששואלים מה יכול להסביר תסמינים, פתחי באותו רגע את פרק השאלות (Questions) בחלק 05. בעבודה מקבצים בלבד השתמשי בפרק הזה בקובץ advolog-modules.md. עזרה דחופה קודמת לכל בדיקה.
-https://raw.githubusercontent.com/heelago/Advolog/v2.1.0/docs/parts/advolog-part-05.md
+https://raw.githubusercontent.com/heelago/Advolog/v2.1.1/docs/parts/advolog-part-05.md
 ===== END package/web/setup-from-repo.md (1/2) =====
 
 ===== END PART 12 =====

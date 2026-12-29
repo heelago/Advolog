@@ -1,107 +1,67 @@
-חלק 18 מתוך 30. פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך.
-Open this part when setting up a project or checking a screen.
-הקבצים בחלק הזה: package/setup/setup-claude.md (1/2)
+חלק 18 מתוך 31. פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 17. קראו מחלק 14 עד החלק הזה כקובץ אחד.
+Open this part when using the dashboard. This part continues part 17. Read from part 14 through this part as one file.
+הקבצים בחלק הזה: package/dashboard.html (5/5)
 
-===== FILE package/setup/setup-claude.md (1/2) =====
-# התקנה ב־Claude
+===== FILE package/dashboard.html (5/5) =====
+  var leg=$('scrubLeg'); leg.innerHTML=''; leg.hidden=false;
+  var total=0; Object.keys(SCRUB_LABELS).forEach(function(t){ if(counts[t]){ total+=counts[t];
+    var s=document.createElement('span'); s.textContent=SCRUB_LABELS[t]+' · '+counts[t]; leg.appendChild(s); }});
+  if(!total){ var s=document.createElement('span'); s.textContent='לא נמצאו מזהים לסימון, עדיין שווה מבט אנושי אחד.'; leg.appendChild(s); }
+  $('scrubOut').querySelectorAll('mark').forEach(function(mk){ mk.onclick=function(){
+    var r=scrubRanges[+mk.dataset.i]; r.on=!r.on; scrubRender(); };});
+  $('scrubCopyBtn').hidden=false; $('scrubNote').hidden=false;
+}
+$('scrubBtn').onclick=function(){
+  scrubText=$('scrubIn').value; if(!scrubText.trim()){ toast('אין טקסט לבדיקה'); return; }
+  scrubRanges=scrubDetect(scrubText); scrubRender();
+};
+$('scrubCopyBtn').onclick=function(){
+  var out='', pos=0;
+  scrubRanges.forEach(function(r){ out+=scrubText.slice(pos,r.s);
+    out+= r.on? '['+SCRUB_LABELS[r.t]+']' : scrubText.slice(r.s,r.e); pos=r.e; });
+  out+=scrubText.slice(pos);
+  navigator.clipboard.writeText(out).then(function(){toast('העותק הנקי הועתק, המקור לא השתנה')},
+    function(){prompt('העתקה ידנית:',out)});
+};
 
-Claude הוא המשטח הראשי. Advolog היא חבילה, לא אתר: שום דבר לא עובר דרכה, ובכל דרך שפותחים אותה, העוזרת מכוונת אל ההקמה הכי מתאימה שיש. העוזרת עונה בשפה שכותבים בה. שמות המודלים רק ב־`platform-facts.md` ובפסקאות שהוא מרנדר. אם המסך שונה, המסך קובע.
-
-הדרך הראשית ב־Claude, אם היא על המסך: פרויקט Claude. זו שיחה ראשית אחת. שיחה ארוכה אחת נעשית כבדה, ופרטים מוקדמים נשמטים. ביצירת הפרויקט משאירים את מתג המתאם כבוי. נבדק 3.12.2026: הוא כבוי כברירת מחדל. על המסך יכולים להופיע כרטיס Let Claude coordinate this project. לא לוחצים על הכרטיס. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. חוט צד נפתח לבד רק אם המתג דלוק. בודקים אם הפרויקט מופיע. אם לא, בודקים אם נשאר פרויקט עם שדה הנחיות. גם Duet, אם הוא על המסך, וגם Dot או Grok Bot, אם כבר נמצאים שם, הם אפשרויות שהעוזרת מציינת באותה הודעה. יש רק כן אחד, והוא מוריד את החבילה הציבורית. לא מניחים שמוצר קיים.
-
-לא שומרים את הרשומה בפרויקט משותף או בתיקייה משותפת. לא שולחים דבר. ההורדה רק אחרי כן.
-
-## הדרך הראשית
-
-אין צורך לבדוק הגדרות לפני ההדבקה. מעתיקים את הבלוק העברי מ־`web/setup-from-repo.md` לשיחה חדשה. הבלוק האנגלי הוא הכפתור השני באתר. העוזרת מסבירה מה Advolog, שואלת כן אחד, <!-- switch:flow-setup-claude-he -->אחר כך שואלים כמה לשתף, ואיפה להתחיל.<!-- /switch:flow-setup-claude-he -->. על האימון ועל הזיכרון עוברים יחד, בתוך השיחה. אם המסך נראה אחרת, המסך קובע. כן הזה קורא רק את החבילה הציבורית. הוא אינו הסכמה לשום דבר אחר.
-
-בדיאלוג של פרויקט חדש, נבדק 3.12.2026: המתאם כבוי כברירת מחדל. משאירים כבוי. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. על המסך יכולים להופיע כרטיס Let Claude coordinate this project. לא לוחצים על הכרטיס. אם המסך אצלכם נראה אחרת, המסך קובע. השם על המסך:
-
-`Project coordinator`
-
-בדקו גם אם מתג זיכרון החשבון פעיל. במילים פשוטות, הוא נותן לפרויקט להשתמש בזיכרון של החשבון, שיכול להביא פרטים משיחות אחרות. לרשומה רפואית כדאי לשקול לכבות. בדקו את המסך. השם שנראה:
-
-`Use account memory`
-
-הצעד האחרון, לפני הריאיון, גם אחרי ההורדה וגם במסלול הגיבוי: פותחים את הכתובת הגולמית של `web/instructions.md` בדפדפן, בוחרים הכל, מעתיקים, ומדביקים. הצ'אט לא מקליד ולא מסכם את הקובץ. הטקסט מתחיל ב־# Advolog constitution.
-
-- פרויקט Claude, אם הוא על המסך. הנתיב נבדק 3.12.2026, על דף הפרויקט, בחלונית הימנית: `Instructions`, ואז `Add`, שנפתח ישר אל `Set project instructions`, ואז `Save instructions`. אחר כך השורה מראה Edit. אם המסך עדיין מראה הוספה ואז עריכה והשדה `Project instructions`, זה הנתיב מ־26.11.2026. אם המסך עדיין מראה את הנתיב מ־23.11.2026, זה גיבוי ישן יותר: גלגל השיניים, `Project settings`, הלשונית `Memory`, ואותו שדה. אז השדה הראה 16,000 תווים, ו־7,000 נשמרו. בדקו את המסך.
-
-את `web/advolog-modules.md` ואת `my-record.md`, אם כבר יש, מוסיפים מתפריט `Add` תחת `Context`. נבדק 3.12.2026: `Upload from device` (Files או Folder), `Add text content`, `GitHub`, `Drive`. מחיקת פרויקט: החץ ליד שם הפרויקט בכותרת, ואז `Delete`.
-
-נשארים בשיחה הראשית. בפרויקט עם שיחה אחת ממשיכים בה. פתק המסירה הוא למעבר למקום אחר, לא לשיחה חדשה בתוך אותו פרויקט. חוט צד להבאת הקבצים מופיע רק אם מתג המתאם דלוק. Claude יכולה לכתוב קבצי זיכרון משלה, למשל `MEMORY.md`, רק כהערת הקמה: שההקמה נעשתה ושהרשומה ב־`my-record.md`. לא מעתיקים לשם הסכמה, תוכן רפואי, או פרטים מזהים. היא לא משנה את הנחיות הפרויקט, ולא את `core.md`, בלי כן.
-
-שם הקובץ הוא בדיוק `my-record.md`. אם ההעלאה קיבלה קידומת, משנים את השם. הורדה, נבדק 23.11.2026 בחשבון אחד: התפריט היה מוסתר. בודקים את המסך. הסרה מההקשר הייתה בלחיצה ימנית. בודקים את המסך. אם אומרים שהרשומה הוסרה, או שהקובץ לא בהקשר עכשיו, מה שנשאר בהיסטוריה אינו הרשומה.
-- פרויקט עם שדה הנחיות, אם הוא עדיין על המסך: מדביקים בשדה, מעלים את הקובץ, מצרפים את `my-record.md`, ורק אז שיחה חדשה בתוך הפרויקט.
-- תיקייה במחשב: סוגרים ופותחים מחדש את `package/` כדי ש־`CLAUDE.md` ייטען.
-
-בלי הצעד הזה ההנחיות לא נשארות. אם המסך שונה, המסך קובע.
-
-## מסלול גיבוי, בלי גישה לאינטרנט
-
-אומרים את זה במפורש, ועושים את אותו צעד אחרון בלי ההורדה מהמאגר. מדביקים את `web/instructions.md` ומעלים קובץ אחד: `web/advolog-modules.md`. אם הקובץ לא נקרא, `advolog-chatgpt-bundle.md`.
-
-ה־zip נשאר למי שכבר מוריד תיקייה ביד. זו לא הדרך הראשית.
-
-העלאת יכולת אחת, למי שכבר משתמש בזה: `advolog-skill.zip`. לפני כן מדליקים יצירת קבצים. `advolog-skills.zip` אינו נתיב ההעלאה.
-
-איפה הרשומה באתר ובטלפון: `my-record.md`, שמירה אחת בסוף. שבעת הקבצים נשארים שווי ערך. לא ממירים בלי בקשה.
-
-## מאמץ ומודל
-
-<!-- facts:effort -->
-לכל העבודה מספיקה ברירת המחדל, איפה שהתוכנית מציעה אותה. לא מעלים מאמץ רק כי זו הכנה לביקור. המודל החזק יותר מוצע פעם אחת, להחלטה קשה, למידע סותר, או לביורוקרטיה מסובכת, והעוזרת לא מחליפה אותו לבד. השם והבורר בפסקת המודל. אם המסך שונה, המסך קובע.
-<!-- /facts:effort -->
-
-<!-- facts:models-he -->
-ברירת המחדל המומלצת, איפה שהתוכנית מציעה אותו: Opus 5.5 במאמץ בינוני. לא מכבים חשיבה. Fable הוא צעד רשות בתוכנית בתשלום, לא בחינם, ורק להחלטה קשה, למידע סותר, או לביורוקרטיה מסובכת. העוזרת מציעה את זה פעם אחת ולא מחליפה לבד. ב־Claude פותחים את בורר המודל ובוחרים Fable. נבדק מול דף הגישה לתוכניות ב־11.11.2026. המסך קובע.
-<!-- /facts:models-he -->
-
-## העלאות, וקובץ לרופא או לרופאה
-
-לפני כל העלאה חותכים או מכסים את מספר תעודת הזהות. אם קובץ מגיע ריק או קטוע, אומרים זאת ומבקשים צילום של העמוד. לא מנחשים.
-
-<!-- facts:uploads-claude -->
-נבדק 11.11.2026: מסמך לייצוא קיים בכל התוכניות, כולל החינמית, ופתוח כברירת מחדל. בתוכנית החינמית אפשר לשתף בקישור, לא בהזמנה. המסמך פרטי עד שמשתפים אותו. לרופא או לרופאה פשוט יותר לייצא קובץ. לפני שיתוף, רשימת הבדיקה. אם המסמך לא מופיע בשיחה, הדף נמסר כקובץ מלא אחד.
-<!-- /facts:uploads-claude -->
-
-## המשך, ופתק למעבר
-
-אחרי רישום, או אחרי שתיים־שלוש משימות, אפשר פתק מסירה, פעם אחת. בפרויקט Claude עם שיחה ראשית אחת נשארים באותה שיחה. הפתק הוא למעבר: פרויקט חדש, עוזר אחר, או שיחה בלי הקובץ. לא אומרים «שיחה חדשה» בתוך הפרויקט הזה. בפתק אין שם, כינוי, תפקיד, הסכמה, או פרט רפואי. «הרשומה לא מצורפת» רק אם הרשומה הייתה צפויה וחסרה. אם אומרים שהרשומה הוסרה, אומרים שהקובץ הנוכחי לא זמין. לא «מתחילים מחדש» ולא «כאילו עוד לא התחלנו». שיחה חדשה נשארת לחשבון שעדיין יש בו שדה הנחיות, ול־ChatGPT. שום דבר לא הולך לאיבוד רק אם ההמשך באמת פותח את אותו `my-record.md` (או את שבעת הקבצים), ושההנחיות הקבועות כבר שמורות. אם הקובץ לא אצלכם, מורידים עותק לפני המעבר. פתק לבדו אינו מספיק. מה שנשאר רק בהיסטוריית השיחה אינו הרשומה. במחשב הפתק נשמר כ־`handoff.md` ליד הקבצים. מילת פתיחה במקום החדש: «תתעדכני». טיוטה על עצמכם לא צריכה את `my-record.md`. פרט חסר נשאר ריק. לפני טיוטה עבור אדם אחר, בודקים שהקובץ מצורף עכשיו ושהפרופיל נקרא ממנו. אם אין הסכמה, או שהיא לא נקראת, לא כותבים את הטיוטה, ואומרים למה. הרישום הפרטי נשאר. אחרי טיוטה, עוצרים. לא מוסיפים שאלה.
-
-## זיכרון
-
-בריאות לא שייכת לזיכרון ארוך הטווח. הרשומה היא הקבצים.
-
-<!-- facts:memory-claude -->
-המתג: Settings, ואז Your Claude (במסך הישן Memory). נושאי בריאות לא נשמרים כברירת מחדל. משאירים כבוי את Include sensitive topics in memory. בפרויקט, Use account memory עשוי להיות פעיל. לרשומה רפואית כדאי לשקול לכבות. המסך קובע.
-<!-- /facts:memory-claude -->
-
-## פרטיות החשבון, שתי דקות
-
-מבטלים שימוש בשיחות לאימון. הצעדים, נבדקו 26.11.2026, בשורה G14 ב־`platform-facts.md` ובעמוד הפרטיות באתר. המסך קובע.
-
----
-
-# Setup in Claude
-
-Claude is the primary surface. Advolog is a package, not a site: nothing passes through it, and whichever way you open it, your assistant guides you to the best available setup. The assistant answers in the language you write. Model names appear only in `platform-facts.md` and in the paragraphs it renders. If your screen differs, your screen wins.
-
-The primary Claude route, when it is on the screen: a Claude Project. That is one main conversation. One long session gets heavy, and early details slip. When you create the project, leave the coordinator switch off. Checked 3.12.2026: it is off by default. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. On opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if that switch is on. Check whether the Project is there. If it is not, check whether an older project with an Instructions field is still there. Duet, if it is on the screen, and Dot or Grok Bot, if you are already there, are options the assistant names in the same message. There is only one yes, and it downloads the public package. Do not assume a product is present.
-
-Do not keep the record in a shared project or a shared folder. Nothing is sent. A download waits for a yes.
-
-## The primary path
-
-There is no need to check settings before you paste. Copy the English block from `web/setup-from-repo.md` into a new chat. The Hebrew block is the first button on the site. The assistant explains what Advolog is, asks for one yes, <!-- switch:flow-setup-claude-en -->then asks how much you want to share and where to start<!-- /switch:flow-setup-claude-en -->. Training and memory are checked together, inside the chat. If your screen looks different, your screen decides. That yes reads the public package only. It is not consent for anything else.
-
-On the new-project form, checked 3.12.2026: Project coordinator is off by default. Leave it off. On opens a Claude Code style project. Off gives a normal project. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. If your screen looks different, your screen wins. The label seen was `Project coordinator`.
-
-`Use account memory` may be on. In plain words, it lets this project use the account's saved memory, which can bring details in from other chats. For a medical project, consider turning it off. Check the screen.
-
-The last step, before onboarding, on the web route and on the fallback: open the raw address of `web/instructions.md` in the browser, select all, copy, and paste. The chat does not retype or summarize the file. The text starts with # Advolog constitution.
-
-===== END package/setup/setup-claude.md (1/2) =====
+/* @anchor: censor, client-side visual redaction + rename; independent of folder access */
+var cv=$('cv'), cx=cv.getContext('2d'), img=null, rects=[], drag=null, base=null;
+$('cfile').onchange=function(){ var f=this.files[0]; if(!f) return;
+  var u=URL.createObjectURL(f); img=new Image();
+  img.onload=function(){ /* full resolution preserved in the canvas (and the exported PNG);
+    the on-screen size is constrained by CSS (#cv{max-width:100%}) and pos() maps clicks back
+    through the display ratio, so redactions stay pixel-accurate on documents of any size. */
+    cv.width=img.width; cv.height=img.height;
+    cx.drawImage(img,0,0,cv.width,cv.height); base=cx.getImageData(0,0,cv.width,cv.height);
+    rects=[]; $('carea').hidden=false;
+    $('rename').value='מסמך-מצונזר-'+today().replace(/\./g,'-')+'.png';
+    URL.revokeObjectURL(u); };
+  img.src=u; };
+function pos(ev){ var r=cv.getBoundingClientRect(), p=ev.touches?ev.touches[0]:ev;
+  return {x:(p.clientX-r.left)*cv.width/r.width, y:(p.clientY-r.top)*cv.height/r.height}; }
+function redraw(){ if(!base) return; cx.putImageData(base,0,0); cx.fillStyle='#000';
+  rects.forEach(function(r){ cx.fillRect(r.x,r.y,r.w,r.h); });
+  if(drag){ cx.fillStyle='rgba(0,0,0,.55)'; cx.fillRect(drag.x,drag.y,drag.w,drag.h); } }
+function down(ev){ if(!base) return; ev.preventDefault(); var p=pos(ev); drag={x:p.x,y:p.y,w:0,h:0}; }
+function move(ev){ if(!drag) return; ev.preventDefault(); var p=pos(ev);
+  drag.w=p.x-drag.x; drag.h=p.y-drag.y; redraw(); }
+function up(){ if(!drag) return;
+  var r={x:Math.min(drag.x,drag.x+drag.w), y:Math.min(drag.y,drag.y+drag.h), w:Math.abs(drag.w), h:Math.abs(drag.h)};
+  if(r.w>4 && r.h>4) rects.push(r); drag=null; redraw(); }
+cv.addEventListener('mousedown',down); cv.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
+cv.addEventListener('touchstart',down,{passive:false}); cv.addEventListener('touchmove',move,{passive:false}); cv.addEventListener('touchend',up);
+$('undoBtn').onclick=function(){ rects.pop(); redraw(); };
+$('dlBtn').onclick=function(){ if(!base) return;
+  redraw(); /* burn: current canvas already has solid rects */
+  var name=($('rename').value||'censored.png').replace(/[\\/:*?"<>|]/g,'-');
+  if(!/\.png$/i.test(name)) name+='.png';
+  var a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download=name; a.click();
+  toast('העותק הנקי ירד. את המקור לא נגענו, ואותו לא מעלים.');
+};
+</script>
+</body>
+</html>
+===== END package/dashboard.html (5/5) =====
 
 ===== END PART 18 =====
 החלק הבא: advolog-part-19.md

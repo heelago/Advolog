@@ -1,8 +1,14 @@
 {
-  "latest": "2.1.0",
+  "latest": "2.1.1",
   "whats_new": {
-    "he": "הצעה לבדוק מה ידוע על תרופה חדשה, בדיקת שילוב בין תרופות, כרטיס שאלות לטלפון והקמה קצרה יותר.",
-    "en": "An offer to check what is known about a new medicine, a check of medicine combinations, a question card for the phone, and a shorter setup."
+    "he": "תיקון של שורת האלרגיות בראש הלוח למחשב, ושל השמירה ברשומה של קובץ אחד.",
+    "en": "A fix for the allergy line at the top of the computer dashboard, and for saving a one-file record."
   },
-  "safety_fixes": []
+  "safety_fixes": [
+    {
+      "version": "2.1.1",
+      "he": "בלוח למחשב, השורה שבראש הלוח יכלה להראות «אלרגיות: לא תועד» גם כשרשומה אלרגיה, למשל כשהשורה מודגשת. ברשומה של קובץ אחד, שמירה מהלוח יכלה למחוק טקסט שלפני החלק הראשון, או חלק שמופיע פעמיים. התיקון נוגע רק למי שמשתמשים בלוח.",
+      "en": "On the computer dashboard, the line at the top could say that allergies were not recorded even when one was listed, for example when the line was in bold. In a one-file record, saving from the dashboard could delete text before the first part, or a part that appears twice. This only concerns people who use the dashboard."
+    }
+  ]
 }

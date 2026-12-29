@@ -1,4 +1,4 @@
-חלק 7 מתוך 30. פותחים את החלק הזה כשכותבים מכתב, או כשמסבירים מסמך.
+חלק 7 מתוך 31. פותחים את החלק הזה כשכותבים מכתב, או כשמסבירים מסמך.
 Open this part when writing a letter, or when explaining a document.
 הקבצים בחלק הזה: package/skills/bridge/SKILL.md, package/skills/paperwork/SKILL.md
 

@@ -1,20 +1,92 @@
-חלק 17 מתוך 30. פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 16. קראו מחלק 14 עד החלק הזה כקובץ אחד.
+חלק 17 מתוך 31. פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 16. קראו מחלק 14 עד החלק הזה כקובץ אחד.
 Open this part when using the dashboard. This part continues part 16. Read from part 14 through this part as one file.
-הקבצים בחלק הזה: package/dashboard.html (4/4)
+הקבצים בחלק הזה: package/dashboard.html (4/5)
 
-===== FILE package/dashboard.html (4/4) =====
-        /* a value already in the field's history is a stale block riding again, never regress the field */
-        var val=function(l){return l.replace(/^אלרגיות(?:\s*\(קודם\))?\s*[:：]\s*/,'').trim()};
-        var known=ls.filter(function(l){return /^אלרגיות(\s*\(קודם\))?\s*[:：]/.test(l.trim())}).map(function(l){return val(l.trim())});
-        if(known.indexOf(val(p.entry))>-1){ card.remove(); notePending(); toast('כבר ברשומות, לא הוכפל'); return; }
-        var old=ls[ai].trim(), oldRecorded=!/לא תועד/.test(old);
-        ls[ai]=p.entry;
-        if(oldRecorded && old!==p.entry) ls.splice(ai+1,0,'אלרגיות (קודם): '+val(old));
-        var di=ls.findIndex(function(l){return /^עודכן לאחרונה/.test(l.trim())});
-        if(di>-1) ls[di]='עודכן לאחרונה: '+today()+' · מהשיחה';
-        await write(p.file, ls.join('\n'), true);
-        card.remove(); notePending(); toast('שדה האלרגיות עודכן'); render(); return;
-      }
+===== FILE package/dashboard.html (4/5) =====
+ 'medications.md':'עוד לא תועדו תרופות. גם «לא לוקחת כלום» שווה שורה, והאלרגיות למעלה חשובות מכולן.',
+ 'inbox.md':'ריק, הכול מסודר. מה שייקלט בדרך יחכה כאן עד המיון, ולא ילך לאיבוד.'};
+function fill(panelId, chipId, name, max){ var ls=entryLines(name), p=$(panelId); p.innerHTML='';
+  if(chipId) $(chipId).textContent=ls.length;
+  if(!ls.length){ var e=document.createElement('div'); e.className='empty';
+    e.textContent=EMPTIES[name]||'עדיין ריק, וזה בסדר גמור.'; p.appendChild(e); return; }
+  ls.slice(0,max||6).forEach(function(l){ var d=document.createElement('div'); d.className='item'; d.textContent=stripMd(l); p.appendChild(d); }); }
+/* where else an allergy may be written: the other records, and my-record.md as it was read, also
+   when it lies next to the seven files and is not the one on screen */
+function allergyElsewhere(){
+  return RECORDS.filter(function(n){return n!=='medications.md'}).map(function(n){return {file:n, text:files[n]}})
+    .concat([{file:'my-record.md', text:recordText}]); }
+async function render(){
+  fill('p-q','c-q','open-questions.md',5);
+  fill('p-sy','c-sy','symptoms.md',5);
+  fill('p-tl','c-tl','timeline.md',5);
+  fill('p-meds',null,'medications.md',6);
+  fill('p-inbox','c-inbox','inbox.md',5);
+  /* four honest states: not recorded (nudge) · check the file (nudge) · none known (calm) · listed (alert) */
+  var al=allergyState(files['medications.md'], allergyElsewhere());
+  var b=$('allergyBanner'); b.classList.toggle('rec', al.state==='listed');
+  var safe=document.createElement('span'); safe.textContent=al.text||'';
+  $('allergyTx').innerHTML= al.text? '<b>'+safe.innerHTML+'</b> · מוצג תמיד, בכל מסמך יוצא.' :
+    al.state==='check'? '<b>אלרגיות: צריך לבדוק בקובץ <bdi dir="ltr">'+(singleFile?'my-record.md':al.file)+'</bdi>.</b> מוזכרת שם אלרגיה, אבל לא בשורת האלרגיות של רשומת התרופות. אפשר לבקש מהשיחה בלוק עדכון עם שורת «אלרגיות:» מלאה.' :
+    '<b>אלרגיות: לא תועד.</b> זה הפרט הבטיחותי הכי חשוב לרישום, אפשר להוסיף דרך השיחה בכל רגע.';
+  var rep=$('p-rep'); rep.innerHTML='';
+  try{ var rd=await dir.getDirectoryHandle('reports',{create:false}); var any=false;
+    for await (var e of rd.values()){ if(e.kind==='file'){ any=true; var d=document.createElement('div'); d.className='item'; d.textContent=e.name; rep.appendChild(d);} }
+    if(!any) rep.innerHTML='<div class="empty">אין עדיין דוחות. כשהשיחה תכין דף הכנה או סיכום, הוא יישמר בתיקיית reports ויופיע כאן.</div>';
+  }catch(e){ rep.innerHTML='<div class="empty">אין עדיין דוחות. כשהשיחה תכין דף הכנה או סיכום, הוא יישמר בתיקיית reports ויופיע כאן.</div>'; }
+}
+
+/* @anchor: sync-parse, the one friendly motion in */
+var TARGETS={'תסמינים':'symptoms.md','ציר הזמן':'timeline.md','תרופות':'medications.md','שאלות':'open-questions.md','תיבת קליטה':'inbox.md','פרופיל':'profile.md','ממצאים':'professional-review.md','ממצאים מאנשי מקצוע':'professional-review.md'};
+var pending=[];
+$('parseBtn').onclick=function(){
+  var lines=$('syncIn').value.split('\n'); pending=[]; var orphans=[]; $('pends').innerHTML='';
+  lines.forEach(function(l){ var m=l.match(/^\s*(\S[^+]*?)\s*\+\s*·\s*(.+)$/);
+    if(m && TARGETS[m[1].trim()]) pending.push({file:TARGETS[m[1].trim()], label:m[1].trim(), entry:m[2].trim()});
+    else if(m || /אלרגי/.test(l)) orphans.push(l.trim()); }); /* an allergy line never drops out unseen, plus sign or not */
+  if(!pending.length && !orphans.length){ $('syncNote').textContent='לא זוהו שורות עדכון בבלוק. הצורה: «תסמינים + · ...», אפשר גם לבקש מהשיחה בלוק חדש.'; return; }
+  $('syncNote').textContent= pending.length? 'שום דבר עוד לא נכתב, כל פריט מחכה להחלה.' : '';
+  $('applyAllBtn').hidden=!pending.length;
+  pending.forEach(function(p,i){ var d=document.createElement('div'); d.className='pend';
+    /* SECURITY: p.label/p.entry are AI-produced, user-pasted text, render as text, never
+       as markup (textContent, not innerHTML), so a crafted delta line cannot inject active
+       HTML into a page that holds read/write handles to the record folder. */
+    var sp=document.createElement('span'); sp.textContent=p.label+': '+p.entry; d.appendChild(sp);
+    d._pending=p;  /* bind the card to its own pending object so Apply-all never pairs by index */
+    var b=document.createElement('button');
+    b.className='btn sm'; b.textContent='החלה'; b.onclick=function(){ applyOne(p,d); }; d.appendChild(b); $('pends').appendChild(d); });
+  /* lossless, said aloud: delta-looking lines with an unrecognized target never vanish silently */
+  orphans.forEach(function(l){ var d=document.createElement('div'); d.className='pend err';
+    d.textContent='היעד לא זוהה, הפריט לא ייכנס לבד: «'+l+'», אפשר לבקש בלוק מתוקן, או להכניס דרך השיחה.'; $('pends').appendChild(d); });
+};
+/* @anchor: sync-apply, insert after the updated-line; lossless on failure */
+/* the note under the pending list must stay true after partial applies: count the cards
+   still carrying a pending object (same filter as Apply-all) and speak to what remains */
+function notePending(){
+  var left=[].slice.call(document.querySelectorAll('#pends .pend')).filter(function(c){return c._pending;}).length;
+  $('syncNote').textContent= left? 'נכתב רק מה שהוחל; מה שכאן עדיין ממתין להחלה.' : '';
+  $('applyAllBtn').hidden=!left;
+}
+async function applyOne(p,card){
+  try{
+    var tx=files[p.file]||await ensure(p.file); var ls=tx.split('\n');
+    if(ls.indexOf(p.entry)>-1){ /* deduplicated (P-46): the same pasted block twice never doubles an entry */
+      card.remove(); notePending(); toast('כבר ברשומות, לא הוכפל'); return; }
+    /* the allergy field (P-48): one canonical, always-current line at the top of medications.md ,
+       an incoming אלרגיות line UPDATES it (never stacks a second field); a previously recorded
+       value is kept aloud on an אלרגיות (קודם) line, so nothing is ever deleted */
+    var up=p.file==='medications.md'?allergyUpdate(ls,p.entry):null;
+    if(up){
+      if(up.same){ card.remove(); notePending(); toast('כבר ברשומות, לא הוכפל'); return; }
+      if(up.kept){ /* never step back to "not recorded" or to an earlier value without a word */
+        card._pending=null; card.classList.add('err');
+        card.textContent='שורת האלרגיות לא שונתה. בקובץ כתוב «'+up.kept+'», ובבלוק: «'+p.entry+'». '+
+          (up.why==='earlier'? 'הערך הזה כבר הופיע ברשומות, אז ייתכן שזה בלוק ישן. ':'')+'אם הבלוק נכון, אפשר לתקן את השורה בקובץ עצמו.';
+        notePending(); return; }
+      ls=up.lines;
+      var di=ls.findIndex(function(l){return /^עודכן לאחרונה/.test(l.trim())});
+      if(di>-1) ls[di]='עודכן לאחרונה: '+today()+' · מהשיחה';
+      await write(p.file, ls.join('\n'), true);
+      card.remove(); notePending(); toast('שדה האלרגיות עודכן'); render(); return;
     }
     var idx=ls.findIndex(function(l){return /^עודכן לאחרונה/.test(l.trim())});
     if(idx<0) idx=Math.min(2,ls.length-1);
@@ -45,6 +117,7 @@ $('ctxBtn').onclick=function(){
 $('exportBtn').onclick=async function(){
   var out={_note:'גיבוי Advolog · '+today()+' · כל קובצי הרשומות. שחזור: נותנים את הקובץ הזה לשיחה והיא בונה מחדש את הקבצים. דוחות ותמונות מגובים בהעתקת התיקייה עצמה.', files:{}};
   for(var i=0;i<RECORDS.length;i++){ out.files[RECORDS[i]]=files[RECORDS[i]]||''; }
+  if(singleLead) out.other_lines_in_my_record=singleLead;
   var a=document.createElement('a');
   a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(out,null,1));
   a.download='advolog-backup-'+today().replace(/\./g,'-')+'.json'; a.click(); toast('הגיבוי ירד. לשמור אותו במקום נוסף.');
@@ -118,65 +191,7 @@ function scrubRender(){
     pos=r.e; if(r.on) counts[r.t]=(counts[r.t]||0)+1; });
   html+=esc(scrubText.slice(pos));
   $('scrubOut').innerHTML=html; $('scrubOut').hidden=false;
-  var leg=$('scrubLeg'); leg.innerHTML=''; leg.hidden=false;
-  var total=0; Object.keys(SCRUB_LABELS).forEach(function(t){ if(counts[t]){ total+=counts[t];
-    var s=document.createElement('span'); s.textContent=SCRUB_LABELS[t]+' · '+counts[t]; leg.appendChild(s); }});
-  if(!total){ var s=document.createElement('span'); s.textContent='לא נמצאו מזהים לסימון, עדיין שווה מבט אנושי אחד.'; leg.appendChild(s); }
-  $('scrubOut').querySelectorAll('mark').forEach(function(mk){ mk.onclick=function(){
-    var r=scrubRanges[+mk.dataset.i]; r.on=!r.on; scrubRender(); };});
-  $('scrubCopyBtn').hidden=false; $('scrubNote').hidden=false;
-}
-$('scrubBtn').onclick=function(){
-  scrubText=$('scrubIn').value; if(!scrubText.trim()){ toast('אין טקסט לבדיקה'); return; }
-  scrubRanges=scrubDetect(scrubText); scrubRender();
-};
-$('scrubCopyBtn').onclick=function(){
-  var out='', pos=0;
-  scrubRanges.forEach(function(r){ out+=scrubText.slice(pos,r.s);
-    out+= r.on? '['+SCRUB_LABELS[r.t]+']' : scrubText.slice(r.s,r.e); pos=r.e; });
-  out+=scrubText.slice(pos);
-  navigator.clipboard.writeText(out).then(function(){toast('העותק הנקי הועתק, המקור לא השתנה')},
-    function(){prompt('העתקה ידנית:',out)});
-};
-
-/* @anchor: censor, client-side visual redaction + rename; independent of folder access */
-var cv=$('cv'), cx=cv.getContext('2d'), img=null, rects=[], drag=null, base=null;
-$('cfile').onchange=function(){ var f=this.files[0]; if(!f) return;
-  var u=URL.createObjectURL(f); img=new Image();
-  img.onload=function(){ /* full resolution preserved in the canvas (and the exported PNG);
-    the on-screen size is constrained by CSS (#cv{max-width:100%}) and pos() maps clicks back
-    through the display ratio, so redactions stay pixel-accurate on documents of any size. */
-    cv.width=img.width; cv.height=img.height;
-    cx.drawImage(img,0,0,cv.width,cv.height); base=cx.getImageData(0,0,cv.width,cv.height);
-    rects=[]; $('carea').hidden=false;
-    $('rename').value='מסמך-מצונזר-'+today().replace(/\./g,'-')+'.png';
-    URL.revokeObjectURL(u); };
-  img.src=u; };
-function pos(ev){ var r=cv.getBoundingClientRect(), p=ev.touches?ev.touches[0]:ev;
-  return {x:(p.clientX-r.left)*cv.width/r.width, y:(p.clientY-r.top)*cv.height/r.height}; }
-function redraw(){ if(!base) return; cx.putImageData(base,0,0); cx.fillStyle='#000';
-  rects.forEach(function(r){ cx.fillRect(r.x,r.y,r.w,r.h); });
-  if(drag){ cx.fillStyle='rgba(0,0,0,.55)'; cx.fillRect(drag.x,drag.y,drag.w,drag.h); } }
-function down(ev){ if(!base) return; ev.preventDefault(); var p=pos(ev); drag={x:p.x,y:p.y,w:0,h:0}; }
-function move(ev){ if(!drag) return; ev.preventDefault(); var p=pos(ev);
-  drag.w=p.x-drag.x; drag.h=p.y-drag.y; redraw(); }
-function up(){ if(!drag) return;
-  var r={x:Math.min(drag.x,drag.x+drag.w), y:Math.min(drag.y,drag.y+drag.h), w:Math.abs(drag.w), h:Math.abs(drag.h)};
-  if(r.w>4 && r.h>4) rects.push(r); drag=null; redraw(); }
-cv.addEventListener('mousedown',down); cv.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
-cv.addEventListener('touchstart',down,{passive:false}); cv.addEventListener('touchmove',move,{passive:false}); cv.addEventListener('touchend',up);
-$('undoBtn').onclick=function(){ rects.pop(); redraw(); };
-$('dlBtn').onclick=function(){ if(!base) return;
-  redraw(); /* burn: current canvas already has solid rects */
-  var name=($('rename').value||'censored.png').replace(/[\\/:*?"<>|]/g,'-');
-  if(!/\.png$/i.test(name)) name+='.png';
-  var a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download=name; a.click();
-  toast('העותק הנקי ירד. את המקור לא נגענו, ואותו לא מעלים.');
-};
-</script>
-</body>
-</html>
-===== END package/dashboard.html (4/4) =====
+===== END package/dashboard.html (4/5) =====
 
 ===== END PART 17 =====
 החלק הבא: advolog-part-18.md

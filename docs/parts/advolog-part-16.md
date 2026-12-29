@@ -1,8 +1,8 @@
-חלק 16 מתוך 30. פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 15. קראו מחלק 14 עד החלק הזה כקובץ אחד.
+חלק 16 מתוך 31. פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 15. קראו מחלק 14 עד החלק הזה כקובץ אחד.
 Open this part when using the dashboard. This part continues part 15. Read from part 14 through this part as one file.
-הקבצים בחלק הזה: package/dashboard.html (3/4)
+הקבצים בחלק הזה: package/dashboard.html (3/5)
 
-===== FILE package/dashboard.html (3/4) =====
+===== FILE package/dashboard.html (3/5) =====
   document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected', x===b)});
   document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});
   $('v-'+b.dataset.v).classList.add('on');
@@ -46,7 +46,7 @@ if(!window.showDirectoryPicker){
 async function connectWith(handle){
   dir=handle;
   await loadAll(); $('gate').hidden=true; $('v-board').classList.add('on'); $('exportBtn').disabled=false;
-  toast('מחובר. הרשומות נקראו.');
+  toast(loadNote||'מחובר. הרשומות נקראו.');
 }
 $('connectBtn').onclick=async function(){
   var h; try{ h=await window.showDirectoryPicker({mode:'readwrite'}); }
@@ -75,31 +75,38 @@ async function ensure(name){ if(singleFile){ if(files[name]==null) files[name]=T
   var f=await h.getFile(); var tx=await f.text();
   if(!tx.trim()){ tx=TEMPLATES[name]||('# '+name+'\n'); await write(name,tx,true); }
   files[name]=tx; return tx; }
-var singleFile=false;
+var singleFile=false, singleLead='', recordText='', loadNote='';
 var SECTION_TO_FILE={'הפרופיל שלי':'profile.md','הפרופיל':'profile.md','תרופות':'medications.md','ציר הזמן':'timeline.md','יומן תסמינים':'symptoms.md','שאלות פתוחות':'open-questions.md','ממצאים מאנשי מקצוע':'professional-review.md','ממצאים':'professional-review.md','תיבת קליטה':'inbox.md'};
 var FILE_TO_SECTION={'profile.md':'הפרופיל שלי','medications.md':'תרופות','timeline.md':'ציר הזמן','symptoms.md':'יומן תסמינים','open-questions.md':'שאלות פתוחות','professional-review.md':'ממצאים מאנשי מקצוע','inbox.md':'תיבת קליטה'};
+/* my-record.md. Lines that belong to none of the seven parts are kept in lead and written back,
+   and a part that appears twice is joined, so a save never drops text a person put there. */
+/* SINGLE-START */
 function parseSingle(text){
-  files={};
-  var lines=text.split('\n'), current=null, buf=[];
-  function flush(){ if(!current) return; var file=SECTION_TO_FILE[current]; if(file) files[file]=buf.join('\n').replace(/^\n+/,''); }
-  for(var i=0;i<lines.length;i++){
-    var m=lines[i].match(/^##\s+(.+?)\s*$/);
-    if(m && SECTION_TO_FILE[m[1].trim()]){ flush(); current=m[1].trim(); buf=[]; }
-    else if(current) buf.push(lines[i]);
-  }
-  flush();
+  var out={files:{}, lead:[]}, current=null, seenTitle=false, seenUpdated=false;
+  String(text).split(/\r?\n/).forEach(function(l){
+    var m=l.match(/^##\s+(.+?)\s*$/), f=m&&SECTION_TO_FILE[m[1].trim()];
+    if(f && f!==current){ current=f; if(out.files[f]==null) out.files[f]=''; else out.files[f]+='\n'; return; }
+    if(current){ out.files[current]+=l+'\n'; return; }
+    /* the title and the date line are written again on every save */
+    if(!seenTitle && l.trim()==='# הרשומה שלי'){ seenTitle=true; return; }
+    if(!seenUpdated && /^עודכן לאחרונה/.test(l.trim())){ seenUpdated=true; return; }
+    out.lead.push(l);
+  });
+  Object.keys(out.files).forEach(function(f){ out.files[f]=out.files[f].replace(/^\n+/,'').replace(/\n$/,''); });
+  out.lead=out.lead.join('\n').trim();
+  return out;
 }
+function buildSingle(files,lead,date){
+  var parts=['# הרשומה שלי','עודכן לאחרונה: '+date+' · קובץ',''];
+  if(lead) parts.push(lead,'');
+  RECORDS.forEach(function(name){ if(files[name]==null) return;
+    parts.push('## '+FILE_TO_SECTION[name], String(files[name]).replace(/\s+$/,''), ''); });
+  return parts.join('\n');
+}
+/* SINGLE-END */
 async function flushSingle(){
-  var parts=['# הרשומה שלי','עודכן לאחרונה: '+today()+' · קובץ',''];
-  for(var i=0;i<RECORDS.length;i++){
-    var name=RECORDS[i];
-    if(files[name]==null) continue;
-    parts.push('## '+FILE_TO_SECTION[name]);
-    parts.push(String(files[name]).replace(/\s+$/,''));
-    parts.push('');
-  }
   var h=await dir.getFileHandle('my-record.md',{create:true});
-  var w=await h.createWritable(); await w.write(parts.join('\n')); await w.close();
+  var w=await h.createWritable(); await w.write(buildSingle(files,singleLead,today())); await w.close();
 }
 async function fileExists(name){ try{ await dir.getFileHandle(name); return true; }catch(e){ return false; } }
 async function write(name,text,silent){
@@ -114,16 +121,16 @@ async function write(name,text,silent){
     throw e; }
   if(!silent) toast('נשמר: '+(singleFile?'my-record.md':name)); }
 async function loadAll(){
-  singleFile=false;
+  singleFile=false; singleLead=''; recordText=''; loadNote='';
   var hasSingle=await fileExists('my-record.md');
   var hasSeven=false;
   for(var i=0;i<RECORDS.length;i++){ if(await fileExists(RECORDS[i])){ hasSeven=true; break; } }
+  if(hasSingle) recordText=await (await (await dir.getFileHandle('my-record.md')).getFile()).text();
   if(hasSingle && !hasSeven){
     singleFile=true;
-    var h=await dir.getFileHandle('my-record.md');
-    parseSingle(await (await h.getFile()).text());
+    var one=parseSingle(recordText); files=one.files; singleLead=one.lead;
   } else {
-    if(hasSingle && hasSeven) toast('נמצאו גם שבעה קבצים וגם my-record.md. מוצגים שבעת הקבצים.');
+    if(hasSingle && hasSeven) loadNote='נמצאו גם שבעה קבצים וגם my-record.md. מוצגים שבעת הקבצים.';
     for(var j=0;j<RECORDS.length;j++){ await ensure(RECORDS[j]); }
   }
   render(); }
@@ -143,82 +150,63 @@ function entryLines(name){ var lines=(files[name]||'').split('\n');
     if(!l||l[0]==='#') return false;              // blank lines and section headers
     if(/^[-–—\s]*$/.test(l)) return false;        // emdash-keep: matches dash placeholders already in people's files
     return true; }); }
+/* @anchor: allergy, reading the allergy line. "Not recorded" over a listed allergy is the worst
+   thing this page could show, so whatever can't be read as "not recorded" or "none" shows as
+   listed, in the person's own words, and an allergy that sits outside the line shows as "check".
+   tools/dash_check.mjs runs the block between the two marks. */
+/* ALLERGY-START */
+var ALLERGY_RE=/^(אלרגי(?:ה|ות)(?:\s+(?:ידוע(?:ה|ות)|(?:ל|של\s+)?(?:תרופ(?:ה|ות)|מזון|מאכלים)|תרופתי(?:ת|ות)|נוספות|אחרות))*)\s*(\(\s*קוד(?:ם|מת|מות)\s*\))?\s*[:：]\s*(.*)$/;
+var NOTE='(?:\\s*\\((?:נמסר|נכון ל|עודכן)[^()]*\\))?', WHEN='(?:\\s*[,·]?\\s*\\(?[\\d./\\-]{4,10}\\)?)?', END='\\s*[.\\-\\u2013\\u2014]*$';
+var NOT_RECORDED_RE=new RegExp('^(?:|\\?+|(?:עדיין\\s+|עוד\\s+)?לא\\s+(?:תועד|נרשמ|נשאל|נמסר|צוינ|נבדק)(?:ה|ו|נו|תי)?(?:\\s+עדיין)?|לא\\s+(?:נרשם|צוין)(?:\\s+עדיין)?|טרם(?:\\s+(?:תועד|נרשם|נשאל|נמסר|נבדק)(?:ה|ו)?)?|אין\\s+(?:מידע|תיעוד)|not recorded|unknown)'+WHEN+END,'i');
+var NONE_RE=new RegExp('^(?:(?:אין|ללא|לא\\s+ידוע(?:ה|ות)?(?:\\s+על)?)(?:\\s+(?:שום\\s+)?(?:אלרגי(?:ה|ות)|רגישו(?:ת|יות)))?(?:\\s+(?:ידוע(?:ה|ות)|לתרופ(?:ה|ות)|למזון))*|שולל(?:ת|ים)?(?:\\s+אלרגי(?:ה|ות))?|none(?:\\s+known)?|nkd?a)'+NOTE+WHEN+END,'i');
+/* a line without bullets, bold marks, vowel points, or the invisible direction marks Hebrew text often carries */
+function plainLine(l){ return String(l).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff\u0591-\u05bd\u05bf-\u05c7]/g,'').replace(/[*_`]/g,'').replace(/\u00a0/g,' ')
+  .replace(/^(?:[\s>•·\-\u2013\u2014]|\d+[.)]\s)+/,'').trim(); }
+function allergyLine(l){ var p=plainLine(l), m=p.match(ALLERGY_RE); if(!m) return null;
+  var v=m[3].trim(), label=m[1].replace(/\s+/g,' ').replace(/^אלרגיה/,'אלרגיות').replace(/ ידוע(?:ה|ות)/g,'');
+  return {previous:!!m[2], label:label, value:v, text:p, state:NOT_RECORDED_RE.test(v)?'not-recorded':NONE_RE.test(v)?'none-known':'listed'}; }
+/* the line an update belongs on: same label, a listed allergy before "none", and that before "not recorded" */
+var ALLERGY_RANK={'listed':3,'none-known':2,'not-recorded':1};
+function allergyIndex(lines,label){ var best=-1, top=0;
+  lines.forEach(function(l,i){ var a=allergyLine(l); if(a && !a.previous && a.label===label && ALLERGY_RANK[a.state]>top){ top=ALLERGY_RANK[a.state]; best=i; } });
+  return best; }
+/* {state, text, file}: listed · none-known · not-recorded · check (an allergy is mentioned, but not on a
+   line this page can read). others: more texts to look in before saying "not recorded" */
+function allergyState(meds,others){
+  var lines=String(meds||'').split('\n'), found={}, seen={};
+  lines.forEach(function(l){ var a=allergyLine(l); if(!a || a.previous || seen[a.text]) return; seen[a.text]=1; (found[a.state]=found[a.state]||[]).push(a.text); });
+  if(found.listed) return {state:'listed', text:found.listed.join(' · ')};
+  /* "אלרגיות:" with nothing after it and something under it: a list this page can't vouch for */
+  function listUnder(all,i){ var a=allergyLine(all[i]); if(!a || a.previous || a.value) return false;
+    var next=all.slice(i+1).find(function(x){return plainLine(x)}); return !!next && !/^\s*#/.test(next) && !/^עודכן לאחרונה/.test(plainLine(next)) && !allergyLine(next); }
+  if(lines.some(function(l,i){ return listUnder(lines,i); })) return {state:'check', file:'medications.md'};
+  if(found['none-known']) return {state:'none-known', text:found['none-known'].join(' · ')};
+  if(lines.some(function(l){ var p=plainLine(l), a=allergyLine(l);
+    if(/^#*\s*אלרגיות (?:תמיד )?(?:למעלה|בראש)/.test(p) || (a && !a.previous)) return false;
+    return /אלרגי|אנפילק|allerg|anaphyla|רגישו(?:ת|יות)\s*(?:לתרופ|:)/i.test(p); })) return {state:'check', file:'medications.md'};
+  for(var i=0;i<(others||[]).length;i++){ var all=String(others[i].text||'').split('\n');
+    if(all.some(function(l,n){ var a=allergyLine(l); return a ? (!a.previous && a.state!=='not-recorded') || listUnder(all,n) : /^\s*#.*אלרגי/.test(l); }))
+      return {state:'check', file:others[i].file}; }
+  return {state:'not-recorded'}; }
+/* what one incoming allergy line does to the lines of medications.md. Nothing is deleted: the value
+   that was there stays on an "(קודם)" line. null: no line to update, add it as a new one. */
+function allergyUpdate(ls,entry){ var a=allergyLine(entry), i=a&&!a.previous?allergyIndex(ls,a.label):-1;
+  if(i<0) return null;
+  var old=allergyLine(ls[i]);
+  if(old.value===a.value || (old.state==='not-recorded' && a.state==='not-recorded')) return {same:true};
+  if(a.state==='not-recorded') return {kept:old.text, why:'empty'};
+  if(ls.some(function(l){var b=allergyLine(l); return b && b.label===a.label && b.value===a.value;})) return {kept:old.text, why:'earlier'};
+  var out=ls.slice(); out[i]=a.label+': '+a.value;
+  if(old.state!=='not-recorded') out.splice(i+1,0,a.label+' (קודם): '+old.value);
+  return {lines:out}; }
+/* ALLERGY-END */
+
 /* teaching empty states, each panel says what will appear here and how it arrives (P-47) */
 var EMPTIES={
  'open-questions.md':'עדיין אין שאלות. הן ייוולדו בשיחה, כשמשהו שווה לשאול, הוא נכנס לכאן עם הנימוק שלו.',
  'symptoms.md':'היומן ריק, וזה בסדר. רישום ראשון הוא משפט אחד בשיחה, «תרשמי שכאב לי הראש מהצהריים».',
  'timeline.md':'ציר הזמן יתמלא מהשיחה, ביקור, ניסיון, מסמך. שורה לאירוע, החדש למעלה.',
- 'medications.md':'עוד לא תועדו תרופות. גם «לא לוקחת כלום» שווה שורה, והאלרגיות למעלה חשובות מכולן.',
- 'inbox.md':'ריק, הכול מסודר. מה שייקלט בדרך יחכה כאן עד המיון, ולא ילך לאיבוד.'};
-function fill(panelId, chipId, name, max){ var ls=entryLines(name), p=$(panelId); p.innerHTML='';
-  if(chipId) $(chipId).textContent=ls.length;
-  if(!ls.length){ var e=document.createElement('div'); e.className='empty';
-    e.textContent=EMPTIES[name]||'עדיין ריק, וזה בסדר גמור.'; p.appendChild(e); return; }
-  ls.slice(0,max||6).forEach(function(l){ var d=document.createElement('div'); d.className='item'; d.textContent=stripMd(l); p.appendChild(d); }); }
-async function render(){
-  fill('p-q','c-q','open-questions.md',5);
-  fill('p-sy','c-sy','symptoms.md',5);
-  fill('p-tl','c-tl','timeline.md',5);
-  fill('p-meds',null,'medications.md',6);
-  fill('p-inbox','c-inbox','inbox.md',5);
-  var al=(files['medications.md']||'').split('\n').find(function(l){return /^אלרגיות\s*[:：]/.test(l.trim())})||'אלרגיות: לא תועד';
-  al=al.trim();
-  /* three honest states: not recorded (nudge) · recorded none-known (calm) · recorded allergy (alert) */
-  var recorded=!/לא תועד/.test(al), noneKnown=recorded && /אין|לא ידוע/.test(al);
-  var b=$('allergyBanner'); b.classList.toggle('rec', recorded && !noneKnown);
-  var safe=document.createElement('span'); safe.textContent=al;
-  $('allergyTx').innerHTML= recorded? '<b>'+safe.innerHTML+'</b> · מוצג תמיד, בכל מסמך יוצא.' :
-    '<b>אלרגיות: לא תועד.</b> זה הפרט הבטיחותי הכי חשוב לרישום, אפשר להוסיף דרך השיחה בכל רגע.';
-  var rep=$('p-rep'); rep.innerHTML='';
-  try{ var rd=await dir.getDirectoryHandle('reports',{create:false}); var any=false;
-    for await (var e of rd.values()){ if(e.kind==='file'){ any=true; var d=document.createElement('div'); d.className='item'; d.textContent=e.name; rep.appendChild(d);} }
-    if(!any) rep.innerHTML='<div class="empty">אין עדיין דוחות. כשהשיחה תכין דף הכנה או סיכום, הוא יישמר בתיקיית reports ויופיע כאן.</div>';
-  }catch(e){ rep.innerHTML='<div class="empty">אין עדיין דוחות. כשהשיחה תכין דף הכנה או סיכום, הוא יישמר בתיקיית reports ויופיע כאן.</div>'; }
-}
-
-/* @anchor: sync-parse, the one friendly motion in */
-var TARGETS={'תסמינים':'symptoms.md','ציר הזמן':'timeline.md','תרופות':'medications.md','שאלות':'open-questions.md','תיבת קליטה':'inbox.md','פרופיל':'profile.md','ממצאים':'professional-review.md','ממצאים מאנשי מקצוע':'professional-review.md'};
-var pending=[];
-$('parseBtn').onclick=function(){
-  var lines=$('syncIn').value.split('\n'); pending=[]; var orphans=[]; $('pends').innerHTML='';
-  lines.forEach(function(l){ var m=l.match(/^\s*(\S[^+]*?)\s*\+\s*·\s*(.+)$/);
-    if(m && TARGETS[m[1].trim()]) pending.push({file:TARGETS[m[1].trim()], label:m[1].trim(), entry:m[2].trim()});
-    else if(m) orphans.push(l.trim()); });
-  if(!pending.length && !orphans.length){ $('syncNote').textContent='לא זוהו שורות עדכון בבלוק. הצורה: «תסמינים + · ...», אפשר גם לבקש מהשיחה בלוק חדש.'; return; }
-  $('syncNote').textContent= pending.length? 'שום דבר עוד לא נכתב, כל פריט מחכה להחלה.' : '';
-  $('applyAllBtn').hidden=!pending.length;
-  pending.forEach(function(p,i){ var d=document.createElement('div'); d.className='pend';
-    /* SECURITY: p.label/p.entry are AI-produced, user-pasted text, render as text, never
-       as markup (textContent, not innerHTML), so a crafted delta line cannot inject active
-       HTML into a page that holds read/write handles to the record folder. */
-    var sp=document.createElement('span'); sp.textContent=p.label+': '+p.entry; d.appendChild(sp);
-    d._pending=p;  /* bind the card to its own pending object so Apply-all never pairs by index */
-    var b=document.createElement('button');
-    b.className='btn sm'; b.textContent='החלה'; b.onclick=function(){ applyOne(p,d); }; d.appendChild(b); $('pends').appendChild(d); });
-  /* lossless, said aloud: delta-looking lines with an unrecognized target never vanish silently */
-  orphans.forEach(function(l){ var d=document.createElement('div'); d.className='pend err';
-    d.textContent='היעד לא זוהה, הפריט לא ייכנס לבד: «'+l+'», אפשר לבקש בלוק מתוקן, או להכניס דרך השיחה.'; $('pends').appendChild(d); });
-};
-/* @anchor: sync-apply, insert after the updated-line; lossless on failure */
-/* the note under the pending list must stay true after partial applies: count the cards
-   still carrying a pending object (same filter as Apply-all) and speak to what remains */
-function notePending(){
-  var left=[].slice.call(document.querySelectorAll('#pends .pend')).filter(function(c){return c._pending;}).length;
-  $('syncNote').textContent= left? 'נכתב רק מה שהוחל; מה שכאן עדיין ממתין להחלה.' : '';
-  $('applyAllBtn').hidden=!left;
-}
-async function applyOne(p,card){
-  try{
-    var tx=files[p.file]||await ensure(p.file); var ls=tx.split('\n');
-    if(ls.indexOf(p.entry)>-1){ /* deduplicated (P-46): the same pasted block twice never doubles an entry */
-      card.remove(); notePending(); toast('כבר ברשומות, לא הוכפל'); return; }
-    /* the allergy field (P-48): one canonical, always-current line at the top of medications.md ,
-       an incoming אלרגיות line UPDATES it (never stacks a second field); a previously recorded
-       value is kept aloud on an אלרגיות (קודם) line, so nothing is ever deleted */
-    if(p.file==='medications.md' && /^אלרגיות\s*[:：]/.test(p.entry)){
-      var ai=ls.findIndex(function(l){return /^אלרגיות\s*[:：]/.test(l.trim())});
-      if(ai>-1){
-===== END package/dashboard.html (3/4) =====
+===== END package/dashboard.html (3/5) =====
 
 ===== END PART 16 =====
 החלק הבא: advolog-part-17.md

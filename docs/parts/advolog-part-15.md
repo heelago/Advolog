@@ -1,8 +1,8 @@
-חלק 15 מתוך 30. פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 14. קראו מחלק 14 עד החלק הזה כקובץ אחד.
+חלק 15 מתוך 31. פותחים את החלק הזה כשעובדים עם הלוח. החלק הזה ממשיך את חלק 14. קראו מחלק 14 עד החלק הזה כקובץ אחד.
 Open this part when using the dashboard. This part continues part 14. Read from part 14 through this part as one file.
-הקבצים בחלק הזה: package/dashboard.html (2/4)
+הקבצים בחלק הזה: package/dashboard.html (2/5)
 
-===== FILE package/dashboard.html (2/4) =====
+===== FILE package/dashboard.html (2/5) =====
           <div class="chk"><span>בדיקת יכולות ועדכוני הכלי</span><button class="ghost" data-chk="בבקשה הריצי בדיקת יכולות ועדכוני הכלי: מה חדש ורלוונטי, ממקורות רשמיים בלבד, מקושר ומתוארך, עד עשר שורות. «אין חדש» היא תשובה שלמה.">העתקה</button></div>
           <div class="chk"><span>סיכום סשן / מסירה</span><button class="ghost" data-chk="בבקשה הכיני סיכום סשן / מסירה: מה עשינו, מה נשאר פתוח, ומה הצעד הבא, לקראת שיחה חדשה.">העתקה</button></div>
         </div>
@@ -154,7 +154,7 @@ $('themeBtn').onclick=function(){var r=document.documentElement, d=r.getAttribut
 
 /* @anchor: tabs */
 document.querySelectorAll('.tab').forEach(function(b){ b.onclick=function(){
-===== END package/dashboard.html (2/4) =====
+===== END package/dashboard.html (2/5) =====
 
 ===== END PART 15 =====
 החלק הבא: advolog-part-16.md
