@@ -14,6 +14,8 @@
 
 **עדכון של שורת האלרגיות.** בלוק עדכון מחליף גם שורה מודגשת, והערך הקודם נשאר מתחתיה. בלוק שכתוב בו «לא תועד» לא מחליף אלרגיה רשומה.
 
+**רשומה בקובץ אחד.** טקסט שכתבתם בראש הקובץ my-record.md, לפני החלק הראשון, נשאר בו גם אחרי שהלוח שומר. חלק שמופיע בקובץ פעמיים נשמר כולו. אם יש בתיקייה גם שבעה קבצים וגם קובץ אחד, ההודעה על זה מוצגת עכשיו.
+
 **שמירה שנכשלה.** אפשר לנסות שוב, והפריט נשמר.
 
 הלוח הוא קובץ בתיקייה שלכם. כדי לקבל את התיקון צריך את קובץ הלוח של הגרסה הזאת.
@@ -25,6 +27,8 @@
 **When the dashboard is not sure.** If an allergy is mentioned elsewhere in the records, the dashboard asks you to check and names the file.
 
 **Updating the allergy line.** An update block now replaces a bold line too, and the earlier value stays below it. A block that says "not recorded" does not replace a listed allergy.
+
+**A record in one file.** Text you wrote at the top of my-record.md, before the first part, stays there after the dashboard saves. A part that appears twice in the file is kept whole. If the folder has both the seven files and the one file, the notice about it is now shown.
 
 **A save that failed.** You can try again, and the item is saved.
 

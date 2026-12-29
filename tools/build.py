@@ -606,13 +606,13 @@ RELEASE_REF = "v2.1.1"
 SAFETY_FIXES: list[dict[str, str]] = [
     {
         "version": "2.1.1",
-        "he": "בלוח למחשב, השורה שבראש הלוח יכלה להראות «אלרגיות: לא תועד» גם כשרשומה אלרגיה, למשל כשהשורה מודגשת. התיקון נוגע רק למי שמשתמשים בלוח.",
-        "en": "On the computer dashboard, the line at the top could say that allergies were not recorded even when one was listed, for example when the line was in bold. This only concerns people who use the dashboard.",
+        "he": "בלוח למחשב, השורה שבראש הלוח יכלה להראות «אלרגיות: לא תועד» גם כשרשומה אלרגיה, למשל כשהשורה מודגשת. ברשומה של קובץ אחד, שמירה מהלוח יכלה למחוק טקסט שלפני החלק הראשון, או חלק שמופיע פעמיים. התיקון נוגע רק למי שמשתמשים בלוח.",
+        "en": "On the computer dashboard, the line at the top could say that allergies were not recorded even when one was listed, for example when the line was in bold. In a one-file record, saving from the dashboard could delete text before the first part, or a part that appears twice. This only concerns people who use the dashboard.",
     },
 ]
 WHATS_NEW = {
-    "he": "תיקון של שורת האלרגיות בראש הלוח למחשב.",
-    "en": "A fix for the allergy line at the top of the computer dashboard.",
+    "he": "תיקון של שורת האלרגיות בראש הלוח למחשב, ושל השמירה ברשומה של קובץ אחד.",
+    "en": "A fix for the allergy line at the top of the computer dashboard, and for saving a one-file record.",
 }
 
 

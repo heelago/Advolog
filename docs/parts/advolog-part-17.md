@@ -3,6 +3,13 @@ Open this part when using the dashboard. This part continues part 16. Read from 
 הקבצים בחלק הזה: package/dashboard.html (4/5)
 
 ===== FILE package/dashboard.html (4/5) =====
+ 'medications.md':'עוד לא תועדו תרופות. גם «לא לוקחת כלום» שווה שורה, והאלרגיות למעלה חשובות מכולן.',
+ 'inbox.md':'ריק, הכול מסודר. מה שייקלט בדרך יחכה כאן עד המיון, ולא ילך לאיבוד.'};
+function fill(panelId, chipId, name, max){ var ls=entryLines(name), p=$(panelId); p.innerHTML='';
+  if(chipId) $(chipId).textContent=ls.length;
+  if(!ls.length){ var e=document.createElement('div'); e.className='empty';
+    e.textContent=EMPTIES[name]||'עדיין ריק, וזה בסדר גמור.'; p.appendChild(e); return; }
+  ls.slice(0,max||6).forEach(function(l){ var d=document.createElement('div'); d.className='item'; d.textContent=stripMd(l); p.appendChild(d); }); }
 /* where else an allergy may be written: the other records, and my-record.md as it was read, also
    when it lies next to the seven files and is not the one on screen */
 function allergyElsewhere(){
@@ -110,6 +117,7 @@ $('ctxBtn').onclick=function(){
 $('exportBtn').onclick=async function(){
   var out={_note:'גיבוי Advolog · '+today()+' · כל קובצי הרשומות. שחזור: נותנים את הקובץ הזה לשיחה והיא בונה מחדש את הקבצים. דוחות ותמונות מגובים בהעתקת התיקייה עצמה.', files:{}};
   for(var i=0;i<RECORDS.length;i++){ out.files[RECORDS[i]]=files[RECORDS[i]]||''; }
+  if(singleLead) out.other_lines_in_my_record=singleLead;
   var a=document.createElement('a');
   a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(out,null,1));
   a.download='advolog-backup-'+today().replace(/\./g,'-')+'.json'; a.click(); toast('הגיבוי ירד. לשמור אותו במקום נוסף.');
@@ -183,16 +191,6 @@ function scrubRender(){
     pos=r.e; if(r.on) counts[r.t]=(counts[r.t]||0)+1; });
   html+=esc(scrubText.slice(pos));
   $('scrubOut').innerHTML=html; $('scrubOut').hidden=false;
-  var leg=$('scrubLeg'); leg.innerHTML=''; leg.hidden=false;
-  var total=0; Object.keys(SCRUB_LABELS).forEach(function(t){ if(counts[t]){ total+=counts[t];
-    var s=document.createElement('span'); s.textContent=SCRUB_LABELS[t]+' · '+counts[t]; leg.appendChild(s); }});
-  if(!total){ var s=document.createElement('span'); s.textContent='לא נמצאו מזהים לסימון, עדיין שווה מבט אנושי אחד.'; leg.appendChild(s); }
-  $('scrubOut').querySelectorAll('mark').forEach(function(mk){ mk.onclick=function(){
-    var r=scrubRanges[+mk.dataset.i]; r.on=!r.on; scrubRender(); };});
-  $('scrubCopyBtn').hidden=false; $('scrubNote').hidden=false;
-}
-$('scrubBtn').onclick=function(){
-  scrubText=$('scrubIn').value; if(!scrubText.trim()){ toast('אין טקסט לבדיקה'); return; }
 ===== END package/dashboard.html (4/5) =====
 
 ===== END PART 17 =====

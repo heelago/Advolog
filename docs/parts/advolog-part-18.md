@@ -3,6 +3,16 @@ Open this part when using the dashboard. This part continues part 17. Read from 
 הקבצים בחלק הזה: package/dashboard.html (5/5)
 
 ===== FILE package/dashboard.html (5/5) =====
+  var leg=$('scrubLeg'); leg.innerHTML=''; leg.hidden=false;
+  var total=0; Object.keys(SCRUB_LABELS).forEach(function(t){ if(counts[t]){ total+=counts[t];
+    var s=document.createElement('span'); s.textContent=SCRUB_LABELS[t]+' · '+counts[t]; leg.appendChild(s); }});
+  if(!total){ var s=document.createElement('span'); s.textContent='לא נמצאו מזהים לסימון, עדיין שווה מבט אנושי אחד.'; leg.appendChild(s); }
+  $('scrubOut').querySelectorAll('mark').forEach(function(mk){ mk.onclick=function(){
+    var r=scrubRanges[+mk.dataset.i]; r.on=!r.on; scrubRender(); };});
+  $('scrubCopyBtn').hidden=false; $('scrubNote').hidden=false;
+}
+$('scrubBtn').onclick=function(){
+  scrubText=$('scrubIn').value; if(!scrubText.trim()){ toast('אין טקסט לבדיקה'); return; }
   scrubRanges=scrubDetect(scrubText); scrubRender();
 };
 $('scrubCopyBtn').onclick=function(){

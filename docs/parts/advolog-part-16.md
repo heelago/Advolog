@@ -46,7 +46,7 @@ if(!window.showDirectoryPicker){
 async function connectWith(handle){
   dir=handle;
   await loadAll(); $('gate').hidden=true; $('v-board').classList.add('on'); $('exportBtn').disabled=false;
-  toast('מחובר. הרשומות נקראו.');
+  toast(loadNote||'מחובר. הרשומות נקראו.');
 }
 $('connectBtn').onclick=async function(){
   var h; try{ h=await window.showDirectoryPicker({mode:'readwrite'}); }
@@ -75,31 +75,38 @@ async function ensure(name){ if(singleFile){ if(files[name]==null) files[name]=T
   var f=await h.getFile(); var tx=await f.text();
   if(!tx.trim()){ tx=TEMPLATES[name]||('# '+name+'\n'); await write(name,tx,true); }
   files[name]=tx; return tx; }
-var singleFile=false, recordText='';
+var singleFile=false, singleLead='', recordText='', loadNote='';
 var SECTION_TO_FILE={'הפרופיל שלי':'profile.md','הפרופיל':'profile.md','תרופות':'medications.md','ציר הזמן':'timeline.md','יומן תסמינים':'symptoms.md','שאלות פתוחות':'open-questions.md','ממצאים מאנשי מקצוע':'professional-review.md','ממצאים':'professional-review.md','תיבת קליטה':'inbox.md'};
 var FILE_TO_SECTION={'profile.md':'הפרופיל שלי','medications.md':'תרופות','timeline.md':'ציר הזמן','symptoms.md':'יומן תסמינים','open-questions.md':'שאלות פתוחות','professional-review.md':'ממצאים מאנשי מקצוע','inbox.md':'תיבת קליטה'};
+/* my-record.md. Lines that belong to none of the seven parts are kept in lead and written back,
+   and a part that appears twice is joined, so a save never drops text a person put there. */
+/* SINGLE-START */
 function parseSingle(text){
-  files={};
-  var lines=text.split('\n'), current=null, buf=[];
-  function flush(){ if(!current) return; var file=SECTION_TO_FILE[current]; if(file) files[file]=buf.join('\n').replace(/^\n+/,''); }
-  for(var i=0;i<lines.length;i++){
-    var m=lines[i].match(/^##\s+(.+?)\s*$/);
-    if(m && SECTION_TO_FILE[m[1].trim()]){ flush(); current=m[1].trim(); buf=[]; }
-    else if(current) buf.push(lines[i]);
-  }
-  flush();
+  var out={files:{}, lead:[]}, current=null, seenTitle=false, seenUpdated=false;
+  String(text).split(/\r?\n/).forEach(function(l){
+    var m=l.match(/^##\s+(.+?)\s*$/), f=m&&SECTION_TO_FILE[m[1].trim()];
+    if(f && f!==current){ current=f; if(out.files[f]==null) out.files[f]=''; else out.files[f]+='\n'; return; }
+    if(current){ out.files[current]+=l+'\n'; return; }
+    /* the title and the date line are written again on every save */
+    if(!seenTitle && l.trim()==='# הרשומה שלי'){ seenTitle=true; return; }
+    if(!seenUpdated && /^עודכן לאחרונה/.test(l.trim())){ seenUpdated=true; return; }
+    out.lead.push(l);
+  });
+  Object.keys(out.files).forEach(function(f){ out.files[f]=out.files[f].replace(/^\n+/,'').replace(/\n$/,''); });
+  out.lead=out.lead.join('\n').trim();
+  return out;
 }
+function buildSingle(files,lead,date){
+  var parts=['# הרשומה שלי','עודכן לאחרונה: '+date+' · קובץ',''];
+  if(lead) parts.push(lead,'');
+  RECORDS.forEach(function(name){ if(files[name]==null) return;
+    parts.push('## '+FILE_TO_SECTION[name], String(files[name]).replace(/\s+$/,''), ''); });
+  return parts.join('\n');
+}
+/* SINGLE-END */
 async function flushSingle(){
-  var parts=['# הרשומה שלי','עודכן לאחרונה: '+today()+' · קובץ',''];
-  for(var i=0;i<RECORDS.length;i++){
-    var name=RECORDS[i];
-    if(files[name]==null) continue;
-    parts.push('## '+FILE_TO_SECTION[name]);
-    parts.push(String(files[name]).replace(/\s+$/,''));
-    parts.push('');
-  }
   var h=await dir.getFileHandle('my-record.md',{create:true});
-  var w=await h.createWritable(); await w.write(parts.join('\n')); await w.close();
+  var w=await h.createWritable(); await w.write(buildSingle(files,singleLead,today())); await w.close();
 }
 async function fileExists(name){ try{ await dir.getFileHandle(name); return true; }catch(e){ return false; } }
 async function write(name,text,silent){
@@ -114,16 +121,16 @@ async function write(name,text,silent){
     throw e; }
   if(!silent) toast('נשמר: '+(singleFile?'my-record.md':name)); }
 async function loadAll(){
-  singleFile=false; recordText='';
+  singleFile=false; singleLead=''; recordText=''; loadNote='';
   var hasSingle=await fileExists('my-record.md');
   var hasSeven=false;
   for(var i=0;i<RECORDS.length;i++){ if(await fileExists(RECORDS[i])){ hasSeven=true; break; } }
   if(hasSingle) recordText=await (await (await dir.getFileHandle('my-record.md')).getFile()).text();
   if(hasSingle && !hasSeven){
     singleFile=true;
-    parseSingle(recordText);
+    var one=parseSingle(recordText); files=one.files; singleLead=one.lead;
   } else {
-    if(hasSingle && hasSeven) toast('נמצאו גם שבעה קבצים וגם my-record.md. מוצגים שבעת הקבצים.');
+    if(hasSingle && hasSeven) loadNote='נמצאו גם שבעה קבצים וגם my-record.md. מוצגים שבעת הקבצים.';
     for(var j=0;j<RECORDS.length;j++){ await ensure(RECORDS[j]); }
   }
   render(); }
@@ -199,13 +206,6 @@ var EMPTIES={
  'open-questions.md':'עדיין אין שאלות. הן ייוולדו בשיחה, כשמשהו שווה לשאול, הוא נכנס לכאן עם הנימוק שלו.',
  'symptoms.md':'היומן ריק, וזה בסדר. רישום ראשון הוא משפט אחד בשיחה, «תרשמי שכאב לי הראש מהצהריים».',
  'timeline.md':'ציר הזמן יתמלא מהשיחה, ביקור, ניסיון, מסמך. שורה לאירוע, החדש למעלה.',
- 'medications.md':'עוד לא תועדו תרופות. גם «לא לוקחת כלום» שווה שורה, והאלרגיות למעלה חשובות מכולן.',
- 'inbox.md':'ריק, הכול מסודר. מה שייקלט בדרך יחכה כאן עד המיון, ולא ילך לאיבוד.'};
-function fill(panelId, chipId, name, max){ var ls=entryLines(name), p=$(panelId); p.innerHTML='';
-  if(chipId) $(chipId).textContent=ls.length;
-  if(!ls.length){ var e=document.createElement('div'); e.className='empty';
-    e.textContent=EMPTIES[name]||'עדיין ריק, וזה בסדר גמור.'; p.appendChild(e); return; }
-  ls.slice(0,max||6).forEach(function(l){ var d=document.createElement('div'); d.className='item'; d.textContent=stripMd(l); p.appendChild(d); }); }
 ===== END package/dashboard.html (3/5) =====
 
 ===== END PART 16 =====

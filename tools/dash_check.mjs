@@ -15,6 +15,10 @@ const html = readFileSync(new URL("package/dashboard.html", root), "utf8");
 
 const save = html.match(/async function flushSingle\(\)[\s\S]*?(?=\nasync function loadAll)/);
 assert.ok(save, "the save functions are missing from package/dashboard.html");
+const one = html.match(/\/\* SINGLE-START \*\/([\s\S]*?)\/\* SINGLE-END \*\//);
+assert.ok(one, "SINGLE-START and SINGLE-END are missing from package/dashboard.html");
+const names = html.match(/var SECTION_TO_FILE=.*\nvar FILE_TO_SECTION=.*/);
+assert.ok(names, "the section names are missing from package/dashboard.html");
 
 let count = 0;
 function check(name, run) {
@@ -29,9 +33,10 @@ function check(name, run) {
 const same = (got, want, note) => assert.equal(JSON.stringify(got), JSON.stringify(want), note);
 
 function saveBox(single, filesInit) {
-  return vm.runInNewContext(`var files=${JSON.stringify(filesInit)}, singleFile=${single}, broken=true, saved=null;
+  return vm.runInNewContext(`var files=${JSON.stringify(filesInit)}, singleFile=${single}, singleLead='', broken=true, saved=null;
     var RECORDS=['profile.md','medications.md','timeline.md','symptoms.md','open-questions.md','professional-review.md','inbox.md'];
-    var FILE_TO_SECTION={'profile.md':'הפרופיל שלי','medications.md':'תרופות','timeline.md':'ציר הזמן','symptoms.md':'יומן תסמינים','open-questions.md':'שאלות פתוחות','professional-review.md':'ממצאים מאנשי מקצוע','inbox.md':'תיבת קליטה'};
+    ${names[0]}
+    ${one[1]}
     function today(){ return ''; } function toast(){}
     var dir={getFileHandle:async function(){ return {createWritable:async function(){ if(broken) throw new Error('no');
       return {write:async function(t){ saved=t; }, close:async function(){}}; }}; }};
@@ -65,6 +70,20 @@ for (const single of [false, true]) {
     assert.equal(added[4], "new", "after a successful retry the new value is in memory");
   });
 }
+
+// my-record.md, read and written back. Every record here is invented.
+const r = vm.runInNewContext(`var RECORDS=['profile.md','medications.md','timeline.md','symptoms.md','open-questions.md','professional-review.md','inbox.md'];
+${names[0]}\n${one[1]}\n;({parseSingle, buildSingle})`);
+const round = (text) => { const o = r.parseSingle(text); return r.buildSingle(o.files, o.lead, "03.12.2026"); };
+const ordinary = "# הרשומה שלי\nעודכן לאחרונה: 03.12.2026 · קובץ\n\n## הפרופיל שלי\n- כינוי: נועה\n\n## תרופות\nאלרגיות: פניצילין\n\n## ציר הזמן\n- 01.12.2026 · ביקור\n";
+check("an ordinary my-record.md is written back as it was", () => assert.equal(round(ordinary), ordinary));
+check("saving my-record.md loses nothing", () => {
+  const text = ordinary.replace("## הפרופיל", "**חשוב:** איש קשר לחירום, דנה\n\n## ביטוח\nלהתקשר לקופה\n\n## הפרופיל") + "\n## תרופות\n- אומפרזול 20 מ״ג\n";
+  const saved = round(text);
+  for (const line of ["**חשוב:** איש קשר לחירום, דנה", "## ביטוח", "להתקשר לקופה", "אלרגיות: פניצילין", "אומפרזול 20 מ״ג", "01.12.2026 · ביקור"]) assert.ok(saved.includes(line), line);
+  assert.equal(round(saved), saved);
+  assert.equal(round(text.replace(/\n/g, "\r\n")), saved, "a file saved on Windows");
+});
 
 // The allergy line. Every record here is invented.
 const allergy = html.match(/\/\* ALLERGY-START \*\/([\s\S]*?)\/\* ALLERGY-END \*\//);
